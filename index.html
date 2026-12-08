@@ -159,6 +159,7 @@
     #avisoTurnoPendiente.hidden { display:none; }
     @keyframes latidoAviso { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
     .ronda-card.completa { border-color:#10b981; }
+    .ronda-temp { width:64px; flex-shrink:0; }
     .ronda-card.falta { border-color:#f59e0b; }
     /* Tallas que no aplican al producto elegido */
     .talla-off { opacity: .22; text-decoration: line-through; pointer-events: none; filter: grayscale(1); }
@@ -309,9 +310,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="abrirPanelAlertas()" id="btnAlertas" title="Alertas" class="relative flex items-center px-2.5 py-1.5 rounded-lg text-sm bg-slate-800 border border-slate-600 hover:bg-slate-700">
-          🔔<span id="badgeAlertas" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
-        </button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
           <span>🛡️<span class="hidden sm:inline"> SuperAdmin</span></span>
         </button>
@@ -1208,6 +1206,9 @@
               <button type="button" onclick="guardarConteoInventario()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold py-3 rounded-xl text-sm shadow">
                 ✔ GUARDAR CONTEO Y SEGUIR
               </button>
+              <button type="button" id="invBtnEliminar" onclick="eliminarPalletInventario()" class="hidden w-full bg-white hover:bg-rose-50 border-2 border-rose-300 text-rose-700 font-extrabold py-2.5 rounded-xl text-xs">
+                🗑 El pallet NO está · eliminarlo del inventario del sistema
+              </button>
             </div>
           </div>
 
@@ -1384,12 +1385,6 @@
             <div id="capCajaResultado" class="rounded-xl border-2 p-2.5"></div>
           </div>
         </div>
-        <p class="text-[10px] text-slate-500 leading-snug">
-          <strong>Cómo se calcula:</strong> perchas vacías = 1.725 perchas − perchas ocupadas. Los pallets del piso se acomodan en esas vacías:
-          un pallet de 30 cartones o más ocupa 1 posición; los de menos de 30 se remontan hasta 3 por posición.
-          Ocupación real = (perchas ocupadas + posiciones que necesita el piso) ÷ 1.725. Lo que pase del 100% es el excedente.
-          (Las 1.736 posiciones incluyen 11 zonas de piso; aquí se mide contra las 1.725 perchas.)
-        </p>
         <div>
           <p class="text-[11px] font-extrabold uppercase text-slate-500 mb-1">Posiciones vacías por bloque <span class="font-bold normal-case text-slate-400">(👆 toca una barra)</span></p>
           <div class="h-56"><canvas id="chartVaciasBloque"></canvas></div>
@@ -1440,11 +1435,10 @@
             </div>
           </div>
           <div>
-            <p class="text-[11px] font-extrabold uppercase text-slate-500 mb-1">Días que lleva cada contenedor en planta (vacío + lleno)</p>
+            <p class="text-[11px] font-extrabold uppercase text-slate-500 mb-1">Días que lleva cada contenedor en planta</p>
             <div id="gcDiasWrap" class="h-56"><canvas id="chartContDias"></canvas></div>
           </div>
         </div>
-        <p class="text-[10px] text-slate-500">Días vacío = desde que ingresó hasta que se marcó lleno o incompleto. Días lleno = desde ese momento hasta hoy o hasta su salida.</p>
       </div>
 
       <!-- 1. LIBRAS PROCESADAS POR CONGELACIÓN + TOTAL -->
@@ -1969,8 +1963,6 @@
         <!-- Barra de filtros seleccionados (siempre visible al desplazarse) -->
         <div id="busqBarraActivos" class="sticky z-20 bg-sky-50/95 backdrop-blur border-2 border-sky-300 rounded-xl p-2.5 shadow-sm"></div>
 
-        <button type="button" id="busqBtnSoloAptos" onclick="toggleSoloAptosBusq()"
-          class="w-full sm:w-auto px-3 py-2 rounded-xl border-2 text-xs font-extrabold"></button>
 
         <!-- Filtro por fecha de ingreso a cámara -->
         <div class="bg-sky-50/60 border-2 border-sky-200 rounded-xl p-2.5">
@@ -2076,42 +2068,6 @@
 
     <!-- ==================== PESTAÑA 6: SEGURIDAD FÍSICA (CONTENEDORES EN PLANTA) ==================== -->
     <section id="view-seguridad" class="hidden space-y-3">
-      <!-- REPORTES DE TURNO (07:30 y 19:30) -->
-      <div id="segPanelReportes" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-600/30 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-extrabold text-sm sm:text-base text-emerald-950">📋 Reportes del turno por WhatsApp</h2>
-            <p id="segTurnoActual" class="text-[11px] font-bold text-slate-500"></p>
-          </div>
-          <button type="button" id="segBtnNotif" onclick="activarRecordatorioTurno()" class="px-2.5 py-1.5 bg-slate-100 border border-slate-300 rounded-lg text-[11px] font-extrabold text-slate-700">🔔 Activar recordatorio</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div id="segCardSellados" class="rounded-2xl border-2 p-3 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="text-xs font-extrabold uppercase text-slate-800">🔒 Unidades selladas · listas para retiro</p>
-                <p class="text-[10px] text-slate-500">Para Exportaciones. Siguen saliendo en cada turno hasta que salgan de planta.</p>
-              </div>
-              <span id="segRepSelladosCount" class="text-2xl font-extrabold text-emerald-700 leading-none">0</span>
-            </div>
-            <p id="segRepSelladosEstado" class="text-[11px] font-extrabold"></p>
-            <input type="text" id="segGrupoSellados" onchange="guardarGruposWhatsapp()" placeholder="Nombre del grupo (ej. EXPORTACIONES RETIROS)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
-            <button type="button" onclick="prepararReporteSellados()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">📤 Enviar reporte de selladas</button>
-          </div>
-          <div id="segCardInventario" class="rounded-2xl border-2 p-3 space-y-2">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <p class="text-xs font-extrabold uppercase text-slate-800">🌡️ Inventario de contenedores</p>
-                <p class="text-[10px] text-slate-500">Temperatura con foto y estatus de cada unidad en planta.</p>
-              </div>
-              <span id="segRepInventarioCount" class="text-2xl font-extrabold text-sky-700 leading-none">0</span>
-            </div>
-            <p id="segRepInventarioEstado" class="text-[11px] font-extrabold"></p>
-            <input type="text" id="segGrupoInventario" onchange="guardarGruposWhatsapp()" placeholder="Nombre del grupo (ej. INVENTARIO CONTENEDORES)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
-            <button type="button" onclick="abrirRondaSeguridad()" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold">🌡️ Hacer ronda y enviar</button>
-          </div>
-        </div>
-      </div>
       <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-sky-700/30 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
           <div>
@@ -2146,6 +2102,7 @@
             🚛 REGISTRAR INGRESO A PLANTA (VACÍO)
           </button>
         </form>
+
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
@@ -2166,7 +2123,7 @@
           <p id="segKpiIncompletos" class="text-xl font-extrabold text-amber-700 mt-0.5">0</p>
         </div>
         <div class="col-span-2 sm:col-span-1 bg-emerald-700 rounded-2xl p-3 shadow-sm text-white">
-          <p class="text-[11px] font-bold text-emerald-100 uppercase">🔒 Listas para retiro</p>
+          <p class="text-[11px] font-bold text-emerald-100 uppercase">🔒 Por retirar</p>
           <p id="segKpiSellados" class="text-xl font-extrabold mt-0.5">0</p>
         </div>
       </div>
@@ -2206,6 +2163,61 @@
             </thead>
             <tbody id="segTablaSalidas" class="divide-y divide-slate-200 whitespace-nowrap"></tbody>
           </table>
+        </div>
+      </div>
+
+      <!-- REPORTES POR WHATSAPP (al final del módulo) -->
+      <div id="segPanelReportes" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-600/30 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base text-emerald-950">📋 Reportes por WhatsApp</h2>
+            <p id="segTurnoActual" class="text-[11px] font-bold text-slate-500"></p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div id="segCardSellados" class="rounded-2xl border-2 p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold uppercase text-slate-800">🔒 Unidades por retirar (selladas)</p>
+                <p class="text-[10px] text-slate-500">Para Exportaciones. Siguen saliendo en cada turno hasta que salgan de planta.</p>
+              </div>
+              <span id="segRepSelladosCount" class="text-2xl font-extrabold text-emerald-700 leading-none">0</span>
+            </div>
+            <p id="segRepSelladosEstado" class="text-[11px] font-extrabold"></p>
+            <input type="text" id="segGrupoSellados" onchange="guardarGruposWhatsapp()" placeholder="Nombre del grupo (ej. EXPORTACIONES RETIROS)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
+            <button type="button" onclick="prepararReporteSellados()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">📤 Enviar reporte de selladas</button>
+          </div>
+          <div id="segCardInventario" class="rounded-2xl border-2 p-3 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-xs font-extrabold uppercase text-slate-800">🌡️ Inventario de contenedores</p>
+                <p class="text-[10px] text-slate-500">Temperatura con foto y estatus de cada unidad en planta.</p>
+              </div>
+              <span id="segRepInventarioCount" class="text-2xl font-extrabold text-sky-700 leading-none">0</span>
+            </div>
+            <p id="segRepInventarioEstado" class="text-[11px] font-extrabold"></p>
+            <input type="text" id="segGrupoInventario" onchange="guardarGruposWhatsapp()" placeholder="Nombre del grupo (ej. INVENTARIO CONTENEDORES)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
+            <button type="button" onclick="abrirRondaSeguridad()" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold">🌡️ Hacer ronda y enviar</button>
+          </div>
+        </div>
+        <!-- REPORTE DE CONTENEDORES ENVIADOS (corte que elijas) -->
+        <div id="segCardSemanal" class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-3 space-y-2">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold uppercase text-slate-800">📊 Contenedores enviados · reporte por corte</p>
+              <p class="text-[10px] text-slate-500">Unidades que salieron de planta entre las fechas que elijas (por defecto, la semana actual).</p>
+            </div>
+            <span id="segSemanalCount" class="text-2xl font-extrabold text-indigo-700 leading-none">0</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <input type="date" id="segSemDesde" onchange="renderReporteSemanal()" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
+            <span class="text-[11px] font-bold text-slate-400">a</span>
+            <input type="date" id="segSemHasta" onchange="renderReporteSemanal()" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
+            <button type="button" onclick="corteSemanal(0)" class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-extrabold">Esta semana</button>
+            <button type="button" onclick="corteSemanal(-1)" class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-extrabold">Semana pasada</button>
+          </div>
+          <div id="segSemanalDetalle" class="text-[11px]"></div>
+          <button type="button" onclick="enviarReporteSemanal()" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold">📤 Enviar reporte de contenedores enviados</button>
         </div>
       </div>
     </section>
@@ -2455,9 +2467,8 @@
     </div>
   </div>
   <input type="file" id="inputFotoRonda" accept="image/*" class="hidden" onchange="procesarFotoRonda(this)" />
+  <input type="file" id="inputFotoRondaCam" accept="image/*" capture="environment" class="hidden" onchange="procesarFotoRonda(this)" />
 
-  <!-- Aviso flotante: reportes de turno pendientes (solo usuarios de Seguridad) -->
-  <button type="button" id="avisoTurnoPendiente" onclick="switchTab('seguridad')" class="hidden">⏰ <span id="avisoTurnoTexto">Reportes de turno pendientes</span></button>
 
   <!-- ESCÁNER QR -->
   <div id="modalEscaner" class="fixed inset-0 bg-slate-950/90 z-[70] hidden items-center justify-center p-4">
@@ -2531,6 +2542,8 @@
     // El PDF (~900 KB), el lector QR y el generador de QR ya no frenan la apertura de la app:
     // se descargan cuando la app está quieta, o en el momento en que se usan por primera vez.
     const LIBS_DIFERIDAS = {
+      chart: "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js",
+      chartdl: "https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2",
       qrgen: "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js",
       qr: "https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js",
       pdf: "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
@@ -4762,6 +4775,11 @@
         toneladas: pesosMov.toneladas || ""
       };
 
+      // Las líneas anteriores del pallet quedan sin ubicación, sin stock y sin pesos (todo pasa a la línea nueva)
+      (indicePallets()[clavePallet(registro.pallet)] || []).forEach(r => {
+        ["nuevaUbicacion", "ubicacionAnterior", "bloque", "percha", "stockReal", "kilos", "libras", "toneladas"].forEach(k => { r[k] = ""; });
+      });
+      versionDatos++;
       await persistirRegistros([registro]);
 
       document.getElementById("nuevaUbicacionInput").value = "";
@@ -5230,60 +5248,81 @@
         const m = (obs || "").match(new RegExp(clave + ":\\s*([^|]+)"));
         return m ? m[1].trim() : "";
       };
-      const td = 'style="border:1px solid #cbd5e1; padding:5px;"';
+      // Observación sin las etiquetas técnicas (SPC, DOC, CONTENEDOR, ESTIBA…) que ya van en sus columnas
+      const ETIQUETAS = /^(SPC|DOC|SOL|CONTENEDOR|CONTRATO|ESTIBA|SELLOS|TERM|CTRL|SUP|INSP\. CALIDAD)\s*:/i;
+      const obsLimpia = obs => String(obs || "").split("|").map(t => t.trim()).filter(t => t && !ETIQUETAS.test(t)).join(" | ");
+      const td = 'style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top;"';
       let totCajas = 0, totKilos = 0, totLibras = 0;
-      const actas = [];
+      const porMotivo = {};
 
       const filas = egresos.map((r, idx) => {
         const cajas = Math.abs(Number(r.cantidadEgreso));
         const conv = calcularConversionesPeso(r.pesoKg, cajas);
-        totCajas += cajas;
-        totKilos += conv.kilos;
-        totLibras += conv.libras;
-        const motivo = (r.motivo || "").replace(/^Egreso - /i, "");
-        const cont = dato(r.observaciones, "CONTENEDOR");
-        const spc = dato(r.observaciones, "SPC");
-        const doc = dato(r.observaciones, "DOC");
-
-        if (spc) {
-          const extra = (r.observaciones || "").split("|").map(t => t.trim())
-            .filter(t => !/^(SPC|DOC|SOL):/.test(t)).join(" | ");
-          actas.push(construirHtmlActaPdfEgresoInterno({
-            secuencial: doc || "S/N", fechaHora: r.fechaEgreso, motivo: motivo, spc: spc,
-            solicitante: dato(r.observaciones, "SOL") || "NO ESPECIFICADO",
-            observaciones: extra, registro: r, cajas: cajas, kilos: conv.kilos, libras: conv.libras
-          }));
-        }
-
-        return `<tr><td ${td}>${idx + 1}</td><td ${td}>${doc || '-'}</td><td ${td}>${motivo || '-'}</td>
-          <td ${td}>${cont ? 'CONT: ' + cont : (spc ? 'SPC: ' + spc : '-')}</td><td ${td}><strong>${r.pallet || '-'}</strong></td>
-          <td ${td}>${r.descripcion || '-'}</td><td ${td}>${r.presentacion || '-'}</td><td ${td}>${r.talla || '-'}</td>
-          <td ${td}>${(() => { const o = obsBloqueoPallet(r.pallet); return o ? `<span style="color:#be123c; font-weight:bold;">🚫 BLOQUEADO: ${esc(o)}</span>` : (normalizarCondicion(r.condicion) === "BLOQUEADO" ? '<span style="color:#be123c; font-weight:bold;">🚫 BLOQUEADO</span>' : '-'); })()}</td>
-          <td ${td}>${cajas.toLocaleString()}</td><td ${td}>${formatearKilosStr(conv.kilos)}</td><td ${td}>${conv.libras.toFixed(2)}</td></tr>`;
+        totCajas += cajas; totKilos += conv.kilos; totLibras += conv.libras;
+        const motivo = (r.motivo || "").replace(/^Egreso - /i, "") || "-";
+        const pm = porMotivo[motivo] = porMotivo[motivo] || { cajas: 0, kilos: 0, n: 0 };
+        pm.cajas += cajas; pm.kilos += conv.kilos; pm.n++;
+        const bloqueo = obsBloqueoPallet(r.pallet);
+        const cond = normalizarCondicion(r.condicion);
+        return `<tr>
+          <td ${td}>${idx + 1}</td>
+          <td ${td}>${esc(String(r.fechaEgreso || "").slice(0, 16))}</td>
+          <td ${td}>${esc(dato(r.observaciones, "DOC") || "-")}</td>
+          <td ${td}><strong>${esc(motivo)}</strong></td>
+          <td ${td}>${esc(dato(r.observaciones, "SPC") || "-")}</td>
+          <td ${td}>${esc(dato(r.observaciones, "SOL") || "-")}</td>
+          <td ${td}>${esc(dato(r.observaciones, "CONTENEDOR") || "-")}</td>
+          <td ${td}><strong>${esc(r.pallet || "-")}</strong></td>
+          <td ${td}>${esc(r.descripcion || "-")}</td>
+          <td ${td}>${esc(r.presentacion || "-")}</td>
+          <td ${td}>${esc(r.talla || "-")}</td>
+          <td ${td}>${esc(r.clase || "-")}</td>
+          <td ${td}>${esc(r.color || "-")}</td>
+          <td ${td}>${esc(r.loteExportacion || r.loteReal || "-")}</td>
+          <td ${td}>${esc(r.ubicacionAnterior || r.nuevaUbicacion || "-")}</td>
+          <td ${td}>${cond === "BLOQUEADO" ? `<span style="color:#be123c; font-weight:bold;">BLOQUEADO${bloqueo ? ": " + esc(bloqueo) : ""}</span>` : esc(cond)}</td>
+          <td style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;"><strong>${cajas.toLocaleString()}</strong></td>
+          <td ${td}>${formatearKilosStr(conv.kilos)}</td>
+          <td ${td}>${conv.libras.toFixed(2)}</td>
+        </tr>
+        <tr><td colspan="19" style="border:1px solid #cbd5e1; border-top:0; padding:2px 6px 4px; font-size:7.4px; background:#fafafa; color:#334155;">
+          📝 <strong>Observación:</strong> ${esc(obsLimpia(r.observaciones) || "Ninguna")} &nbsp;·&nbsp; <strong>Usuario:</strong> ${esc(r.usuario || "-")}
+        </td></tr>`;
       }).join("");
 
       const encabezado = construirEncabezadoIsoPdf(
-        "REPORTE DE EGRESOS DE CÁMARA FRÍA<br/><span style='font-size:11px; color:#be123c;'>COLD STORAGE DISPATCH REPORT</span>",
-        "Control de Egresos por Fecha / Daily Dispatch Control",
+        "ACTA DE EGRESO DE CÁMARA FRÍA<br/><span style='font-size:11px; color:#be123c;'>COLD STORAGE DISPATCH RECORD</span>",
+        "Control Interno de Retiro de Producto / Internal Product Withdrawal Control",
         "FOR-BOD-005",
-        fechaTarget
+        "29/01/2026"
       );
-      const titulos = ["#", "Documento", "Motivo", "Referencia", "Pallet", "Producto", "Presentación", "Talla", "Condición / Obs. bloqueo", "Cajas", "Kilos", "Libras"]
-        .map(t => `<th ${td}>${t}</th>`).join("");
+      const titulos = ["#", "Fecha / hora", "Doc. N°", "Motivo", "SPC / Orden", "Solicitante", "Contenedor", "Pallet", "Producto", "Presentación", "Talla", "Clase", "Color", "Lote", "Ubicación", "Condición", "Cajas", "Kilos", "Libras"]
+        .map(t => `<th style="border:1px solid #9f1239; padding:4px; background:#be123c; color:#fff;">${t}</th>`).join("");
+      const resumen = Object.entries(porMotivo).map(([m, v]) => `<tr><td ${td}><strong>${esc(m)}</strong></td><td ${td}>${v.n}</td><td ${td}>${v.cajas.toLocaleString()}</td><td ${td}>${formatearKilosStr(v.kilos)}</td></tr>`).join("");
 
       const html = `<div style="font-family: Arial, sans-serif; color:#0f172a;">
         ${encabezado}
-        <div style="font-size:10.5px; margin-bottom:8px;">Periodo / Period: <strong>${esc(periodoTxt)}</strong></div>
-        <table style="width:100%; border-collapse:collapse; font-size:9.5px;">
-          <thead><tr style="background:#ffe4e6;">${titulos}</tr></thead>
+        <div style="display:flex; justify-content:space-between; font-size:10px; margin-bottom:6px; border-bottom:1px solid #cbd5e1; padding-bottom:3px;">
+          <span>Periodo / Period: <strong>${esc(periodoTxt)}</strong></span>
+          <span>Despachado por / Dispatched by: <strong>${esc(usuarioActual ? usuarioActual.usuario : "OPERADOR CÁMARA")}</strong></span>
+        </div>
+        <table style="width:100%; border-collapse:collapse; font-size:7.6px;">
+          <thead><tr>${titulos}</tr></thead>
           <tbody>${filas}</tbody>
-          <tfoot><tr style="background:#e2e8f0; font-weight:bold;"><td colspan="9" ${td}>TOTAL EGRESADO</td>
+          <tfoot><tr style="background:#ffe4e6; font-weight:bold;"><td colspan="16" style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;">TOTAL EGRESADO / TOTAL DISPATCHED</td>
             <td ${td}>${totCajas.toLocaleString()}</td><td ${td}>${formatearKilosStr(totKilos)}</td><td ${td}>${totLibras.toFixed(2)}</td></tr></tfoot>
         </table>
-        ${actas.map(a => `<div style="page-break-before:always; margin-top:16px;">${a}</div>`).join("")}
+        <table style="border-collapse:collapse; font-size:8.5px; margin-top:10px; min-width:40%;">
+          <thead><tr style="background:#f1f5f9;"><th ${td}>Motivo / Reason</th><th ${td}>Líneas</th><th ${td}>Cajas</th><th ${td}>Kilos</th></tr></thead>
+          <tbody>${resumen}</tbody>
+        </table>
+        <div style="display:flex; justify-content:space-between; margin-top:34px; font-size:9.5px; text-align:center;">
+          <div style="width:45%; border-top:1px solid #334155; padding-top:5px;"><strong>Entrega Cámara Fría / Cold Storage Delivery</strong><br/>Firma y Sello / Signature & Stamp</div>
+          <div style="width:45%; border-top:1px solid #334155; padding-top:5px;"><strong>Recibe Conforme / Received By</strong><br/>Firma y Cédula / Signature & ID</div>
+        </div>
       </div>`;
 
-      abrirModalVistaPdf(`Reporte de Egresos ${fechaTarget}`, html, `EGRESOS_${fechaTarget}${sel ? '_' + sel.sufijo : ''}.pdf`);
+      abrirModalVistaPdf(`Acta de Egreso de Cámara Fría ${periodoTxt}`, html, `ACTA_EGRESO_${fechaTarget}${sel ? '_' + sel.sufijo : ''}.pdf`, "landscape");
     }
 
     // ==================== MÓDULO 3: BLOQUEO ESTRICTO Y AGRUPACIÓN POR CLAVE COMPUESTA ====================
@@ -5852,7 +5891,8 @@
           pallets: new Set(itemsEmbarqueActual.map(it => clavePallet(it.pallet))).size,
           docEmbarque: secEmb,
           cliente: cliente || "",
-          contrato
+          contrato,
+          sellos
         });
         asignarDocAFotosEmbarque(contenedor, secEmb, contrato);
 
@@ -7040,6 +7080,12 @@
       }
     }
 
+    // Más reciente primero (por fecha de ingreso/egreso)
+    function ordenarRecientes(lista) {
+      const ts = r => { const d = parseFechaRegistro(r.fechaEgreso) || parseFechaRegistro(r.fechaIngreso); return d ? d.getTime() : 0; };
+      return lista.map((r, i) => [ts(r), i, r]).sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
+    }
+
     // ==================== LISTADO DE MOVIMIENTOS POR FECHA (PERSONALIZADO POR PESTAÑA) ====================
     function renderRecientes() {
       const cont = document.getElementById("listaRecientes");
@@ -7076,7 +7122,8 @@
         return;
       }
 
-      const topLista = listaMostrar.slice(0, 25);
+      // Trazabilidad: solo las 10 últimas transacciones de cada sección
+      const topLista = ordenarRecientes(listaMostrar).slice(0, 10);
 
       // 1) VISTA INGRESO: Sin ubicación, con Clase, Color y Lote de Exportación + botón (+)
       if (tipoActual === "Ingreso") {
@@ -7342,15 +7389,13 @@
       if (capR.excedente > 0) {
         res.className = "rounded-xl border-2 border-rose-300 bg-rose-50 p-2.5";
         res.innerHTML = `<p class="text-[10px] font-extrabold uppercase text-rose-700">Excedente</p>
-          <p class="text-xl font-extrabold text-rose-700">${f(capR.excedente)} posiciones · +${(capR.pct - 100).toFixed(1)}%</p>
-          <p class="text-[10px] text-rose-700">Se llenan las ${f(capR.vacias)} perchas vacías y aún quedan ${f(capR.excedente)} posiciones de pallets en piso sin percha.</p>`;
+          <p class="text-xl font-extrabold text-rose-700">${f(capR.excedente)} posiciones · +${(capR.pct - 100).toFixed(1)}%</p>`;
         sobre.textContent = `+${(capR.pct - 100).toFixed(1)}% excedente`;
         sobre.classList.remove("hidden");
       } else {
         res.className = "rounded-xl border-2 border-emerald-300 bg-emerald-50 p-2.5";
         res.innerHTML = `<p class="text-[10px] font-extrabold uppercase text-emerald-700">Espacio libre real</p>
-          <p class="text-xl font-extrabold text-emerald-700">${f(capR.libre)} perchas · ${(100 - capR.pct).toFixed(1)}%</p>
-          <p class="text-[10px] text-emerald-700">Si se suben todos los pallets del piso (${f(capR.posPiso)} posiciones) a las ${f(capR.vacias)} perchas vacías, todavía quedan ${f(capR.libre)} libres.</p>`;
+          <p class="text-xl font-extrabold text-emerald-700">${f(capR.libre)} perchas · ${(100 - capR.pct).toFixed(1)}%</p>`;
         sobre.classList.add("hidden");
       }
       document.getElementById("capSubtitulo").textContent = fechaFiltroGlobal
@@ -7457,7 +7502,7 @@
 
     // ==================== GRÁFICOS: COMPARATIVO GERENCIAL POR MES ====================
     let chartGerCajasInstance = null, chartGerContInstance = null;
-    const cacheGerencial = { ver: -1, ref: null, cont: null, meses: {} };
+    const cacheGerencial = { ver: -1, ref: null, cont: null, porMes: null };
     const NOMBRES_MES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
     const etiquetaMes = ym => { const [y, m] = ym.split("-"); return `${NOMBRES_MES[Number(m) - 1]} ${y}`; };
     function mesISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; }
@@ -7471,47 +7516,83 @@
       return { pct: calcularCapacidadCamara(activos).pct, pallets: activos.length, cajas: activos.reduce((a, p) => a + p.stockActual, 0) };
     }
 
-    function resumenMes(ym) {
-      if (cacheGerencial.ver !== versionDatos || cacheGerencial.ref !== registros || cacheGerencial.cont !== contenedores) {
-        cacheGerencial.ver = versionDatos; cacheGerencial.ref = registros; cacheGerencial.cont = contenedores; cacheGerencial.meses = {};
-      }
-      if (cacheGerencial.meses[ym]) return cacheGerencial.meses[ym];
-      const r = { ingCajas: 0, ingKg: 0, palletsIng: new Set(), egrCajas: 0, embCajas: 0, embKg: 0, contDesp: new Set(), contSalieron: 0, diasPlanta: [], ocupCierre: 0, ocupProm: 0, palletsCierre: 0 };
+    // Todos los meses en UNA sola pasada por los registros (rápido aunque la base crezca)
+    function datosMensuales() {
+      if (cacheGerencial.ver === versionDatos && cacheGerencial.ref === registros && cacheGerencial.cont === contenedores && cacheGerencial.porMes) return cacheGerencial;
+      const porMes = {};
+      const mes = ym => porMes[ym] || (porMes[ym] = { ingCajas: 0, ingKg: 0, palletsIng: new Set(), egrCajas: 0, embCajas: 0, embKg: 0, contDesp: new Set(), contSalieron: 0, diasPlanta: [], n: 0, sIn: 0, sOut: 0 });
+      let sinFecha = 0;
       registros.forEach(x => {
+        const inc = Number(x.cantidadIngreso || 0), out = Math.abs(Number(x.cantidadEgreso || 0));
+        const fRef = fechaISORegistro(x);
+        if (fRef) { const m = mes(fRef.slice(0, 7)); m.n++; m.sIn += inc; m.sOut += out; } else sinFecha++;
         const mot = normMotivo(x.motivo);
         if (mot.includes("CONSOLIDACION")) return;
-        const inc = Number(x.cantidadIngreso || 0), out = Math.abs(Number(x.cantidadEgreso || 0));
-        if (inc > 0 && fechaISOde(x.fechaIngreso).slice(0, 7) === ym) {
-          r.ingCajas += inc; r.ingKg += calcularConversionesPeso(x.pesoKg, inc).kilos; r.palletsIng.add(clavePallet(x.pallet));
+        if (inc > 0) {
+          const fi = fechaISOde(x.fechaIngreso);
+          if (fi) { const m = mes(fi.slice(0, 7)); m.ingCajas += inc; m.ingKg += Number(x.pesoKg || 0) * inc; m.palletsIng.add(clavePallet(x.pallet)); }
         }
-        if (out > 0 && fechaISOde(x.fechaEgreso).slice(0, 7) === ym) {
-          r.egrCajas += out;
+        if (out > 0) {
+          const fe = fechaISOde(x.fechaEgreso);
+          if (!fe) return;
+          const m = mes(fe.slice(0, 7));
+          m.egrCajas += out;
           if (mot.includes("EMBARQUE")) {
-            r.embCajas += out; r.embKg += calcularConversionesPeso(x.pesoKg, out).kilos;
+            m.embCajas += out; m.embKg += Number(x.pesoKg || 0) * out;
             // Registros nuevos: "CONTENEDOR: X" · registros antiguos: el número va al inicio de la observación
             let c = extraerContenedorDeRegistro(x);
-            if (!c) { const m = String(x.observaciones || "").trim().toUpperCase().match(/^([A-Z]{4}\s?\d{6,7}|\d{6,8})/); if (m) c = m[1].replace(/\s/g, ""); }
-            if (c) r.contDesp.add(c);
+            if (!c) { const mm = String(x.observaciones || "").trim().toUpperCase().match(/^([A-Z]{4}\s?\d{6,7}|\d{6,8})/); if (mm) c = mm[1].replace(/\s/g, ""); }
+            if (c) m.contDesp.add(c);
           }
         }
       });
       contenedores.forEach(c => {
-        if (c.fechaSalida && fechaISOde(c.fechaSalida).slice(0, 7) === ym) { r.contSalieron++; r.diasPlanta.push(msADias(tiemposContenedor(c).total)); }
+        const fs = fechaISOde(c.fechaSalida);
+        if (fs) { const m = mes(fs.slice(0, 7)); m.contSalieron++; m.diasPlanta.push(msADias(tiemposContenedor(c).total)); }
       });
-      // Ocupación: cierre del mes (o hoy si es el mes en curso) y promedio de cortes semanales
+      // Huella acumulada por mes: si no cambia, la ocupación guardada de ese mes sigue siendo válida
+      const orden = Object.keys(porMes).sort();
+      let n = sinFecha, sIn = 0, sOut = 0;
+      const huella = {};
+      orden.forEach(ym => { const m = porMes[ym]; n += m.n; sIn += m.sIn; sOut += m.sOut; huella[ym] = `${n}|${sIn}|${sOut}`; });
+      Object.assign(cacheGerencial, { ver: versionDatos, ref: registros, cont: contenedores, porMes, huella, orden, sinFecha });
+      return cacheGerencial;
+    }
+    function huellaHasta(ym) {
+      const d = datosMensuales();
+      let h = `${d.sinFecha}|0|0`;
+      for (const k of d.orden) { if (k > ym) break; h = d.huella[k]; }
+      return h;
+    }
+
+    let cacheOcupacion = {};
+    try { cacheOcupacion = JSON.parse(localStorage.getItem("ger_ocup_v1") || "{}"); } catch (e) { cacheOcupacion = {}; }
+    function ocupacionMes(ym) {
       const hoy = obtenerFechaHoyISO();
+      if (`${ym}-01` > hoy) return { cierre: 0, prom: 0 };
       const fin = ultimoDiaMes(ym) < hoy ? ultimoDiaMes(ym) : hoy;
-      if (`${ym}-01` <= hoy) {
-        const cierre = ocupacionAlDia(fin);
-        r.ocupCierre = cierre.pct; r.palletsCierre = cierre.pallets;
-        const cortes = ["07", "14", "21"].map(d => `${ym}-${d}`).filter(d => d < fin).map(d => ocupacionAlDia(d).pct);
-        cortes.push(cierre.pct);
-        r.ocupProm = cortes.reduce((a, b) => a + b, 0) / cortes.length;
-      }
-      r.nPalletsIng = r.palletsIng.size; r.nContDesp = r.contDesp.size;
-      r.promDias = r.diasPlanta.length ? r.diasPlanta.reduce((a, b) => a + b, 0) / r.diasPlanta.length : 0;
-      cacheGerencial.meses[ym] = r;
+      const huella = huellaHasta(ym) + "|" + fin;
+      const c = cacheOcupacion[ym];
+      if (c && c.h === huella) return c;
+      const cierre = ocupacionAlDia(fin).pct;
+      const cortes = ["07", "14", "21"].map(d => `${ym}-${d}`).filter(d => d < fin).map(d => ocupacionAlDia(d).pct);
+      cortes.push(cierre);
+      const r = { h: huella, cierre, prom: cortes.reduce((a, b) => a + b, 0) / cortes.length };
+      cacheOcupacion[ym] = r;
+      try { localStorage.setItem("ger_ocup_v1", JSON.stringify(cacheOcupacion)); } catch (e) {}
       return r;
+    }
+
+    function resumenMes(ym) {
+      const d = datosMensuales();
+      const m = d.porMes[ym] || { ingCajas: 0, ingKg: 0, palletsIng: new Set(), egrCajas: 0, embCajas: 0, embKg: 0, contDesp: new Set(), contSalieron: 0, diasPlanta: [] };
+      const oc = ocupacionMes(ym);
+      return {
+        ingCajas: m.ingCajas, ingKg: m.ingKg, nPalletsIng: m.palletsIng.size, egrCajas: m.egrCajas, embCajas: m.embCajas, embKg: m.embKg,
+        nContDesp: m.contDesp.size, contSalieron: m.contSalieron,
+        promDias: m.diasPlanta.length ? m.diasPlanta.reduce((a, b) => a + b, 0) / m.diasPlanta.length : 0,
+        ocupCierre: oc.cierre, ocupProm: oc.prom
+      };
     }
 
     function renderGerencial() {
@@ -7598,13 +7679,27 @@
       });
     }
 
+    // Agrupa llamadas seguidas (sincronización, filtros) en un solo dibujo y no bloquea al cambiar de pestaña
+    let tRenderGraficos = null;
     function renderGraficos() {
-      try { renderGerencial(); } catch (e) { console.error(e); }
-      if (typeof Chart === "undefined") return;   // la librería de gráficos aún no cargó
+      clearTimeout(tRenderGraficos);
+      tRenderGraficos = setTimeout(renderGraficosAhora, 16);
+    }
+    function renderGraficosAhora() {
+      if (document.getElementById("view-graficos").classList.contains("hidden")) return;
+      if (typeof Chart === "undefined") {
+        // Si la librería no llegó (señal lenta), se vuelve a pedir y se dibuja apenas cargue
+        cargarLib("chart").then(() => cargarLib("chartdl").catch(() => {})).then(() => renderGraficosAhora())
+          .catch(() => showToast("⚠️ No se pudieron cargar los gráficos. Revisa la conexión."));
+        return;
+      }
       if (typeof ChartDataLabels !== "undefined") {
         Chart.register(ChartDataLabels);
       }
-      Chart.defaults.animation.duration = 250;
+      Chart.defaults.animation = false;          // sin animación: dibuja al instante en el celular
+      Chart.defaults.responsiveAnimationDuration = 0;
+      // El comparativo mensual se calcula después, para que la pestaña aparezca de inmediato
+      setTimeout(() => { try { renderGerencial(); } catch (e) { console.error(e); } }, 60);
 
       const dataFiltrada = obtenerRegistrosFiltradosPorFecha();
       // Inventario al cierre del día filtrado (o actual si no hay fecha): estado, completas, sobrantes, capacidad y toneladas
@@ -9079,7 +9174,9 @@
     }
 
     let alertasActuales = [];
+    // Las alertas (campana) se quitaron del panel superior: no se calculan, así la app va más rápida
     function actualizarAlertas() {
+      return;
       alertasActuales = calcularAlertas();
       const badge = document.getElementById("badgeAlertas");
       if (!badge) return;
@@ -9471,10 +9568,6 @@
           </div>
         </div>`;
 
-      const btnAptos = document.getElementById("busqBtnSoloAptos");
-      btnAptos.textContent = busqSoloAptos ? "✅ Mostrando solo producto apto para embarque (toca para ver todo)" : "⬜ Ver solo producto apto para embarque (COMPLETO, sin muestras)";
-      btnAptos.className = "w-full sm:w-auto px-3 py-2 rounded-xl border-2 text-xs font-extrabold " +
-        (busqSoloAptos ? "bg-emerald-600 border-emerald-600 text-white" : "bg-white border-slate-300 text-slate-700 hover:border-emerald-500");
     }
 
     function agruparResultadosBusqueda(res) {
@@ -9597,7 +9690,8 @@
       if (g.color && g.color !== "MEZCLA") busqSel.color.add(g.color);
       g.tallas.forEach(t => busqSel.talla.add(t.t));
       if (!sugReglas.variosLotes && g.lotes[0]) busqSel.loteExportacion.add(g.lotes[0][0]);
-      busqSoloAptos = sugReglas.completo;
+      busqSoloAptos = false;   // el botón "solo aptos" se quitó: se usa el filtro de Condición COMPLETO
+      if (sugReglas.completo && busqSel.condicion) busqSel.condicion.add("COMPLETO");
       busqLimiteDetalle = 100;
       renderBusqueda();
       const t = document.getElementById("busqTablaResumen");
@@ -9996,7 +10090,48 @@
       document.getElementById("invUbic").value = c ? (c.ubicacion || "") : (e ? (e.ubicacion === "S/U" ? "" : e.ubicacion) : "");
       document.getElementById("invNota").value = c ? (c.nota || "") : "";
       prepararAjusteInventario(k);
+      const sisEl = calcularMapaPallets()[k];
+      document.getElementById("invBtnEliminar").classList.toggle("hidden", !(sisEl && sisEl.stockActual > 0));
       ficha.classList.remove("hidden");
+    }
+
+    // Pallet que figura en el sistema pero no está físicamente: se da de baja con un egreso de ajuste
+    function eliminarPalletInventario() {
+      const a = auditoriaActual, k = invPalletActual;
+      const p = k ? calcularMapaPallets()[k] : null;
+      if (!a || !p || !(p.stockActual > 0)) { showToast("⚠️ Este pallet no tiene stock en el sistema."); return; }
+      const html = `<div class="bg-white rounded-xl p-4 border-2 border-rose-200 space-y-1.5 text-sm">
+        <p class="font-extrabold text-rose-800">Se dará de baja el pallet <strong>${esc(p.pallet)}</strong>.</p>
+        <p class="text-xs text-slate-700">${esc(p.descripcion || "")} · ${esc(p.presentacion || "")} · ${esc(p.talla || "")} · <strong>${Number(p.stockActual).toLocaleString()} cj</strong> en ${esc(p.ubicacion || "S/U")}</p>
+        <p class="text-[11px] text-slate-500">Se registra un egreso "Ajuste inventario" por todo su stock, con la nota del inventario ${esc(a.id)}. Queda en la trazabilidad y en el reporte del inventario.</p>
+      </div>`;
+      abrirModalConfirmacion("🗑 Eliminar pallet que no está", html, "🗑 Sí, eliminar pallet", async () => {
+        const ahora = obtenerFechaHoraActual();
+        const nota = document.getElementById("invNota").value.trim();
+        const conv = calcularConversionesPeso(p.pesoKg, -p.stockActual);
+        const ubic = extraerBloqueYPercha("");
+        const reg = {
+          id: "MOV-" + Date.now() + "-" + Math.floor(Math.random() * 1000), sku: "",
+          ubicacionAnterior: p.ubicacion || "", nuevaUbicacion: "",
+          descripcion: p.descripcion, pallet: p.pallet, pesoKg: p.pesoKg || "", cliente: p.cliente || "",
+          presentacion: p.presentacion, talla: p.talla, clase: p.clase, condicion: p.condicion || "COMPLETO",
+          cantidadIngreso: 0, fechaIngreso: "", cantidadEgreso: -p.stockActual, fechaEgreso: ahora, stockReal: 0,
+          motivo: "Egreso - Ajuste inventario",
+          observaciones: `AJUSTE INVENTARIO ${a.id}: pallet no encontrado físicamente${nota ? " · " + nota : ""}`,
+          sinMeta: p.sinMeta, loteReal: p.loteReal || "", loteExportacion: p.loteExportacion || "", color: p.color,
+          fechaFabricacion: p.fechaFabricacion || "", usuario: usuarioActual ? usuarioActual.usuario : "",
+          tipoCongelacion: p.tipoCongelacion || "", bloque: ubic.bloque, percha: ubic.percha,
+          kilos: conv.kilos, libras: conv.libras, toneladas: conv.toneladas
+        };
+        a.conteos[k] = { cajas: 0, ubicacion: "", nota: ["ELIMINADO DEL SISTEMA: no está", nota].filter(Boolean).join(" · "), eliminado: true, fecha: ahora, usuario: reg.usuario };
+        guardarAuditoriaLocal();
+        await persistirRegistros([reg]);
+        document.getElementById("invPallet").value = "";
+        document.getElementById("invFicha").classList.add("hidden");
+        invPalletActual = "";
+        renderAuditoriaEnCurso();
+        mostrarExito(`Pallet ${p.pallet} eliminado del sistema (${Number(p.stockActual).toLocaleString()} cj)`);
+      }, false);
     }
 
     // ==================== AJUSTE DE DATOS DEL PALLET EN EL INVENTARIO ====================
@@ -10432,8 +10567,16 @@
     const ESTILO_ESTADO_CONT = {
       VACIO: { txt: "VACÍO", badge: "bg-slate-200 text-slate-800", borde: "border-slate-300 bg-white", color: "#64748b" },
       LLENO: { txt: "LLENO", badge: "bg-emerald-600 text-white", borde: "border-emerald-300 bg-emerald-50/50", color: "#059669" },
-      INCOMPLETO: { txt: "INCOMPLETO", badge: "bg-amber-500 text-white", borde: "border-amber-300 bg-amber-50/50", color: "#d97706" }
+      INCOMPLETO: { txt: "INCOMPLETO", badge: "bg-amber-500 text-white", borde: "border-amber-300 bg-amber-50/50", color: "#d97706" },
+      // LLENO se muestra según el sellado: recién cerrado por Embarque = sello provisional; sellado completo = por retirar
+      PROVISIONAL: { txt: "SELLADO PROVISIONAL", badge: "bg-sky-700 text-white", borde: "border-sky-300 bg-sky-50/50", color: "#0369a1" },
+      RETIRAR: { txt: "POR RETIRAR", badge: "bg-emerald-700 text-white", borde: "border-emerald-400 bg-emerald-50/50", color: "#047857" }
     };
+    function estiloCont(c) {
+      if (!c) return ESTILO_ESTADO_CONT.VACIO;
+      if (c.estado === "LLENO") return c.sellado ? ESTILO_ESTADO_CONT.RETIRAR : ESTILO_ESTADO_CONT.PROVISIONAL;
+      return ESTILO_ESTADO_CONT[c.estado] || ESTILO_ESTADO_CONT.VACIO;
+    }
 
     function normCont(v) {
       return String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -10549,14 +10692,12 @@
 
     function tarjetaContenedor(c) {
       const t = tiemposContenedor(c);
-      const est = ESTILO_ESTADO_CONT[c.estado] || ESTILO_ESTADO_CONT.VACIO;
+      const est = estiloCont(c);
       const carga = Number(c.cajas || 0) > 0
         ? `<p class="text-[11px] font-bold text-emerald-800 mt-0.5">📦 Carga: ${Number(c.cajas).toLocaleString()} cj · ${Number(c.libras || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })} lbs · ${c.pallets || 0} pallets${c.docEmbarque ? " · " + esc(c.docEmbarque) : ""}</p>`
         : "";
       const dias = msADias(t.total);
-      const sello = c.estado === "VACIO" ? ""
-        : c.sellado ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-700 text-white">🔒 SELLADA · LISTA PARA RETIRO</span>`
-        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">⏳ SELLO PROVISIONAL</span>`;
+      const sello = "";
       const extra = [c.contrato ? `Contrato <strong>${esc(c.contrato)}</strong>` : "", c.estatusInventario ? `Estatus: <strong>${esc(textoEstatusInv(c.estatusInventario))}</strong>` : "",
         c.temperatura !== "" && c.temperatura !== undefined && c.temperatura !== null ? `🌡 <strong>${Number(c.temperatura).toFixed(1)} °C</strong>${c.fechaTemperatura ? ` (${esc(String(c.fechaTemperatura).slice(5, 16))})` : ""}` : ""].filter(Boolean).join(" · ");
       return `
@@ -10613,7 +10754,7 @@
       document.getElementById("segCountSalidas").textContent = salidas.length;
       document.getElementById("segTablaSalidas").innerHTML = salidas.length ? salidas.slice(0, 200).map(c => {
         const t = tiemposContenedor(c);
-        const est = ESTILO_ESTADO_CONT[c.estado] || ESTILO_ESTADO_CONT.VACIO;
+        const est = estiloCont(c);
         return `
           <tr class="hover:bg-sky-50 cursor-pointer" onclick="abrirModalContenedor('${esc(c.id)}')">
             <td class="p-2 font-extrabold text-slate-900">${esc(c.contenedor)}</td>
@@ -10638,7 +10779,7 @@
       const c = contenedores.find(x => x.id === id);
       if (!c) return;
       const t = tiemposContenedor(c);
-      const est = ESTILO_ESTADO_CONT[c.estado] || ESTILO_ESTADO_CONT.VACIO;
+      const est = estiloCont(c);
       const enPlanta = !c.fechaSalida;
       const botonEstado = (valor, icono) => {
         const activo = c.estado === valor;
@@ -10670,23 +10811,19 @@
           ${Number(c.cajas || 0) ? `<div class="bg-emerald-50 rounded-xl p-2 col-span-2"><span class="block text-[10px] text-emerald-700">Carga registrada por Embarque</span><strong>${Number(c.cajas).toLocaleString()} cj · ${Number(c.libras || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })} lbs · ${c.pallets || 0} pallets</strong>${c.cliente ? ` · ${esc(c.cliente)}` : ""}${c.docEmbarque ? `<br/><span class="text-slate-500">Doc: ${esc(c.docEmbarque)}</span>` : ""}</div>` : ""}
         </div>
         ${enPlanta ? `
-          <div>
-            <p class="text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">Estado del contenedor (dentro de planta)</p>
-            <div class="grid grid-cols-3 gap-1.5">${botonEstado("VACIO", "⬜")}${botonEstado("LLENO", "✅")}${botonEstado("INCOMPLETO", "🟠")}</div>
-          </div>
-          ${c.estado === "VACIO" ? "" : c.sellado ? `
+          ${c.estado !== "LLENO" ? "" : c.sellado ? `
           <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-3 space-y-1.5">
-            <p class="text-xs font-extrabold text-emerald-900">🔒 Sellada completamente · lista para retiro</p>
+            <p class="text-xs font-extrabold text-emerald-900">🔒 Sellada completamente · por retirar</p>
             <p class="text-[11px] text-emerald-900">Sellada el <strong>${esc(c.fechaSellado || "-")}</strong> por <strong>${esc(c.usuarioSellado || "-")}</strong>${c.selloDefinitivo ? ` · Sello <strong>${esc(c.selloDefinitivo)}</strong>` : ""}. Sale en el reporte de cada turno hasta que salga de planta.</p>
             <button type="button" onclick="anularSelladoContenedor('${esc(c.id)}', this)" class="w-full py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-[11px] font-extrabold">↩ Anular sellado (volver a sello provisional)</button>
           </div>` : `
-          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3 space-y-2">
-            <p class="text-xs font-extrabold text-amber-900">⏳ Sello provisional</p>
-            <p class="text-[11px] text-amber-900">Cuando la unidad quede sellada completamente, registra el sello definitivo. Desde ahí sale en el reporte de unidades listas para retiro.</p>
-            <input type="text" id="contSelloDefinitivo" oninput="this.value=this.value.toUpperCase()" placeholder="N° de sello definitivo (opcional)"
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 space-y-2">
+            <p class="text-[11px] text-sky-900">Cuando la unidad quede sellada completamente, registra el sello definitivo. Desde ahí pasa a <strong>POR RETIRAR</strong> y sale en el reporte para Exportaciones.</p>
+            <input type="text" id="contSelloDefinitivo" oninput="this.value=this.value.toUpperCase()" placeholder="N° de sello definitivo"
               class="w-full bg-white border-2 border-amber-300 focus:border-emerald-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
-            <button type="button" onclick="marcarSelladoContenedor('${esc(c.id)}', this)" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">🔒 Unidad sellada completamente · lista para retiro</button>
+            <button type="button" onclick="marcarSelladoContenedor('${esc(c.id)}', this)" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">🔒 Unidad sellada completamente · por retirar</button>
           </div>`}
+          ${c.estado === "LLENO" ? `
           <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-3 space-y-2">
             <p class="text-[11px] font-extrabold uppercase text-rose-800">🚪 Registrar salida de planta</p>
             <input type="datetime-local" id="contFechaSalida" value="${fechaLocalParaInput(new Date())}"
@@ -10695,6 +10832,9 @@
               🚪 Confirmar salida (${est.txt})
             </button>
           </div>` : `
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 text-[11px] font-bold text-slate-600">
+            🚪 La salida solo se puede confirmar cuando el contenedor está <strong>LLENO</strong> (cerrado por Embarque). Estado actual: <strong>${est.txt}</strong>.
+          </div>`}` : `
           <button type="button" onclick="anularSalidaContenedor('${esc(c.id)}', this)" class="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold">
             ↩ Anular salida (volver a "dentro de planta")
           </button>`}
@@ -10742,11 +10882,7 @@
       const salida = val.replace("T", " ") + (val.length === 16 ? ":00" : "");
       const dSal = parseFechaRegistro(salida), dIng = parseFechaRegistro(c.fechaIngreso);
       if (dIng && dSal && dSal < dIng) { showToast("⚠️ La salida no puede ser antes del ingreso."); return; }
-      if (c.estado === "VACIO" && btn.dataset.confirmar !== "1") {
-        btn.dataset.confirmar = "1";
-        btn.textContent = "¿Sale VACÍO? Toca otra vez para confirmar";
-        return;
-      }
+      if (c.estado !== "LLENO") { showToast("⚠️ Solo se puede confirmar la salida de un contenedor LLENO."); return; }
       btn.disabled = true;
       const ok = await actualizarContenedor(id, { fechaSalida: salida }, { fechaSalida: salida, usuarioSalida: usuarioActual ? usuarioActual.usuario : "" });
       if (ok) {
@@ -10786,6 +10922,7 @@
         c.docEmbarque = c.docEmbarque ? `${c.docEmbarque} | ${carga.docEmbarque}` : carga.docEmbarque;
         if (carga.cliente) c.cliente = carga.cliente;
         if (carga.contrato) c.contrato = carga.contrato;
+        if (carga.sellos) c.sellos = carga.sellos;
         guardarContenedoresLocal();
       }
       refrescarVistasContenedores();
@@ -10819,7 +10956,7 @@
         info.textContent = "";
       } else if (c) {
         const t = tiemposContenedor(c);
-        info.innerHTML = `✅ En planta · Booking <strong>${esc(c.booking || "-")}</strong> · ${ESTILO_ESTADO_CONT[c.estado].txt} hace ${textoDuracion(c.fechaLleno ? t.lleno : t.vacio)}`;
+        info.innerHTML = `✅ En planta · Booking <strong>${esc(c.booking || "-")}</strong> · ${estiloCont(c).txt} hace ${textoDuracion(c.fechaLleno ? t.lleno : t.vacio)}`;
         info.className = "text-[10px] font-bold text-sky-800 mt-1";
       } else {
         info.textContent = "⚠️ No está registrado en planta por Seguridad Física";
@@ -10837,7 +10974,7 @@
       const sel = normCont(document.getElementById("embContenedor").value);
       document.getElementById("embCountVacios").textContent = vacios.length;
       document.getElementById("listaContenedoresVacios").innerHTML = vacios.concat(incompletos)
-        .map(c => `<option value="${esc(c.contenedor)}">${ESTILO_ESTADO_CONT[c.estado].txt} · Booking ${esc(c.booking || "-")} · en planta ${textoDuracion(tiemposContenedor(c).total)}</option>`).join("");
+        .map(c => `<option value="${esc(c.contenedor)}">${estiloCont(c).txt} · Booking ${esc(c.booking || "-")} · en planta ${textoDuracion(tiemposContenedor(c).total)}</option>`).join("");
       const chip = c => {
         const activo = normCont(c.contenedor) === sel;
         const inc = c.estado === "INCOMPLETO";
@@ -10889,10 +11026,9 @@
       chartContDiasInstance = new Chart(document.getElementById("chartContDias"), {
         type: "bar",
         data: {
-          labels: orden.length ? orden.map(x => `${x.c.contenedor} · ${ESTILO_ESTADO_CONT[x.c.estado].txt}`) : ["Sin contenedores en planta"],
+          labels: orden.length ? orden.map(x => `${x.c.contenedor} · ${estiloCont(x.c).txt}`) : ["Sin contenedores en planta"],
           datasets: [
-            { label: "Días vacío", data: orden.length ? orden.map(x => Number(msADias(x.t.vacio).toFixed(2))) : [0], backgroundColor: "#94a3b8", borderRadius: 4, stack: "d" },
-            { label: "Días lleno / incompleto", data: orden.length ? orden.map(x => Number(msADias(x.t.lleno).toFixed(2))) : [0], backgroundColor: "#059669", borderRadius: 4, stack: "d" }
+            { label: "Días en planta", data: orden.length ? orden.map(x => Number(msADias(x.t.total).toFixed(2))) : [0], backgroundColor: orden.length ? orden.map(x => estiloCont(x.c).color) : "#94a3b8", borderRadius: 4, stack: "d" }
           ]
         },
         options: {
@@ -10900,20 +11036,14 @@
           layout: { padding: { right: 44 } },
           scales: { x: { stacked: true, beginAtZero: true, title: { display: true, text: "días" } }, y: { stacked: true, ticks: { font: { size: 10, weight: "bold" } } } },
           plugins: {
-            legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10, weight: "bold" } } },
+            legend: { display: false },
             tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${Number(c.raw).toFixed(1)} d` } },
             datalabels: {
-              color: c => c.datasetIndex === 1 ? "#0f172a" : "#fff",
-              anchor: c => c.datasetIndex === 1 ? "end" : "center",
-              align: c => c.datasetIndex === 1 ? "right" : "center",
+              color: "#0f172a",
+              anchor: "end",
+              align: "right",
               font: { weight: "bold", size: 10 },
-              formatter: (v, c) => {
-                if (c.datasetIndex === 1) {
-                  const x = orden[c.dataIndex];
-                  return x ? `${msADias(x.t.total).toFixed(1)} d` : "";
-                }
-                return v >= 0.3 ? `${Number(v).toFixed(1)}` : "";
-              }
+              formatter: (v, c) => { const x = orden[c.dataIndex]; return x ? `${msADias(x.t.total).toFixed(1)} d` : ""; }
             }
           }
         }
@@ -10986,7 +11116,8 @@
       const el = document.getElementById("segTurnoActual");
       if (!el) return;
       cargarGruposWhatsapp();
-      el.textContent = `${t.etiqueta} · ${t.fechaTxt} · Envía los 2 reportes al iniciar el turno`;
+      el.textContent = `${t.etiqueta} · ${t.fechaTxt}`;
+      renderReporteSemanal();
       const pinta = (tipo, idCard, idEstado, idCount, n) => {
         const r = reporteEnviado(tipo, t.clave);
         document.getElementById(idCount).textContent = n;
@@ -10997,16 +11128,13 @@
           est.className = "text-[11px] font-extrabold text-emerald-700";
           card.className = "rounded-2xl border-2 p-3 space-y-2 border-emerald-300 bg-emerald-50/40";
         } else {
-          est.textContent = "⏰ Pendiente en este turno";
-          est.className = "text-[11px] font-extrabold text-rose-700";
-          card.className = "rounded-2xl border-2 p-3 space-y-2 border-rose-300 bg-rose-50/40";
+          est.textContent = "Aún no enviado en este turno";
+          est.className = "text-[11px] font-bold text-slate-500";
+          card.className = "rounded-2xl border-2 p-3 space-y-2 border-slate-200 bg-white";
         }
       };
       pinta("SELLADOS", "segCardSellados", "segRepSelladosEstado", "segRepSelladosCount", unidadesSelladasEnPlanta().length);
       pinta("INVENTARIO", "segCardInventario", "segRepInventarioEstado", "segRepInventarioCount", contenedoresEnPlanta().length);
-      const btn = document.getElementById("segBtnNotif");
-      if (btn && typeof Notification !== "undefined") btn.textContent = Notification.permission === "granted" ? "🔔 Recordatorio activo" : "🔔 Activar recordatorio";
-      verificarRecordatorioTurno();
     }
 
     // Comparte por WhatsApp: con fotos usa el menú de compartir del celular (eliges el grupo);
@@ -11075,21 +11203,26 @@
     window.addEventListener("load", () => setTimeout(procesarReportesPendientes, 6000));
 
     // ---------- Reporte 1: unidades selladas listas para retiro ----------
+    // Mensaje para Exportaciones: solo el detalle de las unidades y el pedido de coordinación
     function textoReporteSellados() {
       const t = turnoActual();
       const lista = unidadesSelladasEnPlanta();
-      const grupo = document.getElementById("segGrupoSellados").value.trim();
-      const l = [`🔒 *UNIDADES SELLADAS · LISTAS PARA RETIRO*`, `📅 ${t.fechaTxt} · ${t.etiqueta}${grupo ? ` · ${grupo}` : ""}`, `🏭 Unidades en planta listas para retiro: *${lista.length}*`, "━━━━━━━━━━━━━━"];
-      if (!lista.length) l.push("✅ No hay unidades selladas pendientes de retiro.");
+      const l = [`🔒 *UNIDADES SELLADAS · POR RETIRAR*`, `📅 ${t.fechaTxt}`, "━━━━━━━━━━━━━━"];
+      let totCj = 0;
+      if (!lista.length) l.push("No hay unidades selladas pendientes de retiro.");
       lista.forEach((c, i) => {
-        const d = msADias(tiemposContenedor(c).total);
+        const cj = Number(c.cajas || 0);
+        totCj += cj;
+        const sellos = [c.selloDefinitivo, c.sellos].filter(Boolean).filter((v, k, a) => a.indexOf(v) === k).join(" / ");
         l.push(`*${i + 1}. ${c.contenedor}*`);
-        l.push(`   Booking: ${c.booking || "-"}${c.contrato ? ` · Contrato: ${c.contrato}` : ""}`);
-        if (c.cliente || Number(c.cajas || 0)) l.push(`   ${c.cliente ? c.cliente + " · " : ""}${Number(c.cajas || 0).toLocaleString()} cj · ${c.pallets || 0} pallets`);
-        l.push(`   Sello: ${c.selloDefinitivo || "-"} · Sellada: ${String(c.fechaSellado || "-").slice(0, 16)}`);
-        l.push(`   ⏱ ${d.toFixed(1)} días en planta`);
+        l.push(`   Contrato: ${c.contrato || "-"}`);
+        l.push(`   Sellos: ${sellos || "-"}`);
+        l.push(`   Cartones: ${cj.toLocaleString()}`);
+        l.push(`   Tiempo en planta: ${msADias(tiemposContenedor(c).total).toFixed(1)} días`);
       });
-      l.push("━━━━━━━━━━━━━━", `Reporta: ${usuarioActual ? usuarioActual.usuario : "-"} · Seguridad Física`);
+      l.push("━━━━━━━━━━━━━━");
+      if (lista.length) l.push(`*Total: ${lista.length} unidad${lista.length === 1 ? "" : "es"} · ${totCj.toLocaleString()} cartones*`);
+      l.push("", "Por favor coordinar retiro y enviar planificación de retiros.");
       return l.join("\n");
     }
 
@@ -11107,6 +11240,59 @@
           mostrarExito("Reporte de unidades selladas registrado en el turno");
         });
       }, false);
+    }
+
+    // ---------- Reporte de contenedores enviados (corte por fechas) ----------
+    function corteSemanal(desplazamiento) {
+      const d = new Date();
+      const dia = (d.getDay() + 6) % 7;               // lunes = 0
+      const lunes = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dia + 7 * desplazamiento);
+      const domingo = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 6);
+      const iso = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
+      document.getElementById("segSemDesde").value = iso(lunes);
+      document.getElementById("segSemHasta").value = iso(domingo);
+      renderReporteSemanal();
+    }
+    function contenedoresEnviadosCorte() {
+      const desde = document.getElementById("segSemDesde").value, hasta = document.getElementById("segSemHasta").value;
+      return contenedores.filter(c => c.fechaSalida).filter(c => {
+        const f = fechaISOde(c.fechaSalida);
+        return (!desde || f >= desde) && (!hasta || f <= hasta);
+      }).sort((a, b) => String(a.fechaSalida).localeCompare(String(b.fechaSalida)));
+    }
+    const fechaCorta = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "-";
+    function renderReporteSemanal() {
+      const inD = document.getElementById("segSemDesde");
+      if (!inD) return;
+      if (!inD.value) { corteSemanal(0); return; }
+      const lista = contenedoresEnviadosCorte();
+      const cj = lista.reduce((a, c) => a + Number(c.cajas || 0), 0);
+      document.getElementById("segSemanalCount").textContent = lista.length;
+      const porContrato = {};
+      lista.forEach(c => { const k = c.contrato || "SIN CONTRATO"; porContrato[k] = (porContrato[k] || 0) + 1; });
+      document.getElementById("segSemanalDetalle").innerHTML = lista.length ? `
+        <p class="font-extrabold text-indigo-900 mb-1">${lista.length} contenedor${lista.length === 1 ? "" : "es"} · ${cj.toLocaleString()} cartones · ${Object.entries(porContrato).map(([k, n]) => `${esc(k)}: ${n}`).join(" · ")}</p>
+        <div class="max-h-40 overflow-y-auto space-y-0.5">${lista.map(c => `<div class="flex justify-between gap-2 bg-white rounded-lg px-2 py-1"><span class="font-extrabold">${esc(c.contenedor)}</span><span class="text-slate-500 truncate">${esc(c.contrato || "-")} · ${Number(c.cajas || 0).toLocaleString()} cj · ${esc(fechaCorta(fechaISOde(c.fechaSalida)))}</span></div>`).join("")}</div>`
+        : `<p class="text-slate-400">No salieron contenedores en ese corte.</p>`;
+    }
+    function textoReporteSemanal() {
+      const desde = document.getElementById("segSemDesde").value, hasta = document.getElementById("segSemHasta").value;
+      const lista = contenedoresEnviadosCorte();
+      const cj = lista.reduce((a, c) => a + Number(c.cajas || 0), 0);
+      const l = [`📊 *CONTENEDORES ENVIADOS*`, `📅 Del ${fechaCorta(desde)} al ${fechaCorta(hasta)}`, `🚛 Total enviados: *${lista.length}* · ${cj.toLocaleString()} cartones`, "━━━━━━━━━━━━━━"];
+      const porContrato = {};
+      lista.forEach(c => { const k = c.contrato || "SIN CONTRATO"; (porContrato[k] = porContrato[k] || []).push(c); });
+      Object.entries(porContrato).forEach(([k, arr]) => {
+        l.push(`*Contrato ${k}:* ${arr.length} contenedor${arr.length === 1 ? "" : "es"}`);
+        arr.forEach(c => l.push(`   • ${c.contenedor} · ${Number(c.cajas || 0).toLocaleString()} cj · salió ${fechaCorta(fechaISOde(c.fechaSalida))} · ${msADias(tiemposContenedor(c).total).toFixed(1)} días en planta`));
+      });
+      if (!lista.length) l.push("No salieron contenedores en este corte.");
+      return l.join("\n");
+    }
+    function enviarReporteSemanal() {
+      const texto = textoReporteSemanal();
+      abrirModalConfirmacion("📊 Contenedores enviados", `<pre class="whitespace-pre-wrap text-[12px] font-mono bg-indigo-50 rounded-lg p-2.5 text-slate-800">${esc(texto)}</pre>`,
+        "📤 Abrir WhatsApp y enviar", () => { compartirWhatsapp(texto); }, false);
     }
 
     // ---------- Sellado completo desde la ficha del contenedor ----------
@@ -11175,29 +11361,27 @@
       cont.innerHTML = lista.length ? lista.map(c => {
         const u = rondaSeguridad.unidades[c.id] || { temperatura: "", estatus: "", fotos: [] };
         const ok = unidadRondaCompleta(u);
-        const est = ESTILO_ESTADO_CONT[c.estado] || ESTILO_ESTADO_CONT.VACIO;
         const opcional = esEstatusVacio(u.estatus);
-        return `<div id="rondaCard_${esc(c.id)}" class="ronda-card bg-white rounded-2xl border-2 p-3 space-y-2 ${ok ? "completa" : "falta"}">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0">
-              <p class="font-extrabold text-sm text-slate-900">🚛 ${esc(c.contenedor)} <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold ${est.badge}">${est.txt}</span>${c.sellado && c.estado !== "VACIO" ? ` <span class="px-1.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-700 text-white">🔒 SELLADA</span>` : ""}</p>
-              <p class="text-[11px] text-slate-500">Booking ${esc(c.booking || "-")}${c.contrato ? " · Contrato " + esc(c.contrato) : ""} · ⏱ ${msADias(tiemposContenedor(c).total).toFixed(1)} días en planta</p>
-            </div>
-            <span class="text-lg">${ok ? "✅" : "⏳"}</span>
+        const est = estiloCont(c);
+        return `<div id="rondaCard_${esc(c.id)}" class="ronda-card bg-white rounded-2xl border-2 p-2.5 space-y-1.5 ${ok ? "completa" : "falta"}">
+          <div class="flex items-center justify-between gap-2">
+            <p class="min-w-0 truncate text-xs"><strong class="text-sm text-slate-900">${esc(c.contenedor)}</strong> <span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold ${est.badge}">${est.txt}</span>
+              <span class="text-[10px] text-slate-500">· ${esc(c.booking || "-")}${c.contrato ? " · " + esc(c.contrato) : ""} · ${msADias(tiemposContenedor(c).total).toFixed(1)} d</span></p>
+            <span class="shrink-0">${ok ? "✅" : "⏳"}</span>
           </div>
-          <select onchange="cambiarEstatusRonda('${esc(c.id)}', this.value)" class="w-full bg-slate-50 border-2 ${u.estatus ? "border-slate-300" : "border-amber-400"} rounded-xl px-2 py-2 text-xs font-extrabold outline-none">
-            <option value="">— Estatus de la unidad * —</option>
-            ${ESTATUS_INV.map(e => `<option value="${e.v}" ${u.estatus === e.v ? "selected" : ""}>${e.i} ${e.t}</option>`).join("")}
-          </select>
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="invertirSignoTemp('${esc(c.id)}')" class="px-3 py-2 rounded-xl bg-slate-200 font-extrabold text-sm shrink-0">±</button>
+          <div class="flex items-center gap-1">
+            <select onchange="cambiarEstatusRonda('${esc(c.id)}', this.value)" class="flex-1 min-w-0 bg-slate-50 border-2 ${u.estatus ? "border-slate-300" : "border-amber-400"} rounded-xl px-1.5 py-2 text-[11px] font-extrabold outline-none">
+              <option value="">Estatus *</option>
+              ${ESTATUS_INV.map(e => `<option value="${e.v}" ${u.estatus === e.v ? "selected" : ""}>${e.i} ${e.t}</option>`).join("")}
+            </select>
+            <button type="button" onclick="invertirSignoTemp('${esc(c.id)}')" class="w-7 py-2 rounded-lg bg-slate-200 font-extrabold text-xs shrink-0">±</button>
             <input type="text" id="rondaTemp_${esc(c.id)}" inputmode="decimal" autocomplete="off" value="${esc(u.temperatura)}" oninput="cambiarTempRonda('${esc(c.id)}', this.value)"
-              placeholder="Temperatura °C${opcional ? " (opcional)" : " *"}" class="flex-1 min-w-0 bg-sky-50 border-2 border-sky-300 focus:border-sky-600 rounded-xl px-3 py-2 text-base font-extrabold outline-none" />
-            <span class="text-xs font-extrabold text-slate-500">°C</span>
-            <button type="button" onclick="tomarFotoRonda('${esc(c.id)}')" class="px-3 py-2 rounded-xl bg-slate-900 text-white font-extrabold text-sm shrink-0">📷 ${(u.fotos || []).length}</button>
+              placeholder="°C${opcional ? "" : "*"}" class="ronda-temp bg-sky-50 border-2 border-sky-300 focus:border-sky-600 rounded-xl px-1.5 py-1.5 text-sm font-extrabold outline-none text-center" />
+            <button type="button" onclick="tomarFotoRonda('${esc(c.id)}', true)" title="Tomar foto" class="w-9 py-2 rounded-lg bg-slate-900 text-white text-sm shrink-0">📷</button>
+            <button type="button" onclick="tomarFotoRonda('${esc(c.id)}', false)" title="Subir foto de la galería" class="w-9 py-2 rounded-lg bg-slate-700 text-white text-sm shrink-0">🖼️</button>
           </div>
-          ${(u.fotos || []).length ? `<div class="flex flex-wrap gap-1.5">${u.fotos.map(f => `<span class="relative inline-block"><img src="${f.thumb}" onclick="verFoto('${f.id}')" class="w-14 h-14 object-cover rounded-lg border-2 ${f.estado === "subida" ? "border-emerald-400" : "border-amber-400"}"/><button type="button" onclick="quitarFotoRonda('${esc(c.id)}','${f.id}')" class="foto-x">✕</button></span>`).join("")}</div>`
-            : `<p class="text-[10px] font-bold ${opcional ? "text-slate-400" : "text-amber-700"}">📸 Toma la foto del display de temperatura${opcional ? " (opcional para unidades vacías)" : ""}</p>`}
+          ${(u.fotos || []).length ? `<div class="flex flex-wrap gap-1.5">${u.fotos.map(f => `<span class="relative inline-block"><img src="${f.thumb}" onclick="verFoto('${f.id}')" class="w-10 h-10 object-cover rounded-lg border-2 ${f.estado === "subida" ? "border-emerald-400" : "border-amber-400"}"/><button type="button" onclick="quitarFotoRonda('${esc(c.id)}','${f.id}')" class="foto-x">✕</button></span>`).join("")}</div>`
+            : (opcional ? "" : `<p class="text-[10px] font-bold text-amber-700">📸 Falta la foto del display de temperatura</p>`)}
         </div>`;
       }).join("") : `<p class="text-center text-slate-400 p-6">No hay contenedores dentro de planta.</p>`;
       actualizarProgresoRonda();
@@ -11229,9 +11413,9 @@
     }
 
     let destinoFotoRonda = null;
-    function tomarFotoRonda(id) {
+    function tomarFotoRonda(id, camara) {
       destinoFotoRonda = id;
-      const inp = document.getElementById("inputFotoRonda");
+      const inp = document.getElementById(camara ? "inputFotoRondaCam" : "inputFotoRonda");
       inp.value = "";
       inp.click();
     }
@@ -11353,39 +11537,8 @@
       });
     }
 
-    // ---------- Recordatorio al inicio de cada turno ----------
-    function reportesTurnoPendientes() {
-      const t = turnoActual();
-      return ["SELLADOS", "INVENTARIO"].filter(tp => !reporteEnviado(tp, t.clave));
-    }
-    function verificarRecordatorioTurno() {
-      const aviso = document.getElementById("avisoTurnoPendiente");
-      if (!aviso) return;
-      const puede = usuarioActual && typeof tabPermitida === "function" && tabPermitida("seguridad");
-      const pend = puede ? reportesTurnoPendientes() : [];
-      const enSeguridad = !document.getElementById("view-seguridad").classList.contains("hidden");
-      aviso.classList.toggle("hidden", !pend.length || enSeguridad);
-      if (!pend.length) return;
-      document.getElementById("avisoTurnoTexto").textContent = `Reportes de turno pendientes (${pend.length})`;
-      const t = turnoActual();
-      const clave = "seg_aviso_" + t.clave;
-      if (localStorage.getItem(clave)) return;
-      localStorage.setItem(clave, "1");
-      sonidoFeedback("error");
-      showToast(`⏰ ${t.etiqueta}: envía el reporte de unidades selladas y el inventario de contenedores`);
-      try {
-        if (typeof Notification !== "undefined" && Notification.permission === "granted") {
-          new Notification("⏰ Reportes de turno pendientes", { body: `${t.etiqueta}: unidades selladas e inventario de contenedores`, tag: clave });
-        }
-      } catch (e) {}
-    }
-    async function activarRecordatorioTurno() {
-      if (typeof Notification === "undefined") { showToast("Este navegador no permite notificaciones; el aviso rojo aparecerá dentro de la app."); return; }
-      const r = await Notification.requestPermission();
-      showToast(r === "granted" ? "🔔 Recordatorio activado: te avisaremos a las 07:30 y 19:30 mientras la app esté abierta" : "⚠️ No se dio permiso de notificaciones; el aviso rojo seguirá dentro de la app.");
-      renderReportesTurno();
-    }
-    setInterval(() => { try { verificarRecordatorioTurno(); if (!document.getElementById("view-seguridad").classList.contains("hidden")) renderReportesTurno(); } catch (e) {} }, 60000);
+    // Refresca el estado de los reportes cada minuto mientras Seguridad está abierta (sin alertas ni avisos)
+    setInterval(() => { try { if (!document.getElementById("view-seguridad").classList.contains("hidden")) renderReportesTurno(); } catch (e) {} }, 60000);
 
     // ==================== SINCRONIZACIÓN CON GOOGLE SHEETS ====================
     function openConfigModal() {
