@@ -128,6 +128,19 @@
     #navInferior #fabOperacion { display: none !important; }
     #navInferior .acc-rap[data-op="Inventario"] { box-shadow: inset 0 0 0 2px rgba(144,224,239,.55), 0 3px 10px rgba(0,0,0,.25); }
     @media (min-width: 640px) { #burbujaNav, #navInferior { display: none !important; } }
+    /* Cada módulo de la burbuja con su propio color */
+    #navInferior .acc-rap, #navInferior #menuModulos > button { color:#fff !important; border:0 !important; box-shadow:0 3px 10px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.25) !important; }
+    #navInferior .acc-rap[data-op="Ingreso"]          { background:linear-gradient(135deg,#10b981,#047857) !important; }
+    #navInferior .acc-rap[data-op="Egreso"]           { background:linear-gradient(135deg,#f43f5e,#be123c) !important; }
+    #navInferior .acc-rap[data-op="Movimiento"]       { background:linear-gradient(135deg,#6366f1,#4338ca) !important; }
+    #navInferior .acc-rap[data-op="Consolidacion"]    { background:linear-gradient(135deg,#d946ef,#86198f) !important; }
+    #navInferior .acc-rap[data-op="Inventario"]       { background:linear-gradient(135deg,#f59e0b,#b45309) !important; }
+    #navInferior .acc-rap[data-tab-rapida="busqueda"] { background:linear-gradient(135deg,#06b6d4,#0e7490) !important; }
+    #navInferior #menuModulos > button[data-tab="graficos"]  { background:linear-gradient(135deg,#14b8a6,#0f766e) !important; }
+    #navInferior #menuModulos > button[data-tab="embarques"] { background:linear-gradient(135deg,#3b82f6,#1d4ed8) !important; }
+    #navInferior #menuModulos > button[data-tab="mapa"]      { background:linear-gradient(135deg,#84cc16,#4d7c0f) !important; }
+    #navInferior #menuModulos > button[data-tab="seguridad"] { background:linear-gradient(135deg,#f97316,#c2410c) !important; }
+    #navInferior #menuModulos > button.activo { outline:2px solid #fff; outline-offset:-2px; }
     #fabOperacion.en-operacion { box-shadow: 0 0 0 3px rgba(72,202,228,.45); }
     .celda-mapa { transition: transform .1s; }
     .celda-mapa:active { transform: scale(.92); }
@@ -310,6 +323,7 @@
       </div>
 
       <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / English" class="no-traducir px-2 py-1.5 rounded-lg text-[11px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 EN</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
           <span>🛡️<span class="hidden sm:inline"> SuperAdmin</span></span>
         </button>
@@ -2184,6 +2198,7 @@
               <span id="segRepSelladosCount" class="text-2xl font-extrabold text-emerald-700 leading-none">0</span>
             </div>
             <p id="segRepSelladosEstado" class="text-[11px] font-extrabold"></p>
+            <p id="segWaAuto" class="hidden text-[11px] font-extrabold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg px-2 py-1">🤖 Envío automático al grupo activo · todos los días 07:30 y 19:30</p>
             <input type="text" id="segGrupoSellados" onchange="guardarGruposWhatsapp()" placeholder="Nombre del grupo (ej. EXPORTACIONES RETIROS)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
             <button type="button" onclick="prepararReporteSellados()" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">📤 Enviar reporte de selladas</button>
           </div>
@@ -2199,25 +2214,6 @@
             <input type="text" id="segGrupoInventario" onchange="guardarGruposWhatsapp()" placeholder="Nombre del grupo (ej. INVENTARIO CONTENEDORES)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
             <button type="button" onclick="abrirRondaSeguridad()" class="w-full py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold">🌡️ Hacer ronda y enviar</button>
           </div>
-        </div>
-        <!-- REPORTE DE CONTENEDORES ENVIADOS (corte que elijas) -->
-        <div id="segCardSemanal" class="rounded-2xl border-2 border-indigo-200 bg-indigo-50/40 p-3 space-y-2">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
-              <p class="text-xs font-extrabold uppercase text-slate-800">📊 Contenedores enviados · reporte por corte</p>
-              <p class="text-[10px] text-slate-500">Unidades que salieron de planta entre las fechas que elijas (por defecto, la semana actual).</p>
-            </div>
-            <span id="segSemanalCount" class="text-2xl font-extrabold text-indigo-700 leading-none">0</span>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <input type="date" id="segSemDesde" onchange="renderReporteSemanal()" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
-            <span class="text-[11px] font-bold text-slate-400">a</span>
-            <input type="date" id="segSemHasta" onchange="renderReporteSemanal()" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-[11px] font-bold outline-none" />
-            <button type="button" onclick="corteSemanal(0)" class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-extrabold">Esta semana</button>
-            <button type="button" onclick="corteSemanal(-1)" class="px-2 py-1.5 rounded-lg bg-white border border-slate-300 text-[11px] font-extrabold">Semana pasada</button>
-          </div>
-          <div id="segSemanalDetalle" class="text-[11px]"></div>
-          <button type="button" onclick="enviarReporteSemanal()" class="w-full py-2.5 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold">📤 Enviar reporte de contenedores enviados</button>
         </div>
       </div>
     </section>
@@ -2537,6 +2533,251 @@
 
   <script>
     const CLAVE_SUPERADMIN = "2026";
+
+
+    // ==================== IDIOMA: ESPAÑOL / INGLÉS ====================
+    // Traduce la interfaz al vuelo (textos, botones, etiquetas y avisos de ayuda). Los datos de la base
+    // (productos, lotes, ubicaciones) y los PDF bilingües no se cambian.
+    const I18N_EN = {
+      "(Salir)": "(Log out)", "(con el contenedor en planta).": "(with the container in plant).", "(👆 toca una barra)": "(👆 tap a bar)",
+      "+ Agregar": "+ Add", "-- SELECCIONA UBICACIÓN --": "-- SELECT LOCATION --", "0 cajas": "0 boxes", "0 contenedores": "0 containers", "0 fotos": "0 photos",
+      "0 pallets activos": "0 active pallets", "0 pallets con stock": "0 pallets with stock",
+      "1) Elige qué vas a contar · 2) Cuenta pallet por pallet · 3) Finaliza y obtén el reporte de exactitud.": "1) Choose what to count · 2) Count pallet by pallet · 3) Finish and get the accuracy report.",
+      "1. Pallet Destino (Receptor) *": "1. Destination Pallet (Receiver) *", "1. Pega tu URL de Google Apps Script (terminada en /exec):": "1. Paste your Google Apps Script URL (ending in /exec):",
+      "1. Tipo de Operación / 操作类型 *": "1. Operation Type / 操作类型 *", "2. Buscar Pallet a Egresar / 扫描或输入托盘编号 *": "2. Find Pallet to Dispatch / 扫描或输入托盘编号 *",
+      "2. Buscar Pallet a Reubicar / 扫描或输入托盘编号 *": "2. Find Pallet to Relocate / 扫描或输入托盘编号 *", "2. Enlace listo para enviar por WhatsApp a los liquidadores:": "2. Link ready to send by WhatsApp to the operators:",
+      "2. Número de Pallet / 托盘编号 *": "2. Pallet Number / 托盘编号 *", "2. Pallet Origen (Donante) *": "2. Source Pallet (Donor) *",
+      "3. Cantidad a Egresar (Cajas) / 出库数量 *": "3. Quantity to Dispatch (Boxes) / 出库数量 *", "3. Cartones a Transferir *": "3. Boxes to Transfer *",
+      "3. Descripción del Producto / 产品描述 *": "3. Product Description / 产品描述 *", "3. Seleccionar Nueva Ubicación / 选择新库位 *": "3. Select New Location / 选择新库位 *",
+      "4. Motivo del Egreso / 出库原因 *": "4. Dispatch Reason / 出库原因 *", "4. Presentación / 包装方式 *": "4. Packing / 包装方式 *", "5. Talla / 规格 *": "5. Size / 规格 *",
+      "6. Clase / 等级 *": "6. Grade / 等级 *", "7. Trazabilidad, Ubicación y Observaciones / 批次与备注": "7. Traceability, Location and Remarks / 批次与备注",
+      "A · Delante": "A · Front", "ALERTA: Pallet no apto para embarque": "ALERT: Pallet not suitable for shipping", "Acceso Bloqueado": "Access Blocked", "Acceso pendiente": "Access pending",
+      "Accesos por módulo, bloqueos y PIN de operadores": "Module access, blocks and operator PINs",
+      "Agrupación automática por [Producto + Presentación + Talla + Lote] y bloqueo estricto de no aptos": "Automatic grouping by [Product + Packing + Size + Lot] and strict blocking of non-suitable pallets",
+      "Al guardar el conteo, el cambio se corrige en todas las líneas del pallet en la base y queda anotado.": "When the count is saved, the change is corrected in every line of the pallet in the database and logged.",
+      "Aptas embarque": "Ready to ship", "Apunta la cámara al código QR o de barras del pallet.": "Point the camera at the pallet QR or barcode.",
+      "Archivos CSV que abre Excel. Salen del mismo cálculo que el mapa (pallets distintos con stock, en su última ubicación).": "CSV files that open in Excel. Same calculation as the map (distinct pallets with stock, at their last location).",
+      "Arma grupos de producto que se pueden embarcar juntos, sobre lo que está filtrado arriba.": "Builds product groups that can be shipped together, from what is filtered above.",
+      "Atención: Está consolidando lotes distintos. Se creará un pallet mixto.": "Warning: You are consolidating different lots. A mixed pallet will be created.",
+      "Aún no hay pallets agregados a este contenedor.": "No pallets added to this container yet.", "B · Fondo": "B · Back", "BLOQUEADO": "BLOCKED",
+      "BLOQUEO DE CALIDAD — CONSOLIDACIÓN NO PERMITIDA": "QUALITY HOLD — CONSOLIDATION NOT ALLOWED", "BUSCAR PALLET EN EL MAPA...": "FIND PALLET ON THE MAP...",
+      "Balance Neto": "Net Balance", "Búsqueda": "Search", "CLIENTE EXPORTACIÓN": "EXPORT CUSTOMER", "COMPLETO": "COMPLETE",
+      "COMPLETO · BLOQUEADO · SOBRANTE · MUESTRAS": "COMPLETE · BLOCKED · SURPLUS · SAMPLES", "Cajas": "Boxes", "Cajas (Editable)": "Boxes (Editable)",
+      "Cajas COMPLETAS por Producto (%)": "COMPLETE Boxes by Product (%)", "Cajas SOBRANTES por Tipo de Producto": "SURPLUS Boxes by Product Type", "Cajas a cargar": "Boxes to load",
+      "Cajas contadas *": "Counted boxes *", "Cajas disponibles": "Available boxes", "Cajas ingresadas vs embarcadas (12 meses)": "Boxes received vs shipped (12 months)",
+      "Cajas por Cliente y sus Presentaciones": "Boxes by Customer and Packing", "Cajas por Talla (Top 10)": "Boxes by Size (Top 10)", "Cambiar de Usuario": "Switch User",
+      "Cambiar de usuario": "Switch user", "Cancelar": "Cancel", "Cantidad de Cajas Adicionales a Sumar *": "Additional Boxes to Add *",
+      "Cantidad de Ingreso (Cajas) / 入库数量 *": "Receiving Quantity (Boxes) / 入库数量 *", "Carga": "Load", "Cargando usuarios...": "Loading users...",
+      "Clase": "Grade", "Clase / Color": "Grade / Color", "Clase A": "Grade A", "Clase B": "Grade B", "Clase C": "Grade C", "Clase/Color": "Grade/Color",
+      "Clave Maestra de Superadministrador:": "Super Administrator Master Key:", "Cliente": "Customer", "Cliente / Destino": "Customer / Destination", "Cliente / 客户名称": "Customer / 客户名称",
+      "Color / 颜色 *": "Color / 颜色 *", "Con meta": "With meta", "Condición": "Condition", "Condición del Producto / 产品状态 *": "Product Condition / 产品状态 *",
+      "Conexión con Google Sheets (Pestaña \"base\")": "Google Sheets Connection (\"base\" tab)",
+      "Confirmo que deseo consolidar lotes diferentes manteniendo el desglose interno en la base": "I confirm I want to consolidate different lots keeping the internal breakdown in the database",
+      "Congelación": "Freezing", "Consolidaciones sugeridas": "Suggested consolidations", "Consolidado por Clave Única (Prod + Pres + Talla + Lote)": "Consolidated by Unique Key (Prod + Pack + Size + Lot)",
+      "Consulta los contenedores despachados hoy y vuelve a emitir sus reportes PDF bilingües": "Check today's dispatched containers and re-issue their bilingual PDF reports",
+      "Contenedor": "Container", "Contenedor + Cliente": "Container + Customer", "Contenedores Egresados y Cliente (Cajas)": "Dispatched Containers and Customer (Boxes)",
+      "Contenedores despachados y ocupación de cámara": "Containers dispatched and cold room occupancy", "Control de Acceso": "Access Control",
+      "Controlador de Embarque *": "Shipping Controller *", "Copiar": "Copy", "Correctos": "Correct", "Crear usuario": "Create user",
+      "CÓDIGO DE PALLET (EJ. P-014)": "PALLET CODE (E.G. P-014)", "Datos del Pallet (Solo Lectura) / 托盘库存信息": "Pallet Data (Read Only) / 托盘库存信息",
+      "Desde": "From", "Destino:": "Destination:", "Detalle de Cajas Completas": "Complete Boxes Detail", "Detalle de Embarques Despachados": "Dispatched Shipments Detail",
+      "Detalle por pallet": "Detail by pallet", "Detalle por pallet (": "Detail by pallet (", "Diferencias": "Differences",
+      "Digita el pallet para visualizar sus datos actuales y asignar la Nueva Ubicación.": "Type the pallet to see its current data and assign the New Location.",
+      "Disponible: 0 cj": "Available: 0 bx", "Distribución general por calibre": "Overall distribution by size", "Documento PDF Generado": "PDF Document Generated",
+      "Día de trabajo (empieza a las 07:30)": "Work day (starts at 07:30)", "Días en planta, cuántos estuvo vacío y cuántos lleno.": "Days in plant, how many empty and how many full.",
+      "Días lleno": "Days full", "Días planta": "Days in plant", "Días que lleva cada contenedor en planta": "Days each container has been in plant", "Días vacío": "Days empty",
+      "EJ. 16": "E.G. 16", "EJ. JUAN PEREZ": "E.G. JUAN PEREZ", "EJ. B4-1A O PASILLO BC": "E.G. B4-1A OR PASILLO BC", "EJ. 8X2KG O 12X1LBS": "E.G. 8X2KG OR 12X1LBS",
+      "EJ. PLT-105 (EL QUE SE VA A COMPLETAR)": "E.G. PLT-105 (THE ONE TO BE COMPLETED)", "EJ. PLT-108 (DEL QUE SE EXTRAEN CAJAS)": "E.G. PLT-108 (WHERE BOXES ARE TAKEN FROM)",
+      "EJ. TERM-9981 (PUERTA)": "E.G. TERM-9981 (DOOR)", "ELIGE UN CONTENEDOR VACÍO": "CHOOSE AN EMPTY CONTAINER",
+      "EMBARQUE · REETIQUETEO/REEMPAQUE · REPROCESOS · MUESTRAS · OTROS": "SHIPMENT · RELABEL/REPACK · REPROCESS · SAMPLES · OTHERS",
+      "ESCRIBE EL NÚMERO DE PALLET (EJ. P-014)...": "TYPE THE PALLET NUMBER (E.G. P-014)...", "ESCRIBE O SELECCIONA EL CLIENTE...": "TYPE OR SELECT THE CUSTOMER...",
+      "Egreso": "Dispatch", "Egresos (Cajas)": "Dispatches (Boxes)", "Egresos por Motivo (Cajas)": "Dispatches by Reason (Boxes)", "Embarque": "Shipping", "En planta": "In plant",
+      "Entrar": "Enter", "Escanea o digita un pallet con condición COMPLETO para cargarlo a la estiba.": "Scan or type a COMPLETE pallet to load it into the stowage.",
+      "Escanea o escribe el pallet que tienes enfrente": "Scan or type the pallet in front of you", "Escanear": "Scan",
+      "Escribe el código del pallet para cargar automáticamente sus datos.": "Type the pallet code to load its data automatically.", "Esta semana": "This week",
+      "Estado actual · se actualiza con cada embarque": "Current status · updated with every shipment", "Estado de Producto (Cajas)": "Product Status (Boxes)", "Estado final": "Final status",
+      "Este mes": "This month", "Excedente": "Excess", "F. Fabricación": "Prod. date", "F. Fabricación / 生产日期 *": "Production Date / 生产日期 *", "F. Ingreso": "Receipt date",
+      "Fecha": "Date", "Fecha y Hora": "Date & Time", "Fecha y Hora Egreso / 出库时间": "Dispatch Date & Time / 出库时间", "Fecha y Hora Ingreso / 入库时间": "Receipt Date & Time / 入库时间",
+      "Fecha y Hora de Ingreso": "Arrival Date & Time", "Ficha Actual del Pallet (Solo Lectura) / 当前托盘信息": "Current Pallet Sheet (Read Only) / 当前托盘信息",
+      "Fila Estiba": "Stowage Row", "Filas de estiba": "Stowage rows", "Filtra por Bloque, Nivel y Profundidad para elegir la percha": "Filter by Block, Level and Depth to choose the rack",
+      "Foto de la fila": "Row photo", "Foto de la fila seleccionada": "Photo of the selected row", "Glaseo, temperatura, notas adicionales...": "Glazing, temperature, additional notes...",
+      "Gráficos": "Charts", "Guardar y Sincronizar Ahora": "Save and Sync Now", "Guardar y usar": "Save and use", "Hasta": "To", "Hoy": "Today", "Incompletos": "Incomplete",
+      "Ingresa la clave maestra...": "Enter the master key...", "Ingresa tu nombre y crea o digita tu PIN de 4 dígitos": "Enter your name and create or type your 4-digit PIN",
+      "Ingresar al Sistema": "Sign In", "Ingreso": "Receiving", "Ingresos (Cajas)": "Receipts (Boxes)", "Ingresos por Fecha / 按日期查询入库": "Receipts by Date / 按日期查询入库",
+      "Ingresos, embarques, contenedores despachados y capacidad de la cámara": "Receipts, shipments, containers dispatched and cold room capacity",
+      "Inspector de Calidad (Firma) *": "Quality Inspector (Signature) *", "Inventario": "Inventory", "Inventario Cámara": "Cold Room Inventory", "Inventario actual": "Current inventory",
+      "Inventario en curso": "Inventory in progress", "Kilos": "Kilos", "Libras": "Pounds", "Libras Procesadas por Congelación y Total": "Pounds Processed by Freezing and Total",
+      "Libre": "Free", "Llenos": "Full", "Lote Exp.": "Export Lot", "Lote Exportación / 发货批次": "Export Lot / 发货批次", "Lote Real": "Production Lot",
+      "Lote Real / 实际生产加工批次": "Production Lot / 实际生产加工批次", "Lote exportación": "Export lot", "Lote real (piscina)": "Production lot (pond)", "Lote(s) Exp.": "Export Lot(s)",
+      "Lotes": "Lots", "MUESTRAS": "SAMPLES", "Mapa": "Map",
+      "Marca la casilla si con esta consolidación el pallet alcanzó su estiba completa lista para embarque": "Check the box if with this consolidation the pallet reached its full stack, ready to ship",
+      "Marcar Pallet Destino como COMPLETO": "Mark Destination Pallet as COMPLETE", "Metabisulfito": "Metabisulfite", "Metabisulfito / 没有焦亚硫酸钠 *": "Metabisulfite / 没有焦亚硫酸钠 *",
+      "Modo local": "Local mode", "Mostrando: Todo el historial": "Showing: Full history", "Motivo de reubicación, estiba, etc...": "Reason for relocation, stacking, etc...",
+      "Movimiento": "Movement", "Movimientos por Bloque de Cámara (A – N y S)": "Movements by Cold Room Block (A – N and S)",
+      "Mínimo 1 foto por fila completa y 1 foto de la etiqueta de cada lote. Sin esto no se puede cerrar el embarque.": "At least 1 photo per complete row and 1 photo of each lot label. The shipment can't be closed without them.",
+      "Módulos": "Modules", "NINGUNA": "NONE", "NOMBRE (EJ. GUARDIA JUAN PEREZ)": "NAME (E.G. GUARD JUAN PEREZ)", "NOMBRE CONTROLADOR": "CONTROLLER NAME",
+      "NOMBRE DEL SOLICITANTE": "REQUESTER NAME", "NOMBRE INSPECTOR CALIDAD": "QUALITY INSPECTOR NAME", "NOMBRE SUPERVISOR": "SUPERVISOR NAME", "Ninguno": "None",
+      "Nivel 1": "Level 1", "Nivel 2": "Level 2", "Nivel 3": "Level 3", "No hay embarques cerrados en la fecha seleccionada.": "No closed shipments on the selected date.",
+      "No registr.": "Not registered", "Nombre del Operador / Liquidador *": "Operator Name *", "Nombre del grupo (ej. EXPORTACIONES RETIROS)": "Group name (e.g. EXPORTS PICKUPS)",
+      "Nombre del grupo (ej. INVENTARIO CONTENEDORES)": "Group name (e.g. CONTAINER INVENTORY)", "Nota (opcional): caja dañada, etiqueta ilegible...": "Note (optional): damaged box, unreadable label...",
+      "Nota opcional...": "Optional note...", "Nueva operación": "New operation", "N° de Contrato *": "Contract No. *", "NÚMERO DE PALLET": "PALLET NUMBER", "Número de Contenedor *": "Container Number *",
+      "Obs. bloqueo": "Hold remark", "Observaciones / 备注 (Texto libre)": "Remarks / 备注 (Free text)", "Observaciones adicionales / 备注 (Texto libre)": "Additional remarks / 备注 (Free text)",
+      "Observaciones del Movimiento / 移库备注 (Opcional)": "Movement Remarks / 移库备注 (Optional)", "Ocupadas": "Occupied", "Operaciones": "Operations",
+      "PERCHA DE MUESTRA": "SAMPLE RACK", "PIN (opcional)": "PIN (optional)", "PIN Personal (4 dígitos) *": "Personal PIN (4 digits) *", "Pallets con menos de": "Pallets with fewer than",
+      "Pallets con pocas cajas que se pueden juntar: mismo producto, presentación, talla y metabisulfito compatible.": "Pallets with few boxes that can be merged: same product, packing, size and compatible metabisulfite.",
+      "Pallets en piso (exacto)": "Pallets on floor (exact)", "Pallets pequeños": "Small pallets", "Panel Superadministrador": "Super Administrator Panel",
+      "Para Exportaciones. Siguen saliendo en cada turno hasta que salgan de planta.": "For Exports. They keep appearing every shift until they leave the plant.",
+      "Paso 1: Bloque o Zona": "Step 1: Block or Zone", "Paso 2: Nivel de Altura": "Step 2: Height Level", "Paso 3: Profundidad": "Step 3: Depth",
+      "Paso 4: Toca la posición exacta (Percha)": "Step 4: Tap the exact position (Rack)", "Pendientes": "Pending", "Perchas ocupadas": "Occupied racks", "Perchas totales": "Total racks",
+      "Pesca Viva": "Live catch", "Peso por Caja (KG) / 产品单件重量 *": "Weight per Box (KG) / 产品单件重量 *", "Peso por caja (KG) *": "Weight per box (KG) *", "Piso a acomodar": "Floor to arrange",
+      "Posiciones que se liberan": "Positions freed", "Posiciones vacías por bloque": "Empty positions by block", "Posición donde quedará el pallet consolidado": "Position of the consolidated pallet",
+      "Presentación": "Packing", "Presentación / 包装方式 *": "Packing / 包装方式 *", "Producto": "Product", "Promedio en planta": "Average in plant", "Quitar": "Remove",
+      "Registra el booking y el número de contenedor. La fecha y hora de ingreso se guardan solas.": "Register the booking and the container number. Arrival date and time are saved automatically.",
+      "Resumen Operativo / 统计图表": "Operations Summary / 统计图表", "Resumen agrupado (Producto · Presentación · Talla · Clase · Color · Meta · Condición · Lote)": "Grouped summary (Product · Packing · Size · Grade · Color · Meta · Condition · Lot)",
+      "Resumen por Talla": "Summary by Size", "Resumen por ubicación": "Summary by location", "Retoma un embarque pausado para continuar": "Resume a paused shipment to continue",
+      "SIN USUARIO": "NO USER", "SOBRANTE": "SURPLUS", "Salida": "Exit", "Salmuera · Tunel · IQF · Total": "Brine · Tunnel · IQF · Total", "Se calcula o digita manual": "Calculated or typed manually",
+      "Se usa la fecha en que el pallet ingresó a la cámara (su primer ingreso).": "The date the pallet entered the cold room (its first receipt) is used.", "Seguridad": "Security",
+      "Selecciona el pallet donante para validar compatibilidad de calidad.": "Select the donor pallet to validate quality compatibility.",
+      "Selecciona el pallet receptor para ver sus lotes actuales y ubicación.": "Select the receiving pallet to see its current lots and location.",
+      "Sello, chofer, notas adicionales...": "Seal, driver, additional notes...", "Sellos (Naviera / Planta / Aduana) *": "Seals (Shipping line / Plant / Customs) *", "Semana pasada": "Last week",
+      "Si dejas el PIN vacío, el primer PIN que el usuario escriba al ingresar quedará asignado.": "If you leave the PIN empty, the first PIN the user types when signing in will be assigned.",
+      "Si es tu primer ingreso, el PIN que escribas quedará asignado a tu usuario.": "If this is your first sign-in, the PIN you type will be assigned to your user.",
+      "Si escribes el formato (ej. 8X2KG) el peso se calcula solo; puedes corregirlo.": "If you type the format (e.g. 8X2KG) the weight is calculated automatically; you can correct it.",
+      "Sin datos aún.": "No data yet.", "Sin lotes marcados = se aceptan todos. Marca los lotes que quieres permitir mezclar.": "No lots checked = all accepted. Check the lots you want to allow mixing.",
+      "Sin meta": "Without meta", "Sin movimientos registrados para esta fecha.": "No movements recorded for this date.", "Solicitado por (Calidad / Producción / Otro)": "Requested by (Quality / Production / Other)",
+      "Solo bloques de rack": "Rack blocks only", "Stock Actual": "Current Stock", "Supervisor de Almacén *": "Warehouse Supervisor *", "TURNO DÍA": "DAY SHIFT", "TURNO NOCHE": "NIGHT SHIFT",
+      "Talla": "Size", "Temperatura con foto y estatus de cada unidad en planta.": "Temperature with photo and status of each unit in plant.", "Termógrafo N° / Ubicación *": "Data logger No. / Location *",
+      "Tipo": "Type", "Tipo Producto": "Product Type", "Tipo de Congelación / 冷冻方式 *": "Freezing Type / 冷冻方式 *", "Tipo de Producto": "Product Type",
+      "Toca las opciones para filtrar. Puedes marcar varias en cada grupo (ej. varias tallas o varios lotes). El número de cada botón son las cajas disponibles.": "Tap the options to filter. You can pick several in each group (e.g. several sizes or lots). The number on each button is the available boxes.",
+      "Toca un contenedor para cambiar su estado, marcarlo como sellado completamente o registrar su salida.": "Tap a container to mark it as fully sealed or register its exit.",
+      "Toca una posición libre (blanca). Las ocupadas muestran el pallet que está ahí.": "Tap a free (white) position. Occupied ones show the pallet that is there.",
+      "Todas": "All", "Todo el Historial": "Full History", "Todos": "All", "Todos los lotes": "All lots", "Toneladas en Cámara": "Tons in Cold Room", "Total Cajas:": "Total Boxes:", "Total Lbs:": "Total Lbs:",
+      "Total resultante Destino: 0 cartones": "Resulting Destination total: 0 boxes", "Total usuarios registrados:": "Total registered users:", "Tu usuario": "Your user",
+      "Tu usuario ha sido deshabilitado por el Superadministrador. Comunícate con el Jefe de Almacenamiento para reactivarlo.": "Your user has been disabled by the Super Administrator. Contact the Warehouse Manager to reactivate it.",
+      "Turno / Observación": "Shift / Remark", "Ubicación": "Location", "Ubicación Actual": "Current Location", "Ubicación Final Pallet Destino *": "Destination Pallet Final Location *",
+      "Ubicación de Ingreso / 存放位置 *": "Receiving Location / 存放位置 *", "Ubicación donde lo encontraste": "Location where you found it", "Ubicar": "Locate",
+      "Une cajas de un Pallet Origen hacia un Pallet Destino (Compatible: Sin meta + Crustaseal)": "Joins boxes from a Source Pallet into a Destination Pallet (Compatible: Without meta + Crustaseal)",
+      "Vacías": "Empty", "Vacíos": "Empty", "Vista Previa antes de Guardar Definitivamente": "Preview before Saving Permanently", "Vista Previa del Pallet Apto (COMPLETO)": "Suitable Pallet Preview (COMPLETE)",
+      "aún no tiene módulos asignados. Pide al SuperAdministrador que te dé acceso a los módulos que necesitas.": "has no modules assigned yet. Ask the Super Administrator to give you access to the modules you need.",
+      "cajas": "boxes", "contado": "counted", "en planta": "in plant", "inventario · cámara fría": "inventory · cold room", "líneas)": "lines)", "ocupación real": "real occupancy", "registros)": "records)",
+      "¡Atención! Este número de pallet ya está registrado (se sumará a la misma línea si coincide):": "Warning! This pallet number is already registered (it will be added to the same line if it matches):",
+      "¿Qué vas a auditar?": "What are you going to audit?", "Últimos 30 días": "Last 30 days", "Últimos 7 días": "Last 7 days", "← Otras operaciones": "← Other operations",
+      "⏱ Sello automático al guardar": "⏱ Automatic timestamp on save", "⏱ Sello automático en tiempo real": "⏱ Real-time automatic timestamp", "⏳ Embarques Guardados Temporalmente (": "⏳ Temporarily Saved Shipments (",
+      "▶ INICIAR INVENTARIO": "▶ START INVENTORY", "☀️ Día": "☀️ Day", "✅ COMPLETO": "✅ COMPLETE", "✅ Confirmar y Guardar Definitivo": "✅ Confirm and Save Permanently",
+      "✅ FINALIZAR Y GENERAR REPORTE": "✅ FINISH AND GENERATE REPORT", "✅ Guardar ronda y preparar WhatsApp": "✅ Save round and prepare WhatsApp", "✅ Sumar y Unificar": "✅ Add and Merge",
+      "✏️ Ajustar datos del pallet (lotes, presentación, clase)": "✏️ Adjust pallet data (lots, packing, grade)", "✏️ Volver a Editar": "✏️ Edit Again", "✔ GUARDAR CONTEO Y SEGUIR": "✔ SAVE COUNT AND CONTINUE",
+      "✕ Cerrar": "✕ Close", "✕ Limpiar todo": "✕ Clear all", "✕ Quitar": "✕ Remove",
+      "➕ Agregar Pallet al Contenedor (Solo Condición: COMPLETO)": "➕ Add Pallet to Container (COMPLETE Condition Only)", "➕ Crear usuario y asignar módulos": "➕ Create user and assign modules",
+      "➕ Nueva Presentación": "➕ New Packing", "➕ Operación": "➕ Operation", "➕ Unificar Cajas en Pallet Existente": "➕ Merge Boxes into Existing Pallet", "⬇ Descargar PDF": "⬇ Download PDF",
+      "盘点 · Auditoría": "盘点 · Audit", "🌙 Noche": "🌙 Night", "🌡️ Hacer ronda y enviar": "🌡️ Do round and send", "🌡️ Inventario de contenedores": "🌡️ Container inventory",
+      "🌡️ Ronda · Inventario de contenedores": "🌡️ Round · Container inventory", "🏬 Capacidad Real de la Cámara": "🏬 Real Cold Room Capacity",
+      "🏭 Contenedores dentro de planta (": "🏭 Containers inside the plant (", "🏷️ Etiquetas por lote": "🏷️ Labels by lot", "🏷️ REETIQUETEO/REEMPAQUE": "🏷️ RELABEL/REPACK",
+      "👁️ PREVISUALIZAR Y CONFIRMAR EGRESO": "👁️ PREVIEW AND CONFIRM DISPATCH", "👁️ PREVISUALIZAR Y GUARDAR INGRESO": "👁️ PREVIEW AND SAVE RECEIPT", "👁️ Previsualizar y Cerrar": "👁️ Preview and Close",
+      "👆 Toca EMBARQUE": "👆 Tap SHIPMENT", "👆 Toca una barra": "👆 Tap a bar", "💾 El avance se guarda solo en este equipo. Puedes salir y continuar después.": "💾 Progress is saved on this device only. You can leave and continue later.",
+      "💾 Guardar Temporal": "💾 Save Draft", "📄 Generar PDF": "📄 Generate PDF", "📄 Generar PDF detallado": "📄 Generate detailed PDF", "📄 Número de SPC / Orden de Retiro *": "📄 SPC No. / Withdrawal Order *",
+      "📄 PDF 1: Acta Estiba": "📄 PDF 1: Stowage Record", "📄 PDF de todas las sugerencias": "📄 PDF of all suggestions", "📄 Reporte": "📄 Report", "📄 Reporte / Acta PDF Consolidaciones": "📄 Consolidations Report / PDF",
+      "📄 Reporte Egresos (FOR-BOD-005)": "📄 Dispatch Report (FOR-BOD-005)", "📄 Reporte Ingresos (FOR-BD-004)": "📄 Receipts Report (FOR-BD-004)", "📅 Día completo": "📅 Full day",
+      "📅 Fecha de Ingreso a Cámara": "📅 Cold Room Entry Date", "📈 Comparativo gerencial por mes": "📈 Monthly management comparison", "📊 Gráficos": "📊 Charts", "📊 PDF 2: Resumen": "📊 PDF 2: Summary",
+      "📋 INVENTARIO": "📋 INVENTORY", "📋 Inventario · Auditoría de Cámara": "📋 Inventory · Cold Room Audit", "📋 Nuevo inventario de auditoría": "📋 New audit inventory", "📋 Reportes por WhatsApp": "📋 WhatsApp reports",
+      "📤 EGRESO": "📤 DISPATCH", "📤 Enviar reporte de selladas": "📤 Send sealed units report", "📤 Exportar inventario por ubicación": "📤 Export inventory by location", "📥 INGRESO": "📥 RECEIVING",
+      "📦 Detalle de Carga y Plano de Estiba (": "📦 Load Detail and Stowage Plan (", "📦 OTROS": "📦 OTHERS", "📦 PDF 3: Packing List": "📦 PDF 3: Packing List", "📦 SOBRANTE": "📦 SURPLUS",
+      "📷 Escanear pallet": "📷 Scan pallet", "📸 Registro fotográfico de la carga": "📸 Loading photo record", "🔀 Permitir varios lotes": "🔀 Allow several lots", "🔁 Repetir último ingreso": "🔁 Repeat last receipt",
+      "🔄 Actualizar": "🔄 Refresh", "🔄 GUARDAR NUEVA UBICACIÓN": "🔄 SAVE NEW LOCATION", "🔄 MOVIMIENTOS": "🔄 MOVEMENTS", "🔄 REPROCESO": "🔄 REPROCESS", "🔄 Sincronizar ahora": "🔄 Sync now",
+      "🔄 Verificar de nuevo": "🔄 Check again", "🔍 BUSCAR CONTENEDOR O BOOKING": "🔍 FIND CONTAINER OR BOOKING", "🔍 BUSCAR LOTE": "🔍 FIND LOT", "🔍 BUSCAR PALLET O UBICACIÓN": "🔍 FIND PALLET OR LOCATION",
+      "🔎 Búsqueda": "🔎 Search", "🔎 Búsqueda Inteligente de Inventario Disponible": "🔎 Smart Search of Available Inventory", "🔒 Filtro estricto activo": "🔒 Strict filter on", "🔒 No editable": "🔒 Not editable",
+      "🔒 Por retirar": "🔒 Ready for pickup", "🔒 Solo mismo lote": "🔒 Same lot only", "🔒 Unidades por retirar (selladas)": "🔒 Units ready for pickup (sealed)", "🔔 Alertas de la cámara": "🔔 Cold room alerts",
+      "🔗 CONSOLIDAR": "🔗 CONSOLIDATE", "🔗 Consolidación de Pallets Incompletos / 托盘合并": "🔗 Incomplete Pallet Consolidation / 托盘合并", "🔗 PREVISUALIZAR Y EJECUTAR CONSOLIDACIÓN": "🔗 PREVIEW AND RUN CONSOLIDATION",
+      "🔬 MUESTRAS": "🔬 SAMPLES", "🖨️ Imprimir": "🖨️ Print", "🗂️ Inventarios realizados": "🗂️ Completed inventories", "🗑 El pallet NO está · eliminarlo del inventario del sistema": "🗑 The pallet is NOT here · remove it from the system inventory",
+      "🗑️ Cancelar inventario": "🗑️ Cancel inventory", "🗺️ Elegir la nueva ubicación en el mapa (ver posiciones libres)": "🗺️ Choose the new location on the map (see free positions)", "🗺️ Elige la nueva ubicación": "🗺️ Choose the new location",
+      "🗺️ Mapa": "🗺️ Map", "🗺️ Mapa de la Cámara Fría": "🗺️ Cold Room Map", "🚛 Contenedores en Planta (Seguridad Física)": "🚛 Containers in Plant (Physical Security)",
+      "🚛 Contenedores vacíos en planta disponibles para cargar (": "🚛 Empty containers in plant available for loading (", "🚛 REGISTRAR INGRESO A PLANTA (VACÍO)": "🚛 REGISTER PLANT ENTRY (EMPTY)", "🚛 Seguridad": "🚛 Security",
+      "🚛 Seguridad Física · Ingreso de Contenedores": "🚛 Physical Security · Container Entry", "🚢 Embarque": "🚢 Shipping", "🚢 Embarques Realizados en el Día (": "🚢 Shipments Made Today (",
+      "🚢 Los egresos por embarque se registran en el módulo": "🚢 Shipment dispatches are recorded in the module", "🚢 Planilla de Embarque y Estiba de Contenedor": "🚢 Container Shipping and Stowage Sheet",
+      "🚢 Sugerencias para embarcar": "🚢 Shipping suggestions", "🚪 Trazabilidad · Contenedores que ya salieron (": "🚪 Traceability · Containers that already left (", "🚫 BLOQUEADO": "🚫 BLOCKED",
+      "🛡️ Soy SuperAdministrador": "🛡️ I'm a Super Administrator", "🧠 Consolidación Inteligente": "🧠 Smart Consolidation", "🧂 SALMUERA": "🧂 BRINE", "🌬️ TUNEL": "🌬️ TUNNEL",
+      // Textos que arma la app
+      "Consolidar": "Consolidate", "Aún no enviado en este turno": "Not sent yet this shift", "📋 Reportes por WhatsApp": "📋 WhatsApp reports",
+      "🤖 Envío automático al grupo activo · todos los días 07:30 y 19:30": "🤖 Automatic group sending on · every day 07:30 and 19:30",
+      "días en": "days in", "planta": "plant", "Conectar": "Connect", "Conectado": "Connected", "Ej. 120": "E.g. 120", "Ej. 20": "E.g. 20", "Booking *": "Booking *",
+      "Sin conexión": "Offline", "Operación": "Operation", "Por retirar": "Ready for pickup", "Listas para retiro": "Ready for pickup", "En planta:": "In plant:"
+    };
+    // Frases dentro de textos dinámicos (estados, tarjetas, contadores)
+    const I18N_FRASES = [
+      [/SELLADO PROVISIONAL/g, "PROVISIONAL SEAL"], [/POR RETIRAR/g, "READY FOR PICKUP"], [/\bINCOMPLETO\b/g, "INCOMPLETE"], [/\bVACÍO\b/g, "EMPTY"], [/\bLLENO\b/g, "FULL"],
+      [/Sellada completamente/g, "Fully sealed"], [/\bContrato\b/g, "Contract"], [/\bIngresó:/g, "Arrived:"], [/\bEn planta:/g, "In plant:"], [/\bVacío:/g, "Empty:"], [/\bLleno:/g, "Full:"],
+      [/\bCarga:/g, "Load:"], [/\bEstatus:/g, "Status:"], [/Pendiente retiro/g, "Pending pickup"], [/Vacía liberada e inspeccionada/g, "Empty, released and inspected"],
+      [/Vacía sin liberación ni inspección/g, "Empty, not released or inspected"], [/\bIncompleta\b/g, "Incomplete"], [/\bBodega\b/g, "Warehouse"],
+      [/Turno día/g, "Day shift"], [/Turno noche/g, "Night shift"], [/Enviado/g, "Sent"], [/\bunidades\b/g, "units"],
+      [/\bcajas\b/g, "boxes"], [/\bpallets con stock\b/g, "pallets with stock"], [/\bdías\b/g, "days"], [/\bfotos?\b/g, m => m === "foto" ? "photo" : "photos"],
+      [/Falta foto/g, "Photo missing"], [/Sincronizado/g, "Synced"], [/Sincronizando/g, "Syncing"], [/\bfaltan\b/g, "missing"], [/completo ✓/g, "complete ✓"], [/Sin coincidencias\./g, "No matches."],
+      [/No hay contenedores dentro de planta\./g, "No containers inside the plant."]
+    ];
+
+    let idiomaApp = localStorage.getItem("app_idioma") === "en" ? "en" : "es";
+    const I18N_EXCLUIR = "script,style,textarea,pre,#areaImpresionPDF,.no-traducir";
+    function traducirTexto(t) {
+      const k = String(t).replace(/\s+/g, " ").trim();
+      if (!k) return t;
+      const d = I18N_EN[k];
+      if (d !== undefined) return t.replace(/\S[\s\S]*\S|\S/, d);
+      let r = t;
+      for (const [re, rep] of I18N_FRASES) r = r.replace(re, rep);
+      return r;
+    }
+    function traducirElemento(raiz) {
+      if (idiomaApp !== "en" || !raiz) return;
+      if (raiz.nodeType === 3) {
+        const p = raiz.parentElement;
+        if (p && !p.closest(I18N_EXCLUIR)) { const n = traducirTexto(raiz.nodeValue); if (n !== raiz.nodeValue) raiz.nodeValue = n; }
+        return;
+      }
+      if (raiz.nodeType !== 1 || raiz.closest(I18N_EXCLUIR)) return;
+      const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+        acceptNode: n => (n.nodeValue.trim() && !(n.parentElement && n.parentElement.closest(I18N_EXCLUIR))) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT
+      });
+      const nodos = [];
+      while (w.nextNode()) nodos.push(w.currentNode);
+      nodos.forEach(n => { const v = traducirTexto(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; });
+      const conAtr = raiz.querySelectorAll ? [raiz, ...raiz.querySelectorAll("[placeholder],[title]")] : [];
+      conAtr.forEach(el => {
+        ["placeholder", "title"].forEach(a => {
+          const v = el.getAttribute && el.getAttribute(a);
+          if (v) { const n = traducirTexto(v); if (n !== v) el.setAttribute(a, n); }
+        });
+      });
+    }
+    // Lo que la app dibuja después también se traduce (en lote, una vez por cuadro)
+    let i18nPendientes = new Set(), i18nProgramado = false;
+    const i18nObs = new MutationObserver(muts => {
+      for (const m of muts) {
+        if (m.type === "characterData") i18nPendientes.add(m.target);
+        else m.addedNodes.forEach(n => i18nPendientes.add(n));
+      }
+      if (!i18nProgramado) {
+        i18nProgramado = true;
+        requestAnimationFrame(() => {
+          i18nProgramado = false;
+          const lote = [...i18nPendientes]; i18nPendientes = new Set();
+          lote.forEach(n => { if (n.isConnected) traducirElemento(n); });
+        });
+      }
+    });
+    function aplicarIdioma() {
+      document.documentElement.lang = idiomaApp;
+      const b = document.getElementById("btnIdioma");
+      if (b) b.textContent = idiomaApp === "en" ? "🌐 ES" : "🌐 EN";
+      if (idiomaApp === "en") {
+        traducirElemento(document.body);
+        i18nObs.observe(document.body, { childList: true, subtree: true, characterData: true });
+      }
+    }
+    function cambiarIdioma() {
+      idiomaApp = idiomaApp === "en" ? "es" : "en";
+      try { localStorage.setItem("app_idioma", idiomaApp); } catch (e) {}
+      if (idiomaApp === "en") aplicarIdioma();
+      else location.reload();       // volver a español: se recarga la página con los textos originales
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => setTimeout(aplicarIdioma, 0));
+    else setTimeout(aplicarIdioma, 0);
 
     // ==================== CARGA DIFERIDA DE LIBRERÍAS PESADAS ====================
     // El PDF (~900 KB), el lector QR y el generador de QR ya no frenan la apertura de la app:
@@ -10814,8 +11055,7 @@
           ${c.estado !== "LLENO" ? "" : c.sellado ? `
           <div class="bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-3 space-y-1.5">
             <p class="text-xs font-extrabold text-emerald-900">🔒 Sellada completamente · por retirar</p>
-            <p class="text-[11px] text-emerald-900">Sellada el <strong>${esc(c.fechaSellado || "-")}</strong> por <strong>${esc(c.usuarioSellado || "-")}</strong>${c.selloDefinitivo ? ` · Sello <strong>${esc(c.selloDefinitivo)}</strong>` : ""}. Sale en el reporte de cada turno hasta que salga de planta.</p>
-            <button type="button" onclick="anularSelladoContenedor('${esc(c.id)}', this)" class="w-full py-2 rounded-xl bg-white border border-emerald-300 text-emerald-900 text-[11px] font-extrabold">↩ Anular sellado (volver a sello provisional)</button>
+            <p class="text-[11px] text-emerald-900">Sellada el <strong>${esc(c.fechaSellado || "-")}</strong> por <strong>${esc(c.usuarioSellado || "-")}</strong>${c.selloDefinitivo ? ` · Sello <strong>${esc(c.selloDefinitivo)}</strong>` : ""}. Sale en el reporte de cada turno hasta que salga de planta. Este estado ya no se puede revertir.</p>
           </div>` : `
           <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3 space-y-2">
             <p class="text-[11px] text-sky-900">Cuando la unidad quede sellada completamente, registra el sello definitivo. Desde ahí pasa a <strong>POR RETIRAR</strong> y sale en el reporte para Exportaciones.</p>
@@ -10823,7 +11063,7 @@
               class="w-full bg-white border-2 border-amber-300 focus:border-emerald-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
             <button type="button" onclick="marcarSelladoContenedor('${esc(c.id)}', this)" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">🔒 Unidad sellada completamente · por retirar</button>
           </div>`}
-          ${c.estado === "LLENO" ? `
+          ${c.estado === "LLENO" && c.sellado ? `
           <div class="bg-rose-50/60 border border-rose-200 rounded-2xl p-3 space-y-2">
             <p class="text-[11px] font-extrabold uppercase text-rose-800">🚪 Registrar salida de planta</p>
             <input type="datetime-local" id="contFechaSalida" value="${fechaLocalParaInput(new Date())}"
@@ -10833,7 +11073,7 @@
             </button>
           </div>` : `
           <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3 text-[11px] font-bold text-slate-600">
-            🚪 La salida solo se puede confirmar cuando el contenedor está <strong>LLENO</strong> (cerrado por Embarque). Estado actual: <strong>${est.txt}</strong>.
+            🚪 La salida solo se puede confirmar cuando la unidad está <strong>sellada completamente (POR RETIRAR)</strong>. Estado actual: <strong>${est.txt}</strong>.
           </div>`}` : `
           <button type="button" onclick="anularSalidaContenedor('${esc(c.id)}', this)" class="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-extrabold">
             ↩ Anular salida (volver a "dentro de planta")
@@ -10882,7 +11122,7 @@
       const salida = val.replace("T", " ") + (val.length === 16 ? ":00" : "");
       const dSal = parseFechaRegistro(salida), dIng = parseFechaRegistro(c.fechaIngreso);
       if (dIng && dSal && dSal < dIng) { showToast("⚠️ La salida no puede ser antes del ingreso."); return; }
-      if (c.estado !== "LLENO") { showToast("⚠️ Solo se puede confirmar la salida de un contenedor LLENO."); return; }
+      if (c.estado !== "LLENO" || !c.sellado) { showToast("⚠️ Solo se puede confirmar la salida de una unidad sellada completamente (POR RETIRAR)."); return; }
       btn.disabled = true;
       const ok = await actualizarContenedor(id, { fechaSalida: salida }, { fechaSalida: salida, usuarioSalida: usuarioActual ? usuarioActual.usuario : "" });
       if (ok) {
@@ -11092,6 +11332,7 @@
         .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0] || null;
     }
 
+    let waAutoActivo = localStorage.getItem("seg_wa_auto_v1") === "1";
     const unidadesSelladasEnPlanta = () => contenedoresEnPlanta().filter(c => c.sellado && c.estado !== "VACIO")
       .sort((a, b) => String(a.fechaSellado || a.fechaIngreso).localeCompare(String(b.fechaSellado || b.fechaIngreso)));
 
@@ -11117,7 +11358,6 @@
       if (!el) return;
       cargarGruposWhatsapp();
       el.textContent = `${t.etiqueta} · ${t.fechaTxt}`;
-      renderReporteSemanal();
       const pinta = (tipo, idCard, idEstado, idCount, n) => {
         const r = reporteEnviado(tipo, t.clave);
         document.getElementById(idCount).textContent = n;
@@ -11134,6 +11374,7 @@
         }
       };
       pinta("SELLADOS", "segCardSellados", "segRepSelladosEstado", "segRepSelladosCount", unidadesSelladasEnPlanta().length);
+      document.getElementById("segWaAuto").classList.toggle("hidden", !waAutoActivo);
       pinta("INVENTARIO", "segCardInventario", "segRepInventarioEstado", "segRepInventarioCount", contenedoresEnPlanta().length);
     }
 
@@ -11215,13 +11456,14 @@
         totCj += cj;
         const sellos = [c.selloDefinitivo, c.sellos].filter(Boolean).filter((v, k, a) => a.indexOf(v) === k).join(" / ");
         l.push(`*${i + 1}. ${c.contenedor}*`);
+        l.push(`   Booking: ${c.booking || "-"}`);
         l.push(`   Contrato: ${c.contrato || "-"}`);
         l.push(`   Sellos: ${sellos || "-"}`);
         l.push(`   Cartones: ${cj.toLocaleString()}`);
         l.push(`   Tiempo en planta: ${msADias(tiemposContenedor(c).total).toFixed(1)} días`);
       });
       l.push("━━━━━━━━━━━━━━");
-      if (lista.length) l.push(`*Total: ${lista.length} unidad${lista.length === 1 ? "" : "es"} · ${totCj.toLocaleString()} cartones*`);
+      l.push(`*Contenedores a retirar en este corte: ${lista.length}*${lista.length ? ` · ${totCj.toLocaleString()} cartones` : ""}`);
       l.push("", "Por favor coordinar retiro y enviar planificación de retiros.");
       return l.join("\n");
     }
@@ -11229,70 +11471,36 @@
     function prepararReporteSellados() {
       const texto = textoReporteSellados();
       const lista = unidadesSelladasEnPlanta();
+      const registrar = () => registrarReporteTurno("SELLADOS", lista.map(c => ({ id: c.id, contenedor: c.contenedor, booking: c.booking, contrato: c.contrato || "", estado: c.estado, diasPlanta: Number(msADias(tiemposContenedor(c).total).toFixed(2)) })), texto);
       const html = `<div class="bg-white rounded-xl p-3 border border-emerald-200">
-        <p class="text-[11px] font-bold text-slate-500 mb-1.5">Al tocar el botón se abre WhatsApp: elige el grupo de Exportaciones y envía.</p>
+        <p class="text-[11px] font-bold text-slate-500 mb-1.5">${waAutoActivo ? "Se envía directo al grupo de WhatsApp configurado." : "Al tocar el botón se abre WhatsApp: elige el grupo de Exportaciones y envía."}</p>
         <pre class="whitespace-pre-wrap text-[12px] font-mono bg-emerald-50 rounded-lg p-2.5 text-slate-800">${esc(texto)}</pre></div>`;
-      abrirModalConfirmacion("📤 Reporte de unidades selladas", html, "📤 Abrir WhatsApp y enviar", () => {
-        const p = compartirWhatsapp(texto);
-        p.then(ok => {
+      if (waAutoActivo && scriptUrl) {
+        // Envío directo por el servidor (GREEN-API): no hace falta abrir WhatsApp
+        abrirModalConfirmacion("📤 Reporte de unidades por retirar", html, "📤 Enviar al grupo ahora", async () => {
+          try {
+            const r = await fetch(scriptUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "wa_enviar_retiros", usuario: usuarioActual ? usuarioActual.usuario : "" }) });
+            const d = await r.json();
+            if (d.status !== "ok") throw new Error(d.message || "Error");
+            reportesTurnoLocal.unshift({ fecha: obtenerFechaHoraActual(), turno: turnoActual().clave, tipo: "SELLADOS", usuario: usuarioActual ? usuarioActual.usuario : "", unidades: d.unidades });
+            try { localStorage.setItem("seg_reportes_local_v1", JSON.stringify(reportesTurnoLocal)); } catch (e) {}
+            renderReportesTurno();
+            mostrarExito("Reporte enviado al grupo de WhatsApp");
+          } catch (e) {
+            showToast("⚠️ No se pudo enviar directo (" + e.message + "). Se abre WhatsApp para enviarlo a mano.");
+            compartirWhatsapp(texto).then(ok => { if (ok) registrar(); });
+          }
+        }, false);
+        return;
+      }
+      abrirModalConfirmacion("📤 Reporte de unidades por retirar", html, "📤 Abrir WhatsApp y enviar", () => {
+        compartirWhatsapp(texto).then(ok => {
           if (!ok) return;
-          registrarReporteTurno("SELLADOS", lista.map(c => ({ id: c.id, contenedor: c.contenedor, booking: c.booking, contrato: c.contrato || "", estado: c.estado, diasPlanta: Number(msADias(tiemposContenedor(c).total).toFixed(2)) })), texto);
-          mostrarExito("Reporte de unidades selladas registrado en el turno");
+          registrar();
+          mostrarExito("Reporte de unidades por retirar registrado en el turno");
         });
       }, false);
-    }
-
-    // ---------- Reporte de contenedores enviados (corte por fechas) ----------
-    function corteSemanal(desplazamiento) {
-      const d = new Date();
-      const dia = (d.getDay() + 6) % 7;               // lunes = 0
-      const lunes = new Date(d.getFullYear(), d.getMonth(), d.getDate() - dia + 7 * desplazamiento);
-      const domingo = new Date(lunes.getFullYear(), lunes.getMonth(), lunes.getDate() + 6);
-      const iso = x => `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`;
-      document.getElementById("segSemDesde").value = iso(lunes);
-      document.getElementById("segSemHasta").value = iso(domingo);
-      renderReporteSemanal();
-    }
-    function contenedoresEnviadosCorte() {
-      const desde = document.getElementById("segSemDesde").value, hasta = document.getElementById("segSemHasta").value;
-      return contenedores.filter(c => c.fechaSalida).filter(c => {
-        const f = fechaISOde(c.fechaSalida);
-        return (!desde || f >= desde) && (!hasta || f <= hasta);
-      }).sort((a, b) => String(a.fechaSalida).localeCompare(String(b.fechaSalida)));
-    }
-    const fechaCorta = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "-";
-    function renderReporteSemanal() {
-      const inD = document.getElementById("segSemDesde");
-      if (!inD) return;
-      if (!inD.value) { corteSemanal(0); return; }
-      const lista = contenedoresEnviadosCorte();
-      const cj = lista.reduce((a, c) => a + Number(c.cajas || 0), 0);
-      document.getElementById("segSemanalCount").textContent = lista.length;
-      const porContrato = {};
-      lista.forEach(c => { const k = c.contrato || "SIN CONTRATO"; porContrato[k] = (porContrato[k] || 0) + 1; });
-      document.getElementById("segSemanalDetalle").innerHTML = lista.length ? `
-        <p class="font-extrabold text-indigo-900 mb-1">${lista.length} contenedor${lista.length === 1 ? "" : "es"} · ${cj.toLocaleString()} cartones · ${Object.entries(porContrato).map(([k, n]) => `${esc(k)}: ${n}`).join(" · ")}</p>
-        <div class="max-h-40 overflow-y-auto space-y-0.5">${lista.map(c => `<div class="flex justify-between gap-2 bg-white rounded-lg px-2 py-1"><span class="font-extrabold">${esc(c.contenedor)}</span><span class="text-slate-500 truncate">${esc(c.contrato || "-")} · ${Number(c.cajas || 0).toLocaleString()} cj · ${esc(fechaCorta(fechaISOde(c.fechaSalida)))}</span></div>`).join("")}</div>`
-        : `<p class="text-slate-400">No salieron contenedores en ese corte.</p>`;
-    }
-    function textoReporteSemanal() {
-      const desde = document.getElementById("segSemDesde").value, hasta = document.getElementById("segSemHasta").value;
-      const lista = contenedoresEnviadosCorte();
-      const cj = lista.reduce((a, c) => a + Number(c.cajas || 0), 0);
-      const l = [`📊 *CONTENEDORES ENVIADOS*`, `📅 Del ${fechaCorta(desde)} al ${fechaCorta(hasta)}`, `🚛 Total enviados: *${lista.length}* · ${cj.toLocaleString()} cartones`, "━━━━━━━━━━━━━━"];
-      const porContrato = {};
-      lista.forEach(c => { const k = c.contrato || "SIN CONTRATO"; (porContrato[k] = porContrato[k] || []).push(c); });
-      Object.entries(porContrato).forEach(([k, arr]) => {
-        l.push(`*Contrato ${k}:* ${arr.length} contenedor${arr.length === 1 ? "" : "es"}`);
-        arr.forEach(c => l.push(`   • ${c.contenedor} · ${Number(c.cajas || 0).toLocaleString()} cj · salió ${fechaCorta(fechaISOde(c.fechaSalida))} · ${msADias(tiemposContenedor(c).total).toFixed(1)} días en planta`));
-      });
-      if (!lista.length) l.push("No salieron contenedores en este corte.");
-      return l.join("\n");
-    }
-    function enviarReporteSemanal() {
-      const texto = textoReporteSemanal();
-      abrirModalConfirmacion("📊 Contenedores enviados", `<pre class="whitespace-pre-wrap text-[12px] font-mono bg-indigo-50 rounded-lg p-2.5 text-slate-800">${esc(texto)}</pre>`,
-        "📤 Abrir WhatsApp y enviar", () => { compartirWhatsapp(texto); }, false);
     }
 
     // ---------- Sellado completo desde la ficha del contenedor ----------
@@ -11306,14 +11514,6 @@
         { sellado: true, fechaSellado: ahora, usuarioSellado: usuarioActual ? usuarioActual.usuario : "", selloDefinitivo: sello.trim().toUpperCase(), estatusInventario: "PENDIENTE RETIRO" });
       if (ok) { abrirModalContenedor(id); mostrarExito(`${c.contenedor} sellada completamente · lista para retiro`); }
       else btn.disabled = false;
-    }
-
-    async function anularSelladoContenedor(id, btn) {
-      if (btn.dataset.confirmar !== "1") { btn.dataset.confirmar = "1"; btn.textContent = "¿Seguro? Toca otra vez para anular"; return; }
-      if (await actualizarContenedor(id, { sellado: false }, { sellado: false, fechaSellado: "", usuarioSellado: "", selloDefinitivo: "" })) {
-        abrirModalContenedor(id);
-        showToast("↩ Sellado anulado: vuelve a sello provisional");
-      }
     }
 
     // ---------- Reporte 2: ronda de inventario de contenedores ----------
@@ -11656,6 +11856,10 @@
               renderBusqueda();
             }
             refrescarUxDatos();
+          }
+          if (typeof data.waAuto === "boolean") {
+            waAutoActivo = data.waAuto;
+            try { localStorage.setItem("seg_wa_auto_v1", waAutoActivo ? "1" : ""); } catch (e) {}
           }
           if (Array.isArray(data.reportesTurno)) {
             reportesTurnoServidor = data.reportesTurno;
