@@ -149,7 +149,7 @@
     .exito-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: exitoCheck .45s .25s ease-out forwards; }
     * { -webkit-tap-highlight-color: transparent; }
     /* Utilidades extra (no incluidas en el Tailwind precompilado) */
-    .bg-emerald-700{background-color:#047857}.bg-indigo-700{background-color:#4338ca}.bg-indigo-900{background-color:#312e81}
+    .bg-emerald-700{background-color:#047857}.bg-indigo-700{background-color:#4338ca}.bg-indigo-900{background-color:#312e81}.bg-orange-600{background-color:#ea580c}.bg-orange-50{background-color:#fff7ed}.border-orange-300{border-color:#fdba74}.bg-orange-50\/50{background-color:rgba(255,247,237,.5)}
     .bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-white\/20{background-color:rgba(255,255,255,.2)}
     .border-emerald-400{border-color:#34d399}.border-emerald-600\/30{border-color:rgba(5,150,105,.3)}.border-indigo-600\/30{border-color:rgba(79,70,229,.3)}
     .focus\:border-emerald-600:focus{border-color:#059669}.hover\:bg-indigo-800:hover{background-color:#3730a3}
@@ -229,11 +229,6 @@
       color: #ffffff !important;
       border-color: #7c3aed !important;
       box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
-    }
-    @media print {
-      body * { visibility: hidden !important; }
-      #areaImpresionPDF, #areaImpresionPDF * { visibility: visible !important; }
-      #areaImpresionPDF { position: fixed; inset: 0; background: white; padding: 16px; z-index: 9999; }
     }
   </style>
 </head>
@@ -574,7 +569,7 @@
 
             <div>
               <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-                Color / 颜色 *
+                Color / 颜色 <span class="normal-case font-bold text-slate-400">(obligatorio solo en Clase A)</span>
               </label>
               <div class="grid grid-cols-3 gap-1.5" id="grupoColor">
                 <button type="button" onclick="selectSingle('color', 'A1', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 text-sm font-extrabold text-slate-700">
@@ -2306,7 +2301,7 @@
           <button type="button" onclick="descargarArchivoPdfActual()" class="bg-teal-500 hover:bg-teal-600 text-slate-950 font-extrabold px-3 py-1.5 rounded-lg text-xs">
             ⬇ Descargar PDF
           </button>
-          <button type="button" onclick="window.print()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs">
+          <button type="button" onclick="imprimirDocumentoActual()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-1.5 rounded-lg text-xs">
             🖨️ Imprimir
           </button>
           <button type="button" onclick="cerrarModalPdf()" class="text-slate-300 hover:text-white font-bold text-lg px-1">✕</button>
@@ -2570,7 +2565,7 @@
       "Cantidad de Ingreso (Cajas) / 入库数量 *": "Receiving Quantity (Boxes) / 入库数量 *", "Carga": "Load", "Cargando usuarios...": "Loading users...",
       "Clase": "Grade", "Clase / Color": "Grade / Color", "Clase A": "Grade A", "Clase B": "Grade B", "Clase C": "Grade C", "Clase/Color": "Grade/Color",
       "Clave Maestra de Superadministrador:": "Super Administrator Master Key:", "Cliente": "Customer", "Cliente / Destino": "Customer / Destination", "Cliente / 客户名称": "Customer / 客户名称",
-      "Color / 颜色 *": "Color / 颜色 *", "Con meta": "With meta", "Condición": "Condition", "Condición del Producto / 产品状态 *": "Product Condition / 产品状态 *",
+      "Color / 颜色": "Color / 颜色", "(obligatorio solo en Clase A)": "(required only for Grade A)", "Con meta": "With meta", "Condición": "Condition", "Condición del Producto / 产品状态 *": "Product Condition / 产品状态 *",
       "Conexión con Google Sheets (Pestaña \"base\")": "Google Sheets Connection (\"base\" tab)",
       "Confirmo que deseo consolidar lotes diferentes manteniendo el desglose interno en la base": "I confirm I want to consolidate different lots keeping the internal breakdown in the database",
       "Congelación": "Freezing", "Consolidaciones sugeridas": "Suggested consolidations", "Consolidado por Clave Única (Prod + Pres + Talla + Lote)": "Consolidated by Unique Key (Prod + Pack + Size + Lot)",
@@ -4717,19 +4712,7 @@
     }
 
     async function descargarPdfDesdeModalConfirmacion() {
-      const elemento = document.getElementById("contenidoModalConfirmacion");
-      if (typeof html2pdf === "undefined") { showToast("⏳ Preparando PDF…"); try { await cargarLib("pdf"); } catch (e) {} }
-      if (typeof html2pdf !== "undefined") {
-        html2pdf().set({
-          margin: 8,
-          filename: nombreArchivoPdfPreview,
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2 },
-          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-        }).from(elemento).save();
-      } else {
-        window.print();
-      }
+      await generarPdfLimpio(document.getElementById("contenidoModalConfirmacion").innerHTML, nombreArchivoPdfPreview, "portrait");
     }
 
     function cerrarModalConfirmacion() {
@@ -4738,8 +4721,14 @@
       accionPendienteConfirmacion = null;
     }
 
+    // Evita que un doble toque en "Confirmar" registre la misma operación dos veces
+    let accionConfirmadaEnCurso = false;
     async function ejecutarAccionConfirmada() {
+      if (accionConfirmadaEnCurso) return;
       const fn = accionPendienteConfirmacion;
+      if (typeof fn !== "function") { cerrarModalConfirmacion(); return; }
+      accionConfirmadaEnCurso = true;
+      setTimeout(() => { accionConfirmadaEnCurso = false; }, 4000);
       cerrarModalConfirmacion();
       if (typeof fn === "function") {
         await fn();
@@ -4769,8 +4758,13 @@
       const fechaFabVal = document.getElementById("fechaFabricacion").value;
       const obsVal = document.getElementById("observaciones").value.trim();
 
-      if (!producto || !presentacion || !talla || !clase || !color || !tipoCong || cant <= 0 || !palletVal || !ubicVal || pesoCajaKg <= 0) {
-        showToast("⚠️ Completa Pallet, Cantidad, Ubicación, Tipo de Congelación, Producto, Presentación, Peso, Talla, Clase y Color.");
+      if (!producto || !presentacion || !talla || !clase || !tipoCong || cant <= 0 || !palletVal || !ubicVal || pesoCajaKg <= 0) {
+        showToast("⚠️ Completa Pallet, Cantidad, Ubicación, Tipo de Congelación, Producto, Presentación, Peso, Talla y Clase.");
+        return;
+      }
+      // El color solo es obligatorio en Clase A (en B y C se puede guardar sin color)
+      if (String(clase).toUpperCase() === "A" && !color) {
+        showToast("⚠️ Para Clase A el Color es obligatorio.");
         return;
       }
 
@@ -5708,6 +5702,8 @@
       document.getElementById("embAlertaBloqueado").classList.add("hidden");
       document.getElementById("embPreviewPalletTexto").textContent = "Pallet agregado. Puedes seguir agregando más pallets al contenedor.";
       renderTablaEmbarque();
+      const numCont = document.getElementById("embContenedor").value.trim();
+      if (numCont) marcarContenedorEnCarga(numCont);
     }
 
     function editarCajasItemEmbarque(idx, nuevaCantRaw) {
@@ -5748,6 +5744,35 @@
       return `${prod}|${pres}|${talla}|${lote}`;
     }
 
+    // Agrupa la carga por fila y, dentro de cada fila, por lote (con sus subtotales)
+    function agruparEstiba(items) {
+      const filas = [];
+      items.forEach((it, idx) => {
+        let f = filas[filas.length - 1];
+        if (!f || f.fila !== it.estiba) { f = { fila: it.estiba, lotes: [], cajas: 0, libras: 0, kilos: 0, pallets: new Set() }; filas.push(f); }
+        const loteK = it.loteExportacion || "SIN LOTE";
+        let l = f.lotes[f.lotes.length - 1];
+        if (!l || l.lote !== loteK) { l = { lote: loteK, items: [], cajas: 0, libras: 0, kilos: 0, pallets: new Set() }; f.lotes.push(l); }
+        const conv = calcularConversionesPeso(it.pesoKg, it.cajasCargar);
+        l.items.push({ it, idx }); l.cajas += it.cajasCargar; l.libras += conv.libras; l.kilos += conv.kilos; l.pallets.add(clavePallet(it.pallet));
+        f.cajas += it.cajasCargar; f.libras += conv.libras; f.kilos += conv.kilos; f.pallets.add(clavePallet(it.pallet));
+      });
+      return filas;
+    }
+    function ordenarParaEstiba(items) {
+      return [...items].sort((a, b) => obtenerNumeroFila(a.estiba) - obtenerNumeroFila(b.estiba)
+        || String(a.loteExportacion || "").localeCompare(String(b.loteExportacion || "")) || String(a.pallet).localeCompare(String(b.pallet)));
+    }
+    function intercalarSubtotalesEstiba(items, filasHtml) {
+      const lbs = v => v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return agruparEstiba(items).map(f => `
+        <tr class="bg-indigo-900 text-white"><td colspan="12" class="px-2 py-1.5 text-[11px] font-extrabold uppercase">📦 ${esc(f.fila)} · ${f.pallets.size} pallet(s) · ${f.lotes.length} lote(s)</td></tr>
+        ${f.lotes.map(l => `
+          ${l.items.map(x => filasHtml[x.idx]).join("")}
+          ${f.lotes.length > 1 ? `<tr class="bg-teal-50"><td colspan="9" class="px-2 py-1 text-right text-[11px] font-extrabold text-teal-900">Subtotal lote ${esc(l.lote)}</td><td class="px-2 py-1 text-[11px] font-extrabold text-teal-900">${l.cajas.toLocaleString()} cj</td><td colspan="2" class="px-2 py-1 text-[11px] font-bold text-teal-900">${lbs(l.libras)} lb</td></tr>` : ""}`).join("")}
+        <tr class="bg-indigo-50 border-b-2 border-indigo-300"><td colspan="9" class="px-2 py-1.5 text-right text-xs font-extrabold text-indigo-950">SUBTOTAL ${esc(f.fila).toUpperCase()}</td><td class="px-2 py-1.5 text-xs font-extrabold text-indigo-950">${f.cajas.toLocaleString()} cj</td><td colspan="2" class="px-2 py-1.5 text-xs font-extrabold text-indigo-950">${lbs(f.libras)} lb</td></tr>`).join("");
+    }
+
     function renderTablaEmbarque() {
       const tbody = document.getElementById("embTablaPalletsBody");
       const countEl = document.getElementById("embTotalPalletsCount");
@@ -5768,14 +5793,16 @@
         return;
       }
 
-      itemsEmbarqueActual.sort((a, b) => obtenerNumeroFila(a.estiba) - obtenerNumeroFila(b.estiba));
+      // Orden de la estiba: fila → lote → pallet (así se ve el detalle y el subtotal de cada fila)
+      itemsEmbarqueActual.sort((a, b) => obtenerNumeroFila(a.estiba) - obtenerNumeroFila(b.estiba)
+        || String(a.loteExportacion || "").localeCompare(String(b.loteExportacion || "")) || String(a.pallet).localeCompare(String(b.pallet)));
 
       let totCajas = 0;
       let totLibras = 0;
       const porClave4 = {};
       const porTalla = {};
 
-      tbody.innerHTML = itemsEmbarqueActual.map((it, idx) => {
+      const filasHtml = itemsEmbarqueActual.map((it, idx) => {
         totCajas += it.cajasCargar;
         const conv = calcularConversionesPeso(it.pesoKg, it.cajasCargar);
         totLibras += conv.libras;
@@ -5824,7 +5851,8 @@
             </td>
           </tr>
         `;
-      }).join("");
+      });
+      tbody.innerHTML = intercalarSubtotalesEstiba(itemsEmbarqueActual, filasHtml);
 
       cajasEl.textContent = totCajas.toLocaleString();
       lbsEl.textContent = totLibras.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -5881,15 +5909,27 @@
       limpiarFormularioEmbarque();
       renderBorradoresEmbarque();
       showToast(`💾 Embarque "${contenedor}" guardado temporalmente.`);
-      marcarContenedorEnCarga(contenedor);
+      marcarContenedorEnCarga(contenedor, true);
     }
 
     // Embarque empezado (guardado temporal): el contenedor en planta pasa de VACÍO a INCOMPLETO
-    async function marcarContenedorEnCarga(numero) {
+    // También avisa que se siguen cargando pallets (máx. 1 aviso cada 5 min): Seguridad lo ve como CARGANDO
+    // y pasa a INCOMPLETO cuando lleva 1 hora sin movimiento.
+    const ultimoAvisoCarga = {};
+    async function marcarContenedorEnCarga(numero, forzar) {
       const c = buscarContenedorEnPlanta(numero);
-      if (!c || c.estado !== "VACIO") return;
-      const ok = await actualizarContenedor(c.id, { estado: "INCOMPLETO" }, { estado: "INCOMPLETO", fechaLleno: c.fechaLleno || obtenerFechaHoraActual() });
-      if (ok) showToast(`🟠 Contenedor ${c.contenedor} ahora figura como INCOMPLETO (en carga)`);
+      if (!c || c.sellado || c.estado === "LLENO") return;
+      const ahora = obtenerFechaHoraActual();
+      if (c.estado === "VACIO") {
+        const ok = await actualizarContenedor(c.id, { estado: "INCOMPLETO", enCarga: true }, { estado: "INCOMPLETO", fechaLleno: c.fechaLleno || ahora, ultimaCarga: ahora });
+        if (ok) { ultimoAvisoCarga[c.id] = Date.now(); showToast(`🚚 Contenedor ${c.contenedor} ahora figura como CARGANDO`); }
+        return;
+      }
+      if (!forzar && Date.now() - (ultimoAvisoCarga[c.id] || 0) < 5 * 60000) return;
+      ultimoAvisoCarga[c.id] = Date.now();
+      c.ultimaCarga = ahora;
+      guardarContenedoresLocal();
+      enviarAccionContenedor({ action: "container_update", id: c.id, campos: { enCarga: true } }).catch(() => {});
     }
 
     function limpiarFormularioEmbarque() {
@@ -5937,9 +5977,6 @@
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="retomarBorradorEmbarque(${idx})" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg font-extrabold text-[11px]">
                 ▶ Continuar
-              </button>
-              <button type="button" onclick="eliminarBorradorEmbarque(${idx})" class="px-2 py-1.5 bg-rose-100 text-rose-700 rounded-lg font-bold text-[11px]">
-                ✕
               </button>
             </div>
           </div>
@@ -6077,7 +6114,22 @@
 
         const mapaStockEmb = calcularMapaPallets();
         const saldoEnCurso = {};
-        const registrosBatch = itemsEmbarqueActual.map((it, idx) => {
+        // Un solo egreso por pallet: si el pallet se cargó en varios sub-lotes, se suma en una línea
+        const porPallet = [];
+        const idxPorPallet = {};
+        itemsEmbarqueActual.forEach(it => {
+          const k = clavePallet(it.pallet);
+          if (idxPorPallet[k] === undefined) { idxPorPallet[k] = porPallet.length; porPallet.push({ ...it, lotes: [it.loteExportacion || ""], estibas: [it.estiba || ""] }); return; }
+          const g = porPallet[idxPorPallet[k]];
+          g.cajasCargar += it.cajasCargar;
+          if (!g.lotes.includes(it.loteExportacion || "")) g.lotes.push(it.loteExportacion || "");
+          if (!g.estibas.includes(it.estiba || "")) g.estibas.push(it.estiba || "");
+        });
+        porPallet.forEach(g => {
+          g.loteExportacion = g.lotes.filter(Boolean).join(" / ") || "SIN LOTE";
+          g.estiba = g.estibas.filter(Boolean).join(" / ");
+        });
+        const registrosBatch = porPallet.map((it, idx) => {
           const cantNeg = -Math.abs(it.cajasCargar);
           const pKey = clavePallet(it.pallet);
           if (saldoEnCurso[pKey] === undefined) saldoEnCurso[pKey] = mapaStockEmb[pKey] ? mapaStockEmb[pKey].stockActual : 0;
@@ -6355,10 +6407,10 @@
         return;
       }
 
-      const itemsOrdenados = [...data.items].sort((a, b) => obtenerNumeroFila(a.estiba) - obtenerNumeroFila(b.estiba));
+      const itemsOrdenados = ordenarParaEstiba(data.items);
 
       let totCajas = 0, totKilos = 0, totLibras = 0;
-      const filasHtml = itemsOrdenados.map((it, i) => {
+      const filasPallet = itemsOrdenados.map((it, i) => {
         const conv = calcularConversionesPeso(it.pesoKg, it.cajasCargar);
         totCajas += it.cajasCargar;
         totKilos += conv.kilos;
@@ -6379,7 +6431,17 @@
             <td style="border:1px solid #cbd5e1; padding:5px; text-align:right;">${conv.libras.toFixed(2)}</td>
           </tr>
         `;
-      }).join("");
+      });
+      // Por fila: detalle separado por lote, subtotal de cada lote (si hay varios) y subtotal de la fila
+      const celdaTot = 'style="border:1px solid #94a3b8; padding:4px 5px; text-align:right; font-weight:bold;"';
+      const filasHtml = agruparEstiba(itemsOrdenados).map(f => `
+          <tr style="background:#1e1b4b; color:#fff; page-break-after:avoid;"><td colspan="12" style="padding:4px 6px; font-size:9.5px; font-weight:bold;">
+            ${esc(f.fila).toUpperCase()} · ${f.pallets.size} pallet(s) · ${f.lotes.length} lote(s) / lot(s)</td></tr>
+          ${f.lotes.map(l => l.items.map(x => filasPallet[x.idx]).join("") + (f.lotes.length > 1 ? `
+          <tr style="background:#f0fdfa;"><td colspan="9" ${celdaTot}>Subtotal lote / Lot subtotal ${esc(l.lote)}</td>
+            <td ${celdaTot}>${l.cajas.toLocaleString()}</td><td ${celdaTot}>${formatearKilosStr(l.kilos)}</td><td ${celdaTot}>${l.libras.toFixed(2)}</td></tr>` : "")).join("")}
+          <tr style="background:#e0e7ff;"><td colspan="9" ${celdaTot}>SUBTOTAL ${esc(f.fila).toUpperCase()} / ROW SUBTOTAL</td>
+            <td ${celdaTot}>${f.cajas.toLocaleString()}</td><td ${celdaTot}>${formatearKilosStr(f.kilos)}</td><td ${celdaTot}>${f.libras.toFixed(2)}</td></tr>`).join("");
 
       const headerIso = construirEncabezadoIsoPdf(
         "ACTA DE EMBARQUE Y PLANO DE ESTIBA<br/><span style='font-size:11px; color:#0077B6;'>SHIPPING RECORD & CONTAINER STOWAGE PLAN</span>",
@@ -6921,15 +6983,10 @@
     }
 
     let orientacionPdfActual = "portrait";
+    let tituloPdfActual = "Documento";
     function abrirModalVistaPdf(titulo, htmlCuerpo, nombreArchivo, orientacion = "portrait") {
       orientacionPdfActual = orientacion;
-      let estiloPagina = document.getElementById("estiloPaginaImpresion");
-      if (!estiloPagina) {
-        estiloPagina = document.createElement("style");
-        estiloPagina.id = "estiloPaginaImpresion";
-        document.head.appendChild(estiloPagina);
-      }
-      estiloPagina.textContent = `@media print { @page { size: A4 ${orientacion}; margin: 8mm; } }`;
+      tituloPdfActual = titulo;
       document.getElementById("tituloModalPdf").textContent = titulo;
       document.getElementById("areaImpresionPDF").innerHTML = htmlCuerpo;
       nombreArchivoPdfActual = nombreArchivo;
@@ -6942,21 +6999,74 @@
       document.getElementById("modalVistaPdf").classList.remove("flex");
     }
 
-    async function descargarArchivoPdfActual() {
-      const elemento = document.getElementById("areaImpresionPDF");
+    // ---------- Impresión y PDF limpios ----------
+    // Se imprime en un documento aparte (iframe) que solo contiene el reporte: empieza arriba de la
+    // primera hoja, las hojas no se montan y las tablas largas pasan de página repitiendo su encabezado.
+    const CSS_DOCUMENTO = `
+      html, body { margin: 0; padding: 0; background: #fff; color: #0f172a; font-family: Arial, sans-serif;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      table { border-collapse: collapse; }
+      thead { display: table-header-group; } tfoot { display: table-footer-group; }
+      tr, img { page-break-inside: avoid; break-inside: avoid; }
+      h1, h2, h3 { page-break-after: avoid; break-after: avoid; }`;
+    function estilosDeLaApp() {
+      return [...document.querySelectorAll("style")].map(st => st.textContent).join("\n");
+    }
+    function imprimirHtml(html, orientacion, titulo) {
+      const ifr = document.createElement("iframe");
+      ifr.setAttribute("aria-hidden", "true");
+      ifr.style.cssText = "position:fixed; right:0; bottom:0; width:0; height:0; border:0; opacity:0;";
+      document.body.appendChild(ifr);
+      const doc = ifr.contentDocument;
+      doc.open();
+      doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(titulo || "Documento")}</title>
+        <style>${estilosDeLaApp()}</style>
+        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 9mm; } ${CSS_DOCUMENTO}
+          body { padding: 0 !important; } .no-imprimir { display: none !important; }</style>
+        </head><body>${html}</body></html>`);
+      doc.close();
+      const imprimir = () => {
+        try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { console.error(e); }
+        setTimeout(() => ifr.remove(), 60000);
+      };
+      // Espera a que carguen las imágenes (fotos, logos) antes de imprimir
+      const imgs = [...doc.images].filter(i => !i.complete);
+      if (!imgs.length) setTimeout(imprimir, 150);
+      else Promise.all(imgs.map(i => new Promise(ok => { i.onload = i.onerror = ok; }))).then(() => setTimeout(imprimir, 100));
+    }
+    function imprimirDocumentoActual() {
+      imprimirHtml(document.getElementById("areaImpresionPDF").innerHTML, orientacionPdfActual, tituloPdfActual);
+    }
+
+    // El PDF se dibuja desde una copia fuera de pantalla con el ancho exacto de la hoja,
+    // así no sale cortado ni empieza a media página aunque la vista previa esté desplazada.
+    async function generarPdfLimpio(html, nombre, orientacion) {
       if (typeof html2pdf === "undefined") { showToast("⏳ Preparando PDF…"); try { await cargarLib("pdf"); } catch (e) {} }
-      if (typeof html2pdf !== "undefined") {
-        html2pdf().set({
-          margin: 8,
-          filename: nombreArchivoPdfActual,
-          image: { type: "jpeg", quality: 0.98 },
-          html2canvas: { scale: 2 },
-          pagebreak: { mode: ["css", "legacy"], avoid: "tr" },
-          jsPDF: { unit: "mm", format: "a4", orientation: orientacionPdfActual }
-        }).from(elemento).save();
-      } else {
-        window.print();
+      if (typeof html2pdf === "undefined") { imprimirHtml(html, orientacion, nombre); return; }
+      const ancho = orientacion === "landscape" ? 1060 : 740;     // px ≈ ancho útil A4 con márgenes de 9 mm
+      // "caja" queda fuera de pantalla; "hoja" (sin desplazamiento propio) es lo que se dibuja en el PDF
+      const caja = document.createElement("div");
+      caja.style.cssText = "position:absolute; left:-12000px; top:0;";
+      const hoja = document.createElement("div");
+      hoja.style.cssText = `width:${ancho}px; background:#fff; color:#0f172a; font-size:12px;`;
+      hoja.innerHTML = html;
+      caja.appendChild(hoja);
+      document.body.appendChild(caja);
+      try {
+        await html2pdf().set({
+          margin: 9,
+          filename: nombre,
+          image: { type: "jpeg", quality: 0.96 },
+          html2canvas: { scale: 2, scrollX: 0, scrollY: 0, windowWidth: ancho, useCORS: true, backgroundColor: "#ffffff" },
+          pagebreak: { mode: ["css", "legacy"], avoid: ["tr", "img", ".no-cortar"] },
+          jsPDF: { unit: "mm", format: "a4", orientation: orientacion === "landscape" ? "landscape" : "portrait" }
+        }).from(hoja).save();
+      } finally {
+        caja.remove();
       }
+    }
+    async function descargarArchivoPdfActual() {
+      await generarPdfLimpio(document.getElementById("areaImpresionPDF").innerHTML, nombreArchivoPdfActual, orientacionPdfActual);
     }
 
     // ==================== PERSISTENCIA EN SHEETS ====================
@@ -10809,6 +10919,7 @@
       VACIO: { txt: "VACÍO", badge: "bg-slate-200 text-slate-800", borde: "border-slate-300 bg-white", color: "#64748b" },
       LLENO: { txt: "LLENO", badge: "bg-emerald-600 text-white", borde: "border-emerald-300 bg-emerald-50/50", color: "#059669" },
       INCOMPLETO: { txt: "INCOMPLETO", badge: "bg-amber-500 text-white", borde: "border-amber-300 bg-amber-50/50", color: "#d97706" },
+      CARGANDO: { txt: "CARGANDO", badge: "bg-orange-600 text-white", borde: "border-orange-300 bg-orange-50/50", color: "#ea580c" },
       // LLENO se muestra según el sellado: recién cerrado por Embarque = sello provisional; sellado completo = por retirar
       PROVISIONAL: { txt: "SELLADO PROVISIONAL", badge: "bg-sky-700 text-white", borde: "border-sky-300 bg-sky-50/50", color: "#0369a1" },
       RETIRAR: { txt: "POR RETIRAR", badge: "bg-emerald-700 text-white", borde: "border-emerald-400 bg-emerald-50/50", color: "#047857" }
@@ -10816,6 +10927,7 @@
     function estiloCont(c) {
       if (!c) return ESTILO_ESTADO_CONT.VACIO;
       if (c.estado === "LLENO") return c.sellado ? ESTILO_ESTADO_CONT.RETIRAR : ESTILO_ESTADO_CONT.PROVISIONAL;
+      if (c.estado === "INCOMPLETO" && estatusAutomatico(c) === "CARGANDO") return ESTILO_ESTADO_CONT.CARGANDO;
       return ESTILO_ESTADO_CONT[c.estado] || ESTILO_ESTADO_CONT.VACIO;
     }
 
@@ -11153,8 +11265,9 @@
       const resp = await enviarAccionContenedor({ action: "container_load", contenedor: normCont(numero), ...carga });
       if (resp.contenedor) {
         aplicarContenedorServidor(resp.contenedor);
-      } else if (c) {
+      } else if (c && !String(c.docEmbarque || "").toUpperCase().split("|").map(x => x.trim()).includes(String(carga.docEmbarque || "").toUpperCase())) {
         c.estado = carga.estado;
+        c.ultimaCarga = obtenerFechaHoraActual();
         if (!c.fechaLleno) c.fechaLleno = obtenerFechaHoraActual();
         c.cajas = Number(c.cajas || 0) + Number(carga.cajas || 0);
         c.libras = Number((Number(c.libras || 0) + Number(carga.libras || 0)).toFixed(2));
@@ -11295,14 +11408,28 @@
     // Turnos: día 07:30–19:30 y noche 19:30–07:30. Al inicio de cada turno Seguridad envía 2 reportes por WhatsApp:
     //  1) Unidades selladas completamente (listas para retiro) → grupo de Exportaciones.
     //  2) Inventario de contenedores: temperatura con foto y estatus de cada unidad → otro grupo.
+    // Orden alfabético. "auto": lo asigna la app según la carga y Seguridad no lo puede cambiar.
     const ESTATUS_INV = [
-      { v: "PENDIENTE RETIRO", t: "Pendiente retiro", i: "🔒" },
-      { v: "INCOMPLETA", t: "Incompleta", i: "🟠" },
       { v: "BODEGA", t: "Bodega", i: "🏬" },
+      { v: "CARGANDO", t: "Cargando", i: "🚚", auto: true },
+      { v: "INCOMPLETO", t: "Incompleto", i: "🟠", auto: true },
+      { v: "PENDIENTE RETIRO", t: "Pendiente retiro", i: "🔒" },
+      { v: "POR SELLAR", t: "Por sellar", i: "🏷️" },
       { v: "VACIA LIBERADA E INSPECCIONADA", t: "Vacía liberada e inspeccionada", i: "✅" },
       { v: "VACIA SIN LIBERACION NI INSPECCION", t: "Vacía sin liberación ni inspección", i: "⛔" }
     ];
-    const textoEstatusInv = v => { const e = ESTATUS_INV.find(x => x.v === String(v || "").toUpperCase()); return e ? e.t : (v || ""); };
+    const textoEstatusInv = v => {
+      const k = String(v || "").toUpperCase() === "INCOMPLETA" ? "INCOMPLETO" : String(v || "").toUpperCase();
+      const e = ESTATUS_INV.find(x => x.v === k); return e ? e.t : (v || "");
+    };
+    // Contenedor en carga (embarque guardado temporalmente): CARGANDO mientras se agregan pallets;
+    // INCOMPLETO cuando pasa 1 hora sin movimiento. Devuelve "" si el estatus lo elige Seguridad.
+    function estatusAutomatico(c) {
+      if (!c || c.estado !== "INCOMPLETO" || c.sellado) return "";
+      const ref = parseFechaRegistro(c.ultimaCarga || c.ultimaActualizacion || c.fechaLleno);
+      if (!ref) return "INCOMPLETO";
+      return (Date.now() - ref.getTime()) / 60000 < 60 ? "CARGANDO" : "INCOMPLETO";
+    }
     const esEstatusVacio = v => String(v || "").startsWith("VACIA");
 
     let reportesTurnoServidor = [];
@@ -11523,11 +11650,24 @@
     const guardarRonda = () => { try { localStorage.setItem("seg_ronda_v1", JSON.stringify(rondaSeguridad)); } catch (e) {} };
 
     function estatusSugerido(c) {
-      if (c.sellado && c.estado !== "VACIO") return "PENDIENTE RETIRO";
-      if (c.estado === "INCOMPLETO") return "INCOMPLETA";
+      const auto = estatusAutomatico(c);
+      if (auto) return auto;
       const prev = String(c.estatusInventario || "").toUpperCase();
-      if (c.estado === "VACIO") return esEstatusVacio(prev) ? prev : "";
-      return prev && !esEstatusVacio(prev) ? prev : "";
+      const valido = ESTATUS_INV.some(e => e.v === prev && !e.auto);
+      if (c.sellado && c.estado !== "VACIO") return valido && !esEstatusVacio(prev) ? prev : "PENDIENTE RETIRO";
+      if (c.estado === "VACIO") return esEstatusVacio(prev) || prev === "BODEGA" ? prev : "";
+      return valido && !esEstatusVacio(prev) ? prev : "POR SELLAR";
+    }
+    // Aplica los estatus automáticos a la ronda (y libera los que ya dejaron de serlo)
+    function sincronizarEstatusAuto() {
+      if (!rondaSeguridad) return;
+      contenedoresEnPlanta().forEach(c => {
+        const u = rondaSeguridad.unidades[c.id];
+        if (!u) return;
+        const auto = estatusAutomatico(c);
+        if (auto) { u.estatus = auto; u.auto = true; }
+        else if (u.auto) { u.auto = false; u.estatus = estatusSugerido(c); }
+      });
     }
 
     function abrirRondaSeguridad() {
@@ -11536,6 +11676,7 @@
       contenedoresEnPlanta().forEach(c => {
         if (!rondaSeguridad.unidades[c.id]) rondaSeguridad.unidades[c.id] = { temperatura: "", estatus: estatusSugerido(c), fotos: [] };
       });
+      sincronizarEstatusAuto();
       guardarRonda();
       rondaListaParaEnviar = null;
       document.getElementById("rondaSubtitulo").textContent = `${t.etiqueta} · ${t.fechaTxt} · ${contenedoresEnPlanta().length} unidades en planta`;
@@ -11550,18 +11691,20 @@
 
     function unidadRondaCompleta(u) {
       if (!u || !u.estatus) return false;
-      if (esEstatusVacio(u.estatus)) return true;
+      if (esEstatusVacio(u.estatus) || u.estatus === "CARGANDO") return true;   // temperatura opcional
       return u.temperatura !== "" && Number.isFinite(Number(String(u.temperatura).replace(",", "."))) && (u.fotos || []).length > 0;
     }
 
     function renderRondaSeguridad() {
       const cont = document.getElementById("rondaLista");
       if (!cont || !rondaSeguridad) return;
+      sincronizarEstatusAuto();
       const lista = contenedoresEnPlanta().sort((a, b) => String(a.fechaIngreso).localeCompare(String(b.fechaIngreso)));
       cont.innerHTML = lista.length ? lista.map(c => {
         const u = rondaSeguridad.unidades[c.id] || { temperatura: "", estatus: "", fotos: [] };
         const ok = unidadRondaCompleta(u);
-        const opcional = esEstatusVacio(u.estatus);
+        const opcional = esEstatusVacio(u.estatus) || u.estatus === "CARGANDO";
+        const bloqueado = !!estatusAutomatico(c);
         const est = estiloCont(c);
         return `<div id="rondaCard_${esc(c.id)}" class="ronda-card bg-white rounded-2xl border-2 p-2.5 space-y-1.5 ${ok ? "completa" : "falta"}">
           <div class="flex items-center justify-between gap-2">
@@ -11570,9 +11713,9 @@
             <span class="shrink-0">${ok ? "✅" : "⏳"}</span>
           </div>
           <div class="flex items-center gap-1">
-            <select onchange="cambiarEstatusRonda('${esc(c.id)}', this.value)" class="flex-1 min-w-0 bg-slate-50 border-2 ${u.estatus ? "border-slate-300" : "border-amber-400"} rounded-xl px-1.5 py-2 text-[11px] font-extrabold outline-none">
+            <select onchange="cambiarEstatusRonda('${esc(c.id)}', this.value)" ${bloqueado ? `disabled title="Automático: lo define la carga del embarque"` : ""} class="flex-1 min-w-0 ${bloqueado ? "bg-orange-50 text-orange-800 border-orange-300" : "bg-slate-50"} border-2 ${u.estatus ? (bloqueado ? "" : "border-slate-300") : "border-amber-400"} rounded-xl px-1.5 py-2 text-[11px] font-extrabold outline-none">
               <option value="">Estatus *</option>
-              ${ESTATUS_INV.map(e => `<option value="${e.v}" ${u.estatus === e.v ? "selected" : ""}>${e.i} ${e.t}</option>`).join("")}
+              ${ESTATUS_INV.filter(e => bloqueado ? e.v === u.estatus : !e.auto).map(e => `<option value="${e.v}" ${u.estatus === e.v ? "selected" : ""}>${e.i} ${e.t}${e.auto ? " 🔒" : ""}</option>`).join("")}
             </select>
             <button type="button" onclick="invertirSignoTemp('${esc(c.id)}')" class="w-7 py-2 rounded-lg bg-slate-200 font-extrabold text-xs shrink-0">±</button>
             <input type="text" id="rondaTemp_${esc(c.id)}" inputmode="decimal" autocomplete="off" value="${esc(u.temperatura)}" oninput="cambiarTempRonda('${esc(c.id)}', this.value)"
@@ -11590,7 +11733,7 @@
     function actualizarProgresoRonda() {
       const lista = contenedoresEnPlanta();
       const n = lista.filter(c => unidadRondaCompleta(rondaSeguridad.unidades[c.id])).length;
-      document.getElementById("rondaProgreso").textContent = `${n} de ${lista.length} unidades completas · obligatorio: estatus, y temperatura con foto (excepto vacías)`;
+      document.getElementById("rondaProgreso").textContent = `${n} de ${lista.length} unidades completas · obligatorio: estatus, y temperatura con foto (excepto vacías y cargando)`;
       lista.forEach(c => {
         const card = document.getElementById("rondaCard_" + c.id);
         if (!card) return;
@@ -11599,7 +11742,11 @@
       });
     }
 
-    function cambiarEstatusRonda(id, v) { rondaSeguridad.unidades[id].estatus = v; guardarRonda(); rondaListaParaEnviar = null; renderRondaSeguridad(); }
+    function cambiarEstatusRonda(id, v) {
+      const c = contenedores.find(x => x.id === id);
+      if (estatusAutomatico(c)) { showToast("🔒 Este estatus es automático (según la carga) y no se puede cambiar"); renderRondaSeguridad(); return; }
+      if (ESTATUS_INV.some(e => e.v === v && e.auto)) return;
+      rondaSeguridad.unidades[id].estatus = v; guardarRonda(); rondaListaParaEnviar = null; renderRondaSeguridad(); }
     function cambiarTempRonda(id, v) {
       rondaSeguridad.unidades[id].temperatura = String(v).replace(/[^0-9.,-]/g, "").trim();
       guardarRonda(); rondaListaParaEnviar = null; actualizarProgresoRonda();
@@ -11669,6 +11816,7 @@
     }
 
     async function finalizarRondaSeguridad() {
+      sincronizarEstatusAuto();
       const lista = contenedoresEnPlanta().sort((a, b) => String(a.fechaIngreso).localeCompare(String(b.fechaIngreso)));
       const incompletas = lista.filter(c => !unidadRondaCompleta(rondaSeguridad.unidades[c.id]));
       if (incompletas.length) {
