@@ -5085,29 +5085,25 @@
             </tr>
           </table>
 
-          <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:16px;">
+          <table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:16px;">
             <thead>
-              <tr style="background:#be123c; color:#ffffff;">
-                <th style="border:1px solid #be123c; padding:6px;">Pallet</th>
-                <th style="border:1px solid #be123c; padding:6px;">Producto / Product</th>
-                <th style="border:1px solid #be123c; padding:6px;">Presentación / Packing</th>
-                <th style="border:1px solid #be123c; padding:6px;">Talla / Size</th>
-                <th style="border:1px solid #be123c; padding:6px;">Lote / Lot</th>
-                <th style="border:1px solid #be123c; padding:6px; text-align:right;">Cajas / Boxes</th>
-                <th style="border:1px solid #be123c; padding:6px; text-align:right;">Kilos / Kg</th>
-                <th style="border:1px solid #be123c; padding:6px; text-align:right;">Libras / Lbs</th>
-              </tr>
+              <tr style="background:#be123c; color:#ffffff;">${["Pallet", "Producto<br/>Product", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color", "Condición<br/>Status", "Lote<br/>Lot", "Ubicación<br/>Location", "Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs", "Toneladas<br/>Tons"].map(t => `<th style="border:1px solid #be123c; padding:4px;">${t}</th>`).join("")}</tr>
             </thead>
             <tbody>
               <tr>
-                <td style="border:1px solid #cbd5e1; padding:6px; font-weight:bold;">${r.pallet}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${r.descripcion}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${r.presentacion}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${r.talla}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${r.loteExportacion || r.loteReal || '-'}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px; text-align:right; font-weight:bold;">-${info.cajas}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${formatearKilosStr(info.kilos)}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${info.libras.toFixed(2)}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px; font-weight:bold;">${esc(r.pallet)}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.descripcion)}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.presentacion)}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.talla)}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.clase || '-')}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.color || '-')}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.condicion || '-')}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.loteExportacion || r.loteReal || '-')}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.ubicacionAnterior || r.nuevaUbicacion || '-')}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right; font-weight:bold;">-${info.cajas}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">${formatearKilosStr(info.kilos)}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">${info.libras.toFixed(2)}</td>
+                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">${(Number(info.kilos || 0) / 1000).toFixed(3)}</td>
               </tr>
             </tbody>
           </table>
@@ -5355,7 +5351,7 @@
         items = registros.filter(r => Number(r.cantidadIngreso || 0) > 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && dentro(r.fechaIngreso))
           .map(r => ({ obj: r, hora: String(r.fechaIngreso).slice(11, 16), titulo: `${r.pallet} · ${r.descripcion || ""} ${r.presentacion || ""} ${r.talla || ""}`, detalle: `+${Number(r.cantidadIngreso).toLocaleString()} cj · ${normalizarCondicion(r.condicion)}${normalizarCondicion(r.condicion) === "BLOQUEADO" ? " · " + (String(r.observaciones || "").split("|")[0].trim() || "sin observación") : ""}` }));
       } else if (prTipo === "egresos") {
-        items = registros.filter(r => Number(r.cantidadEgreso || 0) !== 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && dentro(r.fechaEgreso))
+        items = registros.filter(r => Number(r.cantidadEgreso || 0) !== 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && !normMotivo(r.motivo).includes("EMBARQUE") && dentro(r.fechaEgreso))
           .map(r => ({ obj: r, hora: String(r.fechaEgreso).slice(11, 16), titulo: `${r.pallet} · ${r.descripcion || ""} ${r.presentacion || ""} ${r.talla || ""}`, detalle: `-${Math.abs(Number(r.cantidadEgreso)).toLocaleString()} cj · ${String(r.motivo || "").replace(/^Egreso - /i, "")}` }));
       } else {
         items = obtenerLogsConsolidaciones().filter(it => dentro(it.fechaHora))
@@ -5391,6 +5387,15 @@
       else generarPdfReporteConsolidaciones(sel);
     }
 
+    // Columnas comunes de los reportes de ingreso y egreso (mismo formato en ambos)
+    const COLUMNAS_MOV_PDF = {
+      ingreso: ["#", "Pallet", "Producto<br/>Product", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color", "Condición<br/>Status",
+        "Lote<br/>Lot", "Ubicación<br/>Location", "Observación<br/>Remarks", "Usuario<br/>User", "Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs", "Toneladas<br/>Tons"],
+      egreso: ["#", "Fecha / hora<br/>Date", "Doc. N° / SPC", "Motivo<br/>Reason", "Solicitado por<br/>Requested by", "Pallet", "Producto<br/>Product", "Presentación<br/>Packing",
+        "Talla<br/>Size", "Clase<br/>Grade", "Color", "Condición<br/>Status", "Lote<br/>Lot", "Ubicación<br/>Location", "Observación<br/>Remarks",
+        "Despachado por<br/>Dispatched by", "Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs", "Toneladas<br/>Tons"]
+    };
+
     // ==================== REPORTE BILINGÜE DE INGRESOS (FOR-BD-004) ====================
     function generarPdfReporteIngresos(sel) {
       const fechaTarget = sel ? sel.fechaRef : (fechaFiltroGlobal || obtenerFechaHoyISO());
@@ -5406,7 +5411,9 @@
       }
 
       const numDocIng = verProximoSecuencial("ING");
-      let totCajas = 0, totKilos = 0, totLibras = 0;
+      let totCajas = 0, totKilos = 0, totLibras = 0, totTon = 0;
+      const td = 'style="border:1px solid #cbd5e1; padding:4px; vertical-align:top;"';
+      const tdR = 'style="border:1px solid #cbd5e1; padding:4px; text-align:right; vertical-align:top;"';
 
       const filasHtml = ingresosFecha.slice().reverse().map((r, idx) => {
         const cajas = Number(r.cantidadIngreso || 0);
@@ -5414,22 +5421,27 @@
         totCajas += cajas;
         totKilos += conv.kilos;
         totLibras += conv.libras;
-
+        totTon += conv.toneladas;
+        const bloq = normalizarCondicion(r.condicion) === "BLOQUEADO";
+        const rojo = bloq ? 'style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; color:#be123c; font-weight:bold;"' : td;
         return `
           <tr>
-            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${idx + 1}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px; font-weight:bold;">${r.pallet || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;">${r.descripcion || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;">${r.presentacion || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;">${r.talla || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;">${r.clase || '-'}/${r.color || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;${normalizarCondicion(r.condicion) === "BLOQUEADO" ? ' color:#be123c; font-weight:bold;' : ''}">${r.condicion || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;">${r.loteExportacion || r.loteReal || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;">${r.nuevaUbicacion || r.ubicacionAnterior || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px;${normalizarCondicion(r.condicion) === "BLOQUEADO" ? ' color:#be123c; font-weight:bold;' : ''}">${normalizarCondicion(r.condicion) === "BLOQUEADO" ? '🚫 ' + esc(String(r.observaciones || "SIN OBSERVACIÓN").split("|")[0].trim()) : esc(String(r.observaciones || "").split("|")[0].trim()) || '-'}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px; text-align:right; font-weight:bold;">${cajas.toLocaleString()}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px; text-align:right;">${formatearKilosStr(conv.kilos)}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px; text-align:right;">${conv.libras.toFixed(2)}</td>
+            <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${idx + 1}</td>
+            <td style="border:1px solid #cbd5e1; padding:4px; font-weight:bold;">${esc(r.pallet || '-')}</td>
+            <td ${td}>${esc(r.descripcion || '-')}</td>
+            <td ${td}>${esc(r.presentacion || '-')}</td>
+            <td ${td}>${esc(r.talla || '-')}</td>
+            <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.clase || '-')}</td>
+            <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.color || '-')}</td>
+            <td ${rojo}>${esc(r.condicion || '-')}</td>
+            <td ${td}>${esc(r.loteExportacion || r.loteReal || '-')}</td>
+            <td ${td}>${esc(r.nuevaUbicacion || r.ubicacionAnterior || '-')}</td>
+            <td ${rojo}>${bloq ? '🚫 ' + esc(String(r.observaciones || "SIN OBSERVACIÓN").split("|")[0].trim()) : esc(String(r.observaciones || "").split("|")[0].trim()) || '-'}</td>
+            <td ${td}>${esc(r.usuario || '-')}</td>
+            <td ${tdR}><strong>${cajas.toLocaleString()}</strong></td>
+            <td ${tdR}>${formatearKilosStr(conv.kilos)}</td>
+            <td ${tdR}>${conv.libras.toFixed(2)}</td>
+            <td ${tdR}>${conv.toneladas.toFixed(3)}</td>
           </tr>
         `;
       }).join("");
@@ -5450,33 +5462,19 @@
             <div style="font-size:10.5px;">Periodo / Period: <strong>${esc(periodoTxt)}</strong> &nbsp;|&nbsp; Emisión / Issued: <strong>${obtenerFechaHoraActual()}</strong></div>
           </div>
 
-          <table style="width:100%; border-collapse:collapse; font-size:9.5px; margin-bottom:14px;">
+          <table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:14px;">
             <thead>
-              <tr style="background:#0077B6; color:#ffffff;">
-                <th style="border:1px solid #0077B6; padding:5px;">#</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Pallet<br/>Pallet</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Producto<br/>Product</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Presentación<br/>Packing</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Talla<br/>Size</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Clase/Color<br/>Grade/Color</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Condición<br/>Status</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Lote<br/>Lot</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Ubicación<br/>Location</th>
-                <th style="border:1px solid #0077B6; padding:5px;">Observación<br/>Remarks</th>
-                <th style="border:1px solid #0077B6; padding:5px; text-align:right;">Cajas<br/>Boxes</th>
-                <th style="border:1px solid #0077B6; padding:5px; text-align:right;">Kilos<br/>Kg</th>
-                <th style="border:1px solid #0077B6; padding:5px; text-align:right;">Libras<br/>Lbs</th>
-              </tr>
+              <tr style="background:#0077B6; color:#ffffff;">${COLUMNAS_MOV_PDF.ingreso.map(t => `<th style="border:1px solid #0077B6; padding:4px;">${t}</th>`).join("")}</tr>
             </thead>
-            <tbody>${filasHtml}</tbody>
-            <tfoot>
+            <tbody>${filasHtml}
               <tr style="background:#e2e8f0; font-weight:bold;">
-                <td colspan="10" style="border:1px solid #94a3b8; padding:6px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
-                <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${totCajas.toLocaleString()}</td>
-                <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${formatearKilosStr(totKilos)}</td>
-                <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${totLibras.toFixed(2)}</td>
+                <td colspan="12" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
+                <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${totCajas.toLocaleString()}</td>
+                <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${formatearKilosStr(totKilos)}</td>
+                <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${totLibras.toFixed(2)}</td>
+                <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${totTon.toFixed(3)}</td>
               </tr>
-            </tfoot>
+            </tbody>
           </table>
 
           <div style="display:flex; justify-content:space-between; margin-top:34px; font-size:10px; text-align:center; gap:12px;">
@@ -5491,7 +5489,7 @@
       `;
 
       obtenerSiguienteSecuencial("ING");
-      abrirModalVistaPdf(`Comprobante de Ingreso (${numDocIng})`, html, `${numDocIng}_INGRESO_${fechaTarget}${sel ? '_' + sel.sufijo : ''}.pdf`);
+      abrirModalVistaPdf(`Comprobante de Ingreso (${numDocIng})`, html, `${numDocIng}_INGRESO_${fechaTarget}${sel ? '_' + sel.sufijo : ''}.pdf`, "landscape");
     }
 
     // ==================== REPORTE DE EGRESOS POR FECHA ====================
@@ -5501,7 +5499,8 @@
       const egresos = (sel ? sel.lista.slice() : registros.filter(r =>
         Number(r.cantidadEgreso || 0) !== 0 &&
         (r.fechaEgreso || "").slice(0, 10) === fechaTarget &&
-        !normMotivo(r.motivo).toLowerCase().includes("consolidacion")
+        !normMotivo(r.motivo).toLowerCase().includes("consolidacion") &&
+        !normMotivo(r.motivo).toLowerCase().includes("embarque")
       )).reverse();
 
       if (!egresos.length) {
@@ -5517,42 +5516,43 @@
       const ETIQUETAS = /^(SPC|DOC|SOL|CONTENEDOR|CONTRATO|ESTIBA|SELLOS|TERM|CTRL|SUP|INSP\. CALIDAD)\s*:/i;
       const obsLimpia = obs => String(obs || "").split("|").map(t => t.trim()).filter(t => t && !ETIQUETAS.test(t)).join(" | ");
       const td = 'style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top;"';
-      let totCajas = 0, totKilos = 0, totLibras = 0;
+      const tdR = 'style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right; vertical-align:top;"';
+      let totCajas = 0, totKilos = 0, totLibras = 0, totTon = 0;
       const porMotivo = {};
 
       const filas = egresos.map((r, idx) => {
         const cajas = Math.abs(Number(r.cantidadEgreso));
         const conv = calcularConversionesPeso(r.pesoKg, cajas);
-        totCajas += cajas; totKilos += conv.kilos; totLibras += conv.libras;
+        totCajas += cajas; totKilos += conv.kilos; totLibras += conv.libras; totTon += conv.toneladas;
         const motivo = (r.motivo || "").replace(/^Egreso - /i, "") || "-";
         const pm = porMotivo[motivo] = porMotivo[motivo] || { cajas: 0, kilos: 0, n: 0 };
         pm.cajas += cajas; pm.kilos += conv.kilos; pm.n++;
         const bloqueo = obsBloqueoPallet(r.pallet);
         const cond = normalizarCondicion(r.condicion);
+        const doc = [dato(r.observaciones, "DOC"), dato(r.observaciones, "SPC")].filter(Boolean).join(" / ") || "-";
+        const solicitante = dato(r.observaciones, "SOL") || "-";
         return `<tr>
           <td ${td}>${idx + 1}</td>
           <td ${td}>${esc(String(r.fechaEgreso || "").slice(0, 16))}</td>
-          <td ${td}>${esc(dato(r.observaciones, "DOC") || "-")}</td>
+          <td ${td}>${esc(doc)}</td>
           <td ${td}><strong>${esc(motivo)}</strong></td>
-          <td ${td}>${esc(dato(r.observaciones, "SPC") || "-")}</td>
-          <td ${td}>${esc(dato(r.observaciones, "SOL") || "-")}</td>
-          <td ${td}>${esc(dato(r.observaciones, "CONTENEDOR") || "-")}</td>
+          <td ${td}>${esc(solicitante)}</td>
           <td ${td}><strong>${esc(r.pallet || "-")}</strong></td>
           <td ${td}>${esc(r.descripcion || "-")}</td>
           <td ${td}>${esc(r.presentacion || "-")}</td>
           <td ${td}>${esc(r.talla || "-")}</td>
           <td ${td}>${esc(r.clase || "-")}</td>
           <td ${td}>${esc(r.color || "-")}</td>
+          <td ${td}>${cond === "BLOQUEADO" ? `<span style="color:#be123c; font-weight:bold;">BLOQUEADO${bloqueo ? ": " + esc(bloqueo) : ""}</span>` : esc(cond)}</td>
           <td ${td}>${esc(r.loteExportacion || r.loteReal || "-")}</td>
           <td ${td}>${esc(r.ubicacionAnterior || r.nuevaUbicacion || "-")}</td>
-          <td ${td}>${cond === "BLOQUEADO" ? `<span style="color:#be123c; font-weight:bold;">BLOQUEADO${bloqueo ? ": " + esc(bloqueo) : ""}</span>` : esc(cond)}</td>
-          <td style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;"><strong>${cajas.toLocaleString()}</strong></td>
-          <td ${td}>${formatearKilosStr(conv.kilos)}</td>
-          <td ${td}>${conv.libras.toFixed(2)}</td>
-        </tr>
-        <tr><td colspan="19" style="border:1px solid #cbd5e1; border-top:0; padding:2px 6px 4px; font-size:7.4px; background:#fafafa; color:#334155;">
-          📝 <strong>Observación:</strong> ${esc(obsLimpia(r.observaciones) || "Ninguna")} &nbsp;·&nbsp; <strong>Usuario:</strong> ${esc(r.usuario || "-")}
-        </td></tr>`;
+          <td ${td}>${esc(obsLimpia(r.observaciones) || "-")}</td>
+          <td ${td}>${esc(r.usuario || "-")}</td>
+          <td ${tdR}><strong>${cajas.toLocaleString()}</strong></td>
+          <td ${tdR}>${formatearKilosStr(conv.kilos)}</td>
+          <td ${tdR}>${conv.libras.toFixed(2)}</td>
+          <td ${tdR}>${conv.toneladas.toFixed(3)}</td>
+        </tr>`;
       }).join("");
 
       const encabezado = construirEncabezadoIsoPdf(
@@ -5561,7 +5561,7 @@
         "FOR-BOD-005",
         "29/01/2026"
       );
-      const titulos = ["#", "Fecha / hora", "Doc. N°", "Motivo", "SPC / Orden", "Solicitante", "Contenedor", "Pallet", "Producto", "Presentación", "Talla", "Clase", "Color", "Lote", "Ubicación", "Condición", "Cajas", "Kilos", "Libras"]
+      const titulos = COLUMNAS_MOV_PDF.egreso
         .map(t => `<th style="border:1px solid #9f1239; padding:4px; background:#be123c; color:#fff;">${t}</th>`).join("");
       const resumen = Object.entries(porMotivo).map(([m, v]) => `<tr><td ${td}><strong>${esc(m)}</strong></td><td ${td}>${v.n}</td><td ${td}>${v.cajas.toLocaleString()}</td><td ${td}>${formatearKilosStr(v.kilos)}</td></tr>`).join("");
 
@@ -5573,11 +5573,11 @@
         </div>
         <table style="width:100%; border-collapse:collapse; font-size:7.6px;">
           <thead><tr>${titulos}</tr></thead>
-          <tbody>${filas}</tbody>
-          <tfoot><tr style="background:#ffe4e6; font-weight:bold;"><td colspan="16" style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;">TOTAL EGRESADO / TOTAL DISPATCHED</td>
-            <td ${td}>${totCajas.toLocaleString()}</td><td ${td}>${formatearKilosStr(totKilos)}</td><td ${td}>${totLibras.toFixed(2)}</td></tr></tfoot>
+          <tbody>${filas}
+          <tr style="background:#ffe4e6; font-weight:bold;"><td colspan="16" style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;">TOTAL EGRESADO / TOTAL DISPATCHED</td>
+            <td ${tdR}>${totCajas.toLocaleString()}</td><td ${tdR}>${formatearKilosStr(totKilos)}</td><td ${tdR}>${totLibras.toFixed(2)}</td><td ${tdR}>${totTon.toFixed(3)}</td></tr></tbody>
         </table>
-        <table style="border-collapse:collapse; font-size:8.5px; margin-top:10px; min-width:40%;">
+        <table class="no-cortar" style="border-collapse:collapse; font-size:8.5px; margin-top:10px; min-width:40%; page-break-inside:avoid;">
           <thead><tr style="background:#f1f5f9;"><th ${td}>Motivo / Reason</th><th ${td}>Líneas</th><th ${td}>Cajas</th><th ${td}>Kilos</th></tr></thead>
           <tbody>${resumen}</tbody>
         </table>
@@ -6649,7 +6649,7 @@
           <td style="border:1px solid #cbd5e1; padding:6px; text-align:right; font-weight:bold;">${g.cajas.toLocaleString()}</td>
           <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${formatearKilosStr(g.kilos)}</td>
           <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${g.libras.toFixed(2)}</td>
-        </tr>${ultimo && t.n > 1 ? `
+        </tr>${ultimo ? `
         <tr style="background:#e0f2fe;"><td colspan="6" ${celdaSub}>Subtotal talla / Size subtotal ${esc(g.talla)}</td>
           <td ${celdaSub}>${t.cajas.toLocaleString()}</td><td ${celdaSub}>${formatearKilosStr(t.kilos)}</td><td ${celdaSub}>${t.libras.toFixed(2)}</td></tr>` : ""}`;
       }).join("");
@@ -7043,22 +7043,33 @@
     }
 
     // Anexo con las fotos para el Acta de Estiba
+    // Anexo de fotos del Acta de Estiba: fotos medianas, 3 por fila → 9 por hoja.
+    // Primero las fotos de cada fila de estiba (rotuladas con su fila) y después las etiquetas por lote.
     function htmlAnexoFotosEmbarque(fotos) {
       if (!fotos || !contarFotosEmbarque(fotos)) return "";
-      const bloque = (titulo, grupo) => Object.entries(grupo || {}).filter(([, l]) => l && l.length).sort((a, b) => obtenerNumeroFila(a[0]) - obtenerNumeroFila(b[0]) || a[0].localeCompare(b[0])).map(([k, l]) => `
-        <div style="display:inline-block; vertical-align:top; width:23.5%; margin:0 1% 8px 0; page-break-inside:avoid;">
-          ${l.slice(0, 2).map(f => `<img src="${f.thumb}" style="width:100%; height:110px; object-fit:cover; border:1px solid #94a3b8; border-radius:4px; margin-bottom:2px;"/>`).join("")}
-          <div style="font-size:8.5px; font-weight:bold; text-align:center;">${titulo} ${esc(k)}${l.length > 2 ? ` (+${l.length - 2})` : ""}</div>
-        </div>`).join("");
+      const lista = (grupo, rotulo) => Object.entries(grupo || {}).filter(([, l]) => l && l.length)
+        .sort((a, b) => obtenerNumeroFila(a[0]) - obtenerNumeroFila(b[0]) || a[0].localeCompare(b[0]))
+        .flatMap(([k, l]) => l.map((f, n) => ({ src: f.thumb, txt: `${rotulo(k)}${l.length > 1 ? ` · foto ${n + 1} de ${l.length}` : ""}` })));
+      const cuadricula = arr => {
+        const filas = [];
+        for (let i = 0; i < arr.length; i += 3) filas.push(arr.slice(i, i + 3));
+        return filas.map(f => `
+          <table style="width:100%; border-collapse:separate; border-spacing:6px 0; table-layout:fixed; margin-bottom:8px; page-break-inside:avoid;"><tr>
+            ${[0, 1, 2].map(c => f[c] ? `<td style="vertical-align:top; border:1px solid #cbd5e1; border-radius:4px; padding:4px; text-align:center;">
+              <img src="${f[c].src}" style="width:100%; height:265px; object-fit:cover; display:block; border-radius:3px;"/>
+              <div style="font-size:9px; font-weight:bold; margin-top:4px; color:#0f172a;">${esc(f[c].txt)}</div></td>` : `<td></td>`).join("")}
+          </tr></table>`).join("");
+      };
+      const fotosFilas = lista(fotos.filas, k => String(k).toUpperCase());
+      const fotosLotes = lista(fotos.lotes, k => "LOTE " + String(k).toUpperCase());
+      const titulo = t => `<div style="font-size:10px; font-weight:bold; margin:6px 0 6px; page-break-after:avoid;">${t}</div>`;
       return `
         <div style="page-break-before:always; margin-top:10px;">
           <div style="font-size:11px; font-weight:900; color:#0077B6; border-bottom:1.5px solid #0f172a; padding-bottom:3px; margin-bottom:8px;">
             REGISTRO FOTOGRÁFICO DE LA CARGA / LOADING PHOTO RECORD
           </div>
-          <div style="font-size:9.5px; font-weight:bold; margin:4px 0;">Filas de estiba / Stowage rows</div>
-          <div>${bloque("", fotos.filas)}</div>
-          <div style="font-size:9.5px; font-weight:bold; margin:6px 0 4px;">Etiquetas por lote / Lot labels</div>
-          <div>${bloque("Lote", fotos.lotes)}</div>
+          ${fotosFilas.length ? titulo("📦 Fotos por fila de estiba / Photos by stowage row") + cuadricula(fotosFilas) : ""}
+          ${fotosLotes.length ? `<div>${titulo("🏷️ Etiquetas por lote / Lot labels")}${cuadricula(fotosLotes)}</div>` : ""}
         </div>`;
     }
 
@@ -7144,7 +7155,9 @@
       html, body { margin: 0; padding: 0; background: #fff; color: #0f172a; font-family: Arial, sans-serif;
         -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       table { border-collapse: collapse; }
-      thead { display: table-header-group; } tfoot { display: table-footer-group; }
+      thead { display: table-header-group; }
+      /* El total va UNA sola vez, al final del documento (el navegador repite el tfoot en cada hoja si no se cambia) */
+      tfoot { display: table-row-group !important; }
       tr, img { page-break-inside: avoid; break-inside: avoid; }
       h1, h2, h3 { page-break-after: avoid; break-after: avoid; }`;
     function estilosDeLaApp() {
@@ -7602,7 +7615,8 @@
       } else {
         listaMostrar = filtradosFecha.filter(r => {
           const mot = normMotivo(r.motivo).toLowerCase();
-          return Number(r.cantidadEgreso || 0) !== 0 && !mot.includes("consolidacion");
+          // En Egreso solo los internos (producción, muestras, reetiquetado…); los de embarque van en Embarques
+          return Number(r.cantidadEgreso || 0) !== 0 && !mot.includes("consolidacion") && !mot.includes("embarque");
         });
       }
 
@@ -11854,7 +11868,13 @@
 
     function abrirRondaSeguridad() {
       const t = turnoActual();
-      if (!rondaSeguridad || rondaSeguridad.turno !== t.clave) rondaSeguridad = { turno: t.clave, unidades: {} };
+      if (!rondaSeguridad || rondaSeguridad.turno !== t.clave) {
+        // Nuevo turno: parte del último inventario guardado (estatus y temperatura), sin fotos
+        const previas = (rondaSeguridad && rondaSeguridad.unidades) || {};
+        const unidades = {};
+        Object.entries(previas).forEach(([id, u]) => { unidades[id] = { temperatura: u.temperatura || "", estatus: u.estatus || "", auto: u.auto, fotos: [] }; });
+        rondaSeguridad = { turno: t.clave, unidades };
+      }
       contenedoresEnPlanta().forEach(c => {
         if (!rondaSeguridad.unidades[c.id]) rondaSeguridad.unidades[c.id] = { temperatura: "", estatus: estatusSugerido(c), fotos: [] };
       });
@@ -11980,21 +12000,20 @@
       const t = turnoActual();
       const grupo = document.getElementById("segGrupoInventario").value.trim();
       const conteo = {};
-      const l = [`🌡️ *INVENTARIO DE CONTENEDORES*`, `📅 ${t.fechaTxt} · ${t.etiqueta}${grupo ? ` · ${grupo}` : ""}`, `🏭 Unidades en planta: *${lista.length}*`, "━━━━━━━━━━━━━━"];
-      let nFoto = 0;
+      const l = [`🌡️ *INVENTARIO DE CONTENEDORES*`, `📅 ${t.fechaTxt} · ${t.etiqueta}${grupo ? ` · ${grupo}` : ""}`, `🏭 UNIDADES EN PLANTA: *${lista.length}*`, "━━━━━━━━━━━━━━"];
       lista.forEach((c, i) => {
         const u = rondaSeguridad.unidades[c.id];
-        conteo[u.estatus] = (conteo[u.estatus] || 0) + 1;
+        const est = String(u.estatus || "").toUpperCase() === "INCOMPLETA" ? "INCOMPLETO" : String(u.estatus || "").toUpperCase();
+        conteo[est] = (conteo[est] || 0) + 1;
         const temp = u.temperatura !== "" ? `${Number(String(u.temperatura).replace(",", ".")).toFixed(1)} °C` : "N/A";
-        const tieneFoto = (u.fotos || []).length > 0;
-        if (tieneFoto) nFoto++;
         l.push(`*${i + 1}. ${c.contenedor}*`);
         l.push(`   Booking: ${c.booking || "-"}${c.contrato ? ` · Contrato: ${c.contrato}` : ""}`);
         l.push(`   Estatus: *${textoEstatusInv(u.estatus).toUpperCase()}*`);
-        l.push(`   🌡 ${temp}${tieneFoto ? ` · 📸 foto ${nFoto}` : ""} · ⏱ ${msADias(tiemposContenedor(c).total).toFixed(1)} días`);
+        l.push(`   🌡 ${temp} · ⏱ ${msADias(tiemposContenedor(c).total).toFixed(1)} días`);
       });
-      l.push("━━━━━━━━━━━━━━", "*Resumen:* " + ESTATUS_INV.filter(e => conteo[e.v]).map(e => `${e.t}: ${conteo[e.v]}`).join(" · "));
-      l.push(`Reporta: ${usuarioActual ? usuarioActual.usuario : "-"} · Seguridad Física`);
+      l.push("━━━━━━━━━━━━━━", "*RESUMEN:*");
+      ESTATUS_INV.filter(e => conteo[e.v]).forEach(e => l.push(`${e.v}: ${conteo[e.v]}`));
+      l.push("", `Reporta: ${usuarioActual ? usuarioActual.usuario : "-"}`);
       return l.join("\n");
     }
 
@@ -12058,8 +12077,10 @@
         registrarReporteTurno("INVENTARIO", unidades, r.texto);
         // Limpia las copias para compartir
         r.lista.forEach(c => (rondaSeguridad.unidades[c.id].fotos || []).forEach(f => { idbFoto("del", "S_" + f.id).catch(() => {}); delete window["_fotoS_" + f.id]; }));
-        rondaSeguridad = null;
-        localStorage.removeItem("seg_ronda_v1");
+        // Se guarda el último inventario (estatus y temperaturas); solo se borran las fotos para tomarlas de nuevo
+        Object.values(rondaSeguridad.unidades).forEach(u => { u.fotos = []; });
+        rondaSeguridad.enviada = obtenerFechaHoraActual();
+        guardarRonda();
         rondaListaParaEnviar = null;
         volverAEditarRonda();
         cerrarRondaSeguridad();
