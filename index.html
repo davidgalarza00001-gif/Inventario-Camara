@@ -248,9 +248,65 @@
     .ronda-card.falta { border-color:#f59e0b; }
     /* Tallas que no aplican al producto elegido */
     .talla-off { opacity: .22; text-decoration: line-through; pointer-events: none; filter: grayscale(1); }
+    @keyframes tallaIn { from { opacity: 0; transform: translateY(6px) scale(.94); } to { opacity: 1; transform: none; } }
+    .talla-chip { animation: tallaIn .22s ease-out both; }
+    /* Listas largas desplazables (Embarques realizados) */
+    .lista-desplazable { max-height: 62vh; overflow-y: auto; overflow-x: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      scroll-behavior: smooth; padding-right: 4px; touch-action: pan-x pan-y; }
+    .lista-desplazable::-webkit-scrollbar { width: 6px; height: 6px; }
+    .lista-desplazable::-webkit-scrollbar-thumb { background: #90E0EF; border-radius: 9999px; }
+    .lista-desplazable .dia-sticky { position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,.96); backdrop-filter: blur(4px); padding-bottom: 4px; }
+    .emb-acciones button { min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; }
+    .talla-vacia { padding: 14px 10px; border: 1.5px dashed #90E0EF; border-radius: 14px; text-align: center; font-size: 12px; font-weight: 800; color: #0077B6; background: #f0fbff; }
     /* Fluidez: toques sin retardo en celulares y desplazamiento suave */
     button, a, input, select, label { touch-action: manipulation; }
     html { -webkit-text-size-adjust: 100%; }
+    /* ===== Entrada tecnológica (splash + acceso) — solo CSS, liviano para celulares ===== */
+    .tech-fondo { background: radial-gradient(120% 80% at 50% 0%, #0a3d7a 0%, #03045E 45%, #01022b 100%); overflow: hidden; }
+    .tech-grid { position: absolute; inset: -50%; background-image: linear-gradient(rgba(0,180,216,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(0,180,216,.13) 1px, transparent 1px);
+      background-size: 38px 38px; transform: perspective(520px) rotateX(58deg) translateY(-8%); transform-origin: center top; animation: techGrid 6s linear infinite;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 70%); pointer-events: none; }
+    @keyframes techGrid { to { background-position: 0 38px, 0 0; } }
+    .tech-scan { position: absolute; left: 0; right: 0; height: 120px; top: -120px; pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(72,202,228,.16), transparent); animation: techScan 2.4s .2s ease-in-out infinite; }
+    @keyframes techScan { to { top: 100%; } }
+    .tech-esquina { position: absolute; width: 26px; height: 26px; border-color: rgba(144,224,239,.75); border-style: solid; border-width: 0; opacity: 0; animation: techFade .5s .3s forwards; }
+    .tech-esquina.tl { top: 18px; left: 18px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
+    .tech-esquina.tr { top: 18px; right: 18px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
+    .tech-esquina.bl { bottom: 18px; left: 18px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
+    .tech-esquina.br { bottom: 18px; right: 18px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
+    @keyframes techFade { to { opacity: 1; } }
+    .tech-nucleo { position: relative; width: min(58vw, 250px); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+    .tech-anillo { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid transparent; }
+    .tech-anillo.a1 { border-top-color: #48CAE4; border-right-color: rgba(72,202,228,.35); animation: techGiro 1.6s linear infinite; box-shadow: 0 0 28px rgba(72,202,228,.25); }
+    .tech-anillo.a2 { inset: 9%; border-bottom-color: #90E0EF; border-left-color: rgba(144,224,239,.3); animation: techGiro 2.4s linear infinite reverse; }
+    @keyframes techGiro { to { transform: rotate(360deg); } }
+    .tech-disco { width: 74%; aspect-ratio: 1; border-radius: 9999px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 13%;
+      box-shadow: 0 0 0 6px rgba(0,180,216,.18), 0 0 46px rgba(72,202,228,.55); animation: techLatido 2s ease-in-out infinite; }
+    @keyframes techLatido { 50% { box-shadow: 0 0 0 10px rgba(0,180,216,.10), 0 0 64px rgba(72,202,228,.75); } }
+    .tech-titulo { color: #CAF0F8; font-size: 12px; letter-spacing: .38em; text-shadow: 0 0 12px rgba(72,202,228,.7); }
+    .tech-datos { display: flex; gap: 14px; margin-top: 14px; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: rgba(202,240,248,.75);
+      opacity: 0; animation: techFade .5s .9s forwards; flex-wrap: wrap; justify-content: center; }
+    .tech-datos span { display: inline-flex; align-items: center; gap: 6px; }
+    .tech-led { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; background: #34d399; box-shadow: 0 0 8px #34d399; animation: techLed 1.2s ease-in-out infinite; }
+    @keyframes techLed { 50% { opacity: .35; } }
+    .tech-barra { width: min(62vw, 260px); height: 4px; border-radius: 9999px; background: rgba(144,224,239,.16); margin-top: 22px; overflow: hidden; }
+    .tech-barra > div { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #0096C7, #48CAE4, #CAF0F8); box-shadow: 0 0 12px #48CAE4;
+      animation: techCarga 1.9s cubic-bezier(.4,.1,.2,1) forwards; }
+    @keyframes techCarga { to { width: 100%; } }
+    .tech-estado { margin-top: 9px; font-size: 10px; letter-spacing: .14em; color: rgba(144,224,239,.8); font-family: ui-monospace, Menlo, Consolas, monospace; min-height: 14px; }
+    #overlayLogin .tech-grid { opacity: .7; }
+    .login-tech-card { position: relative; z-index: 1; border: 1px solid rgba(72,202,228,.55); box-shadow: 0 0 0 4px rgba(0,180,216,.12), 0 24px 60px rgba(1,2,43,.6) !important;
+      animation: loginIn .45s cubic-bezier(.2,.9,.25,1.1) both; }
+    @keyframes loginIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+    .login-chip { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 4px; padding: 3px 10px; border-radius: 9999px; background: #e6f8fc; color: #0077B6;
+      font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .login-btn-tech { background: linear-gradient(90deg, #0077B6, #0096C7 55%, #00B4D8); background-size: 200% 100%; box-shadow: 0 8px 22px rgba(0,150,199,.35) !important; animation: loginBrillo 3s ease-in-out infinite; }
+    @keyframes loginBrillo { 50% { background-position: 100% 0; } }
+    @media (prefers-reduced-motion: reduce) { .tech-grid, .tech-scan, .tech-anillo, .tech-disco, .tech-led, .login-btn-tech { animation: none !important; } }
+    /* Cambio de módulo con un fundido corto (se siente más fluido) */
+    section[id^="view-"]:not(.hidden) { animation: vistaIn .22s ease-out both; }
+    @keyframes vistaIn { from { opacity: 0; } to { opacity: 1; } }
     /* ===== noah: pantalla de inicio y logo ===== */
     .noah-font { font-family: "Century Gothic", CenturyGothic, "URW Gothic", "URW Gothic L", AppleGothic, "Questrial", sans-serif; }
     .noah-sub { font-family: "Century Gothic", CenturyGothic, "URW Gothic", "URW Gothic L", AppleGothic, sans-serif; opacity: 0; animation: noahSub .6s .7s ease-out forwards; }
@@ -330,18 +386,35 @@
 </head>
 <body class="text-slate-800 pb-24">
 
-  <!-- ==================== PANTALLA DE INICIO: noah ==================== -->
-  <div id="splashNoah" onclick="ocultarSplash()" class="fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center select-none">
-    <div class="noah-logo-entrada w-[48vw] max-w-[238px]" data-logo-noah="splash"></div>
-    <p class="noah-sub mt-5 text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#0b2a6f]/70">inventario · cámara fría</p>
+  <!-- ==================== PANTALLA DE INICIO: noah (entrada tecnológica) ==================== -->
+  <div id="splashNoah" onclick="ocultarSplash()" class="fixed inset-0 z-[100] flex flex-col items-center justify-center select-none tech-fondo">
+    <div class="tech-grid" aria-hidden="true"></div>
+    <div class="tech-scan" aria-hidden="true"></div>
+    <div class="tech-esquina tl" aria-hidden="true"></div><div class="tech-esquina tr" aria-hidden="true"></div>
+    <div class="tech-esquina bl" aria-hidden="true"></div><div class="tech-esquina br" aria-hidden="true"></div>
+    <div class="tech-nucleo">
+      <div class="tech-anillo a1" aria-hidden="true"></div>
+      <div class="tech-anillo a2" aria-hidden="true"></div>
+      <div class="tech-disco"><div class="noah-logo-entrada w-full" data-logo-noah="splash"></div></div>
+    </div>
+    <p class="noah-sub tech-titulo mt-7">INVENTARIO · CÁMARA FRÍA</p>
+    <div class="tech-datos">
+      <span><i class="tech-led"></i>SISTEMA EN LÍNEA</span>
+      <span>❄ −18 °C</span>
+      <span>ROSASUD S.A.S.</span>
+    </div>
+    <div class="tech-barra"><div></div></div>
+    <p id="splashEstado" class="tech-estado">Iniciando módulos…</p>
   </div>
 
   <!-- ==================== PANTALLA DE ACCESO / IDENTIFICACIÓN ==================== -->
-  <div id="overlayLogin" class="fixed inset-0 bg-slate-950/90 z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+  <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 tech-fondo">
+    <div class="tech-grid" aria-hidden="true"></div>
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 login-tech-card">
       <div class="flex flex-col items-center text-center gap-2 pb-1">
         <div class="w-40" data-logo-noah="login"></div>
         <div>
+          <p class="login-chip"><i class="tech-led"></i> Acceso seguro · cámara fría</p>
           <h2 class="font-extrabold text-base text-slate-900">Control de Acceso</h2>
           <p class="text-xs text-slate-500">Ingresa tu nombre y crea o digita tu PIN de 4 dígitos</p>
         </div>
@@ -360,7 +433,7 @@
           <p class="text-[11px] text-slate-400 mt-1">Si es tu primer ingreso, el PIN que escribas quedará asignado a tu usuario.</p>
         </div>
         <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
-        <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg shadow-teal-600/30">
+        <button type="submit" class="w-full text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg login-btn-tech">
           Ingresar al Sistema
         </button>
       </form>
@@ -1964,7 +2037,7 @@
         </div>
 
         <!-- Botones: Guardar Temporal, Previsualizar y Cerrar Definitivo, y los PDFs -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100">
+        <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 emb-acciones">
           <button type="button" onclick="guardarBorradorEmbarque()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 px-3 rounded-xl text-xs shadow-sm">
             💾 Guardar Temporal
           </button>
@@ -1980,10 +2053,10 @@
           <button type="button" onclick="generarPdfResumenSemanal()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-3.5 px-3 rounded-xl text-xs">
             📅 Resumen
           </button>
+          <button type="button" onclick="enviarResumenSemanalAhora(this)" title="Se envía solo todos los días a las 07:00" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-3 rounded-xl text-xs">
+            📤 Enviar resumen semanal
+          </button>
         </div>
-        <button type="button" onclick="enviarResumenSemanalAhora(this)" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-2.5 rounded-xl text-xs">
-          📤 Enviar Resumen semanal al grupo de WhatsApp ahora (se envía solo todos los días a las 07:00)
-        </button>
         <input type="file" id="inputFotoEmbarque" accept="image/*" class="hidden" onchange="procesarFotoElegida(this)" />
       </div>
 
@@ -2000,7 +2073,7 @@
             0 contenedores
           </span>
         </div>
-        <div id="listaEmbarquesDelDia" class="space-y-2 text-xs text-slate-500">
+        <div id="listaEmbarquesDelDia" class="space-y-2 text-xs text-slate-500 lista-desplazable">
           No hay embarques cerrados en la fecha seleccionada.
         </div>
       </div>
@@ -2524,6 +2597,13 @@
           <button type="button" onclick="crearUsuarioSuperAdmin(this)" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl text-xs font-extrabold">Crear usuario</button>
         </div>
 
+        <!-- Pallets tomados: solo el SuperAdmin los desvincula -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-2">
+          <p class="text-xs font-extrabold uppercase text-amber-900">🔒 Pallets tomados en la app de un usuario (<span id="saTomadosCount">0</span>)</p>
+          <p class="text-[10px] text-amber-900/70">Mientras un pallet esté en el embarque o guardado temporal de un usuario, nadie más lo puede usar. Desvincúlalo para liberarlo.</p>
+          <div id="saPalletsTomados" class="space-y-1.5 text-xs max-h-64 overflow-y-auto"></div>
+        </div>
+
         <div id="contenedorListaUsuarios" class="space-y-2 text-xs">
           Cargando usuarios...
         </div>
@@ -2833,7 +2913,7 @@
       "🏭 Contenedores dentro de planta (": "🏭 Containers inside the plant (", "🏷️ Etiquetas por lote": "🏷️ Labels by lot", "🏷️ REETIQUETEO/REEMPAQUE": "🏷️ RELABEL/REPACK",
       "👁️ PREVISUALIZAR Y CONFIRMAR EGRESO": "👁️ PREVIEW AND CONFIRM DISPATCH", "👁️ PREVISUALIZAR Y GUARDAR INGRESO": "👁️ PREVIEW AND SAVE RECEIPT", "👁️ Previsualizar y Cerrar": "👁️ Preview and Close",
       "👆 Toca EMBARQUE": "👆 Tap SHIPMENT", "👆 Toca una barra": "👆 Tap a bar", "💾 El avance se guarda solo en este equipo. Puedes salir y continuar después.": "💾 Progress is saved on this device only. You can leave and continue later.",
-      "💾 Guardar Temporal": "💾 Save Draft", "📄 Generar PDF": "📄 Generate PDF", "📄 Generar PDF detallado": "📄 Generate detailed PDF", "📄 Número de SPC / Orden de Retiro *": "📄 SPC No. / Withdrawal Order *",
+      "💾 Guardar Temporal": "💾 Save Draft", "📤 Enviar resumen semanal": "📤 Send weekly summary", "📄 Generar PDF": "📄 Generate PDF", "📄 Generar PDF detallado": "📄 Generate detailed PDF", "📄 Número de SPC / Orden de Retiro *": "📄 SPC No. / Withdrawal Order *",
       "📄 PDF 1: Acta Estiba": "📄 PDF 1: Stowage Record", "📄 PDF de todas las sugerencias": "📄 PDF of all suggestions", "📄 Reporte": "📄 Report", "📄 Reporte / Acta PDF Consolidaciones": "📄 Consolidations Report / PDF",
       "📄 Reporte Egresos (FOR-BOD-005)": "📄 Dispatch Report (FOR-BOD-005)", "📄 Reporte Ingresos (FOR-BD-004)": "📄 Receipts Report (FOR-BD-004)", "📅 Día completo": "📅 Full day",
       "📅 Fecha de Ingreso a Cámara": "📅 Cold Room Entry Date", "📈 Comparativo gerencial por mes": "📈 Monthly management comparison", "📊 Gráficos": "📊 Charts", "📊 PDF 2: Resumen": "📊 PDF 2: Summary",
@@ -2992,12 +3072,12 @@
       { label: "6x4lbs", kg: 10.886 }
     ];
 
-    const TALLAS = [
-      "110-130", "120-140", "13-15", "16-20", "20-30",
-      "21-25", "26-30", "30-40", "31-35", "31-40", "36-40",
-      "40-50", "41-50", "50-60", "51-60", "60-70", "61-70",
-      "70-90", "71-90", "91-110", "QUEBRADO", "JUVENIL", "SMALL", "MEDIUM"
-    ];
+    // Tallas de COLA (HLSO, PYD, EZPEEL) y de ENTERO (HOSO)
+    const TALLAS_COLA = ["U15", "16/20", "21/25", "26/30", "31/35", "36/40", "41/50", "51/60", "61/70",
+      "71/90", "91/110", "110/130", "ROJ", "BRK", "JUV", "MED", "LARG"];
+    const TALLAS_ENTERO = ["U10", "10/20", "20/30", "30/40", "40/50", "50/60", "60/70", "70/80",
+      "80/100", "100/120", "120/140", "140/160"];
+    const TALLAS = TALLAS_COLA.concat(TALLAS_ENTERO);
 
     const BLOQUES_RACK = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "S"];
     const PASILLOS_LISTA = [
@@ -3051,6 +3131,9 @@
     window.addEventListener("DOMContentLoaded", () => {
       pintarLogosNoah();
       setTimeout(ocultarSplash, 2000);   // pantalla de inicio: 2 segundos
+      ["Conectando con la cámara fría…", "Sincronizando inventario…", "Listo ✓"].forEach((t, i) => setTimeout(() => {
+        const e = document.getElementById("splashEstado"); if (e) e.textContent = t;
+      }, 550 * (i + 1)));
       setEstadoFinalEmbarque("LLENO");
       renderChipsCatalogos();
       renderSelectorBloques();
@@ -3222,13 +3305,28 @@
     }
     function cerrarExito() {}
 
-    // Plazo para agregar cartones a un pallet ya ingresado: 10 h desde su PRIMER ingreso
+    // Registros del "ciclo actual" de un pallet (desde la última vez que quedó en 0), en orden cronológico.
+    // Si el pallet está en 0 (egresado por completo) no tiene ciclo actual: se puede volver a ingresar sin problema.
+    function cicloActualPallet(pallet) {
+      const p = clavePallet(pallet);
+      const regs = (indicePallets()[p] || []).slice().reverse();
+      let stock = 0, ciclo = [];
+      regs.forEach(r => {
+        ciclo.push(r);
+        stock += Number(r.cantidadIngreso || 0) - Math.abs(Number(r.cantidadEgreso || 0));
+        if (stock <= 0) ciclo = [];
+      });
+      return { stock: stock, registros: stock > 0 ? ciclo : [] };
+    }
+
+    // Plazo para agregar cartones: 10 h desde el PRIMER ingreso del ciclo actual del pallet
     function estadoPlazoAgregarCartones(pallet) {
       const p = clavePallet(pallet);
-      const regsPallet = indicePallets()[p] || [];
-      if (!p || !regsPallet.length) return { existe: false, permitido: true };
+      if (!p) return { existe: false, permitido: true };
+      const ciclo = cicloActualPallet(p);
+      if (!ciclo.registros.length) return { existe: false, permitido: true };
       let primero = null;
-      regsPallet.forEach(r => {
+      ciclo.registros.forEach(r => {
         if (Number(r.cantidadIngreso || 0) <= 0 || normMotivo(r.motivo).includes("CONSOLIDACION")) return;
         const d = parseFechaRegistro(r.fechaIngreso);
         if (d && (!primero || d < primero)) primero = d;
@@ -3237,6 +3335,18 @@
       const limite = new Date(primero.getTime() + HORAS_LIMITE_AGREGAR_CARTONES * 3600 * 1000);
       const restanteMs = limite.getTime() - Date.now();
       return { existe: true, permitido: restanteMs > 0, primero, limite, restanteMs };
+    }
+
+    // Botón (+) de una línea de ingreso: activo solo 10 h desde ESE ingreso y mientras el pallet siga con stock
+    function plazoRegistroIngreso(r) {
+      if (!r || Number(r.cantidadIngreso || 0) <= 0) return { permitido: false, restanteMs: 0 };
+      const d = parseFechaRegistro(r.fechaIngreso);
+      if (!d) return { permitido: false, restanteMs: 0, primero: null };
+      const limite = new Date(d.getTime() + HORAS_LIMITE_AGREGAR_CARTONES * 3600 * 1000);
+      const restanteMs = limite.getTime() - Date.now();
+      const ciclo = cicloActualPallet(r.pallet);
+      const enCiclo = ciclo.registros.indexOf(r) !== -1;
+      return { permitido: restanteMs > 0 && enCiclo, restanteMs, primero: d, limite, egresado: !enCiclo };
     }
 
     function formatearFechaHoraCorta(d) {
@@ -3253,8 +3363,8 @@
 
     function mensajePlazoVencido(pallet, plazo) {
       return plazo.primero
-        ? `🚫 El pallet ${pallet} ingresó el ${formatearFechaHoraCorta(plazo.primero)}. Solo se pueden agregar cartones hasta ${HORAS_LIMITE_AGREGAR_CARTONES} h después (límite: ${formatearFechaHoraCorta(plazo.limite)}). Usa un número de pallet nuevo.`
-        : `🚫 El pallet ${pallet} ya existe y no tiene fecha de ingreso válida: no se pueden agregar cartones. Usa un número de pallet nuevo.`;
+        ? `🔒 El ingreso del pallet ${pallet} fue el ${formatearFechaHoraCorta(plazo.primero)}. El botón (+) solo funciona ${HORAS_LIMITE_AGREGAR_CARTONES} h después del ingreso (límite: ${formatearFechaHoraCorta(plazo.limite)}). Registra un ingreso nuevo con el mismo número de pallet.`
+        : `🔒 Esta línea del pallet ${pallet} no tiene fecha de ingreso válida. Registra un ingreso nuevo con el mismo número de pallet.`;
     }
 
     // ==================== REGLAS: CONDICIONES, MOTIVOS Y STOCK REAL ÚNICO ====================
@@ -3268,6 +3378,14 @@
     // "Consolidación 集货" -> "CONSOLIDACION"
     function normMotivo(v) {
       return quitarTildes(v).replace(/[　-〿㐀-鿿＀-￯]+/g, "").trim().toUpperCase();
+    }
+    // Egreso hecho desde el módulo EGRESOS (no cuenta embarques, consolidaciones ni ajustes de inventario)
+    function esEgresoModulo(r) {
+      if (!r || Number(r.cantidadEgreso || 0) === 0) return false;
+      const mot = normMotivo(r.motivo);
+      if (mot.includes("CONSOLIDACION") || mot.includes("EMBARQUE") || mot.includes("AJUSTE")) return false;
+      if (/^\s*AJUSTE INVENTARIO/i.test(String(r.observaciones || ""))) return false;
+      return true;
     }
 
     // Solo 4 condiciones. Un valor desconocido queda BLOQUEADO para no embarcarlo por error.
@@ -3535,7 +3653,7 @@
         document.getElementById("boxSuperAdminAuth").classList.add("hidden");
         document.getElementById("panelSuperAdminContenido").classList.remove("hidden");
         renderModulosNuevoUsuarioSA();
-        renderListaUsuariosSuperAdmin();
+        renderListaUsuariosSuperAdmin(); renderPalletsTomadosSuperAdmin();
         aplicarPermisos();
         if (scriptUrl) syncFromSheets();
       } else {
@@ -4146,7 +4264,7 @@
         }
 
         mapa[p].stockActual += (inc - outAbs);
-        if (mapa[p].stockActual <= 0) mapa[p].ubicacion = "";     // pallet en 0: sin ubicación
+        if (mapa[p].stockActual <= 0) { mapa[p].ubicacion = ""; mapa[p].subLotesMap = {}; }     // pallet en 0: sin ubicación ni lotes
       });
 
       Object.values(mapa).forEach(pObj => {
@@ -4172,21 +4290,19 @@
         return;
       }
 
-      const mapa = calcularMapaPallets();
-      const existente = mapa[codigo];
-      const plazo = estadoPlazoAgregarCartones(codigo);
+      const existente = calcularMapaPallets()[codigo];
       const titulo = document.getElementById("tituloPalletExistente");
 
-      if (existente && plazo.existe) {
-        const base = `Producto: ${existente.descripcion || '-'} · ${existente.presentacion || '-'} · Talla ${existente.talla || '-'} · Clase ${existente.clase || '-'} · Color ${existente.color || '-'} · Lote ${existente.loteExportacion || '-'} · Stock actual: ${existente.stockActual} cajas.`;
-        if (plazo.permitido) {
-          titulo.textContent = `¡Atención! Este pallet ya está registrado. Puedes agregar cartones hasta ${formatearFechaHoraCorta(plazo.limite)} (quedan ${textoTiempoRestante(plazo.restanteMs)}):`;
-          boxAlerta.className = "bg-amber-100 border-l-4 border-amber-600 text-amber-950 p-2.5 rounded-r-xl text-xs font-semibold";
-        } else {
-          titulo.textContent = `🚫 Plazo vencido: ya pasaron más de ${HORAS_LIMITE_AGREGAR_CARTONES} h desde el ingreso de este pallet. No se pueden agregar cartones; usa un número nuevo.`;
-          boxAlerta.className = "bg-rose-100 border-l-4 border-rose-600 text-rose-950 p-2.5 rounded-r-xl text-xs font-semibold";
-        }
-        txtDetalle.textContent = base;
+      if (existente && existente.stockActual > 0) {
+        const plazo = estadoPlazoAgregarCartones(codigo);
+        titulo.textContent = `⚠️ Ya tienes un pallet ingresado con el número ${codigo} (${existente.stockActual} cj en ${existente.ubicacion || "S/U"}). Puedes ingresarlo igual: se guardará con los nuevos datos que elijas.`;
+        boxAlerta.className = "bg-amber-100 border-l-4 border-amber-600 text-amber-950 p-2.5 rounded-r-xl text-xs font-semibold";
+        txtDetalle.textContent = `Pallet actual: ${existente.descripcion || '-'} · ${existente.presentacion || '-'} · Talla ${existente.talla || '-'} · Clase ${existente.clase || '-'} · Color ${existente.color || '-'} · Lote real ${existente.loteReal || '-'} · Lote exp. ${existente.loteExportacion || '-'}` +
+          (plazo.existe && plazo.permitido ? ` · ⏱ Se pueden sumar cartones por ${textoTiempoRestante(plazo.restanteMs)} más` : "");
+      } else if (existente) {
+        titulo.textContent = `ℹ️ El pallet ${codigo} ya fue egresado (stock 0). Puedes volver a ingresarlo sin problema.`;
+        boxAlerta.className = "bg-sky-50 border-l-4 border-sky-500 text-sky-950 p-2.5 rounded-r-xl text-xs font-semibold";
+        txtDetalle.textContent = "";
       } else {
         boxAlerta.classList.add("hidden");
       }
@@ -4529,6 +4645,7 @@
         showToast("⚠️ Selecciona Pallet Destino y Pallet Origen compatibles.");
         return;
       }
+      if (!verificarPalletLibre(consDestinoObj.pallet) || !verificarPalletLibre(consOrigenObj.pallet)) return;
 
       const transferir = Math.abs(Number(document.getElementById("consCajasTransferir").value || 0));
       const nuevaUbicDest = document.getElementById("consNuevaUbicDestino").value.trim().toUpperCase();
@@ -4940,7 +5057,7 @@
       }
 
       if (!tallaPermitida(producto, talla)) {
-        showToast(producto === "HOSO" ? "⚠️ HOSO solo admite tallas de entero (20-30, 30-40, 40-50…)." : `⚠️ ${producto} solo admite tallas de cola (16-20, 21-25, 41-50…).`);
+        showToast(producto === "HOSO" ? "⚠️ HOSO solo admite tallas de entero (U10, 20/30, 30/40…)." : `⚠️ ${producto} solo admite tallas de cola (U15, 16/20, 21/25…).`);
         aplicarFiltroTallas();
         return;
       }
@@ -4965,12 +5082,6 @@
         return;
       }
 
-      const plazoPallet = estadoPlazoAgregarCartones(palletVal);
-      if (plazoPallet.existe && !plazoPallet.permitido) {
-        showToast(mensajePlazoVencido(palletVal, plazoPallet));
-        document.getElementById("pallet").focus();
-        return;
-      }
 
       const ubicParsed = extraerBloqueYPercha(ubicVal);
       const pesosConv = calcularConversionesPeso(pesoCajaKg, cant);
@@ -5010,22 +5121,23 @@
       };
 
       // Buscar si ya existe un ingreso activo del mismo pallet con el mismo producto/presentación/talla/lote
-      const regExistenteMismoPallet = registros.find(r => {
+      // (solo si esa línea sigue dentro de sus 10 h y el pallet no ha sido egresado por completo)
+      const regExistenteMismoPallet = cicloActualPallet(palletVal).registros.slice().reverse().find(r => {
         const esIng = Number(r.cantidadIngreso || 0) > 0 && !normMotivo(r.motivo).toLowerCase().includes("consolidacion");
-        if (!esIng) return false;
-        return (r.pallet || "").toUpperCase() === palletVal &&
-          (r.descripcion || "").toUpperCase() === producto.toUpperCase() &&
+        if (!esIng || !plazoRegistroIngreso(r).permitido) return false;
+        return (r.descripcion || "").toUpperCase() === producto.toUpperCase() &&
           (r.presentacion || "").toUpperCase() === presentacion &&
-          (r.talla || "").toUpperCase() === talla.toUpperCase() &&
+          normTalla(r.talla) === normTalla(talla) &&
           (r.loteExportacion || "").toUpperCase() === loteExp;
       });
+      if (!regExistenteMismoPallet) registro.noSumar = true;   // el servidor no la junta con una línea antigua
 
       const mapaActual = calcularMapaPallets();
       const yaExiste = mapaActual[palletVal];
       const alertaHtml = regExistenteMismoPallet
         ? `<div class="bg-teal-100 border-l-4 border-teal-600 p-2.5 rounded-r-xl text-teal-950 font-bold">➕ El pallet <strong>${palletVal}</strong> ya ingresó con este mismo producto (${regExistenteMismoPallet.cantidadIngreso} cj). Al confirmar se <strong>sumará en la misma línea</strong> (Total: ${Number(regExistenteMismoPallet.cantidadIngreso) + cant} cj).</div>`
         : ((yaExiste && yaExiste.stockActual > 0)
-            ? `<div class="bg-amber-100 border-l-4 border-amber-600 p-2.5 rounded-r-xl text-amber-950 font-bold">⚠️ El pallet <strong>${palletVal}</strong> ya tiene stock activo (${yaExiste.stockActual} cj). Al confirmar se sumará este sub-lote adicional.</div>`
+            ? `<div class="bg-amber-100 border-l-4 border-amber-600 p-2.5 rounded-r-xl text-amber-950 font-bold">⚠️ Ya tienes un pallet ingresado con el número <strong>${palletVal}</strong> (${yaExiste.stockActual} cj · ${esc(yaExiste.descripcion || "-")} ${esc(yaExiste.presentacion || "")} · Talla ${esc(yaExiste.talla || "-")} · Lote ${esc(yaExiste.loteExportacion || "-")}). Al confirmar se registrará este ingreso con los nuevos datos de abajo.</div>`
             : "");
 
       const htmlPreview = `
@@ -5133,6 +5245,7 @@
         showToast("⚠️ Primero busca un pallet válido.");
         return;
       }
+      if (!verificarPalletLibre(palletSeleccionadoObj.pallet)) return;
 
       const nuevaUbic = document.getElementById("nuevaUbicacionInput").value.trim().toUpperCase();
       if (!nuevaUbic) {
@@ -5275,6 +5388,7 @@
         showToast("⚠️ Primero busca un pallet válido con stock disponible.");
         return;
       }
+      if (!verificarPalletLibre(palletSeleccionadoObj.pallet)) return;
 
       const cantEgresoAbs = Math.abs(Number(document.getElementById("cantidadEgresoInput").value || 0));
       const fechaHoraEgreso = obtenerFechaHoraActual();
@@ -5383,9 +5497,10 @@
         showToast("⚠️ No se encontró el registro de ingreso.");
         return;
       }
-      const plazoUnif = estadoPlazoAgregarCartones(reg.pallet);
-      if (plazoUnif.existe && !plazoUnif.permitido) {
-        showToast(mensajePlazoVencido(reg.pallet, plazoUnif));
+      const plazoUnif = plazoRegistroIngreso(reg);
+      if (!plazoUnif.permitido) {
+        showToast(plazoUnif.egresado ? `🚫 El pallet ${reg.pallet} ya fue egresado: ingrésalo de nuevo como un ingreso normal.` : mensajePlazoVencido(reg.pallet, plazoUnif));
+        renderRecientes();
         return;
       }
       registroAUnificarSeleccionado = reg;
@@ -5415,9 +5530,9 @@
       }
 
       const reg = registroAUnificarSeleccionado;
-      const plazoConf = estadoPlazoAgregarCartones(reg.pallet);
-      if (plazoConf.existe && !plazoConf.permitido) {
-        showToast(mensajePlazoVencido(reg.pallet, plazoConf));
+      const plazoConf = plazoRegistroIngreso(reg);
+      if (!plazoConf.permitido) {
+        showToast(plazoConf.egresado ? `🚫 El pallet ${reg.pallet} ya fue egresado.` : mensajePlazoVencido(reg.pallet, plazoConf));
         cerrarModalUnificar();
         return;
       }
@@ -5497,7 +5612,7 @@
         items = registros.filter(r => Number(r.cantidadIngreso || 0) > 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && dentro(r.fechaIngreso))
           .map(r => ({ obj: r, hora: String(r.fechaIngreso).slice(11, 16), titulo: `${r.pallet} · ${r.descripcion || ""} ${r.presentacion || ""} ${r.talla || ""}`, detalle: `+${Number(r.cantidadIngreso).toLocaleString()} cj · ${normalizarCondicion(r.condicion)}${normalizarCondicion(r.condicion) === "BLOQUEADO" ? " · " + (String(r.observaciones || "").split("|")[0].trim() || "sin observación") : ""}` }));
       } else if (prTipo === "egresos") {
-        items = registros.filter(r => Number(r.cantidadEgreso || 0) !== 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && !normMotivo(r.motivo).includes("EMBARQUE") && dentro(r.fechaEgreso))
+        items = registros.filter(r => esEgresoModulo(r) && dentro(r.fechaEgreso))
           .map(r => ({ obj: r, hora: String(r.fechaEgreso).slice(11, 16), titulo: `${r.pallet} · ${r.descripcion || ""} ${r.presentacion || ""} ${r.talla || ""}`, detalle: `-${Math.abs(Number(r.cantidadEgreso)).toLocaleString()} cj · ${String(r.motivo || "").replace(/^Egreso - /i, "")}` }));
       } else {
         items = obtenerLogsConsolidaciones().filter(it => dentro(it.fechaHora))
@@ -5645,11 +5760,8 @@
     function generarReporteEgresos(sel) {
       const fechaTarget = sel ? sel.fechaRef : (fechaFiltroGlobal || obtenerFechaHoyISO());
       const periodoTxt = sel ? sel.periodoTxt : fechaTarget;
-      const egresos = (sel ? sel.lista.slice() : registros.filter(r =>
-        Number(r.cantidadEgreso || 0) !== 0 &&
-        (r.fechaEgreso || "").slice(0, 10) === fechaTarget &&
-        !normMotivo(r.motivo).toLowerCase().includes("consolidacion") &&
-        !normMotivo(r.motivo).toLowerCase().includes("embarque")
+      const egresos = (sel ? sel.lista.filter(esEgresoModulo) : registros.filter(r =>
+        esEgresoModulo(r) && (r.fechaEgreso || "").slice(0, 10) === fechaTarget
       )).reverse();
 
       if (!egresos.length) {
@@ -5815,6 +5927,8 @@
         return;
       }
 
+      if (!verificarPalletLibre(cod)) return;
+
       const condActual = (pal.condicion || "").toUpperCase();
       const prodActual = (pal.descripcion || "").toUpperCase();
       if (condActual !== "COMPLETO" || prodActual === "MUESTRAS" || condActual === "MUESTRAS") {
@@ -5879,6 +5993,7 @@
       document.getElementById("embPreviewPalletTexto").textContent = "Pallet agregado. Puedes seguir agregando más pallets al contenedor.";
       renderTablaEmbarque();
       const numCont = document.getElementById("embContenedor").value.trim();
+      tomarPalletsApp([pal.pallet], numCont.toUpperCase());
       if (numCont) { marcarContenedorEnCarga(numCont); publicarEmbarqueEnVivo(); }
     }
 
@@ -5903,8 +6018,9 @@
     }
 
     function quitarItemEmbarque(idx) {
-      itemsEmbarqueActual.splice(idx, 1);
+      const quitado = itemsEmbarqueActual.splice(idx, 1)[0];
       renderTablaEmbarque();
+      if (quitado) soltarPalletsSinUso([quitado.pallet]);
     }
 
     function obtenerNumeroFila(filaStr) {
@@ -6212,6 +6328,13 @@
       document.getElementById("embSupervisor").value = b.supervisor || "";
       document.getElementById("embInspectorCalidad").value = b.inspectorCalidad || "";
       itemsEmbarqueActual = JSON.parse(JSON.stringify(b.items || []));
+      // Pallets que el SuperAdmin desvinculó y ahora tiene otra persona: salen de este embarque
+      const ajenos = [...new Set(itemsEmbarqueActual.filter(it => palletTomadoPorOtro(it.pallet)).map(it => clavePallet(it.pallet)))];
+      if (ajenos.length) {
+        itemsEmbarqueActual = itemsEmbarqueActual.filter(it => !ajenos.includes(clavePallet(it.pallet)));
+        setTimeout(() => showToast(`🔒 Se quitaron ${ajenos.length} pallet(s) que ahora tiene otro usuario: ${ajenos.join(", ")}`), 1200);
+      }
+      tomarPalletsApp(itemsEmbarqueActual.map(it => it.pallet), b.contenedor);
       fotosEmbarqueActual = b.fotos ? JSON.parse(JSON.stringify(b.fotos)) : { filas: {}, lotes: {} };
       setEstadoFinalEmbarque(b.estadoFinal || "LLENO");
       actualizarInfoContenedorEmbarque();
@@ -6229,6 +6352,7 @@
       borradoresEmbarque.splice(idx, 1);
       guardarBorradoresEmbarqueLocal();
       renderBorradoresEmbarque();
+      if (borr) soltarPalletsSinUso((borr.items || []).map(it => it.pallet));
     }
 
     // ==================== PREVISUALIZAR Y CERRAR EMBARQUE DEFINITIVAMENTE ====================
@@ -6466,12 +6590,106 @@
         itemsEmbarqueActual = [];
         fotosEmbarqueActual = { filas: {}, lotes: {} };
         renderTablaEmbarque();
+        soltarPalletsSinUso(ultimoEmbarqueCerrado.items.map(it => it.pallet));
         actualizarPreviewSecuencialEmbarque();
         renderEmbarquesDelDia();
         mostrarExito(`Embarque ${contenedor} cerrado (${secEmb}). Ya puedes descargar la Estiba y el Egreso.`);
         generarPdfEmbarqueDetallado();
         enviarPL(ultimoEmbarqueCerrado, true);   // Iniciar PL automático al grupo de WhatsApp
       }, false);
+    }
+
+    // ==================== PALLETS TOMADOS: un pallet en la app de un usuario no lo puede usar otro ====================
+    // Solo el SuperAdministrador puede desvincularlo. Se libera solo al embarcarlo, al quitarlo del embarque
+    // o al borrar el guardado temporal donde estaba.
+    let palletsTomados = (() => { try { return JSON.parse(localStorage.getItem("pallets_tomados_v1") || "{}"); } catch (e) { return {}; } })();
+    function guardarTomadosLocal() { try { localStorage.setItem("pallets_tomados_v1", JSON.stringify(palletsTomados)); } catch (e) {} }
+    function aplicarTomadosServidor(lista) {
+      if (!Array.isArray(lista)) return;
+      const m = {};
+      lista.forEach(t => { if (t && t.pallet) m[clavePallet(t.pallet)] = { usuario: String(t.usuario || "").toUpperCase(), contenedor: t.contenedor || "", fecha: t.fecha || "" }; });
+      // Lo que tomé yo y aún no llega al servidor (sin señal) se conserva
+      Object.entries(palletsTomados).forEach(([k, t]) => { if (!m[k] && t.pendiente && t.usuario === yoUsuario()) m[k] = t; });
+      const cambio = JSON.stringify(m) !== JSON.stringify(palletsTomados);
+      palletsTomados = m;
+      guardarTomadosLocal();
+      if (cambio && superAdminValidado) renderPalletsTomadosSuperAdmin();
+    }
+    function yoUsuario() { return usuarioActual ? String(usuarioActual.usuario || "").trim().toUpperCase() : ""; }
+    function palletTomadoPorOtro(pallet) {
+      const t = palletsTomados[clavePallet(pallet)];
+      return t && t.usuario && t.usuario !== yoUsuario() ? t : null;
+    }
+    function avisoPalletTomado(pallet, t) {
+      return `🔒 El pallet ${clavePallet(pallet)} lo tiene ${t.usuario} en su app${t.contenedor ? " (contenedor " + t.contenedor + ")" : ""}. Solo el SuperAdministrador puede desvincularlo.`;
+    }
+    // Devuelve true si se puede usar; si no, avisa
+    function verificarPalletLibre(pallet) {
+      const t = palletTomadoPorOtro(pallet);
+      if (!t) return true;
+      try { reproducirAlertaSonoraBloqueo(); } catch (e) {}
+      showToast(avisoPalletTomado(pallet, t));
+      return false;
+    }
+    function palletsEnMiApp() {
+      const set = new Set();
+      itemsEmbarqueActual.forEach(it => set.add(clavePallet(it.pallet)));
+      borradoresEmbarque.forEach(b => (b.items || []).forEach(it => set.add(clavePallet(it.pallet))));
+      return set;
+    }
+    function tomarPalletsApp(pallets, contenedor, transferirDe) {
+      const lista = [...new Set((pallets || []).map(clavePallet).filter(Boolean))];
+      if (!lista.length || !yoUsuario()) return;
+      lista.forEach(p => { palletsTomados[p] = { usuario: yoUsuario(), contenedor: contenedor || "", fecha: obtenerFechaHoraActual(), pendiente: true }; });
+      guardarTomadosLocal();
+      enviarEnSegundoPlano({ action: "pallet_tomar", pallets: lista, usuario: yoUsuario(), contenedor: contenedor || "", transferirDe: transferirDe || "" }, {
+        alResponder: data => {
+          if (!data || data.status !== "ok") return;
+          aplicarTomadosServidor(data.tomados);
+          const bloq = data.bloqueados || [];
+          if (!bloq.length) return;
+          // Otro usuario lo tomó antes: se quita de mi embarque
+          const set = new Set(bloq.map(b => clavePallet(b.pallet)));
+          const antes = itemsEmbarqueActual.length;
+          itemsEmbarqueActual = itemsEmbarqueActual.filter(it => !set.has(clavePallet(it.pallet)));
+          if (itemsEmbarqueActual.length !== antes) renderTablaEmbarque();
+          showToast(avisoPalletTomado(bloq[0].pallet, bloq[0]) + (bloq.length > 1 ? ` (+${bloq.length - 1} más)` : ""));
+        }
+      });
+    }
+    // Suelta los pallets indicados que ya no estén en mi embarque ni en mis guardados temporales
+    function soltarPalletsSinUso(candidatos) {
+      const enUso = palletsEnMiApp();
+      const lista = [...new Set((candidatos || []).map(clavePallet).filter(p => p && !enUso.has(p)))]
+        .filter(p => palletsTomados[p] && palletsTomados[p].usuario === yoUsuario());
+      if (!lista.length) return;
+      lista.forEach(p => delete palletsTomados[p]);
+      guardarTomadosLocal();
+      enviarEnSegundoPlano({ action: "pallet_soltar", pallets: lista, usuario: yoUsuario() }, { alResponder: d => { if (d && d.status === "ok") aplicarTomadosServidor(d.tomados); } });
+    }
+    // SuperAdmin: lista de pallets tomados con botón para desvincular
+    function renderPalletsTomadosSuperAdmin() {
+      const cont = document.getElementById("saPalletsTomados");
+      if (!cont) return;
+      const lista = Object.entries(palletsTomados).sort((a, b) => a[1].usuario.localeCompare(b[1].usuario) || a[0].localeCompare(b[0]));
+      document.getElementById("saTomadosCount").textContent = lista.length;
+      cont.innerHTML = lista.length ? lista.map(([p, t]) => `
+        <div class="flex items-center justify-between gap-2 bg-white border border-amber-200 rounded-xl px-2.5 py-2">
+          <div class="min-w-0"><span class="font-extrabold text-slate-900">${esc(p)}</span>
+            <span class="text-[11px] text-slate-500"> · 👤 ${esc(t.usuario)}${t.contenedor ? " · 🚢 " + esc(t.contenedor) : ""}${t.fecha ? " · " + esc(String(t.fecha).slice(0, 16)) : ""}</span></div>
+          <button type="button" onclick="desvincularPalletSuperAdmin('${esc(p)}')" class="shrink-0 px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-extrabold">🔓 Desvincular</button>
+        </div>`).join("") : `<p class="text-[11px] text-slate-400 text-center py-2">Ningún pallet tomado.</p>`;
+    }
+    async function desvincularPalletSuperAdmin(pallet) {
+      if (!superAdminValidado) { showToast("🚫 Solo el SuperAdministrador puede desvincular pallets."); return; }
+      const t = palletsTomados[clavePallet(pallet)];
+      if (!confirm(`¿Desvincular el pallet ${pallet}${t ? " de " + t.usuario : ""}? Otra persona podrá usarlo.`)) return;
+      delete palletsTomados[clavePallet(pallet)];
+      guardarTomadosLocal();
+      renderPalletsTomadosSuperAdmin();
+      const resp = await enviarAccionContenedor({ action: "pallet_desvincular", pallets: [pallet], superAdmin: true });
+      if (resp && resp.status === "ok") { aplicarTomadosServidor(resp.tomados); showToast(`🔓 Pallet ${pallet} desvinculado.`); }
+      else showToast("⚠️ Sin conexión: se desvinculará al sincronizar. Intenta de nuevo.");
     }
 
     // ==================== EN VIVO: trabajo en curso de todos los usuarios ====================
@@ -6591,6 +6809,7 @@
       renderBorradoresEmbarque();
       cerrarEnVivo();
       switchTab("embarques");
+      tomarPalletsApp((b.items || []).map(it => it.pallet), b.contenedor, x.usuario);   // primero: pasan a quien continúa
       retomarBorradorEmbarque(borradoresEmbarque.findIndex(z => normCont(z.contenedor) === normCont(b.contenedor)));
       showToast(`▶ ${b.contenedor} cargado desde ${x.usuario}. Avísale que tú continúas la carga.`);
     }
@@ -6891,7 +7110,7 @@
         const pl = plEnv[normCont(emb.contenedor)];
         return `
         <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-50/50 border border-blue-200">
-          <div>
+          <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-extrabold text-sm text-blue-950">🚢 ${emb.contenedor}</span>
               <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">${emb.cliente}</span>
@@ -6900,7 +7119,7 @@
             </div>
             <p class="text-[11px] text-slate-500 mt-0.5">Hora: ${String(emb.fechaHora).slice(11, 16) || "-"} · Destino: ${esc(emb.destino || "-")} · Sellos: ${esc(emb.sellos)}</p>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="reimprimirPdfEmbarqueDia('${emb.contenedor}', 'detalle')" class="px-2.5 py-1.5 bg-slate-800 text-white rounded-lg font-extrabold text-[11px]">📄 Estiba</button>
             <button type="button" onclick="reimprimirPdfEmbarqueDia('${emb.contenedor}', 'resumen')" class="px-2.5 py-1.5 bg-teal-700 text-white rounded-lg font-extrabold text-[11px]">📊 Egreso</button>
             <button type="button" id="btnPL_${esc(normCont(emb.contenedor))}" onclick="iniciarPL('${emb.contenedor}')" title="${pl ? "Enviado " + esc(pl) + " · toca para reenviar" : "Enviar PL al grupo"}"
@@ -6915,7 +7134,7 @@
         const l = porDia[d].sort((a, b) => String(b.fechaHora).localeCompare(String(a.fechaHora)));
         const cj = l.reduce((a, e) => a + e.totalCajas, 0);
         return `<div class="space-y-1.5">
-          <div class="flex items-center justify-between px-1 pt-1">
+          <div class="flex items-center justify-between px-1 pt-1 dia-sticky">
             <span class="text-[11px] font-extrabold uppercase text-blue-950">${nombreDia(d)}${d === obtenerFechaHoyISO() ? " · Hoy" : ""}</span>
             <span class="text-[11px] font-bold text-slate-500">${l.length} cont. · ${cj.toLocaleString()} cj</span>
           </div>
@@ -8010,45 +8229,49 @@
     function renderChipsCatalogos() {
       renderChipsPresentacion();
 
-      const contTalla = document.getElementById("grupoTalla");
-      contTalla.innerHTML = TALLAS.map(t => `
-        <button type="button" data-talla="${t}" onclick="selectSingle('talla', '${t}', this)"
-          class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2 px-1 text-xs font-extrabold text-slate-700">
-          ${t}
-        </button>
-      `).join("");
+      tallaPantallaActual = null;
       aplicarFiltroTallas();
     }
 
     // ==================== TALLAS SEGÚN PRODUCTO ====================
-    // HOSO (entero): solo tallas de entero (decenas exactas: 20-30, 30-40, 40-50, 50-60, 60-70, 70-90).
-    // EZPEEL, PYD y HLSO (cola): solo tallas de cola (16-20, 21-25, 41-50, 110-130, QUEBRADO…).
+    // HOSO (entero) → tallas de entero · HLSO, PYD, EZPEEL (cola) → tallas de cola.
+    // Se muestran en dos pantallas: solo aparece la lista que corresponde al producto elegido.
     const PRODUCTOS_TALLA_COLA = ["EZPEEL", "PYD", "HLSO"];
-    function esTallaEntero(t) {
-      const m = String(t || "").trim().match(/^(\d+)-(\d+)$/);
-      return !!m && Number(m[1]) % 10 === 0 && Number(m[2]) % 10 === 0 && Number(m[2]) <= 100;
+    function normTalla(t) { return String(t || "").trim().toUpperCase().replace(/\s*-\s*/g, "/"); }
+    function tallasDeProducto(producto) {
+      const p = String(producto || "").toUpperCase();
+      if (p === "HOSO") return TALLAS_ENTERO;
+      if (PRODUCTOS_TALLA_COLA.includes(p)) return TALLAS_COLA;
+      return TALLAS;
     }
     function tallaPermitida(producto, talla) {
       const p = String(producto || "").toUpperCase();
-      if (p === "HOSO") return esTallaEntero(talla);
-      if (PRODUCTOS_TALLA_COLA.includes(p)) return !esTallaEntero(talla);
-      return true;
+      if (p !== "HOSO" && !PRODUCTOS_TALLA_COLA.includes(p)) return true;
+      return tallasDeProducto(p).includes(normTalla(talla));
     }
+    let tallaPantallaActual = null;
     function aplicarFiltroTallas() {
-      const prod = document.getElementById("producto").value;
+      const prod = String(document.getElementById("producto").value || "").toUpperCase();
       const inp = document.getElementById("talla");
-      document.querySelectorAll("#grupoTalla button[data-talla]").forEach(b => {
-        const ok = tallaPermitida(prod, b.dataset.talla);
-        b.disabled = !ok;
-        b.classList.toggle("talla-off", !ok);
-        if (!ok && b.classList.contains("chip-active")) b.classList.remove("chip-active");
-      });
+      const cont = document.getElementById("grupoTalla");
+      if (!cont) return;
+      const pantalla = !prod ? "NINGUNO" : prod === "HOSO" ? "ENTERO" : PRODUCTOS_TALLA_COLA.includes(prod) ? "COLA" : "TODAS";
       if (inp.value && !tallaPermitida(prod, inp.value)) inp.value = "";
+      if (pantalla !== tallaPantallaActual) {
+        tallaPantallaActual = pantalla;
+        if (pantalla === "NINGUNO") {
+          cont.innerHTML = `<div class="col-span-full talla-vacia">👆 Elige primero el producto para ver sus tallas</div>`;
+        } else {
+          cont.innerHTML = tallasDeProducto(prod).map((t, i) => `
+            <button type="button" data-talla="${t}" onclick="selectSingle('talla', '${t}', this)" style="animation-delay:${i * 18}ms"
+              class="chip-btn talla-chip border border-slate-300 bg-slate-50 rounded-xl py-2 px-1 text-xs font-extrabold text-slate-700">${t}</button>`).join("");
+        }
+      }
+      cont.querySelectorAll("button[data-talla]").forEach(b => b.classList.toggle("chip-active", !!inp.value && b.dataset.talla === inp.value));
       const hint = document.getElementById("hintTalla");
       if (hint) {
-        const p = String(prod || "").toUpperCase();
-        hint.textContent = p === "HOSO" ? "🦐 HOSO: solo tallas de entero (20-30, 30-40, 40-50…)"
-          : PRODUCTOS_TALLA_COLA.includes(p) ? `🍤 ${p}: solo tallas de cola (16-20, 21-25, 41-50…)` : "";
+        hint.textContent = pantalla === "ENTERO" ? "🦐 HOSO · Tallas de entero"
+          : pantalla === "COLA" ? `🍤 ${prod} · Tallas de cola` : "";
       }
     }
 
@@ -8388,11 +8611,8 @@
           return mot.includes("consolidacion");
         });
       } else {
-        listaMostrar = filtradosFecha.filter(r => {
-          const mot = normMotivo(r.motivo).toLowerCase();
-          // En Egreso solo los internos (producción, muestras, reetiquetado…); los de embarque van en Embarques
-          return Number(r.cantidadEgreso || 0) !== 0 && !mot.includes("consolidacion") && !mot.includes("embarque");
-        });
+        // En Egreso solo los del módulo Egresos (sin embarques, consolidaciones ni ajustes de inventario)
+        listaMostrar = filtradosFecha.filter(esEgresoModulo);
       }
 
       if (!listaMostrar.length) {
@@ -8423,10 +8643,11 @@
               </p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="abrirModalUnificarPallet('${r.id}')" title="Sumar más cajas a este mismo pallet"
-                class="w-7 h-7 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">
-                +
-              </button>
+              ${(() => { const pz = plazoRegistroIngreso(r); return pz.permitido
+                ? `<button type="button" onclick="abrirModalUnificarPallet('${r.id}')" title="Sumar más cajas (quedan ${textoTiempoRestante(pz.restanteMs)})"
+                    class="w-7 h-7 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center shadow-sm">+</button>`
+                : `<button type="button" disabled title="${pz.egresado ? "Pallet egresado" : "Plazo de " + HORAS_LIMITE_AGREGAR_CARTONES + " h vencido"}"
+                    class="w-7 h-7 rounded-lg bg-slate-200 text-slate-400 font-extrabold text-[11px] flex items-center justify-center cursor-not-allowed">🔒</button>`; })()}
               <button type="button" onclick="eliminarRegistro('${r.id}')" class="text-slate-400 hover:text-rose-600 px-1.5 font-bold">✕</button>
             </div>
           </div>
@@ -8451,8 +8672,9 @@
                 ${r.descripcion} · ${r.presentacion} · Talla ${r.talla} ·
                 Clase: <strong>${r.clase || '-'}</strong> ·
                 Color: <strong>${r.color || '-'}</strong> ·
+                Lote real: <strong class="text-slate-800">${r.loteReal || '-'}</strong> ·
                 Lote Exp.: <strong class="text-indigo-800">${r.loteExportacion || '-'}</strong>
-                <span class="text-slate-400 ml-1">| ${r.fechaIngreso || ''}</span>
+                <span class="text-slate-400 ml-1">| ${r.fechaIngreso || r.fechaEgreso || ''}</span>
               </p>
             </div>
             <button type="button" onclick="eliminarRegistro('${r.id}')" class="text-slate-400 hover:text-rose-600 px-1.5 font-bold shrink-0">✕</button>
@@ -8530,6 +8752,7 @@
               <p class="text-[11px] text-slate-600 font-semibold mt-1">
                 Clase: <strong class="text-slate-800">${r.clase || '-'}</strong> ·
                 Color: <strong class="text-slate-800">${r.color || '-'}</strong> ·
+                Lote real: <strong class="text-slate-800">${r.loteReal || '-'}</strong> ·
                 Lote Exp.: <strong class="text-rose-800">${r.loteExportacion || '-'}</strong>${refDetalle}
                 <span class="text-slate-400 ml-1">| ${r.fechaEgreso || ''}</span>
               </p>
@@ -9539,7 +9762,7 @@
       document.getElementById("presentacion").value = pres ? pres.label : String(u.presentacion || "").toUpperCase();
       renderChipsPresentacion(document.getElementById("presentacion").value);
       document.getElementById("pesoKg").value = u.pesoKg || (pres ? pres.kg : "");
-      tocarChip(`#grupoTalla button[onclick*="'${q(u.talla)}'"]`);
+      tocarChip(`#grupoTalla button[data-talla="${q(normTalla(u.talla))}"]`);
       tocarChip(`#grupoClase button[onclick*="'clase', '${q(u.clase)}'"]`);
       tocarChip(`#grupoColor button[onclick*="'color', '${q(u.color)}'"]`);
       tocarChip(`#grupoCondicion button[onclick*="'${q(normalizarCondicion(u.condicion))}'"]`);
@@ -13200,6 +13423,7 @@
         const res = await fetch(url);
         const texto = await res.text();
         let data = JSON.parse(texto);
+        if (data && Array.isArray(data.tomados)) aplicarTomadosServidor(data.tomados);
         if (data && data.gz) data = JSON.parse(await descomprimirGzipBase64(data.gz));
         if (data.version) versionServidor = String(data.version);
         if (data.status === "ok" && (data.sinCambios || texto === ultimoTextoSync)) {
@@ -13258,6 +13482,7 @@
             }
             if (superAdminValidado) {
               renderListaUsuariosSuperAdmin();
+              renderPalletsTomadosSuperAdmin();
             }
           }
         }
