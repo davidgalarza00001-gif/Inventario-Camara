@@ -256,7 +256,23 @@
     .lista-desplazable::-webkit-scrollbar { width: 6px; height: 6px; }
     .lista-desplazable::-webkit-scrollbar-thumb { background: #90E0EF; border-radius: 9999px; }
     .lista-desplazable .dia-sticky { position: sticky; top: 0; z-index: 2; background: rgba(255,255,255,.96); backdrop-filter: blur(4px); padding-bottom: 4px; }
-    .emb-acciones button { min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.15; }
+    /* Botones de embarque: 6 iguales, 2 por fila, paleta armónica */
+    .emb-acciones { grid-auto-rows: 1fr; }
+    .emb-btn { width: 100%; height: 100%; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center;
+      padding: 10px 8px; border-radius: 16px; color: #fff; font-size: 12.5px; font-weight: 800; line-height: 1.15; letter-spacing: .01em;
+      border: 1px solid rgba(255,255,255,.14); box-shadow: 0 6px 16px -6px var(--sombra), inset 0 1px 0 rgba(255,255,255,.22); }
+    .emb-btn:hover { filter: brightness(1.06); }
+    .emb-naranja  { background: linear-gradient(135deg, #FB923C, #EA580C); --sombra: rgba(234,88,12,.55); }
+    .emb-verde    { background: linear-gradient(135deg, #22C55E, #15803D); --sombra: rgba(21,128,61,.55); }
+    .emb-negro    { background: linear-gradient(135deg, #334155, #0F172A); --sombra: rgba(15,23,42,.55); }
+    .emb-azul     { background: linear-gradient(135deg, #2563EB, #1E3A8A); --sombra: rgba(30,58,138,.55); }
+    .emb-celeste  { background: linear-gradient(135deg, #38BDF8, #0284C7); --sombra: rgba(2,132,199,.55); }
+    /* Ventana contraíble de Embarques realizados */
+    .emb-dia-cuerpo { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .25s ease, opacity .2s ease; }
+    .emb-dia-cuerpo > div { overflow: hidden; min-height: 0; }
+    .emb-dia-plegado .emb-dia-cuerpo { grid-template-rows: 0fr; opacity: 0; }
+    .emb-dia-flecha { transition: transform .25s ease; }
+    .emb-dia-plegado .emb-dia-flecha { transform: rotate(-90deg); }
     .talla-vacia { padding: 14px 10px; border: 1.5px dashed #90E0EF; border-radius: 14px; text-align: center; font-size: 12px; font-weight: 800; color: #0077B6; background: #f0fbff; }
     /* Fluidez: toques sin retardo en celulares y desplazamiento suave */
     button, a, input, select, label { touch-action: manipulation; }
@@ -475,7 +491,7 @@
         </div>
         <div class="truncate">
           <h1 class="font-bold text-[11px] sm:text-sm leading-tight truncate">
-            Inventario Cámara <span class="hidden sm:inline text-teal-400 font-normal">/ 冷库库存</span>
+            ROSASUD SAS
           </h1>
           <p class="text-[10px] text-slate-300 flex flex-wrap items-center gap-x-1 leading-tight">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span>
@@ -923,6 +939,14 @@
               <span class="block text-[10px] font-extrabold uppercase text-amber-800">Ubicación Actual</span>
               <span id="movVisUbicacionActual" class="text-sm font-extrabold text-amber-950">-</span>
             </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 col-span-1 sm:col-span-2">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Lote Real</span>
+              <span id="movVisLoteReal" class="text-sm font-extrabold text-slate-900 break-all">-</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 col-span-1 sm:col-span-2">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Lote Exportación</span>
+              <span id="movVisLoteExportacion" class="text-sm font-extrabold text-slate-900 break-all">-</span>
+            </div>
           </div>
         </div>
 
@@ -1191,6 +1215,14 @@
             <div class="bg-blue-50 border border-blue-200 rounded-xl p-2.5">
               <span class="block text-[10px] font-extrabold uppercase text-blue-700">Ubicación</span>
               <span id="visUbicacionActual" class="text-sm font-extrabold text-blue-950">-</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 col-span-1 sm:col-span-2">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Lote Real</span>
+              <span id="visLoteReal" class="text-sm font-extrabold text-slate-900 break-all">-</span>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 col-span-1 sm:col-span-2">
+              <span class="block text-[10px] font-bold uppercase text-slate-400">Lote Exportación</span>
+              <span id="visLoteExportacion" class="text-sm font-extrabold text-slate-900 break-all">-</span>
             </div>
           </div>
         </div>
@@ -2038,22 +2070,22 @@
 
         <!-- Botones: Guardar Temporal, Previsualizar y Cerrar Definitivo, y los PDFs -->
         <div class="grid grid-cols-2 gap-2.5 pt-2 border-t border-slate-100 emb-acciones">
-          <button type="button" onclick="guardarBorradorEmbarque()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold py-3.5 px-3 rounded-xl text-xs shadow-sm">
+          <button type="button" onclick="guardarBorradorEmbarque()" class="emb-btn emb-naranja">
             💾 Guardar Temporal
           </button>
-          <button type="button" onclick="prepararPreviewEmbarque()" class="bg-blue-700 hover:bg-blue-800 text-white font-extrabold py-3.5 px-3 rounded-xl text-xs shadow-lg shadow-blue-700/20">
+          <button type="button" onclick="prepararPreviewEmbarque()" class="emb-btn emb-verde">
             👁️ Previsualizar y Cerrar
           </button>
-          <button type="button" onclick="generarPdfEmbarqueDetallado()" class="bg-slate-800 hover:bg-slate-900 text-white font-extrabold py-3.5 px-3 rounded-xl text-xs">
+          <button type="button" onclick="generarPdfEmbarqueDetallado()" class="emb-btn emb-negro">
             📄 Estiba
           </button>
-          <button type="button" onclick="generarPdfEmbarqueResumen()" class="bg-teal-700 hover:bg-teal-800 text-white font-extrabold py-3.5 px-3 rounded-xl text-xs">
+          <button type="button" onclick="generarPdfEmbarqueResumen()" class="emb-btn emb-negro">
             📊 Egreso
           </button>
-          <button type="button" onclick="generarPdfResumenSemanal()" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-3.5 px-3 rounded-xl text-xs">
+          <button type="button" onclick="generarPdfResumenSemanal()" class="emb-btn emb-azul">
             📅 Resumen
           </button>
-          <button type="button" onclick="enviarResumenSemanalAhora(this)" title="Se envía solo todos los días a las 07:00" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-3 rounded-xl text-xs">
+          <button type="button" onclick="enviarResumenSemanalAhora(this)" title="Se envía solo todos los días a las 07:00" class="emb-btn emb-celeste">
             📤 Enviar resumen semanal
           </button>
         </div>
@@ -2061,20 +2093,27 @@
       </div>
 
       <!-- EMBARQUES REALIZADOS EN EL DÍA -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
+      <div id="ventanaEmbDia" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <button type="button" onclick="toggleVentanaEmbDia()" aria-expanded="true" id="btnVentanaEmbDia" class="w-full flex flex-wrap items-center justify-between gap-2 text-left">
+          <div class="min-w-0">
             <h3 class="text-xs font-extrabold uppercase text-blue-950">
               🚢 Embarques realizados · últimos 7 días (<span id="embDiaFechaLabel">Hoy</span>)
             </h3>
             <p class="text-[11px] text-slate-500">Contenedores cerrados por día. Vuelve a emitir sus PDF o envía el PL.</p>
           </div>
-          <span id="embDiaTotalBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 text-xs font-extrabold">
-            0 contenedores
+          <span class="flex items-center gap-2 shrink-0">
+            <span id="embDiaTotalBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 text-xs font-extrabold">
+              0 contenedores
+            </span>
+            <span class="emb-dia-flecha w-7 h-7 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center font-extrabold text-sm">▾</span>
           </span>
-        </div>
-        <div id="listaEmbarquesDelDia" class="space-y-2 text-xs text-slate-500 lista-desplazable">
-          No hay embarques cerrados en la fecha seleccionada.
+        </button>
+        <div class="emb-dia-cuerpo">
+          <div>
+            <div id="listaEmbarquesDelDia" class="space-y-2 text-xs text-slate-500 lista-desplazable mt-2.5">
+              No hay embarques cerrados en la fecha seleccionada.
+            </div>
+          </div>
         </div>
       </div>
 
@@ -4384,6 +4423,9 @@
       document.getElementById(prefix + "Congelacion").textContent = encontrado.tipoCongelacion || "-";
       document.getElementById(prefix + "Meta").textContent = encontrado.sinMeta || "-";
       document.getElementById(prefix + "UbicacionActual").textContent = encontrado.ubicacion || "SIN UBICACIÓN";
+      document.getElementById(prefix + "LoteReal").textContent = encontrado.loteReal || "-";
+      const lotesExp = (encontrado.subLotes || []).map(x => x.lote).filter(l => l && l !== "SIN LOTE");
+      document.getElementById(prefix + "LoteExportacion").textContent = lotesExp.length ? [...new Set(lotesExp)].join(" / ") : (encontrado.loteExportacion || "-");
 
       ficha.classList.remove("hidden");
 
@@ -7012,6 +7054,19 @@
         await compartirWhatsapp("📦 *RESUMEN DE EMBARQUES*", [archivo]);
       } finally { if (btn) btn.disabled = false; }
     }
+
+    // Ventana "Embarques realizados": se contrae y despliega (se recuerda la elección en este equipo)
+    function toggleVentanaEmbDia(forzarAbierta) {
+      const v = document.getElementById("ventanaEmbDia");
+      if (!v) return;
+      const plegar = forzarAbierta === undefined ? !v.classList.contains("emb-dia-plegado") : !forzarAbierta;
+      v.classList.toggle("emb-dia-plegado", plegar);
+      document.getElementById("btnVentanaEmbDia").setAttribute("aria-expanded", String(!plegar));
+      try { localStorage.setItem("emb_dia_plegado_v1", plegar ? "1" : ""); } catch (e) {}
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      try { if (localStorage.getItem("emb_dia_plegado_v1") === "1") toggleVentanaEmbDia(false); } catch (e) {}
+    });
 
     function renderEmbarquesDelDia() {
       try { renderPendientesPreembarque(); } catch (e) { console.error(e); }
