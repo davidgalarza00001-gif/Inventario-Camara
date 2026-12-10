@@ -1379,7 +1379,7 @@
                 <div>
                   <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Cajas contadas *</label>
                   <div class="flex gap-1.5">
-                    <input type="number" id="invCajas" min="0" step="1" inputmode="numeric"
+                    <input type="number" id="invCajas" min="0" step="1" inputmode="numeric" oninput="actualizarAvisoAjusteStock()"
                       onkeydown="if(event.key==='Enter'){ event.preventDefault(); guardarConteoInventario(); }"
                       class="w-full bg-white border-2 border-teal-600/40 focus:border-teal-600 rounded-xl px-3 py-2.5 text-xl font-extrabold outline-none" />
                     <button type="button" id="invBtnCoincide" onclick="conteoCoincide()" class="px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shrink-0 leading-tight"></button>
@@ -1391,15 +1391,21 @@
                     class="w-full bg-white border-2 border-slate-300 focus:border-teal-600 rounded-xl px-3 py-2.5 text-sm font-extrabold uppercase outline-none" />
                 </div>
               </div>
+              <label id="invAjStockBox" class="hidden flex items-start gap-2 bg-amber-50 border-2 border-amber-300 rounded-xl p-2.5 cursor-pointer">
+                <input type="checkbox" id="invAjStock" checked class="mt-0.5 w-5 h-5 accent-amber-600 shrink-0" />
+                <span class="text-xs font-bold text-amber-950">🔄 <strong>Actualizar el stock del pallet</strong> a las cajas contadas
+                  <span id="invAjStockTxt" class="block text-[11px] font-semibold text-amber-800"></span>
+                  <span class="block text-[10px] font-semibold text-amber-700">Queda como "Ajuste inventario" en la trazabilidad, pero no sale en los reportes impresos de ingresos ni egresos.</span></span>
+              </label>
               <input type="text" id="invNota" placeholder="Nota (opcional): caja dañada, etiqueta ilegible..."
                 class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs outline-none" />
               <!-- Ajuste de datos del pallet durante el inventario -->
               <details id="invAjusteBox" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-xl p-2.5">
-                <summary class="text-xs font-extrabold text-indigo-900 cursor-pointer select-none">✏️ Ajustar datos del pallet (producto, condición, color, lotes, presentación, clase)</summary>
+                <summary class="text-xs font-extrabold text-indigo-900 cursor-pointer select-none">✏️ Ajustar datos del pallet (producto, talla, condición, color, lotes, presentación, clase, congelación, metabisulfito, fecha, cliente)</summary>
                 <div class="grid grid-cols-2 gap-2 mt-2">
                   <div>
                     <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Tipo de producto</label>
-                    <select id="invAjProd" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none">
+                    <select id="invAjProd" onchange="llenarTallasAjuste()" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none">
                       <option value="HOSO">HOSO</option><option value="HLSO">HLSO</option><option value="EZPEEL">EZPEEL</option><option value="PYD">PYD</option><option value="PASTA DE CAMARON">PASTA DE CAMARÓN</option>
                     </select>
                   </div>
@@ -1430,6 +1436,30 @@
                   <div>
                     <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Clase</label>
                     <select id="invAjClase" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none"><option value="A">A</option><option value="B">B</option><option value="C">C</option></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Talla</label>
+                    <select id="invAjTalla" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Congelación</label>
+                    <select id="invAjCong" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none">
+                      <option value="">—</option><option value="IQF">IQF</option><option value="SALMUERA">SALMUERA</option><option value="TUNEL">TUNEL</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Metabisulfito</label>
+                    <select id="invAjMeta" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold outline-none">
+                      <option value="Con meta">Con meta</option><option value="Sin meta">Sin meta</option><option value="Crustaseal">Crustaseal</option><option value="Pesca Viva">Pesca Viva</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Fecha fabricación</label>
+                    <input type="date" id="invAjFab" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold outline-none" />
+                  </div>
+                  <div class="col-span-2">
+                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Cliente</label>
+                    <input type="text" id="invAjCliente" oninput="this.value=this.value.toUpperCase()" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
                   </div>
                 </div>
                 <p id="invAjAviso" class="text-[11px] font-bold text-indigo-900 mt-2">Al guardar el conteo, el cambio se corrige en todas las líneas del pallet en la base y queda anotado.</p>
@@ -3366,7 +3396,7 @@
       if (!ciclo.registros.length) return { existe: false, permitido: true };
       let primero = null;
       ciclo.registros.forEach(r => {
-        if (Number(r.cantidadIngreso || 0) <= 0 || normMotivo(r.motivo).includes("CONSOLIDACION")) return;
+        if (!esIngresoModulo(r)) return;
         const d = parseFechaRegistro(r.fechaIngreso);
         if (d && (!primero || d < primero)) primero = d;
       });
@@ -3419,6 +3449,10 @@
       return quitarTildes(v).replace(/[　-〿㐀-鿿＀-￯]+/g, "").trim().toUpperCase();
     }
     // Egreso hecho desde el módulo EGRESOS (no cuenta embarques, consolidaciones ni ajustes de inventario)
+    // Ingreso real hecho desde el módulo Ingreso (sin consolidaciones ni ajustes de inventario)
+    function esIngresoModulo(r) {
+      return !!r && Number(r.cantidadIngreso || 0) > 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && !normMotivo(r.motivo).includes("AJUSTE");
+    }
     function esEgresoModulo(r) {
       if (!r || Number(r.cantidadEgreso || 0) === 0) return false;
       const mot = normMotivo(r.motivo);
@@ -5651,7 +5685,7 @@
       const dentro = txt => { const d = parseFechaRegistro(txt); return d && d >= v.desde && d < v.hasta; };
       let items = [];
       if (prTipo === "ingresos") {
-        items = registros.filter(r => Number(r.cantidadIngreso || 0) > 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && dentro(r.fechaIngreso))
+        items = registros.filter(r => esIngresoModulo(r) && dentro(r.fechaIngreso))
           .map(r => ({ obj: r, hora: String(r.fechaIngreso).slice(11, 16), titulo: `${r.pallet} · ${r.descripcion || ""} ${r.presentacion || ""} ${r.talla || ""}`, detalle: `+${Number(r.cantidadIngreso).toLocaleString()} cj · ${normalizarCondicion(r.condicion)}${normalizarCondicion(r.condicion) === "BLOQUEADO" ? " · " + (String(r.observaciones || "").split("|")[0].trim() || "sin observación") : ""}` }));
       } else if (prTipo === "egresos") {
         items = registros.filter(r => esEgresoModulo(r) && dentro(r.fechaEgreso))
@@ -5711,10 +5745,8 @@
     function generarPdfReporteIngresos(sel) {
       const fechaTarget = sel ? sel.fechaRef : (fechaFiltroGlobal || obtenerFechaHoyISO());
       const periodoTxt = sel ? sel.periodoTxt : fechaTarget;
-      const ingresosFecha = sel ? sel.lista : registros.filter(r => {
-        const fIn = (r.fechaIngreso || "").slice(0, 10);
-        return Number(r.cantidadIngreso || 0) > 0 && fIn === fechaTarget && !normMotivo(r.motivo).toLowerCase().includes("consolidacion");
-      });
+      const ingresosFecha = sel ? sel.lista.filter(esIngresoModulo) : registros.filter(r =>
+        esIngresoModulo(r) && (r.fechaIngreso || "").slice(0, 10) === fechaTarget);
 
       if (!ingresosFecha.length) {
         showToast(`⚠️ No hay ingresos registrados para ${periodoTxt}.`);
@@ -8651,10 +8683,7 @@
       let listaMostrar = [];
 
       if (tipoActual === "Ingreso") {
-        listaMostrar = filtradosFecha.filter(r => {
-          const mot = normMotivo(r.motivo).toLowerCase();
-          return Number(r.cantidadIngreso || 0) > 0 && !mot.includes("consolidacion");
-        });
+        listaMostrar = filtradosFecha.filter(esIngresoModulo);
       } else if (tipoActual === "Movimiento") {
         listaMostrar = filtradosFecha.filter(r => {
           const mot = normMotivo(r.motivo).toLowerCase();
@@ -9789,7 +9818,7 @@
     }
 
     function obtenerUltimoIngreso() {
-      return registros.find(r => Number(r.cantidadIngreso || 0) > 0 && !normMotivo(r.motivo).includes("CONSOLIDACION") && r.descripcion);
+      return registros.find(r => esIngresoModulo(r) && r.descripcion);
     }
 
     function actualizarBotonRepetirIngreso() {
@@ -11760,6 +11789,7 @@
       document.getElementById("invCajas").value = c ? c.cajas : (!e && sisK && sisK.stockActual > 0 ? sisK.stockActual : "");
       document.getElementById("invUbic").value = invPosDestino || (c ? (c.ubicacion || "") : (e ? (e.ubicacion === "S/U" ? "" : e.ubicacion) : ""));
       document.getElementById("invNota").value = c ? (c.nota || "") : "";
+      document.getElementById("invAjStock").checked = true;
       prepararAjusteInventario(k);
       const sisEl = calcularMapaPallets()[k];
       document.getElementById("invBtnEliminar").classList.toggle("hidden", !(sisEl && sisEl.stockActual > 0));
@@ -11818,7 +11848,9 @@
         loteReal: normAj(sis.loteReal), loteExportacion: normAj(sis.loteExportacion),
         presentacion: String(sis.presentacion || ""), clase: normAj(sis.clase), descripcion: normAj(sis.descripcion), pesoKg: sis.pesoKg,
         condicion: normalizarCondicion(sis.condicion),
-        color: normAj(sis.color)
+        color: normAj(sis.color),
+        talla: normAj(sis.talla), tipoCongelacion: normAj(sis.tipoCongelacion), sinMeta: String(sis.sinMeta || ""),
+        fechaFabricacion: String(sis.fechaFabricacion || "").slice(0, 10), cliente: normAj(sis.cliente)
       };
       const o = invAjusteOriginal;
       const sel = document.getElementById("invAjPres");
@@ -11840,7 +11872,46 @@
       const selColor = document.getElementById("invAjColor");
       if (o.color && ![...selColor.options].some(x => x.value === o.color)) selColor.insertAdjacentHTML("beforeend", `<option value="${esc(o.color)}">${esc(o.color)}</option>`);
       selColor.value = o.color || "";
+      llenarTallasAjuste(o.talla);
+      const selCong = document.getElementById("invAjCong");
+      if (o.tipoCongelacion && ![...selCong.options].some(x => x.value === o.tipoCongelacion)) selCong.insertAdjacentHTML("beforeend", `<option value="${esc(o.tipoCongelacion)}">${esc(o.tipoCongelacion)}</option>`);
+      selCong.value = o.tipoCongelacion || "";
+      const selMeta = document.getElementById("invAjMeta");
+      const metaOpt = [...selMeta.options].find(x => normMotivo(x.value) === normMotivo(o.sinMeta));
+      if (!metaOpt && o.sinMeta) selMeta.insertAdjacentHTML("beforeend", `<option value="${esc(o.sinMeta)}">${esc(o.sinMeta)}</option>`);
+      selMeta.value = metaOpt ? metaOpt.value : (o.sinMeta || "Con meta");
+      o.sinMeta = selMeta.value;
+      document.getElementById("invAjFab").value = /^\d{4}-\d{2}-\d{2}$/.test(o.fechaFabricacion) ? o.fechaFabricacion : "";
+      o.fechaFabricacion = document.getElementById("invAjFab").value;
+      document.getElementById("invAjCliente").value = o.cliente || "";
       box.open = false;
+      box.classList.remove("hidden");
+      actualizarAvisoAjusteStock();
+    }
+
+    // Lista de tallas del ajuste según el producto elegido (conserva la talla actual aunque sea antigua)
+    function llenarTallasAjuste(actual) {
+      const sel = document.getElementById("invAjTalla");
+      const prod = document.getElementById("invAjProd").value;
+      const prev = actual !== undefined ? actual : sel.value;
+      const lista = tallasDeProducto(prod).slice();
+      if (prev && !lista.includes(prev)) lista.unshift(prev);
+      sel.innerHTML = `<option value="">—</option>` + lista.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      sel.value = prev || "";
+    }
+
+    // Casilla "Actualizar el stock": aparece cuando las cajas contadas no coinciden con el sistema
+    function actualizarAvisoAjusteStock() {
+      const box = document.getElementById("invAjStockBox");
+      if (!box) return;
+      const k = invPalletActual;
+      const sis = k ? calcularMapaPallets()[k] : null;
+      const v = document.getElementById("invCajas").value;
+      const contadas = v === "" ? NaN : Math.round(Number(v));
+      const sistema = sis ? Math.max(0, Number(sis.stockActual || 0)) : 0;
+      if (!sis || !Number.isFinite(contadas) || contadas < 0 || contadas === sistema) { box.classList.add("hidden"); return; }
+      const dif = contadas - sistema;
+      document.getElementById("invAjStockTxt").textContent = `Sistema ${sistema} cj → contado ${contadas} cj (${dif > 0 ? "+" : ""}${dif} cj)`;
       box.classList.remove("hidden");
     }
 
@@ -11855,8 +11926,16 @@
         clase: normAj(document.getElementById("invAjClase").value),
         descripcion: normAj(document.getElementById("invAjProd").value),
         condicion: normAj(document.getElementById("invAjCond").value),
-        color: normAj(document.getElementById("invAjColor").value)
+        color: normAj(document.getElementById("invAjColor").value),
+        talla: normAj(document.getElementById("invAjTalla").value),
+        tipoCongelacion: normAj(document.getElementById("invAjCong").value),
+        sinMeta: String(document.getElementById("invAjMeta").value || ""),
+        fechaFabricacion: String(document.getElementById("invAjFab").value || ""),
+        cliente: normAj(document.getElementById("invAjCliente").value)
       };
+      if (nuevo.talla !== o.talla && nuevo.talla && !tallaPermitida(nuevo.descripcion || o.descripcion, nuevo.talla)) {
+        return { error: `⚠️ La talla ${nuevo.talla} no corresponde a ${nuevo.descripcion || o.descripcion}.` };
+      }
       const pref = PREFIJOS_LOTE[nuevo.descripcion || o.descripcion];
       if (nuevo.loteExportacion !== o.loteExportacion && nuevo.loteExportacion && pref && !loteExpValido(nuevo.loteExportacion, pref)) {
         return { error: `❌ Lote de exportación inválido. Formato: ${msgFormatoLote(pref)}` };
@@ -11865,7 +11944,8 @@
       if (nuevo.loteReal !== o.loteReal && nuevo.loteReal && !loteRealValido(nuevo.loteReal)) {
         return { error: `❌ Lote real inválido. Formato: 5 números + guion + año (ej. 00001-${anioLote()})` };
       }
-      const nombres = { loteReal: "Lote real", loteExportacion: "Lote exp.", presentacion: "Presentación", clase: "Clase", descripcion: "Producto", condicion: "Condición", color: "Color" };
+      const nombres = { loteReal: "Lote real", loteExportacion: "Lote exp.", presentacion: "Presentación", clase: "Clase", descripcion: "Producto", condicion: "Condición", color: "Color",
+        talla: "Talla", tipoCongelacion: "Congelación", sinMeta: "Metabisulfito", fechaFabricacion: "F. fabricación", cliente: "Cliente" };
       const cambios = {};
       const partes = [];
       Object.keys(nuevo).forEach(c => {
@@ -11894,6 +11974,7 @@
         if (cambios.descripcion) r.descripcion = cambios.descripcion.a;
         if (cambios.condicion) r.condicion = cambios.condicion.a;
         if (cambios.color) r.color = cambios.color.a;
+        ["talla", "tipoCongelacion", "sinMeta", "fechaFabricacion", "cliente"].forEach(c => { if (cambios[c]) r[c] = cambios[c].a; });
         if (cambios.pesoKg) {
           r.pesoKg = cambios.pesoKg.a;
           const inc = Number(r.cantidadIngreso || 0), out = Number(r.cantidadEgreso || 0);
@@ -11920,6 +12001,41 @@
       });
     }
 
+    // Si la casilla está marcada y el conteo difiere, registra un "Ajuste inventario" (+ o −) por la diferencia.
+    // No aparece en los reportes impresos de ingresos/egresos (solo en la trazabilidad y el reporte del inventario).
+    function ajustarStockPorConteo(k, contadas, ubicContada, nota) {
+      const chk = document.getElementById("invAjStock");
+      const box = document.getElementById("invAjStockBox");
+      if (!chk || !chk.checked || box.classList.contains("hidden")) return "";
+      const p = calcularMapaPallets()[k];
+      if (!p) return "";
+      const sistema = Math.max(0, Number(p.stockActual || 0));
+      const dif = contadas - sistema;
+      if (!dif) return "";
+      if (dif < 0 && !verificarPalletLibre(k)) return "";
+      const a = auditoriaActual;
+      const ahora = obtenerFechaHoraActual();
+      const ubicFinal = contadas > 0 ? (ubicContada || p.ubicacion || "") : "";
+      const conv = calcularConversionesPeso(p.pesoKg, Math.abs(dif));
+      const ub = extraerBloqueYPercha(ubicFinal);
+      const reg = {
+        id: "AJI-" + Date.now() + "-" + Math.floor(Math.random() * 1000), sku: "",
+        ubicacionAnterior: p.ubicacion || "", nuevaUbicacion: ubicFinal,
+        descripcion: p.descripcion, pallet: p.pallet, pesoKg: p.pesoKg || "", cliente: p.cliente || "",
+        presentacion: p.presentacion, talla: p.talla, clase: p.clase, condicion: p.condicion || "COMPLETO",
+        cantidadIngreso: dif > 0 ? dif : 0, fechaIngreso: dif > 0 ? ahora : "",
+        cantidadEgreso: dif < 0 ? dif : 0, fechaEgreso: dif < 0 ? ahora : "",
+        stockReal: contadas, motivo: "Ajuste inventario",
+        observaciones: `AJUSTE INVENTARIO${a ? " " + a.id : ""}: conteo ${contadas} cj vs sistema ${sistema} cj (${dif > 0 ? "+" : ""}${dif})${nota ? " · " + nota : ""}`,
+        sinMeta: p.sinMeta, loteReal: p.loteReal || "", loteExportacion: p.loteExportacion || "", color: p.color,
+        fechaFabricacion: p.fechaFabricacion || "", usuario: usuarioActual ? usuarioActual.usuario : "",
+        tipoCongelacion: p.tipoCongelacion || "", bloque: ub.bloque, percha: ub.percha,
+        kilos: conv.kilos, libras: conv.libras, toneladas: conv.toneladas, noSumar: true
+      };
+      persistirRegistros([reg]);
+      return `Stock ${sistema} → ${contadas} cj`;
+    }
+
     function conteoCoincide() {
       const e = auditoriaActual && auditoriaActual.esperados[invPalletActual];
       if (!e) return;
@@ -11937,6 +12053,10 @@
       if (ajuste.error) { showToast(ajuste.error); document.getElementById("invAjusteBox").open = true; document.getElementById("invAjLoteExp").focus(); return; }
       const ajustePrevio = a.conteos[k] && a.conteos[k].ajuste;
       if (ajuste.cambios) aplicarAjustePallet(k, ajuste.cambios, ajuste.texto);
+      // Ajuste de cartones: el pallet queda con las cajas contadas
+      const textoStock = ajustarStockPorConteo(k, Math.round(Number(valor)), normUbic(document.getElementById("invUbic").value),
+        document.getElementById("invNota").value.trim());
+      if (textoStock) ajuste.texto = [ajuste.texto, textoStock].filter(Boolean).join("; ");
       a.conteos[k] = {
         ajuste: [ajustePrevio, ajuste.texto].filter(Boolean).join("; "),
         cajas: Math.round(Number(valor)),
