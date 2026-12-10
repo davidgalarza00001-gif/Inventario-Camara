@@ -152,7 +152,7 @@
     .exito-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: exitoCheck .45s .25s ease-out forwards; }
     * { -webkit-tap-highlight-color: transparent; }
     /* Utilidades extra (no incluidas en el Tailwind precompilado) */
-    .bg-emerald-700{background-color:#047857}.bg-indigo-700{background-color:#4338ca}.bg-indigo-900{background-color:#312e81}.bg-orange-600{background-color:#ea580c}.bg-orange-50{background-color:#fff7ed}.border-orange-300{border-color:#fdba74}.bg-orange-50\/50{background-color:rgba(255,247,237,.5)}
+    .bg-emerald-700{background-color:#047857}.bg-indigo-700{background-color:#4338ca}.bg-indigo-900{background-color:#312e81}.ring-2{box-shadow:0 0 0 2px var(--tw-ring-color,#fbbf24)}.ring-amber-400{--tw-ring-color:#fbbf24}.bg-orange-600{background-color:#ea580c}.bg-orange-50{background-color:#fff7ed}.border-orange-300{border-color:#fdba74}.bg-orange-50\/50{background-color:rgba(255,247,237,.5)}
     .bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-white\/20{background-color:rgba(255,255,255,.2)}
     .border-emerald-400{border-color:#34d399}.border-emerald-600\/30{border-color:rgba(5,150,105,.3)}.border-indigo-600\/30{border-color:rgba(79,70,229,.3)}
     .focus\:border-emerald-600:focus{border-color:#059669}.hover\:bg-indigo-800:hover{background-color:#3730a3}
@@ -546,6 +546,7 @@
               <input type="number" id="pesoKg" step="0.001" min="0" required placeholder="Se calcula o digita manual"
                 oninput="actualizarPreviewPesosIngreso()"
                 class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 outline-none" />
+              <p id="avisoPesoSobrante" class="hidden text-[11px] font-extrabold text-amber-700 mt-1">✍️ SOBRANTE: digita el peso real de la caja (cajas incompletas)</p>
               <p id="previewConversionPesos" class="text-[11px] font-extrabold text-teal-700 mt-1">
                 Total: 0.00 kg · 0.00 lbs · 0.0000 ton
               </p>
@@ -4724,10 +4725,10 @@
 
           <div style="display:flex; justify-content:space-between; margin-top:42px; font-size:10px; text-align:center; gap:14px;">
             <div style="width:45%; border-top:1px solid #334155; padding-top:6px;">
-              <strong>Control de Calidad / Liquidador</strong><br/>Firma y Sello / Signature & Stamp
+              <strong>Control de Calidad / Liquidador</strong><br/>Quality Control / Settler<br/>Firma y Sello<br/>Signature & Stamp
             </div>
             <div style="width:45%; border-top:1px solid #334155; padding-top:6px;">
-              <strong>Jefe de Cámara Fría / Almacenamiento</strong><br/>Aprobado por / Approved by
+              <strong>Jefe de Cámara Fría / Almacenamiento</strong><br/>Cold Storage Manager<br/>Aprobado por<br/>Approved by
             </div>
           </div>
         </div>
@@ -5127,10 +5128,10 @@
 
           <div style="display:flex; justify-content:space-between; margin-top:34px; font-size:10px; text-align:center;">
             <div style="width:45%; border-top:1px solid #334155; padding-top:5px;">
-              <strong>Entrega Cámara Fría / Cold Storage Delivery</strong><br/>Firma y Sello / Signature & Stamp
+              <strong>Entrega Cámara Fría</strong><br/>Cold Storage Delivery
             </div>
             <div style="width:45%; border-top:1px solid #334155; padding-top:5px;">
-              <strong>Recibe Conforme (${info.solicitante}) / Received By</strong><br/>Firma y Cédula / Signature & ID
+              <strong>Recibe Conforme (${info.solicitante})</strong><br/>Received By
             </div>
           </div>
         </div>
@@ -5413,7 +5414,7 @@
     // Columnas comunes de los reportes de ingreso y egreso (mismo formato en ambos)
     const COLUMNAS_MOV_PDF = {
       ingreso: ["#", "Pallet", "Producto<br/>Product", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color", "Condición<br/>Status",
-        "Lote<br/>Lot", "Ubicación<br/>Location", "Observación<br/>Remarks", "Usuario<br/>User", "Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs", "Toneladas<br/>Tons"],
+        "Metabisulfito<br/>Metabisulfite", "Lote real<br/>Real lot", "Lote exportación<br/>Export lot", "Ubicación<br/>Location", "Observación<br/>Remarks", "Usuario<br/>User", "Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs", "Toneladas<br/>Tons"],
       egreso: ["#", "N° SPC<br/>SPC No.", "Pallet", "Producto<br/>Product", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color",
         "Condición<br/>Status", "Lote real<br/>Real lot", "Lote exportación<br/>Export lot", "Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs", "Toneladas<br/>Tons",
         "Solicitado por<br/>Requested by", "Despachado por<br/>Dispatched by", "Observación<br/>Remarks"]
@@ -5457,7 +5458,9 @@
             <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.clase || '-')}</td>
             <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.color || '-')}</td>
             <td ${rojo}>${esc(r.condicion || '-')}</td>
-            <td ${td}>${esc(r.loteExportacion || r.loteReal || '-')}</td>
+            <td ${td}>${esc(textoMeta(r.sinMeta))}</td>
+            <td style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;">${esc(r.loteReal || '-')}</td>
+            <td style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;">${esc(r.loteExportacion || '-')}</td>
             <td ${td}>${esc(r.nuevaUbicacion || r.ubicacionAnterior || '-')}</td>
             <td ${rojo}>${bloq ? '🚫 ' + esc(String(r.observaciones || "SIN OBSERVACIÓN").split("|")[0].trim()) : esc(String(r.observaciones || "").split("|")[0].trim()) || '-'}</td>
             <td ${td}>${esc(r.usuario || '-')}</td>
@@ -5470,7 +5473,7 @@
       }).join("");
 
       const headerIso = construirEncabezadoIsoPdf(
-        "COMPROBANTE DE INGRESO A CÁMARA FRÍA<br/><span style='font-size:11px; color:#0077B6;'>COLD STORAGE ENTRY VOUCHER</span>",
+        "ACTA DE INGRESO A CÁMARA FRÍA<br/><span style='font-size:11px; color:#0077B6;'>COLD STORAGE ENTRY RECORD</span>",
         "Control de Recepción y Almacenamiento / Cold Storage Reception Control",
         "FOR-BD-004",
         fechaTarget
@@ -5491,7 +5494,7 @@
             </thead>
             <tbody>${filasHtml}
               <tr style="background:#e2e8f0; font-weight:bold;">
-                <td colspan="12" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
+                <td colspan="14" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${totCajas.toLocaleString()}</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${formatearKilosStr(totKilos)}</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${totLibras.toFixed(2)}</td>
@@ -5505,7 +5508,7 @@
       `;
 
       obtenerSiguienteSecuencial("ING");
-      abrirModalVistaPdf(`Comprobante de Ingreso (${numDocIng})`, html, `${numDocIng}_INGRESO_${fechaTarget}${sel ? '_' + sel.sufijo : ''}.pdf`, "landscape");
+      abrirModalVistaPdf(`Acta de Ingreso (${numDocIng})`, html, `${numDocIng}_INGRESO_${fechaTarget}${sel ? '_' + sel.sufijo : ''}.pdf`, "landscape");
     }
 
     // ==================== REPORTE DE EGRESOS POR FECHA ====================
@@ -5556,8 +5559,8 @@
           <td ${td}>${esc(r.clase || "-")}</td>
           <td ${td}>${esc(r.color || "-")}</td>
           <td ${td}>${cond === "BLOQUEADO" ? `<span style="color:#be123c; font-weight:bold;">BLOQUEADO${bloqueo ? ": " + esc(bloqueo) : ""}</span>` : esc(cond)}</td>
-          <td ${td}>${esc(r.loteReal || "-")}</td>
-          <td ${td}>${esc(r.loteExportacion || "-")}</td>
+          <td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top; white-space:nowrap;">${esc(r.loteReal || "-")}</td>
+          <td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top; white-space:nowrap;">${esc(r.loteExportacion || "-")}</td>
           <td ${tdR}><strong>${cajas.toLocaleString()}</strong></td>
           <td ${tdR}>${formatearKilosStr(conv.kilos)}</td>
           <td ${tdR}>${conv.libras.toFixed(2)}</td>
@@ -5595,7 +5598,7 @@
           <thead><tr style="background:#f1f5f9;"><th ${td}>Motivo<br/>Reason</th><th ${td}>Líneas<br/>Lines</th><th ${td}>Cajas<br/>Boxes</th><th ${td}>Kilos<br/>Kg</th></tr></thead>
           <tbody>${resumen}</tbody>
         </table>
-        ${firmasPdf(["Entrega Cámara Fría / Cold Storage Delivery", "Recibe Producción / Calidad<br/>Received by Production / Quality", "Supervisor de Cámara y Embarque<br/>Cold Storage & Shipping Supervisor"])}
+        ${firmasPdf(["Entrega Cámara Fría<br/>Cold Storage Delivery", "Recibe Producción / Calidad<br/>Received by Production / Quality", "Supervisor de Cámara y Embarque<br/>Cold Storage & Shipping Supervisor"])}
       </div>`;
 
       obtenerSiguienteSecuencial("EGR");
@@ -6399,7 +6402,11 @@
       const tot = { cajas: 0, kilos: 0, libras: 0 };
       const cerrarSub = () => sub ? `<tr style="background:#e0e7ff;"><td colspan="7" ${tdS}>Subtotal ${esc(actual)}</td><td ${tdS}>${sub.cajas.toLocaleString()}</td><td ${tdS}>${formatearKilosStr(sub.kilos)}</td><td ${tdS}>${sub.libras.toFixed(2)}</td><td colspan="4" ${td}></td></tr>` : "";
       lineas.forEach(l => {
-        if (l.contenedor !== actual) { filas += cerrarSub(); actual = l.contenedor; sub = { cajas: 0, kilos: 0, libras: 0 }; }
+        if (l.contenedor !== actual) {
+          filas += cerrarSub();
+          if (actual !== null) filas += `<tr><td colspan="14" style="padding:0; height:3px; background:#0f172a; border:0;"></td></tr>`;   // separa cada contenedor
+          actual = l.contenedor; sub = { cajas: 0, kilos: 0, libras: 0 };
+        }
         ["cajas", "kilos", "libras"].forEach(x => { sub[x] += l[x]; tot[x] += l[x]; });
         filas += `<tr><td ${td}>${esc(l.contrato)}</td><td ${td}>${esc(l.puerto)}</td><td ${td}><strong>${esc(l.contenedor)}</strong></td><td ${td}>${esc(l.estado)}</td>
           <td ${td}>${esc(l.producto)}</td><td ${td}>${esc(l.presentacion)}</td><td style="border:1px solid #cbd5e1; padding:3px 4px; white-space:nowrap;">${esc(l.talla)}</td>
@@ -6634,8 +6641,9 @@
         const fila = it.estiba || "SIN FILA";
         const f = filas[fila] = filas[fila] || { fila, grupos: {}, cajas: 0, kilos: 0, libras: 0 };
         const lote = String(it.loteExportacion || "SIN LOTE").toUpperCase();
-        const k = [lote, it.descripcion, it.presentacion, it.talla, it.clase].map(x => String(x || "").toUpperCase()).join("|");
-        const g = f.grupos[k] = f.grupos[k] || { lote, producto: it.descripcion, presentacion: it.presentacion, talla: it.talla, clase: it.clase || "-", colores: new Set(), cajas: 0, kilos: 0, libras: 0 };
+        const meta = textoMeta(it.sinMeta);
+        const k = [lote, it.descripcion, it.presentacion, it.talla, it.clase, meta].map(x => String(x || "").toUpperCase()).join("|");
+        const g = f.grupos[k] = f.grupos[k] || { lote, producto: it.descripcion, presentacion: it.presentacion, talla: it.talla, clase: it.clase || "-", meta, colores: new Set(), cajas: 0, kilos: 0, libras: 0 };
         const conv = calcularConversionesPeso(it.pesoKg, it.cajasCargar);
         if (it.color) g.colores.add(it.color);
         g.cajas += it.cajasCargar; g.kilos += conv.kilos; g.libras += conv.libras;
@@ -6666,7 +6674,7 @@
       const filasHtml = consolidarEstibaPorFila(data.items).map(f => {
         totCajas += f.cajas; totKilos += f.kilos; totLibras += f.libras;
         return `
-          <tr style="background:#1e1b4b; color:#fff;"><td colspan="9" style="padding:5px 6px; font-size:10px; font-weight:bold;">
+          <tr style="background:#1e1b4b; color:#fff;"><td colspan="10" style="padding:5px 6px; font-size:10px; font-weight:bold;">
             ${esc(f.fila).toUpperCase()} · ${f.grupos.length} grupo(s) / group(s)</td></tr>
           ${f.grupos.map(g => `
           <tr>
@@ -6675,12 +6683,13 @@
             <td style="border:1px solid #cbd5e1; padding:5px; font-weight:bold;">${esc(g.talla)}</td>
             <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-weight:bold;">${esc(g.clase)}</td>
             <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${esc([...g.colores].join(" / ") || "-")}</td>
+            <td style="border:1px solid #cbd5e1; padding:5px;">${esc(g.meta)}</td>
             <td style="border:1px solid #cbd5e1; padding:5px; font-weight:bold;">${esc(g.lote)}</td>
             <td ${tdR}><strong>${g.cajas.toLocaleString()}</strong></td>
             <td ${tdR}>${formatearKilosStr(g.kilos)}</td>
             <td ${tdR}>${g.libras.toFixed(2)}</td>
           </tr>`).join("")}
-          <tr style="background:#e0e7ff;"><td colspan="6" ${celdaTot}>SUBTOTAL ${esc(f.fila).toUpperCase()} / ROW SUBTOTAL</td>
+          <tr style="background:#e0e7ff;"><td colspan="7" ${celdaTot}>SUBTOTAL ${esc(f.fila).toUpperCase()} / ROW SUBTOTAL</td>
             <td ${celdaTot}>${f.cajas.toLocaleString()}</td><td ${celdaTot}>${formatearKilosStr(f.kilos)}</td><td ${celdaTot}>${f.libras.toFixed(2)}</td></tr>`;
       }).join("");
 
@@ -6723,6 +6732,7 @@
                 <th style="border:1px solid #0f172a; padding:5px;">Talla<br/>Size</th>
                 <th style="border:1px solid #0f172a; padding:5px;">Clase<br/>Grade</th>
                 <th style="border:1px solid #0f172a; padding:5px;">Color<br/>Color</th>
+                <th style="border:1px solid #0f172a; padding:5px;">Metabisulfito<br/>Metabisulfite</th>
                 <th style="border:1px solid #0f172a; padding:5px;">Lote Exp.<br/>Export Lot</th>
                 <th style="border:1px solid #0f172a; padding:5px; text-align:right;">Cajas<br/>Boxes</th>
                 <th style="border:1px solid #0f172a; padding:5px; text-align:right;">Kilos<br/>Kg</th>
@@ -6732,7 +6742,7 @@
             <tbody>${filasHtml}</tbody>
             <tfoot>
               <tr style="background:#e2e8f0; font-weight:bold;">
-                <td colspan="6" style="border:1px solid #94a3b8; padding:6px; text-align:right;">TOTAL EMBARCADO / TOTAL SHIPPED:</td>
+                <td colspan="7" style="border:1px solid #94a3b8; padding:6px; text-align:right;">TOTAL EMBARCADO / TOTAL SHIPPED:</td>
                 <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${totCajas.toLocaleString()}</td>
                 <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${formatearKilosStr(totKilos)}</td>
                 <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${totLibras.toFixed(2)}</td>
@@ -7219,8 +7229,8 @@
       const cuadricula = arr => {
         const filas = [];
         for (let i = 0; i < arr.length; i += 3) filas.push(arr.slice(i, i + 3));
-        return filas.map(f => `
-          <table style="width:100%; border-collapse:separate; border-spacing:6px 0; table-layout:fixed; margin-bottom:8px; page-break-inside:avoid;"><tr>
+        return filas.map((f, n) => `
+          <table ${n === 0 ? 'data-sin-corte="1"' : ""} style="width:100%; border-collapse:separate; border-spacing:6px 0; table-layout:fixed; margin-bottom:8px; page-break-inside:avoid;"><tr>
             ${[0, 1, 2].map(c => f[c] ? `<td style="vertical-align:top; border:1px solid #cbd5e1; border-radius:4px; padding:4px; text-align:center;">
               <img src="${f[c].src}" style="width:100%; height:265px; object-fit:cover; display:block; border-radius:3px;"/>
               <div style="font-size:9px; font-weight:bold; margin-top:4px; color:#0f172a;">${esc(f[c].txt)}</div></td>` : `<td></td>`).join("")}
@@ -7228,7 +7238,7 @@
       };
       const fotosFilas = lista(fotos.filas, k => String(k).toUpperCase());
       const fotosLotes = lista(fotos.lotes, k => "LOTE " + String(k).toUpperCase());
-      const titulo = t => `<div style="font-size:10px; font-weight:bold; margin:6px 0 6px; page-break-after:avoid;">${t}</div>`;
+      const titulo = t => `<div class="no-cortar" style="font-size:10px; font-weight:bold; margin:6px 0 6px; page-break-after:avoid;">${t}</div>`;
       return `
         <div style="page-break-before:always; margin-top:10px;">
           <div style="font-size:11px; font-weight:900; color:#0077B6; border-bottom:1.5px solid #0f172a; padding-bottom:3px; margin-bottom:8px;">
@@ -7288,9 +7298,9 @@
             <tbody>${filasRes}</tbody>
           </table>
           <div style="display:flex; justify-content:space-between; margin-top:30px; font-size:9px; text-align:center; gap:8px;">
-            <div style="width:31%; border-top:1px solid #334155; padding-top:4px;"><strong>${esc(data.controlador)}</strong><br/>Controlador de Embarque / Shipping Controller</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:4px;"><strong>${esc(data.inspectorCalidad)}</strong><br/>Inspector de Calidad / Quality Inspector</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:4px;"><strong>${esc(data.supervisor)}</strong><br/>Supervisor de Almacén / Warehouse Supervisor</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:4px;"><strong>${esc(data.controlador)}</strong><br/>Controlador de Embarque<br/>Shipping Controller</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:4px;"><strong>${esc(data.inspectorCalidad)}</strong><br/>Inspector de Calidad<br/>Quality Inspector</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:4px;"><strong>${esc(data.supervisor)}</strong><br/>Supervisor de Almacén<br/>Warehouse Supervisor</div>
           </div>
         </div>`;
       abrirModalVistaPdf(`PDF 3: Packing List (${data.secuencialDetalle})`, html, `PACKING_LIST_${data.contrato || data.secuencialDetalle}_${data.contenedor}.pdf`, "landscape");
@@ -7362,7 +7372,7 @@
       doc.open();
       doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(titulo || "Documento")}</title>
         <style>${estilosDeLaApp()}</style>
-        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 9mm;
+        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 12mm 10mm 14mm 10mm;
             @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
           .num-pagina { visibility: hidden; }
           body { padding: 0 !important; } .no-imprimir { display: none !important; }</style>
@@ -7386,49 +7396,92 @@
       await generarPdfLimpio(document.getElementById("areaImpresionPDF").innerHTML, nombreArchivoPdfActual, orientacionPdfActual, { imprimir: true, ventana });
     }
 
-    // Arma el PDF desde una copia fuera de pantalla con el ancho exacto de la hoja (no sale cortado ni
-    // empieza a media página) y le pone el número de página correcto: en el encabezado (1/N) y abajo en cada hoja.
+    // Arma el PDF A4 con márgenes seguros: todo el ancho del reporte entra en la hoja (si una tabla es más
+    // ancha se reduce proporcionalmente), las hojas se cortan entre filas (nunca a media línea) y cada hoja
+    // lleva su número; el "1/1" del encabezado se reemplaza por el total real (1/N).
+    const MARGEN_PDF = { sup: 12, inf: 14, izq: 10, der: 10 };   // mm
+    // Documento jsPDF en blanco (la librería viene dentro de html2pdf)
+    async function nuevoPdfA4(horizontal) {
+      return html2pdf().set({ margin: 0, jsPDF: { unit: "mm", format: "a4", orientation: horizontal ? "landscape" : "portrait" } })
+        .from(document.createElement("div")).toPdf().get("pdf");
+    }
     async function construirPdfNumerado(html, orientacion) {
       const horizontal = orientacion === "landscape";
-      const ancho = horizontal ? 1054 : 725;     // px = ancho útil A4 con márgenes de 9 mm (96 dpi)
-      const margen = 9;
+      const M = MARGEN_PDF;
+      const pw = horizontal ? 297 : 210, ph = horizontal ? 210 : 297;
+      const anchoUtilMm = pw - M.izq - M.der, altoUtilMm = ph - M.sup - M.inf;
+      const ancho = Math.round(anchoUtilMm * 96 / 25.4);          // px de diseño = ancho útil a 96 dpi
       const caja = document.createElement("div");
-      caja.style.cssText = "position:absolute; left:-12000px; top:0;";
+      caja.style.cssText = "position:absolute; left:-20000px; top:0;";
       const hoja = document.createElement("div");
       hoja.style.cssText = `width:${ancho}px; background:#fff; color:#0f172a; font-size:12px;`;
-      hoja.innerHTML = html;
+      hoja.innerHTML = `<style>td, th { overflow-wrap:break-word; } img { max-width:100%; }</style>` + html;
       caja.appendChild(hoja);
       document.body.appendChild(caja);
       try {
-        // Posición del "1/1" del encabezado para escribir encima el total real
+        // Ancho real del contenido (una tabla puede pasarse del ancho): se escala para que entre completo
+        const W = Math.max(ancho, Math.ceil(hoja.scrollWidth));
+        const H = Math.ceil(hoja.scrollHeight);
         const base = hoja.getBoundingClientRect();
-        const marcas = [...hoja.querySelectorAll(".num-pagina")].map(el => {
-          const r = el.getBoundingClientRect();
-          return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height, fs: parseFloat(getComputedStyle(el).fontSize) || 9 };
+        const rel = el => { const r = el.getBoundingClientRect(); return { top: r.top - base.top, bottom: r.bottom - base.top, left: r.left - base.left, width: r.width, height: r.height }; };
+        // Puntos donde se puede cortar la hoja (inicio de cada fila, tabla, bloque de firmas o foto)
+        const cortes = new Set([H]);
+        hoja.querySelectorAll("tr, table, caption, .no-cortar, img").forEach(el => {
+          if (el.closest("[data-sin-corte]")) return;           // no separar un título de lo que le sigue
+          cortes.add(Math.floor(rel(el).top));
         });
-        const pdf = await html2pdf().set({
-          margin: margen,
-          image: { type: "jpeg", quality: 0.95 },
-          html2canvas: { scale: 2, scrollX: 0, scrollY: 0, useCORS: true, backgroundColor: "#ffffff" },
-          pagebreak: { mode: ["css", "legacy"], avoid: ["tr", "img", ".no-cortar"] },
-          jsPDF: { unit: "mm", format: "a4", orientation: horizontal ? "landscape" : "portrait" }
-        }).from(hoja).toPdf().get("pdf");
-        const total = pdf.internal.getNumberOfPages();
-        const pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
-        const k = (pw - 2 * margen) / ancho;        // mm por px
-        const pt = mm => mm * 72 / 25.4;
-        pdf.setFont("helvetica", "normal");
-        for (let n = 1; n <= total; n++) {
-          pdf.setPage(n);
-          if (n === 1) marcas.forEach(m => {
-            pdf.setFillColor(255, 255, 255);
-            pdf.rect(margen + m.x * k - 0.3, margen + m.y * k - 0.2, m.w * k + 6, m.h * k + 0.4, "F");
-            pdf.setFontSize(pt(m.fs * k)); pdf.setTextColor(15, 23, 42);
-            pdf.text(`1/${total}`, margen + m.x * k, margen + (m.y + m.h * 0.78) * k);
-          });
-          pdf.setFontSize(7.5); pdf.setTextColor(100, 116, 139);
-          pdf.text(`Página / Page ${n}/${total}`, pw - margen, ph - 4, { align: "right" });
+        const forzados = [...hoja.querySelectorAll("*")].filter(el => /page-break-before:\s*always/.test(el.getAttribute("style") || "")).map(el => Math.floor(rel(el).top)).filter(y => y > 5);
+        const marcas = [...hoja.querySelectorAll(".num-pagina")].map(el => ({ ...rel(el), fs: parseFloat(getComputedStyle(el).fontSize) || 9 }));
+        const listaCortes = [...cortes].sort((a, b) => a - b);
+
+        const escala = Math.min(2, 30000 / Math.max(H, 1));        // límite de tamaño del lienzo en celulares
+        const canvas = await html2pdf().set({
+          jsPDF: { unit: "mm", format: "a4", orientation: horizontal ? "landscape" : "portrait" }, margin: 0,
+          pagebreak: { mode: [] },
+          html2canvas: { scale: escala, width: W, scrollX: 0, scrollY: 0, useCORS: true, backgroundColor: "#ffffff" }
+        }).from(hoja).toCanvas().get("canvas");
+
+        const mmPorPx = anchoUtilMm / W;
+        const altoPaginaPx = altoUtilMm / mmPorPx;
+        const k = canvas.width / W;                                  // px del lienzo por px de diseño
+        // Paginación: corta en la última fila que entra completa
+        const paginas = [];
+        let ini = 0;
+        while (ini < H - 1) {
+          let lim = ini + altoPaginaPx;
+          const f = forzados.find(y => y > ini + 2 && y < lim);
+          let fin;
+          if (f !== undefined) fin = f;
+          else if (lim >= H) fin = H;
+          else {
+            const c = listaCortes.filter(y => y > ini + altoPaginaPx * 0.25 && y <= lim).pop();
+            fin = c !== undefined ? c : Math.floor(lim);
+          }
+          paginas.push([ini, fin]);
+          ini = fin;
         }
+        const pdf = await nuevoPdfA4(horizontal);
+        const total = paginas.length;
+        const pt = mm => mm * 72 / 25.4;
+        paginas.forEach(([a, b], n) => {
+          if (n > 0) pdf.addPage("a4", horizontal ? "landscape" : "portrait");
+          else { pdf.setPage(1); pdf.setFillColor(255, 255, 255); pdf.rect(0, 0, pw, ph, "F"); }
+          const trozo = document.createElement("canvas");
+          trozo.width = canvas.width;
+          trozo.height = Math.max(1, Math.round((b - a) * k));
+          const ctx = trozo.getContext("2d");
+          ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, trozo.width, trozo.height);
+          ctx.drawImage(canvas, 0, Math.round(a * k), canvas.width, trozo.height, 0, 0, trozo.width, trozo.height);
+          pdf.addImage(trozo.toDataURL("image/jpeg", 0.92), "JPEG", M.izq, M.sup, anchoUtilMm, (b - a) * mmPorPx);
+          if (n === 0) marcas.forEach(m => {
+            pdf.setFillColor(255, 255, 255);
+            pdf.rect(M.izq + m.left * mmPorPx - 0.3, M.sup + m.top * mmPorPx - 0.2, m.width * mmPorPx + 6, m.height * mmPorPx + 0.4, "F");
+            pdf.setFont("helvetica", "normal"); pdf.setFontSize(pt(m.fs * mmPorPx)); pdf.setTextColor(15, 23, 42);
+            pdf.text(`1/${total}`, M.izq + m.left * mmPorPx, M.sup + (m.top + m.height * 0.78) * mmPorPx);
+          });
+          pdf.setFont("helvetica", "normal"); pdf.setFontSize(7.5); pdf.setTextColor(100, 116, 139);
+          pdf.text(`Página / Page ${n + 1}/${total}`, pw - M.der, ph - 6, { align: "right" });
+        });
         return pdf;
       } finally {
         caja.remove();
@@ -7761,6 +7814,7 @@
       else if (val === "SOBRANTE") btnEl.classList.add("chip-active-amber");
       else if (val === "MUESTRAS") btnEl.classList.add("chip-active-purple");
       else btnEl.classList.add("chip-active-red");
+      ajustarPesoPorCondicion(val);
       actualizarObsBloqueoUI(val);
     }
     function actualizarObsBloqueoUI(cond) {
@@ -7782,8 +7836,24 @@
 
     function selectPresentacion(label, kg, btnEl) {
       selectSingle("presentacion", label, btnEl);
-      document.getElementById("pesoKg").value = kg;
+      // En SOBRANTE el peso de la caja se digita a mano (cajas incompletas)
+      if (document.getElementById("condicion").value !== "SOBRANTE") document.getElementById("pesoKg").value = kg;
       actualizarPreviewPesosIngreso();
+    }
+    function ajustarPesoPorCondicion(val) {
+      const inp = document.getElementById("pesoKg");
+      const aviso = document.getElementById("avisoPesoSobrante");
+      if (!inp || !aviso) return;
+      const sobrante = val === "SOBRANTE";
+      aviso.classList.toggle("hidden", !sobrante);
+      inp.classList.toggle("ring-2", sobrante);
+      inp.classList.toggle("ring-amber-400", sobrante);
+      if (sobrante) { inp.value = ""; inp.placeholder = "PESO REAL DE LA CAJA (KG)"; actualizarPreviewPesosIngreso(); }
+      else {
+        inp.placeholder = "Se calcula o digita manual";
+        const pres = listaPresentaciones().find(p => p.label === document.getElementById("presentacion").value);
+        if (pres && pres.kg > 0 && !inp.value) { inp.value = pres.kg; actualizarPreviewPesosIngreso(); }
+      }
     }
 
     // ==================== FILTRO DE FECHA SINCRONIZADO ====================
@@ -9770,9 +9840,9 @@
         <div style="page-break-before:always;"></div>
         ${bloques}
         <div style="display:flex; justify-content:space-between; margin-top:28px; font-size:9.5px; text-align:center; gap:10px;">
-          <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Operador / Montacarguista</strong><br/>Ejecutado por</div>
-          <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por</div>
-          <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Calidad</strong><br/>Verificado por</div>
+          <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Operador / Montacarguista</strong><br/>Operator / Forklift driver<br/>Ejecutado por<br/>Performed by</div>
+          <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Cold Storage Manager<br/>Revisado por<br/>Checked by</div>
+          <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Calidad</strong><br/>Quality<br/>Verificado por<br/>Verified by</div>
         </div>
       </div>`;
       abrirModalVistaPdf(`Plan de Consolidación Inteligente`, html, `CONSOLIDACION_INTELIGENTE_${obtenerFechaHoyISO()}.pdf`, "landscape");
@@ -10592,9 +10662,9 @@
           </table>
 
           <div style="display:flex; justify-content:space-between; margin-top:36px; font-size:9.5px; text-align:center; gap:10px;">
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(usuarioActual ? usuarioActual.usuario : "Liquidador Cámara")}</strong><br/>Elaborado por / Prepared by</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por / Checked by</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Recibido por</strong><br/>Received by (Embarques / Producción)</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(usuarioActual ? usuarioActual.usuario : "Liquidador Cámara")}</strong><br/>Elaborado por<br/>Prepared by</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por<br/>Checked by</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Recibido por (Embarques / Producción)</strong><br/>Received by (Shipping / Production)</div>
           </div>
         </div>`;
 
@@ -11368,9 +11438,9 @@
 
 
           <div style="display:flex; justify-content:space-between; margin-top:30px; font-size:9.5px; text-align:center; gap:10px;">
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(res.responsable)}</strong><br/>Auditor / Inventariador</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por / Checked by</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Control Interno / Calidad</strong><br/>Aprobado por / Approved by</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(res.responsable)}</strong><br/>Auditor / Inventariador<br/>Auditor / Stock counter</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por<br/>Checked by</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Control Interno / Calidad</strong><br/>Aprobado por<br/>Approved by</div>
           </div>
 
           <table style="page-break-before:always; width:100%; border-collapse:collapse; font-size:8px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">3. Detalle completo del conteo / Full count detail (${res.lineas.length})</caption>
