@@ -144,6 +144,7 @@
     #navInferior #menuModulos > button[data-tab="embarques"] { background:linear-gradient(135deg,#3b82f6,#1d4ed8) !important; }
     #navInferior #menuModulos > button[data-tab="mapa"]      { background:linear-gradient(135deg,#84cc16,#4d7c0f) !important; }
     #navInferior #menuModulos > button[data-tab="seguridad"] { background:linear-gradient(135deg,#f97316,#c2410c) !important; }
+    #navInferior #menuModulos > button#navEnVivo { background:linear-gradient(135deg,#0ea5e9,#1d4ed8) !important; }
     #navInferior #menuModulos > button.activo { outline:2px solid #fff; outline-offset:-2px; }
     #fabOperacion.en-operacion { box-shadow: 0 0 0 3px rgba(72,202,228,.45); }
     .celda-mapa { transition: transform .1s; }
@@ -153,7 +154,7 @@
     .exito-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: exitoCheck .45s .25s ease-out forwards; }
     * { -webkit-tap-highlight-color: transparent; }
     /* Utilidades extra (no incluidas en el Tailwind precompilado) */
-    .bg-emerald-700{background-color:#047857}.bg-indigo-700{background-color:#4338ca}.bg-indigo-900{background-color:#312e81}.bg-emerald-900{background-color:#064e3b}.bg-amber-600{background-color:#d97706}.bg-emerald-700{background-color:#047857}.gap-x-1{column-gap:.25rem}.min-w-\[9rem\]{min-width:9rem}.opacity-75{opacity:.75}.border-b-2{border-bottom-width:2px}.hover\:bg-indigo-50:hover{background-color:#eef2ff}@media (min-width:640px){.sm\:col-span-4{grid-column:span 4/span 4}.sm\:max-w-2xl{max-width:42rem}}@media (min-width:1024px){.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}.ring-2{box-shadow:0 0 0 2px var(--tw-ring-color,#fbbf24)}.ring-amber-400{--tw-ring-color:#fbbf24}.bg-orange-600{background-color:#ea580c}.bg-orange-50{background-color:#fff7ed}.border-orange-300{border-color:#fdba74}.bg-orange-50\/50{background-color:rgba(255,247,237,.5)}
+    .bg-emerald-700{background-color:#047857}.bg-indigo-700{background-color:#4338ca}.bg-indigo-900{background-color:#312e81}.bg-emerald-900{background-color:#064e3b}.bg-\[\#eff6ff\]{background-color:#eff6ff}.border-sky-200\/70{border-color:rgba(186,230,253,.7)}.border-sky-300\/40{border-color:rgba(125,211,252,.4)}.gap-y-0\.5{row-gap:.125rem}.h-10{height:2.5rem}.w-10{width:2.5rem}.items-stretch{align-items:stretch}.max-h-\[94vh\]{max-height:94vh}.text-\[20px\]{font-size:20px}.text-white\/80{color:rgba(255,255,255,.8)}.z-10{z-index:10}.bg-sky-500\/25{background-color:rgba(14,165,233,.25)}.text-sky-100{color:#e0f2fe}@media (min-width:640px){.sm\:p-5{padding:1.25rem}}.bg-amber-600{background-color:#d97706}.bg-emerald-700{background-color:#047857}.gap-x-1{column-gap:.25rem}.min-w-\[9rem\]{min-width:9rem}.opacity-75{opacity:.75}.border-b-2{border-bottom-width:2px}.hover\:bg-indigo-50:hover{background-color:#eef2ff}@media (min-width:640px){.sm\:col-span-4{grid-column:span 4/span 4}.sm\:max-w-2xl{max-width:42rem}}@media (min-width:1024px){.lg\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}}.ring-2{box-shadow:0 0 0 2px var(--tw-ring-color,#fbbf24)}.ring-amber-400{--tw-ring-color:#fbbf24}.bg-orange-600{background-color:#ea580c}.bg-orange-50{background-color:#fff7ed}.border-orange-300{border-color:#fdba74}.bg-orange-50\/50{background-color:rgba(255,247,237,.5)}
     .bg-rose-50\/40{background-color:rgba(255,241,242,.4)}.bg-white\/20{background-color:rgba(255,255,255,.2)}
     .border-emerald-400{border-color:#34d399}.border-emerald-600\/30{border-color:rgba(5,150,105,.3)}.border-indigo-600\/30{border-color:rgba(79,70,229,.3)}
     .focus\:border-emerald-600:focus{border-color:#059669}.hover\:bg-indigo-800:hover{background-color:#3730a3}
@@ -176,38 +177,73 @@
     #avisoTurnoPendiente.hidden { display:none; }
     @keyframes latidoAviso { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
     .ronda-card.completa { border-color:#10b981; }
-    /* Ronda de Seguridad (vista profesional) */
-    .rs-resumen { position:sticky; top:-12px; z-index:2; background:#fff; border:1px solid rgba(60,60,67,.1); border-radius:16px; padding:10px 12px; box-shadow:0 4px 14px rgba(0,0,0,.05); }
-    .rs-progreso { height:6px; border-radius:999px; background:#e2e8f0; overflow:hidden; }
-    .rs-progreso > div { height:100%; background:linear-gradient(90deg,#0ea5e9,#10b981); transition:width .3s; }
-    .rs-cifras { font-size:12px; color:#334155; margin-top:6px; }
+    /* En vivo */
+    .ev-cab { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 14px; color:#fff; background:linear-gradient(135deg,#0c4a6e,#1e40af); }
+    .ev-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+    .ev-kpis div { background:#fff; border:1px solid #bfdbfe; border-radius:14px; padding:8px 6px; text-align:center; }
+    .ev-kpis b { display:block; font-size:18px; color:#1e3a8a; }
+    .ev-kpis span { font-size:10px; color:#475569; font-weight:700; }
+    .ev-sec { background:#fff; border:1px solid #bfdbfe; border-radius:16px; padding:10px 12px; }
+    .ev-tit { font-size:11px; font-weight:800; text-transform:uppercase; color:#1e3a8a; margin-bottom:6px; }
+    .ev-item { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid #eff6ff; font-size:12px; color:#0f172a; }
+    .ev-item:first-of-type { border-top:0; }
+    .ev-item button { flex-shrink:0; font-size:11px; font-weight:800; padding:6px 10px; border-radius:10px; background:#1d4ed8; color:#fff; }
+    .ev-sub { font-size:10.5px; color:#64748b; margin-top:1px; }
+    .ev-vacio { font-size:11.5px; color:#94a3b8; }
+    .ev-barra { height:5px; border-radius:999px; background:#dbeafe; overflow:hidden; margin-top:4px; }
+    .ev-barra > div { height:100%; background:#2563eb; }
+    .ev-chips { display:flex; flex-wrap:wrap; gap:4px; }
+    .ev-chips span { font-size:11px; font-weight:700; background:#eff6ff; color:#1e3a8a; border-radius:999px; padding:3px 9px; }
+    /* Ronda de Seguridad (vista profesional, paleta azul) */
+    #rondaLista { background:#eff6ff; }
+    .rs-resumen { position:sticky; top:-12px; z-index:2; background:linear-gradient(135deg,#0c4a6e,#1e40af); color:#fff; border-radius:16px; padding:11px 12px; box-shadow:0 6px 18px rgba(30,64,175,.25); }
+    .rs-progreso { height:6px; border-radius:999px; background:rgba(255,255,255,.22); overflow:hidden; }
+    .rs-progreso > div { height:100%; background:linear-gradient(90deg,#7dd3fc,#38bdf8); transition:width .3s; }
+    .rs-cifras { font-size:12px; color:#e0f2fe; margin-top:6px; }
+    .rs-cifras strong { color:#fff; }
     .rs-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
-    .rs-chips span { font-size:10.5px; background:#f1f5f9; color:#334155; border-radius:999px; padding:2px 8px; font-weight:700; }
-    .rs-chips b { color:#0f172a; }
+    .rs-chips span { font-size:10.5px; background:rgba(255,255,255,.14); color:#e0f2fe; border-radius:999px; padding:2px 8px; font-weight:700; }
+    .rs-chips b { color:#fff; }
     .rs-filtro { display:flex; gap:4px; margin-top:8px; }
-    .rs-filtro button { flex:1; font-size:11px; font-weight:700; padding:6px 4px; border-radius:10px; background:#f1f5f9; color:#475569; }
-    .rs-filtro button.act { background:#0c4a6e; color:#fff; }
-    .rs-card { background:#fff; border-radius:16px; border:1px solid rgba(60,60,67,.1); border-left:5px solid var(--rs-color,#94a3b8); padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,.04); }
-    .rs-card.falta { box-shadow:0 0 0 1.5px rgba(245,158,11,.45); }
+    .rs-filtro button { flex:1; font-size:11px; font-weight:700; padding:6px 4px; border-radius:10px; background:rgba(255,255,255,.12); color:#e0f2fe; }
+    .rs-filtro button.act { background:#fff; color:#1e3a8a; }
+    .rs-card { background:#fff; border-radius:16px; border:1px solid #bfdbfe; border-left:5px solid #2563eb; padding:10px 12px; box-shadow:0 1px 4px rgba(30,64,175,.08); }
+    .rs-card.falta { border-left-color:#93c5fd; }
+    .rs-card.ronda-card, .rs-card.ronda-card.falta, .rs-card.ronda-card.completa { border-top-color:#bfdbfe; border-right-color:#bfdbfe; border-bottom-color:#bfdbfe; border-top-width:1px; border-right-width:1px; border-bottom-width:1px; }
+    .rs-card.ronda-card.falta { border-left-color:#93c5fd; }
+    .rs-card.ronda-card.completa { border-left-color:#1d4ed8; }
+    .rs-card.completa { border-left-color:#1d4ed8; }
     .rs-top { display:flex; align-items:center; gap:8px; }
     .rs-num { font-family:ui-monospace,Menlo,Consolas,monospace; font-size:19px; font-weight:800; letter-spacing:.5px; color:#0f172a; line-height:1.1; }
-    .rs-sigla { color:var(--rs-color,#0f172a); }
-    .rs-estado { font-size:10px; font-weight:800; letter-spacing:.3px; color:#fff; background:var(--rs-color,#64748b); border-radius:999px; padding:3px 9px; }
-    .rs-ok { margin-left:auto; width:22px; height:22px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:12px; background:#fef3c7; color:#b45309; }
-    .rs-card.completa .rs-ok { background:#d1fae5; color:#047857; }
-    .rs-meta { font-size:10.5px; color:#64748b; margin:3px 0 8px; }
+    .rs-sigla { color:var(--rs-color,#1e3a8a); }
+    .rs-estado { font-size:10px; font-weight:800; letter-spacing:.3px; color:#fff; background:var(--rs-color,#1e40af); border-radius:999px; padding:3px 9px; }
+    .rs-ok { margin-left:auto; width:22px; height:22px; border-radius:999px; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:12px; background:#dbeafe; color:#1e40af; }
+    .rs-card.completa .rs-ok { background:#1d4ed8; color:#fff; }
+    .rs-meta { font-size:10.5px; color:#475569; margin:3px 0 8px; }
     .rs-campos { display:grid; grid-template-columns: 1fr 108px; gap:6px; align-items:center; }
-    .rs-select { width:100%; font-size:12.5px; font-weight:700; padding:7px 8px; border-radius:11px; border:1.5px solid rgba(60,60,67,.18); background:#f8fafc; color:#0f172a; outline:none; }
-    .rs-select.vacio { border-color:#f59e0b; background:#fffbeb; }
-    .rs-select:disabled { background:#fff7ed; color:#9a3412; border-color:#fdba74; }
+    .rs-select { width:100%; font-size:12.5px; font-weight:700; padding:7px 8px; border-radius:11px; border:1.5px solid #bfdbfe; background:#f8fbff; color:#0f172a; outline:none; }
+    .rs-select.vacio { border-color:#60a5fa; background:#eff6ff; }
+    .rs-select:disabled { background:#eff6ff; color:#1e3a8a; border-color:#93c5fd; }
     .rs-temp { display:flex; gap:4px; }
-    .rs-temp button { width:30px; border-radius:10px; background:#e2e8f0; font-weight:800; font-size:13px; }
-    .rs-temp input { width:100%; min-width:0; text-align:center; font-size:14px; font-weight:800; padding:6px 4px; border-radius:11px; border:1.5px solid #7dd3fc; background:#f0f9ff; outline:none; }
-    .rs-naviera { font-size:12px; font-weight:700; padding:6px 8px; border-radius:11px; border:1.5px solid rgba(60,60,67,.14); background:#fff; text-transform:uppercase; outline:none; min-width:0; }
-    .rs-fotos { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
-    .rs-fotos > button { width:32px; height:30px; border-radius:10px; background:#f1f5f9; font-size:14px; }
-    .rs-fotos img { width:30px; height:30px; object-fit:cover; border-radius:8px; border:2px solid #f59e0b; }
-    .rs-fotos img.subida { border-color:#10b981; }
+    .rs-temp button { width:30px; border-radius:10px; background:#dbeafe; color:#1e3a8a; font-weight:800; font-size:13px; }
+    .rs-temp input { width:100%; min-width:0; text-align:center; font-size:14px; font-weight:800; padding:6px 4px; border-radius:11px; border:1.5px solid #93c5fd; background:#eff6ff; color:#1e3a8a; outline:none; }
+    .rs-fotos { display:flex; align-items:center; gap:4px; flex-wrap:wrap; grid-column:1 / -1; }
+    .rs-fotos > button { width:32px; height:30px; border-radius:10px; background:#dbeafe; font-size:14px; }
+    .rs-fotos img { width:30px; height:30px; object-fit:cover; border-radius:8px; border:2px solid #93c5fd; }
+    .rs-fotos img.subida { border-color:#1d4ed8; }
+    /* Si se imprime con Ctrl+P / menú del navegador mientras está abierta la vista previa:
+       solo sale el documento y se ajusta al ancho de la hoja (no se corta a la derecha) */
+    @media print {
+      body.imprimiendo-pdf > *:not(#modalVistaPdf) { display: none !important; }
+      body.imprimiendo-pdf #modalVistaPdf { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      body.imprimiendo-pdf #modalVistaPdf > div { max-width: none !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
+      body.imprimiendo-pdf #modalVistaPdf > div > div:first-child { display: none !important; }
+      body.imprimiendo-pdf #modalVistaPdf > div > div:last-child { padding: 0 !important; overflow: visible !important; background: #fff !important; }
+      body.imprimiendo-pdf #areaImpresionPDF { padding: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
+      body.imprimiendo-pdf { background: #fff !important; }
+      thead { display: table-header-group; } tfoot { display: table-row-group !important; }
+      tr, img { page-break-inside: avoid; break-inside: avoid; }
+    }
     .ronda-temp { width:64px; flex-shrink:0; }
     .ronda-card.falta { border-color:#f59e0b; }
     /* Tallas que no aplican al producto elegido */
@@ -378,6 +414,7 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
+        <button type="button" id="btnEnVivo" onclick="abrirEnVivo()" title="En vivo: lo que hace cada usuario" class="hidden px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500/25 border border-sky-300/40 text-sky-100">📡</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / English" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 EN</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
           <span>🛡️<span class="hidden sm:inline"> SuperAdmin</span></span>
@@ -701,7 +738,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-[11px] font-bold text-slate-500 mb-1">Lote Real / 实际生产加工批次</label>
-              <input type="text" id="loteReal" inputmode="tel" autocomplete="off" oninput="soloNumerosGuion(this)" placeholder="EJ. 00009-26"
+              <input type="text" id="loteReal" inputmode="tel" autocomplete="off" oninput="soloNumerosGuion(this)" onblur="completarLoteReal(this)" placeholder="EJ. 00001-26"
                 class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 rounded-xl px-3 py-2 text-sm font-bold uppercase outline-none" />
             </div>
             <div>
@@ -709,7 +746,7 @@
                 Lote Exportación / 发货批次
                 <span id="badgePrefijoLote" class="ml-1 text-[10px] font-extrabold text-teal-700"></span>
               </label>
-              <input type="text" id="loteExportacion" inputmode="text" autocomplete="off" oninput="normalizarLoteExportacion(this); validarLoteExportacionEnVivo()" placeholder="EJ. HO1234-26"
+              <input type="text" id="loteExportacion" inputmode="text" autocomplete="off" oninput="normalizarLoteExportacion(this); validarLoteExportacionEnVivo()" onblur="completarLoteExp(this, PREFIJOS_LOTE[document.getElementById('producto').value]); validarLoteExportacionEnVivo()" placeholder="EJ. HO00001-26"
                 class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 rounded-xl px-3 py-2 text-sm font-bold uppercase outline-none" />
               <p id="msgErrorLote" class="hidden text-[11px] font-bold text-rose-600 mt-1"></p>
             </div>
@@ -1253,12 +1290,18 @@
                 class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs outline-none" />
               <!-- Ajuste de datos del pallet durante el inventario -->
               <details id="invAjusteBox" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-xl p-2.5">
-                <summary class="text-xs font-extrabold text-indigo-900 cursor-pointer select-none">✏️ Ajustar datos del pallet (producto, condición, lotes, presentación, clase)</summary>
+                <summary class="text-xs font-extrabold text-indigo-900 cursor-pointer select-none">✏️ Ajustar datos del pallet (producto, condición, color, lotes, presentación, clase)</summary>
                 <div class="grid grid-cols-2 gap-2 mt-2">
                   <div>
                     <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Tipo de producto</label>
                     <select id="invAjProd" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none">
                       <option value="HOSO">HOSO</option><option value="HLSO">HLSO</option><option value="EZPEEL">EZPEEL</option><option value="PYD">PYD</option><option value="PASTA DE CAMARON">PASTA DE CAMARÓN</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Color</label>
+                    <select id="invAjColor" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none">
+                      <option value="">SIN COLOR</option><option value="A1">A1</option><option value="A2">A2</option><option value="A3">A3</option>
                     </select>
                   </div>
                   <div>
@@ -1269,11 +1312,11 @@
                   </div>
                   <div>
                     <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Lote real (piscina)</label>
-                    <input type="text" id="invAjLoteReal" inputmode="tel" autocomplete="off" oninput="soloNumerosGuion(this)" placeholder="EJ. 00009-26" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
+                    <input type="text" id="invAjLoteReal" inputmode="tel" autocomplete="off" oninput="soloNumerosGuion(this)" onblur="completarLoteReal(this)" placeholder="EJ. 00001-26" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
                   </div>
                   <div>
                     <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Lote exportación</label>
-                    <input type="text" id="invAjLoteExp" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')" placeholder="EJ. HO1234-26" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
+                    <input type="text" id="invAjLoteExp" autocomplete="off" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')" onblur="completarLoteExp(this, PREFIJOS_LOTE[document.getElementById('invAjProd').value])" placeholder="EJ. HO00001-26" class="w-full bg-white border-2 border-slate-300 focus:border-indigo-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
                   </div>
                   <div>
                     <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Presentación</label>
@@ -2196,7 +2239,7 @@
             <p id="segMsgFormato" class="hidden text-[10px] font-bold text-amber-700 mt-1"></p>
           </div>
           <div>
-            <label class="block text-[11px] font-extrabold uppercase text-sky-900 mb-1">Naviera</label>
+            <label class="block text-[11px] font-extrabold uppercase text-sky-900 mb-1">Naviera *</label>
             <input type="text" id="segNaviera" list="listaNavieras" autocomplete="off" oninput="this.value=this.value.toUpperCase()" placeholder="EJ. MSC, MAERSK, CMA CGM"
               class="w-full bg-sky-50/50 border-2 border-sky-600/30 focus:border-sky-700 rounded-xl px-3 py-2.5 text-base font-extrabold uppercase outline-none" />
             <datalist id="listaNavieras"><option value="MSC"><option value="MAERSK"><option value="CMA CGM"><option value="HAPAG-LLOYD"><option value="COSCO"><option value="ONE"><option value="EVERGREEN"><option value="ZIM"><option value="HMM"><option value="YANG MING"></datalist>
@@ -2399,6 +2442,20 @@
   </div>
 
   <!-- ==================== MODAL VISTA PREVIA / DESCARGA PDF ==================== -->
+  <!-- ==================== EN VIVO (supervisión) ==================== -->
+  <div id="modalEnVivo" class="fixed inset-0 bg-slate-950/85 z-50 hidden items-center justify-center p-3">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="ev-cab">
+        <div><div class="font-extrabold text-sm">📡 En vivo · lo que está haciendo cada usuario</div><div class="text-[11px] opacity-80">Embarques en carga, inventarios, tránsito y movimientos</div></div>
+        <div class="flex items-center gap-1">
+          <button type="button" onclick="cargarEnVivo()" class="px-2 py-1 rounded-lg bg-white/15 text-xs font-extrabold">⟳</button>
+          <button type="button" onclick="cerrarEnVivo()" class="text-white/80 hover:text-white font-bold text-lg px-1">✕</button>
+        </div>
+      </div>
+      <div id="envivoCuerpo" class="overflow-y-auto flex-1 p-3 space-y-2.5 bg-[#eff6ff]"></div>
+    </div>
+  </div>
+
   <div id="modalVistaPdf" class="fixed inset-0 bg-slate-950/85 z-50 hidden items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
@@ -2523,6 +2580,7 @@
       <button onclick="switchTab('embarques')" data-tab="embarques" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-ship text-[22px] leading-none"></i>Embarque</button>
       <button onclick="switchTab('mapa')" data-tab="mapa" class="nav-inf relative flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-map-2 text-[22px] leading-none"></i>Mapa</button>
       <button onclick="switchTab('seguridad')" data-tab="seguridad" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-truck text-[22px] leading-none"></i>Seguridad</button>
+      <button type="button" onclick="toggleBurbujaNav(); abrirEnVivo()" id="navEnVivo" class="nav-inf hidden flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[20px] leading-none">📡</span><span>En vivo</span></button>
     </div>
     <button type="button" id="fabOperacion" onclick="toggleAccionesRapidas()" aria-label="Nueva operación"
       class="justify-self-center w-[54px] h-[54px] -mt-5 rounded-2xl bg-teal-400 text-white shadow-lg shadow-teal-400/40 border-4 border-[#03045E] flex items-center justify-center transition-transform duration-200">
@@ -2591,14 +2649,15 @@
   </div>
 
   <!-- SELECTOR DE UBICACIÓN EN EL MAPA (MOVIMIENTOS) -->
-  <div id="modalMapaSelector" class="fixed inset-0 bg-slate-950/80 z-[60] hidden items-end sm:items-center justify-center sm:p-4">
-    <div class="bg-white w-full sm:max-w-4xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto p-4 space-y-3 shadow-2xl">
-      <div class="flex items-center justify-between">
+  <!-- Mapa para elegir ubicación: ocupa toda la pantalla -->
+  <div id="modalMapaSelector" class="fixed inset-0 bg-white z-[60] hidden items-stretch justify-center">
+    <div class="bg-white w-full h-full overflow-y-auto p-3 sm:p-5 space-y-3" style="padding-top:calc(env(safe-area-inset-top,0px) + 12px); padding-bottom:calc(env(safe-area-inset-bottom,0px) + 16px);">
+      <div class="flex items-center justify-between sticky top-0 bg-white z-10 pb-2 border-b border-slate-100">
         <div>
           <h3 class="font-extrabold text-base text-slate-900">🗺️ Elige la nueva ubicación</h3>
           <p class="text-[11px] text-slate-500">Toca una posición libre (blanca). Las ocupadas muestran el pallet que está ahí.</p>
         </div>
-        <button type="button" onclick="cerrarMapaSelector()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+        <button type="button" onclick="cerrarMapaSelector()" class="w-10 h-10 rounded-full bg-slate-100 text-slate-700 font-bold text-lg">✕</button>
       </div>
       <div id="mapaSelectorCont"></div>
     </div>
@@ -3026,7 +3085,9 @@
 
       if (scriptUrl) {
         syncFromSheets(true);
-        setInterval(syncFromSheets, 15000);
+        // Cada equipo consulta cada 12–18 s (al azar) para que 10+ usuarios no lleguen al servidor al mismo tiempo
+        const cicloSync = () => setTimeout(async () => { try { await syncFromSheets(); } finally { cicloSync(); } }, 12000 + Math.random() * 6000);
+        cicloSync();
         // Al volver a la app se actualiza al instante
         document.addEventListener("visibilitychange", () => { if (!document.hidden) syncFromSheets(); });
       }
@@ -3475,6 +3536,7 @@
         document.getElementById("panelSuperAdminContenido").classList.remove("hidden");
         renderModulosNuevoUsuarioSA();
         renderListaUsuariosSuperAdmin();
+        aplicarPermisos();
         if (scriptUrl) syncFromSheets();
       } else {
         showToast("❌ Clave de Superadministrador incorrecta");
@@ -3553,7 +3615,8 @@
       { key: "embarques", label: "Embarque", icono: "🚢" },
       { key: "busqueda", label: "Búsqueda", icono: "🔎" },
       { key: "mapa", label: "Mapa", icono: "🗺️" },
-      { key: "seguridad", label: "Seguridad Física", icono: "🚛" }
+      { key: "seguridad", label: "Seguridad Física", icono: "🚛" },
+      { key: "envivo", label: "En vivo (supervisión)", icono: "📡" }
     ];
     const OPERACIONES_APP = [
       { tipo: "Ingreso", key: "ingreso", btn: "btnTipoIngreso" },
@@ -3608,6 +3671,8 @@
     // Muestra solo los módulos permitidos en el menú superior, la barra inferior y el botón +
     function aplicarPermisos() {
       const perm = modulosUsuarioActual();
+      const vivo = perm.has("envivo") || superAdminValidado;
+      ["btnEnVivo", "navEnVivo"].forEach(id => { const el = document.getElementById(id); if (el) el.classList.toggle("hidden", !vivo); });
       const tabsOk = TABS_APP.filter(tabPermitida);
 
       TABS_APP.forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", !tabsOk.includes(t)));
@@ -4888,10 +4953,15 @@
         return;
       }
 
-      if (!validarLoteExportacionEnVivo()) {
-        const prefijo = PREFIJOS_LOTE[producto];
-        showToast(`❌ Lote inválido: para ${producto} debe iniciar con ${prefijo}`);
+      if (loteExp && PREFIJOS_LOTE[producto] && !loteExpValido(loteExp, PREFIJOS_LOTE[producto])) {
+        showToast(`❌ Lote de exportación inválido. Formato: ${msgFormatoLote(PREFIJOS_LOTE[producto])}`);
+        validarLoteExportacionEnVivo();
         document.getElementById("loteExportacion").focus();
+        return;
+      }
+      if (loteRealVal && !loteRealValido(loteRealVal)) {
+        showToast(`❌ Lote real inválido. Formato: 5 números + guion + año (ej. 00001-${anioLote()})`);
+        document.getElementById("loteReal").focus();
         return;
       }
 
@@ -5809,7 +5879,7 @@
       document.getElementById("embPreviewPalletTexto").textContent = "Pallet agregado. Puedes seguir agregando más pallets al contenedor.";
       renderTablaEmbarque();
       const numCont = document.getElementById("embContenedor").value.trim();
-      if (numCont) marcarContenedorEnCarga(numCont);
+      if (numCont) { marcarContenedorEnCarga(numCont); publicarEmbarqueEnVivo(); }
     }
 
     function editarCajasItemEmbarque(idx, nuevaCantRaw) {
@@ -6048,6 +6118,7 @@
       renderBorradoresEmbarque();
       showToast(`💾 Embarque "${contenedor}" guardado temporalmente.`);
       marcarContenedorEnCarga(contenedor, true);
+      publicarEmbarqueEnVivo(nuevoBorrador);
     }
 
     // Embarque empezado (guardado temporal): el contenedor en planta pasa de VACÍO a INCOMPLETO
@@ -6154,6 +6225,7 @@
       if (cEnCarga && cEnCarga.estado === "INCOMPLETO" && !Number(cEnCarga.cajas || 0)) {
         actualizarContenedor(cEnCarga.id, { estado: "VACIO" }, { estado: "VACIO", fechaLleno: "" });
       }
+      if (borr) enviarEnVivo({ action: "live_delete", id: "EMB-" + normCont(borr.contenedor) });
       borradoresEmbarque.splice(idx, 1);
       guardarBorradoresEmbarqueLocal();
       renderBorradoresEmbarque();
@@ -6364,6 +6436,7 @@
         });
         asignarDocAFotosEmbarque(contenedor, secEmb, contrato);
 
+        enviarEnVivo({ action: "live_delete", id: "EMB-" + normCont(contenedor) });
         const idxDraft = borradoresEmbarque.findIndex(b => b.contenedor === contenedor);
         if (idxDraft !== -1) {
           borradoresEmbarque.splice(idxDraft, 1);
@@ -6399,6 +6472,127 @@
         generarPdfEmbarqueDetallado();
         enviarPL(ultimoEmbarqueCerrado, true);   // Iniciar PL automático al grupo de WhatsApp
       }, false);
+    }
+
+    // ==================== EN VIVO: trabajo en curso de todos los usuarios ====================
+    function enviarEnVivo(payload) {
+      if (!scriptUrl) return;
+      fetch(scriptUrl, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) }).catch(() => {});
+    }
+    // Embarque en carga (lo que se está armando ahora o un guardado temporal). Máx. un aviso cada 30 s.
+    let ultimoEnvivoEmb = {};
+    function publicarEmbarqueEnVivo(borrador) {
+      const b = borrador || {
+        contenedor: document.getElementById("embContenedor").value.trim().toUpperCase(),
+        contrato: document.getElementById("embContrato").value.trim().toUpperCase(),
+        cliente: document.getElementById("embCliente").value.trim().toUpperCase(),
+        destino: document.getElementById("embDestino").value.trim().toUpperCase(),
+        equipo: document.getElementById("embEquipo").value.trim().toUpperCase(),
+        termografo: document.getElementById("embTermografo").value.trim().toUpperCase(),
+        sellos: document.getElementById("embSellos").value.trim().toUpperCase(),
+        controlador: document.getElementById("embControlador").value.trim().toUpperCase(),
+        supervisor: document.getElementById("embSupervisor").value.trim().toUpperCase(),
+        inspectorCalidad: document.getElementById("embInspectorCalidad").value.trim().toUpperCase(),
+        estadoFinal: "LLENO", guardadoEn: obtenerFechaHoraActual(),
+        items: itemsEmbarqueActual
+      };
+      const num = normCont(b.contenedor);
+      if (!num) return;
+      if (!borrador && Date.now() - (ultimoEnvivoEmb[num] || 0) < 30000) return;
+      ultimoEnvivoEmb[num] = Date.now();
+      const items = (b.items || []).map(it => ({ ...it }));
+      const cajas = items.reduce((a, it) => a + Number(it.cajasCargar || 0), 0);
+      enviarEnVivo({ action: "live_save", tipo: "EMBARQUE", id: "EMB-" + num, usuario: usuarioActual ? usuarioActual.usuario : "",
+        resumen: { contenedor: b.contenedor, contrato: b.contrato || "", destino: b.destino || "", pallets: new Set(items.map(it => clavePallet(it.pallet))).size, cajas, guardado: !!borrador },
+        datos: { ...b, items, fotos: null } });
+    }
+
+    let envivoTimer = null, envivoDatos = null;
+    function abrirEnVivo() {
+      document.getElementById("modalEnVivo").classList.remove("hidden");
+      document.getElementById("modalEnVivo").classList.add("flex");
+      renderEnVivo();
+      cargarEnVivo();
+      clearInterval(envivoTimer);
+      envivoTimer = setInterval(cargarEnVivo, 10000);      // se actualiza solo cada 10 s mientras está abierto
+    }
+    function cerrarEnVivo() {
+      document.getElementById("modalEnVivo").classList.add("hidden");
+      document.getElementById("modalEnVivo").classList.remove("flex");
+      clearInterval(envivoTimer);
+    }
+    async function cargarEnVivo() {
+      if (!scriptUrl) { renderEnVivo(); return; }
+      try {
+        const r = await fetch(scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "live=1");
+        envivoDatos = await r.json();
+        syncFromSheets();                                   // también trae los movimientos más recientes
+      } catch (e) { /* sin señal: se muestra lo último */ }
+      renderEnVivo();
+    }
+    function hace(fecha) {
+      const f = parseFechaRegistro(fecha);
+      if (!f) return "-";
+      const m = Math.max(0, Math.round((Date.now() - f.getTime()) / 60000));
+      return m < 1 ? "ahora" : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.floor(m / 60)} h ${m % 60} min` : `hace ${Math.floor(m / 1440)} d`;
+    }
+    function renderEnVivo() {
+      const cuerpo = document.getElementById("envivoCuerpo");
+      if (!cuerpo) return;
+      const d = envivoDatos || { enCurso: [], usuarios: [] };
+      const sec = (t, html) => `<div class="ev-sec"><div class="ev-tit">${t}</div>${html}</div>`;
+      const vacio = t => `<p class="ev-vacio">${t}</p>`;
+      const online = (d.usuarios || []).filter(u => { const f = parseFechaRegistro(u.ultimoAcceso); return f && Date.now() - f.getTime() < 15 * 60000; })
+        .sort((a, b) => String(b.ultimoAcceso).localeCompare(String(a.ultimoAcceso)));
+      const embs = (d.enCurso || []).filter(x => x.tipo === "EMBARQUE");
+      const auds = (d.enCurso || []).filter(x => x.tipo === "AUDITORIA");
+      const pre = palletsEnPreembarque();
+      const enPlanta = contenedoresEnPlanta();
+      const porEstado = {};
+      enPlanta.forEach(c => { const e = estiloCont(c).txt; porEstado[e] = (porEstado[e] || 0) + 1; });
+      const ultimos = registros.slice().sort((a, b) => String(b.fechaEgreso || b.fechaIngreso || "").localeCompare(String(a.fechaEgreso || a.fechaIngreso || ""))).slice(0, 15);
+      cuerpo.innerHTML = `
+        <div class="ev-kpis">
+          <div><b>${online.length}</b><span>Conectados</span></div>
+          <div><b>${embs.length}</b><span>Embarques en carga</span></div>
+          <div><b>${auds.length}</b><span>Inventarios abiertos</span></div>
+          <div><b>${pre.reduce((a, p) => a + Number(p.stockActual || 0), 0).toLocaleString()}</b><span>Cj en preembarque</span></div>
+        </div>
+        ${sec("🚚 Contenedores en carga (pendientes de continuar)", embs.length ? embs.map(x => `
+          <div class="ev-item">
+            <div><strong>${esc(x.resumen.contenedor || "-")}</strong> · ${x.resumen.pallets || 0} pallets · ${Number(x.resumen.cajas || 0).toLocaleString()} cj
+              <div class="ev-sub">👤 ${esc(x.usuario)} · ${x.resumen.guardado ? "guardado temporal" : "cargando"} · ${hace(x.actualizado)}${x.resumen.contrato ? " · " + esc(x.resumen.contrato) : ""}${x.resumen.destino ? " · " + esc(x.resumen.destino) : ""}</div></div>
+            ${x.datos ? `<button type="button" onclick="continuarEmbarqueRemoto('${esc(x.id)}')">▶ Continuar aquí</button>` : ""}
+          </div>`).join("") : vacio("Ningún contenedor en carga."))}
+        ${sec("📋 Inventarios en curso", auds.length ? auds.map(x => {
+          const pct = x.resumen.total ? Math.round(x.resumen.contados * 100 / x.resumen.total) : 0;
+          return `<div class="ev-item"><div style="flex:1"><strong>${esc(x.resumen.doc || "")}</strong> · ${esc(x.resumen.alcance || "")}
+            <div class="ev-barra"><div style="width:${pct}%"></div></div>
+            <div class="ev-sub">👤 ${esc(x.usuario)} · ${x.resumen.contados}/${x.resumen.total} pallets (${pct}%) · ${x.resumen.diferencias || 0} diferencias · ${hace(x.actualizado)}</div></div></div>`;
+        }).join("") : vacio("Ningún inventario abierto."))}
+        ${sec("📦 Cartones en tránsito · PREEMBARQUE", pre.length ? pre.map(p => `<div class="ev-item"><div><strong>${esc(p.pallet)}</strong> · ${p.stockActual} cj<div class="ev-sub">${esc(p.descripcion || "")} ${esc(p.talla || "")} · pendiente de ubicar</div></div></div>`).join("") : vacio("Sin cartones pendientes de ubicar."))}
+        ${sec("🚛 Unidades en planta", enPlanta.length ? `<div class="ev-chips">${Object.entries(porEstado).map(([e, n]) => `<span>${esc(e)} <b>${n}</b></span>`).join("")}</div>` : vacio("No hay unidades en planta."))}
+        ${sec("👥 Usuarios activos (últimos 15 min)", online.length ? online.map(u => `<div class="ev-item"><div><strong>${esc(u.usuario)}</strong><div class="ev-sub">${esc(u.detalle || "Activo")} · ${hace(u.ultimoAcceso)}</div></div></div>`).join("") : vacio(scriptUrl ? "Nadie conectado en los últimos 15 min." : "Conecta Google Sheets para ver a los demás usuarios."))}
+        ${sec("🕒 Últimos movimientos", ultimos.map(r => {
+          const ing = Number(r.cantidadIngreso || 0) > 0;
+          return `<div class="ev-item"><div><strong>${esc(r.pallet || "-")}</strong> · ${esc(String(r.motivo || (ing ? "Ingreso" : "")).replace(/^Egreso - /i, ""))} · ${ing ? "+" + r.cantidadIngreso : Number(r.cantidadEgreso || 0) ? r.cantidadEgreso : ""} cj
+            <div class="ev-sub">👤 ${esc(r.usuario || "-")} · ${esc(String(r.fechaEgreso || r.fechaIngreso || "").slice(0, 16))} · ${esc(r.nuevaUbicacion || r.ubicacionAnterior || "")}</div></div></div>`;
+        }).join(""))}
+        <p class="ev-sub" style="text-align:center">Actualizado ${esc(String(d.hora || obtenerFechaHoraActual()).slice(11, 19))} · se refresca cada 10 s</p>`;
+    }
+    function continuarEmbarqueRemoto(id) {
+      const x = ((envivoDatos || {}).enCurso || []).find(e => e.id === id);
+      if (!x || !x.datos) return;
+      const b = { ...x.datos, id: "DRAFT-" + Date.now(), fotos: { filas: {}, lotes: {} } };
+      const idx = borradoresEmbarque.findIndex(z => normCont(z.contenedor) === normCont(b.contenedor));
+      if (idx !== -1) borradoresEmbarque[idx] = { ...b, id: borradoresEmbarque[idx].id, fotos: borradoresEmbarque[idx].fotos || b.fotos };
+      else borradoresEmbarque.unshift(b);
+      guardarBorradoresEmbarqueLocal();
+      renderBorradoresEmbarque();
+      cerrarEnVivo();
+      switchTab("embarques");
+      retomarBorradorEmbarque(borradoresEmbarque.findIndex(z => normCont(z.contenedor) === normCont(b.contenedor)));
+      showToast(`▶ ${b.contenedor} cargado desde ${x.usuario}. Avísale que tú continúas la carga.`);
     }
 
     // ==================== PREEMBARQUE: sobrantes de pallets usados en un embarque ====================
@@ -7523,10 +7717,36 @@
       const area = document.getElementById("areaImpresionPDF");
       area.innerHTML = htmlCuerpo;
       completarEncabezadosBilingues(area);
+      // Vista previa más ancha para documentos horizontales (se ve completo, sin cortarse a la derecha)
+      const marco = document.querySelector("#modalVistaPdf > div");
+      if (marco) marco.style.maxWidth = orientacion === "landscape" ? "1120px" : "";
+      area.style.minWidth = orientacion === "landscape" ? "1000px" : "";
       nombreArchivoPdfActual = nombreArchivo;
       document.getElementById("modalVistaPdf").classList.remove("hidden");
       document.getElementById("modalVistaPdf").classList.add("flex");
     }
+
+    // Impresión con el menú del navegador: ajusta el documento al ancho útil de la hoja A4
+    let estiloPaginaImpresion = null;
+    window.addEventListener("beforeprint", () => {
+      const modal = document.getElementById("modalVistaPdf");
+      if (!modal || modal.classList.contains("hidden")) return;
+      document.body.classList.add("imprimiendo-pdf");
+      const horizontal = orientacionPdfActual === "landscape";
+      if (!estiloPaginaImpresion) { estiloPaginaImpresion = document.createElement("style"); document.head.appendChild(estiloPaginaImpresion); }
+      estiloPaginaImpresion.textContent = `@page { size: A4 ${horizontal ? "landscape" : "portrait"}; margin: 12mm 10mm 14mm 10mm; }`;
+      const area = document.getElementById("areaImpresionPDF");
+      const util = Math.round((horizontal ? 277 : 190) * 96 / 25.4);
+      area.style.zoom = "";
+      area.style.width = util + "px";
+      const real = Math.max(area.scrollWidth, util);
+      if (real > util) area.style.zoom = String(util / real);
+    });
+    window.addEventListener("afterprint", () => {
+      document.body.classList.remove("imprimiendo-pdf");
+      const area = document.getElementById("areaImpresionPDF");
+      if (area) { area.style.zoom = ""; area.style.width = ""; }
+    });
 
     function cerrarModalPdf() {
       document.getElementById("modalVistaPdf").classList.add("hidden");
@@ -7561,8 +7781,14 @@
             @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
           .num-pagina { visibility: hidden; }
           body { padding: 0 !important; } .no-imprimir { display: none !important; }</style>
-        </head><body>${html}</body></html>`);
+        </head><body><div id="docAjustado" style="width:${orientacion === "landscape" ? 1047 : 718}px">${html}</div></body></html>`);
       doc.close();
+      // Si una tabla es más ancha que la hoja, se reduce para que entre completa (no se corta a la derecha)
+      try {
+        const cont = doc.getElementById("docAjustado");
+        const util = orientacion === "landscape" ? 1047 : 718;
+        if (cont.scrollWidth > util) cont.style.zoom = String(util / cont.scrollWidth);
+      } catch (e) {}
       const imprimir = () => {
         try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { console.error(e); }
         setTimeout(() => ifr.remove(), 60000);
@@ -7909,6 +8135,47 @@
       showToast(`✅ Presentación ${nombre} (${peso} kg) agregada y seleccionada`);
     }
 
+    // ---------- Formato de lotes ----------
+    // Lote real:        5 dígitos + guion + año (2 dígitos)            → 00001-26
+    // Lote exportación: prefijo del producto + 5 dígitos + "-" + año   → HL00001-26 · HO00001-26 · VAE00001-26 · VAP00001-26
+    // Se acepta el año actual y el anterior (al cambiar de año: -27).
+    const anioLote = () => String(new Date().getFullYear()).slice(2);
+    function anioLoteValido(yy) {
+      const a = Number(anioLote());
+      return Number(yy) === a || Number(yy) === a - 1;
+    }
+    function formatoNumeroLote(txt) {
+      // "1" → "00001-26" · "12-26" → "00012-26" · "00001-26" se respeta
+      const m = String(txt || "").match(/^(\d{1,5})(?:-(\d{0,2}))?$/);
+      if (!m) return null;
+      const anio = m[2] && m[2].length === 2 ? m[2] : anioLote();
+      return m[1].padStart(5, "0") + "-" + anio;
+    }
+    function completarLoteReal(el) {
+      const v = el.value.trim();
+      if (!v) return;
+      const f = formatoNumeroLote(v);
+      if (f) el.value = f;
+    }
+    function completarLoteExp(el, pref) {
+      const v = el.value.trim().toUpperCase();
+      if (!v || !pref) return;
+      const f = formatoNumeroLote(v.startsWith(pref) ? v.slice(pref.length) : v);
+      if (f) el.value = pref + f;
+    }
+    function loteRealValido(v) {
+      const m = String(v || "").match(/^(\d{5})-(\d{2})$/);
+      return !!m && anioLoteValido(m[2]);
+    }
+    function loteExpValido(v, pref) {
+      if (!pref) return true;                                // productos sin prefijo: formato libre
+      const m = String(v || "").match(new RegExp("^" + pref + "(\\d{5})-(\\d{2})$"));
+      return !!m && anioLoteValido(m[2]);
+    }
+    function msgFormatoLote(pref) {
+      return pref ? `${pref} + 5 números + guion + año (ej. ${pref}00001-${anioLote()})` : "";
+    }
+
     // Lote real: solo números y guion (ej. 00009-26) → teclado numérico del teléfono
     function soloNumerosGuion(el) {
       const limpio = el.value.replace(/[^0-9-]/g, "");
@@ -7934,7 +8201,7 @@
       const prefijo = PREFIJOS_LOTE[val];
       if (prefijo) {
         badge.textContent = `(Prefijo ${prefijo} automático)`;
-        inpLote.placeholder = `EJ. ${prefijo}1234-26`;
+        inpLote.placeholder = `EJ. ${prefijo}00001-${anioLote()}`;
         inpLote.inputMode = "tel";            // teclado numérico con símbolos
         // conserva lo digitado (números) y solo cambia el prefijo
         const prev = inpLote.value.toUpperCase();
@@ -7965,6 +8232,13 @@
 
       if (!lote.startsWith(prefijoRequerido)) {
         msgError.textContent = `⚠️ Para ${prod}, el Lote de Exportación debe comenzar con "${prefijoRequerido}"`;
+        msgError.classList.remove("hidden");
+        loteInput.classList.add("border-rose-500", "bg-rose-50");
+        return false;
+      }
+      // Mientras escribe solo avisa; el formato completo se exige al guardar
+      if (document.activeElement !== loteInput && !loteExpValido(lote, prefijoRequerido)) {
+        msgError.textContent = `⚠️ Formato: ${msgFormatoLote(prefijoRequerido)}`;
         msgError.classList.remove("hidden");
         loteInput.classList.add("border-rose-500", "bg-rose-50");
         return false;
@@ -10062,12 +10336,14 @@
       const m = document.getElementById("modalMapaSelector");
       m.classList.remove("hidden");
       m.classList.add("flex");
+      document.body.style.overflow = "hidden";           // pantalla completa: no se mueve el fondo
     }
 
     function cerrarMapaSelector() {
       const m = document.getElementById("modalMapaSelector");
       m.classList.add("hidden");
       m.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
     // ==================== MOVIMIENTO: SUGERENCIA DE BLOQUE Y DE PALLET PARA CONSOLIDAR ====================
@@ -10879,6 +11155,20 @@
 
     function guardarAuditoriaLocal() {
       localStorage.setItem("inv_auditoria_actual_v1", JSON.stringify(auditoriaActual));
+      publicarAuditoriaEnVivo();
+    }
+    // Avance del inventario visible en "En vivo" (máx. un aviso cada 20 s)
+    let ultimoEnvivoAud = 0;
+    function publicarAuditoriaEnVivo(forzar) {
+      const a = auditoriaActual;
+      if (!a) return;
+      if (!forzar && Date.now() - ultimoEnvivoAud < 20000) return;
+      ultimoEnvivoAud = Date.now();
+      const total = Object.keys(a.esperados).length;
+      const contados = Object.keys(a.conteos).length;
+      const dif = Object.entries(a.conteos).filter(([k, c]) => estadoLineaAuditoria(a.esperados[k], c) !== "CORRECTO").length;
+      enviarEnVivo({ action: "live_save", tipo: "AUDITORIA", id: "AUD-" + a.id, usuario: a.responsable,
+        resumen: { doc: a.id, alcance: a.alcanceTexto, inicio: a.inicio, total, contados, diferencias: dif } });
     }
 
     const normUbic = v => String(v || "").toUpperCase().replace(/\s+/g, " ").trim();
@@ -10966,6 +11256,7 @@
       invBloquePos = "";
       invResultadoVisible = null;
       guardarAuditoriaLocal();
+      publicarAuditoriaEnVivo(true);
       renderInventario();
       sonidoFeedback("ok");
       setTimeout(() => document.getElementById("invPallet").focus(), 150);
@@ -11131,6 +11422,27 @@
       setTimeout(() => document.getElementById("invCajas").focus(), 300);
     }
 
+    // Detalle completo del pallet debajo de su número (para reconocerlo de un vistazo)
+    function detallePalletHtml(k) {
+      const p = calcularMapaPallets()[k];
+      if (!p) return "";
+      const lineas = indicePallets()[k] || [];
+      const ing = lineas.find(r => Number(r.cantidadIngreso) > 0);
+      const conv = calcularConversionesPeso(p.pesoKg, Number(p.stockActual || 0));
+      const dias = ing ? Math.max(0, (Date.now() - (parseFechaRegistro(ing.fechaIngreso) || new Date()).getTime()) / 86400000) : null;
+      const d = [
+        ["Producto", p.descripcion], ["Presentación", p.presentacion], ["Talla", p.talla], ["Clase", p.clase],
+        ["Color", p.color], ["Condición", normalizarCondicion(p.condicion)], ["Metabisulfito", textoMeta(p.sinMeta)],
+        ["Congelación", p.tipoCongelacion], ["Lote real", p.loteReal], ["Lote exp.", p.lotesTexto || p.loteExportacion],
+        ["Peso/caja", p.pesoKg ? `${formatearKilosStr(p.pesoKg)} kg` : ""], ["Stock", `${p.stockActual} cj · ${formatearKilosStr(conv.kilos)} kg`],
+        ["Cliente", p.cliente], ["F. ingreso", ing ? String(ing.fechaIngreso || "").slice(0, 16) : ""],
+        ["F. fabricación", p.fechaFabricacion], ["En cámara", dias !== null ? `${dias.toFixed(0)} días` : ""]
+      ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "" && v !== "-");
+      return `<div class="grid grid-cols-2 gap-x-3 gap-y-0.5 mt-2 pt-2 border-t border-sky-200/70">
+        ${d.map(([t, v]) => `<div class="text-[11px] leading-snug"><span class="text-slate-500">${t}:</span> <strong class="text-slate-900">${esc(v)}</strong></div>`).join("")}
+      </div>${p.obsBloqueo ? `<p class="text-[11px] font-bold text-rose-700 mt-1">🚫 ${esc(p.obsBloqueo)}</p>` : ""}`;
+    }
+
     function cargarPalletInventario() {
       const a = auditoriaActual;
       if (!a) return;
@@ -11146,8 +11458,8 @@
         info = `<div class="bg-teal-50 border border-teal-200 rounded-xl p-3">
           <div class="flex items-center justify-between gap-2"><span class="text-xl font-extrabold text-slate-900">${esc(e.pallet)}</span>
             <span class="px-2 py-1 rounded-lg bg-teal-600 text-white text-xs font-extrabold">Sistema: ${e.cajas} cj</span></div>
-          <p class="text-xs font-bold text-slate-700 mt-1">${esc(e.descripcion)} · ${esc(e.presentacion)} · Talla ${esc(e.talla)} · ${esc(e.condicion)}</p>
-          <p class="text-xs text-slate-600">📍 Debe estar en <strong>${esc(e.ubicacion)}</strong> · Lote ${esc(e.lote || "-")}</p>
+          <p class="text-xs text-slate-700 mt-1">📍 Debe estar en <strong>${esc(e.ubicacion)}</strong></p>
+          ${detallePalletHtml(k)}
           ${c ? `<p class="text-[11px] font-extrabold text-amber-700 mt-1">✏️ Ya contado: ${c.cajas} cj en ${esc(c.ubicacion || "-")}. Si guardas, se reemplaza.</p>` : ""}
           ${c && c.ajuste ? `<p class="text-[11px] font-extrabold text-indigo-800 mt-0.5">🛠 Ajustado: ${esc(c.ajuste)}</p>` : ""}
         </div>`;
@@ -11160,8 +11472,7 @@
           : sis ? "En el sistema figura con stock 0 (egresado o consolidado)." : "Este número de pallet no existe en el sistema: regístralo primero por Ingreso.";
         info = `<div class="bg-amber-50 border-2 border-amber-300 rounded-xl p-3">
           <p class="text-sm font-extrabold text-amber-900">❓ ${esc(k)} no se esperaba en este inventario</p>
-          ${sis ? `<p class="text-xs font-bold text-slate-800 mt-1">${esc(sis.descripcion || "-")} · ${esc(sis.presentacion || "-")} · Talla ${esc(sis.talla || "-")} · Clase ${esc(sis.clase || "-")}${sis.color ? " · " + esc(sis.color) : ""} · ${esc(normalizarCondicion(sis.condicion))}</p>
-          <p class="text-xs text-slate-600">Lote real ${esc(sis.loteReal || "-")} · Lote exp. ${esc(sis.lotesTexto || sis.loteExportacion || "-")}</p>` : ""}
+          ${sis ? detallePalletHtml(k) : ""}
           <p class="text-xs text-amber-900 mt-0.5">${detalle} Si lo encontraste físicamente, regístralo: saldrá como <strong>NO REGISTRADO</strong> en el reporte.</p>
         </div>`;
         btn.classList.add("hidden");
@@ -11228,7 +11539,8 @@
       invAjusteOriginal = {
         loteReal: normAj(sis.loteReal), loteExportacion: normAj(sis.loteExportacion),
         presentacion: String(sis.presentacion || ""), clase: normAj(sis.clase), descripcion: normAj(sis.descripcion), pesoKg: sis.pesoKg,
-        condicion: normalizarCondicion(sis.condicion)
+        condicion: normalizarCondicion(sis.condicion),
+        color: normAj(sis.color)
       };
       const o = invAjusteOriginal;
       const sel = document.getElementById("invAjPres");
@@ -11239,7 +11551,7 @@
       sel.value = actualPres;
       document.getElementById("invAjLoteReal").value = o.loteReal;
       document.getElementById("invAjLoteExp").value = o.loteExportacion;
-      document.getElementById("invAjLoteExp").placeholder = PREFIJOS_LOTE[o.descripcion] ? `EJ. ${PREFIJOS_LOTE[o.descripcion]}1234-26` : "EJ. PC-1024";
+      document.getElementById("invAjLoteExp").placeholder = PREFIJOS_LOTE[o.descripcion] ? `EJ. ${PREFIJOS_LOTE[o.descripcion]}00001-${anioLote()}` : "EJ. PC-1024";
       const selClase = document.getElementById("invAjClase");
       if (o.clase && ![...selClase.options].some(x => x.value === o.clase)) selClase.insertAdjacentHTML("beforeend", `<option value="${esc(o.clase)}">${esc(o.clase)}</option>`);
       selClase.value = o.clase || "";
@@ -11247,6 +11559,9 @@
       if (o.descripcion && ![...selProd.options].some(x => x.value === o.descripcion)) selProd.insertAdjacentHTML("beforeend", `<option value="${esc(o.descripcion)}">${esc(o.descripcion)}</option>`);
       selProd.value = o.descripcion || "";
       document.getElementById("invAjCond").value = o.condicion || "COMPLETO";
+      const selColor = document.getElementById("invAjColor");
+      if (o.color && ![...selColor.options].some(x => x.value === o.color)) selColor.insertAdjacentHTML("beforeend", `<option value="${esc(o.color)}">${esc(o.color)}</option>`);
+      selColor.value = o.color || "";
       box.open = false;
       box.classList.remove("hidden");
     }
@@ -11261,13 +11576,18 @@
         presentacion: String(document.getElementById("invAjPres").value || ""),
         clase: normAj(document.getElementById("invAjClase").value),
         descripcion: normAj(document.getElementById("invAjProd").value),
-        condicion: normAj(document.getElementById("invAjCond").value)
+        condicion: normAj(document.getElementById("invAjCond").value),
+        color: normAj(document.getElementById("invAjColor").value)
       };
       const pref = PREFIJOS_LOTE[nuevo.descripcion || o.descripcion];
-      if (nuevo.loteExportacion !== o.loteExportacion && nuevo.loteExportacion && pref && !nuevo.loteExportacion.startsWith(pref)) {
-        return { error: `❌ Lote de exportación inválido: para ${nuevo.descripcion || o.descripcion} debe iniciar con ${pref}` };
+      if (nuevo.loteExportacion !== o.loteExportacion && nuevo.loteExportacion && pref && !loteExpValido(nuevo.loteExportacion, pref)) {
+        return { error: `❌ Lote de exportación inválido. Formato: ${msgFormatoLote(pref)}` };
       }
-      const nombres = { loteReal: "Lote real", loteExportacion: "Lote exp.", presentacion: "Presentación", clase: "Clase", descripcion: "Producto", condicion: "Condición" };
+      if (nuevo.clase === "A" && !nuevo.color) return { error: "⚠️ Para Clase A el Color es obligatorio." };
+      if (nuevo.loteReal !== o.loteReal && nuevo.loteReal && !loteRealValido(nuevo.loteReal)) {
+        return { error: `❌ Lote real inválido. Formato: 5 números + guion + año (ej. 00001-${anioLote()})` };
+      }
+      const nombres = { loteReal: "Lote real", loteExportacion: "Lote exp.", presentacion: "Presentación", clase: "Clase", descripcion: "Producto", condicion: "Condición", color: "Color" };
       const cambios = {};
       const partes = [];
       Object.keys(nuevo).forEach(c => {
@@ -11295,6 +11615,7 @@
         if (cambios.clase) r.clase = cambios.clase.a;
         if (cambios.descripcion) r.descripcion = cambios.descripcion.a;
         if (cambios.condicion) r.condicion = cambios.condicion.a;
+        if (cambios.color) r.color = cambios.color.a;
         if (cambios.pesoKg) {
           r.pesoKg = cambios.pesoKg.a;
           const inc = Number(r.cantidadIngreso || 0), out = Number(r.cantidadEgreso || 0);
@@ -11370,6 +11691,7 @@
         setTimeout(() => { if (btn.isConnected) { btn.dataset.confirmar = ""; btn.textContent = "🗑️ Cancelar inventario"; } }, 4000);
         return;
       }
+      if (auditoriaActual) enviarEnVivo({ action: "live_delete", id: "AUD-" + auditoriaActual.id });
       auditoriaActual = null;
       localStorage.removeItem("inv_auditoria_actual_v1");
       renderInventario();
@@ -11450,6 +11772,7 @@
       historialAuditorias = historialAuditorias.slice(0, 20);
       try { localStorage.setItem("inv_auditorias_hist_v1", JSON.stringify(historialAuditorias)); }
       catch (e) { historialAuditorias = historialAuditorias.slice(0, 5); localStorage.setItem("inv_auditorias_hist_v1", JSON.stringify(historialAuditorias)); }
+      if (auditoriaActual) enviarEnVivo({ action: "live_delete", id: "AUD-" + auditoriaActual.id });
       auditoriaActual = null;
       localStorage.removeItem("inv_auditoria_actual_v1");
       invResultadoVisible = res;
@@ -11802,6 +12125,7 @@
       const booking = document.getElementById("segBooking").value.trim().toUpperCase();
       const numero = normCont(document.getElementById("segContenedor").value);
       const naviera = document.getElementById("segNaviera").value.trim().toUpperCase();
+      if (!naviera) { showToast("⚠️ La Naviera es obligatoria."); document.getElementById("segNaviera").focus(); return; }
       if (!booking || !numero) {
         showToast("⚠️ Ingresa el booking y el número de contenedor.");
         return;
@@ -12567,7 +12891,7 @@
             <span class="rs-estado">${est.txt}</span>
             <span class="rs-ok">${ok ? "✓" : "•"}</span>
           </div>
-          <div class="rs-meta">Booking ${esc(c.booking || "-")}${c.contrato ? " · " + esc(c.contrato) : ""} · ${msADias(tiemposContenedor(c).total).toFixed(1)} días en planta</div>
+          <div class="rs-meta">${c.naviera ? `🚢 ${esc(c.naviera)} · ` : ""}Booking ${esc(c.booking || "-")}${c.contrato ? " · " + esc(c.contrato) : ""} · ${msADias(tiemposContenedor(c).total).toFixed(1)} días en planta</div>
           <div class="rs-campos">
             <select onchange="cambiarEstatusRonda('${esc(c.id)}', this.value)" ${bloqueado ? `disabled title="Automático: lo define la carga del embarque"` : ""} class="rs-select ${u.estatus ? "" : "vacio"}">
               <option value="">Estatus actual *</option>
@@ -12577,7 +12901,6 @@
               <button type="button" onclick="invertirSignoTemp('${esc(c.id)}')">±</button>
               <input type="text" id="rondaTemp_${esc(c.id)}" inputmode="decimal" autocomplete="off" value="${esc(u.temperatura)}" oninput="cambiarTempRonda('${esc(c.id)}', this.value)" placeholder="°C${opcional ? "" : " *"}" />
             </div>
-            <input type="text" class="rs-naviera" value="${esc(u.naviera || "")}" oninput="cambiarNavieraRonda('${esc(c.id)}', this.value)" placeholder="Naviera" />
             <div class="rs-fotos">
               <button type="button" onclick="tomarFotoRonda('${esc(c.id)}', true)" title="Tomar foto">📷</button>
               <button type="button" onclick="tomarFotoRonda('${esc(c.id)}', false)" title="Subir de la galería">🖼️</button>
