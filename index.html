@@ -154,7 +154,7 @@
     .exito-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: exitoCheck .45s .25s ease-out forwards; }
     * { -webkit-tap-highlight-color: transparent; }
     /* Utilidades extra (no incluidas en el Tailwind precompilado) */
-    .break-all{word-break:break-all}.capitalize{text-transform:capitalize}.col-span-1{grid-column:span 1/span 1}.col-span-full{grid-column:1/-1}
+    .border-sky-400{border-color:#38bdf8}.break-all{word-break:break-all}.capitalize{text-transform:capitalize}.col-span-1{grid-column:span 1/span 1}.col-span-full{grid-column:1/-1}
     .disabled\:opacity-40:disabled{opacity:.4}.gap-x-2{column-gap:.5rem}.hover\:bg-slate-200:hover{background-color:#e2e8f0}.hover\:text-sky-700:hover{color:#0369a1}
     .m-1{margin:.25rem}.max-h-64{max-height:16rem}.mt-2\.5{margin-top:.625rem}.placeholder\:font-semibold::placeholder{font-weight:600}
     .placeholder\:text-slate-400::placeholder{color:#94a3b8}.text-\[\#03045E\]{color:#03045E}.text-amber-900\/70{color:rgba(120,53,15,.7)}
@@ -275,6 +275,9 @@
     .foto-detalle > summary { cursor: pointer; font-size: 11px; font-weight: 800; color: #cbd5e1; padding: 4px 0; }
     .btn-margen-pdf { padding: 3px 9px; border-radius: 8px; background: #334155; color: #e2e8f0; font-weight: 800; }
     .btn-margen-pdf.activo { background: #14b8a6; color: #042f2e; }
+    .mov-modo-btn { padding: 10px 8px; border-radius: 12px; border: 2px solid #c7d2fe; background: #fff; color: #3730a3; font-size: 12px; font-weight: 800; }
+    .mov-modo-btn.activo { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .mov-modo-btn[data-modo="bodega"].activo { background: #0369a1; border-color: #0369a1; }
     /* Versión e Información */
     .app-version-pill { padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; color: #CAF0F8; background: rgba(0,180,216,.18); border: 1px solid rgba(72,202,228,.45); white-space: nowrap; }
     .splash-version { margin-top: 14px; font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: .08em; animation: splashIn .5s .2s ease-out both; }
@@ -479,7 +482,7 @@
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V5.45.26</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V5.47.26</span> · ROSASUD S.A.S.</p>
   </div>
 
   <!-- ==================== PANTALLA DE ACCESO / IDENTIFICACIÓN ==================== -->
@@ -512,7 +515,7 @@
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V5.45.26</span> · ℹ️ Información
+        noah <span class="app-version-txt">V5.47.26</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -564,7 +567,7 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V5.45.26</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V5.47.26</span></button>
         <button type="button" id="btnEnVivo" onclick="abrirEnVivo()" title="En vivo: lo que hace cada usuario" class="hidden px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500/25 border border-sky-300/40 text-sky-100">📡</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / English" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 EN</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -1021,12 +1024,28 @@
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-800">
                   3. Seleccionar Nueva Ubicación / 选择新库位 *
                 </label>
-                <p class="text-[11px] text-slate-500">Filtra por Bloque, Nivel y Profundidad para elegir la percha</p>
+                <p class="text-[11px] text-slate-500">Elige una percha de la cámara o una bodega de exportación</p>
               </div>
               <div class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-extrabold">
                 Destino: <span id="badgeNuevaUbicacionSel">NINGUNA</span>
               </div>
             </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-modo="camara" onclick="cambiarModoDestinoMov('camara')" class="mov-modo-btn activo">🏬 Ubicación en cámara</button>
+              <button type="button" data-modo="bodega" onclick="cambiarModoDestinoMov('bodega')" class="mov-modo-btn">🚚 Bodega de exportación</button>
+            </div>
+            <div id="movDestinoBodega" class="hidden space-y-2 bg-sky-50 border-2 border-sky-300 rounded-2xl p-3">
+              <label class="block text-[11px] font-extrabold uppercase text-sky-900">Número del contenedor (bodega de exportación) *</label>
+              <input type="text" id="movContBodega" list="listaContBodega" autocomplete="off" placeholder="EJ. MSCU1234567"
+                oninput="aplicarContBodegaMov()" class="w-full bg-white border-2 border-sky-400 focus:border-sky-700 rounded-xl px-3 py-2.5 text-base font-extrabold uppercase tracking-wider outline-none" />
+              <datalist id="listaContBodega"></datalist>
+              <p id="movContBodegaInfo" class="text-[11px] font-bold"></p>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="abrirReporteBodegasExp(normCont(document.getElementById('movContBodega').value) || '')" class="px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold">📄 Reporte de este contenedor</button>
+                <button type="button" onclick="abrirReporteBodegasExp('')" class="px-3 py-2 rounded-xl bg-white border border-sky-400 text-sky-800 text-xs font-extrabold">📄 Reporte de todas las bodegas</button>
+              </div>
+            </div>
+            <div id="movDestinoCamara" class="space-y-3">
 
             <div>
               <span class="block text-[11px] font-extrabold uppercase text-slate-500 mb-1.5">Paso 1: Bloque o Zona</span>
@@ -1069,11 +1088,12 @@
               <div class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 max-h-56 overflow-y-auto p-1" id="gridPosicionesFiltradas"></div>
             </div>
 
-            <input type="hidden" id="nuevaUbicacionInput" required />
             <button type="button" onclick="abrirMapaSelector()"
               class="w-full py-3 rounded-xl border-2 border-dashed border-indigo-500 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-sm font-extrabold">
               🗺️ Elegir la nueva ubicación en el mapa (ver posiciones libres)
             </button>
+            </div>
+            <input type="hidden" id="nuevaUbicacionInput" required />
 
             <div class="pt-2 border-t border-slate-100">
               <label class="block text-[11px] font-bold text-slate-500 mb-1">Observaciones del Movimiento / 移库备注 (Opcional)</label>
@@ -2875,7 +2895,7 @@
       <div class="info-cabecera">
         <button type="button" onclick="cerrarInfoApp()" class="info-cerrar" aria-label="Cerrar">✕</button>
         <div class="info-logo" data-logo-noah="splash"></div>
-        <p class="info-version no-traducir">Versión <span class="app-version-num">5.45.26</span></p>
+        <p class="info-version no-traducir">Versión <span class="app-version-num">5.47.26</span></p>
         <p class="info-by no-traducir">By <strong>Jorman Galarza</strong></p>
       </div>
       <div id="infoAppCuerpo" class="p-4 space-y-3 text-xs text-slate-700"></div>
@@ -3273,7 +3293,7 @@
     ];
 
     // Tallas de COLA (HLSO, PYD, EZPEEL) y de ENTERO (HOSO)
-    const TALLAS_COLA = ["U15", "16/20", "21/25", "26/30", "31/35", "36/40", "41/50", "51/60", "61/70",
+    const TALLAS_COLA = ["U15", "16/20", "21/25", "26/30", "31/35", "31/40", "36/40", "41/50", "51/60", "61/70",
       "71/90", "91/110", "110/130", "ROJ", "BRK", "JUV", "MED", "LARG"];
     const TALLAS_ENTERO = ["U10", "10/20", "20/30", "30/40", "40/50", "50/60", "60/70", "70/80",
       "80/100", "100/120", "120/140", "140/160"];
@@ -5521,6 +5541,13 @@
       }
       if (!verificarPalletLibre(palletSeleccionadoObj.pallet)) return;
 
+      if (modoDestinoMov === "bodega") {
+        aplicarContBodegaMov();
+        if (!document.getElementById("nuevaUbicacionInput").value) {
+          marcarPendientes([document.getElementById("movContBodega")], "Escribe el número del contenedor de la bodega de exportación");
+          return;
+        }
+      }
       const nuevaUbic = document.getElementById("nuevaUbicacionInput").value.trim().toUpperCase();
       if (!nuevaUbic) {
         showToast("⚠️ Selecciona la Nueva Ubicación en el mapa de bloques.");
@@ -5558,7 +5585,7 @@
         fechaEgreso: "",
         stockReal: stockMov,
         motivo: "Reubicacion",
-        observaciones: obsMov || `Traslado a ${nuevaUbic}`,
+        observaciones: (esUbicBodegaExp(nuevaUbic) ? `BODEGA EXPORTACIÓN · CONTENEDOR: ${contDeBodegaExp(nuevaUbic)}` + (obsMov ? " | " + obsMov : "") : (obsMov || `Traslado a ${nuevaUbic}`)),
         sinMeta: palletSeleccionadoObj.sinMeta,
         loteReal: palletSeleccionadoObj.loteReal || "",
         loteExportacion: palletSeleccionadoObj.loteExportacion || "",
@@ -5585,6 +5612,7 @@
       document.getElementById("observacionesMov").value = "";
       renderGridPosiciones();
       buscarDatosPalletGenerico("mov");
+      if (modoDestinoMov === "bodega") aplicarContBodegaMov();   // el contenedor queda listo para el siguiente pallet
       mostrarExito(`Movimiento: pallet ${registro.pallet} · ${registro.ubicacionAnterior || 'S/U'} ➔ ${nuevaUbic}`);
     }
 
@@ -6253,6 +6281,25 @@
       if (cajas > disp) {
         showToast(`⚠️ Stock insuficiente. Disponible para este pallet: ${disp} cajas.`);
         return;
+      }
+
+      // Aviso cuando el pallet cambia la CLASE o el COLOR de lo que ya se está cargando
+      if (itemsEmbarqueActual.length) {
+        const nv = v => String(v || "").trim().toUpperCase().replace(/^-$/, "");
+        const clases = [...new Set(itemsEmbarqueActual.map(it => nv(it.clase)))];
+        const colores = [...new Set(itemsEmbarqueActual.map(it => nv(it.color)))];
+        const difClase = !clases.includes(nv(pal.clase));
+        const difColor = !colores.includes(nv(pal.color));
+        if (difClase || difColor) {
+          try { reproducirAlertaSonoraBloqueo(); } catch (e) {}
+          const partes = [];
+          if (difClase) partes.push(`CLASE: el embarque es ${clases.map(c => c || "sin clase").join(" / ")} y este pallet es ${nv(pal.clase) || "sin clase"}`);
+          if (difColor) partes.push(`COLOR: el embarque es ${colores.map(c => c || "sin color").join(" / ")} y este pallet es ${nv(pal.color) || "sin color"}`);
+          if (!confirm(`⚠️ CAMBIO EN EL EMBARQUE · Pallet ${pal.pallet}\n\n${partes.join("\n")}\n\n¿Agregarlo de todos modos?`)) {
+            showToast(`✋ Pallet ${pal.pallet} no agregado (cambio de ${[difClase ? "clase" : "", difColor ? "color" : ""].filter(Boolean).join(" y ")}).`);
+            return;
+          }
+        }
       }
 
       let restantePorAsignar = cajas;
@@ -10974,11 +11021,110 @@
         : `<p class="text-center text-sm text-slate-500 p-4">✅ No hay pallets con menos de ${umbral} cajas que se puedan consolidar con estos criterios.</p>`;
     }
 
+    // ==================== BODEGA DE EXPORTACIÓN (por contenedor) ====================
+    // Ubicación: "BODEGA EXP <CONTENEDOR>" · el pallet queda asignado a ese contenedor-bodega
+    const PREFIJO_BODEGA_EXP = "BODEGA EXP ";
+    function esUbicBodegaExp(u) { return /^BODEGA EXP [A-Z0-9]{4,15}$/.test(String(u || "").trim().toUpperCase()); }
+    function contDeBodegaExp(u) { return esUbicBodegaExp(u) ? String(u).trim().toUpperCase().slice(PREFIJO_BODEGA_EXP.length) : ""; }
+    let modoDestinoMov = "camara";
+    function cambiarModoDestinoMov(modo) {
+      modoDestinoMov = modo;
+      document.querySelectorAll(".mov-modo-btn").forEach(b => b.classList.toggle("activo", b.dataset.modo === modo));
+      document.getElementById("movDestinoCamara").classList.toggle("hidden", modo !== "camara");
+      document.getElementById("movDestinoBodega").classList.toggle("hidden", modo !== "bodega");
+      document.getElementById("nuevaUbicacionInput").value = "";
+      document.getElementById("badgeNuevaUbicacionSel").textContent = "NINGUNA";
+      if (modo === "bodega") {
+        llenarListaContBodega();
+        aplicarContBodegaMov();
+        setTimeout(() => document.getElementById("movContBodega").focus(), 50);
+      }
+    }
+    function llenarListaContBodega() {
+      const set = new Set();
+      try { contenedoresEnPlanta().forEach(c => c.contenedor && set.add(normCont(c.contenedor))); } catch (e) {}
+      Object.values(calcularMapaPallets()).forEach(p => { if (p.stockActual > 0 && esUbicBodegaExp(p.ubicacion)) set.add(contDeBodegaExp(p.ubicacion)); });
+      document.getElementById("listaContBodega").innerHTML = [...set].sort().map(c => `<option value="${esc(c)}"></option>`).join("");
+    }
+    function aplicarContBodegaMov() {
+      const inp = document.getElementById("movContBodega");
+      const cont = normCont(inp.value);
+      inp.value = cont;
+      const ok = cont.length >= 6;
+      document.getElementById("nuevaUbicacionInput").value = ok ? PREFIJO_BODEGA_EXP + cont : "";
+      document.getElementById("badgeNuevaUbicacionSel").textContent = ok ? PREFIJO_BODEGA_EXP + cont : "NINGUNA";
+      const info = document.getElementById("movContBodegaInfo");
+      if (!cont) { info.textContent = ""; return; }
+      if (!ok) { info.textContent = "El número de contenedor debe tener al menos 6 caracteres (ej. MSCU1234567)."; info.className = "text-[11px] font-bold text-rose-600"; return; }
+      const dentro = Object.values(calcularMapaPallets()).filter(p => p.stockActual > 0 && contDeBodegaExp(p.ubicacion) === cont);
+      const iso = /^[A-Z]{4}\d{7}$/.test(cont);
+      info.className = "text-[11px] font-bold " + (iso ? "text-emerald-700" : "text-amber-700");
+      info.textContent = (iso ? "✓ " : "⚠️ Revisa el número (formato normal: 4 letras + 7 números). ") +
+        (dentro.length ? `Este contenedor-bodega ya tiene ${dentro.length} pallet(s) · ${dentro.reduce((a, p) => a + p.stockActual, 0)} cj.` : "Contenedor-bodega nuevo.");
+    }
+
+    // ---------- Reporte: detalle de cada contenedor-bodega de exportación ----------
+    function abrirReporteBodegasExp(contSolo) {
+      const mapa = calcularMapaPallets();
+      const idx = indicePallets();
+      const grupos = {};
+      Object.values(mapa).forEach(p => {
+        if (!(p.stockActual > 0) || !esUbicBodegaExp(p.ubicacion)) return;
+        const c = contDeBodegaExp(p.ubicacion);
+        if (contSolo && c !== contSolo) return;
+        // Cuándo y quién lo movió a la bodega (último movimiento hacia esa ubicación)
+        const mov = (idx[clavePallet(p.pallet)] || []).find(r => String(r.nuevaUbicacion || "").toUpperCase() === p.ubicacion.toUpperCase()) || {};
+        (grupos[c] = grupos[c] || []).push(Object.assign({}, p, { _fecha: mov.fechaIngreso || mov.fechaEgreso || "", _usuario: mov.usuario || "" }));
+      });
+      const conts = Object.keys(grupos).sort();
+      if (!conts.length) { showToast(contSolo ? `ℹ️ El contenedor ${contSolo} no tiene pallets en bodega.` : "ℹ️ No hay pallets en bodegas de exportación."); return; }
+      const lb = 2.20462262;
+      const th = 'style="border:1px solid #1e3a8a; padding:3px; background:#1e3a8a; color:#fff; font-size:8.5px;"';
+      const td = 'style="border:1px solid #cbd5e1; padding:3px; font-size:8.5px;"';
+      const tdR = 'style="border:1px solid #cbd5e1; padding:3px; font-size:8.5px; text-align:right;"';
+      let totCj = 0, totKg = 0, totPal = 0;
+      const bloques = conts.map(c => {
+        const lista = grupos[c].sort((a, b) => String(a.pallet).localeCompare(String(b.pallet), undefined, { numeric: true }));
+        let cj = 0, kg = 0;
+        const filas = lista.map((p, i) => {
+          const k = Number(p.pesoKg || 0) * p.stockActual;
+          cj += p.stockActual; kg += k;
+          const lotes = (p.subLotes || []).filter(x => x.cajas > 0 && x.lote !== "SIN LOTE").map(x => `${x.lote} (${x.cajas})`).join(" / ") || p.loteExportacion || "-";
+          return `<tr><td ${td}>${i + 1}</td><td ${td}><b>${esc(p.pallet)}</b></td><td ${td}>${esc(p.descripcion || "")}</td><td ${td}>${esc(p.presentacion || "")}</td>
+            <td ${td}>${esc(p.talla || "")}</td><td ${td}>${esc(p.clase || "")}</td><td ${td}>${esc(p.color || "-")}</td><td ${td}>${esc(p.sinMeta || "")}</td>
+            <td ${td}>${esc(p.tipoCongelacion || "")}</td><td ${td}>${esc(normalizarCondicion(p.condicion))}</td><td ${td}>${esc(p.loteReal || "-")}</td><td ${td}>${esc(lotes)}</td>
+            <td ${td}>${esc(String(p.fechaFabricacion || "").slice(0, 10))}</td><td ${tdR}><b>${p.stockActual}</b></td><td ${tdR}>${k.toFixed(2)}</td><td ${tdR}>${(k * lb).toFixed(2)}</td>
+            <td ${td}>${esc(String(p._fecha).slice(0, 16))}</td><td ${td}>${esc(p._usuario)}</td></tr>`;
+        }).join("");
+        totCj += cj; totKg += kg; totPal += lista.length;
+        return `<div style="margin-top:10px; page-break-inside:auto;">
+          <div style="background:#03045E; color:#fff; padding:5px 8px; font-size:11px; font-weight:bold;">🚚 CONTENEDOR-BODEGA: ${esc(c)} · ${lista.length} pallet(s) · ${cj.toLocaleString("en-US")} cj · ${kg.toFixed(2)} kg</div>
+          <table style="width:100%; border-collapse:collapse;"><thead><tr>
+            <th ${th}>#</th><th ${th}>Pallet</th><th ${th}>Producto</th><th ${th}>Presentación</th><th ${th}>Talla</th><th ${th}>Clase</th><th ${th}>Color</th>
+            <th ${th}>Metabisulfito</th><th ${th}>Congelación</th><th ${th}>Condición</th><th ${th}>Lote real</th><th ${th}>Lote exp. (cajas)</th><th ${th}>F. fabricación</th>
+            <th ${th}>Cajas</th><th ${th}>Kilos</th><th ${th}>Libras</th><th ${th}>Movido a bodega</th><th ${th}>Usuario</th></tr></thead>
+          <tbody>${filas}<tr style="background:#e0e7ff; font-weight:bold;"><td colspan="13" ${tdR}>SUBTOTAL ${esc(c)}</td><td ${tdR}>${cj.toLocaleString("en-US")}</td><td ${tdR}>${kg.toFixed(2)}</td><td ${tdR}>${(kg * lb).toFixed(2)}</td><td colspan="2" ${td}></td></tr></tbody></table></div>`;
+      }).join("");
+      const head = construirEncabezadoIsoPdf(
+        `DETALLE DE BODEGAS DE EXPORTACIÓN<br/><span style='font-size:10.5px; color:#0077B6;'>EXPORT WAREHOUSE CONTENTS BY CONTAINER</span>`,
+        "Pallets asignados a cada contenedor-bodega / Pallets assigned to each container warehouse", "FOR-BOD-010", "11/12/2026");
+      const html = `<div style="font-family: Arial, sans-serif; color:#0f172a;">${head}
+        <div style="display:flex; justify-content:space-between; font-size:10px; margin:6px 0;"><span><b>Contenedores:</b> ${conts.length} · <b>Pallets:</b> ${totPal} · <b>Cajas:</b> ${totCj.toLocaleString("en-US")} · <b>Kilos:</b> ${totKg.toFixed(2)} · <b>Libras:</b> ${(totKg * lb).toFixed(2)}</span>
+          <span>Emitido: <b>${obtenerFechaHoraActual()}</b> · ${esc(usuarioActual ? usuarioActual.usuario : "")}</span></div>
+        ${bloques}
+        <table style="width:100%; border-collapse:collapse; margin-top:10px;"><tr style="background:#cbd5e1; font-weight:bold;">
+          <td style="padding:5px; font-size:10px; text-align:right;">TOTAL GENERAL · ${totPal} pallets</td>
+          <td style="padding:5px; font-size:10px; text-align:right; width:90px;">${totCj.toLocaleString("en-US")} cj</td>
+          <td style="padding:5px; font-size:10px; text-align:right; width:100px;">${totKg.toFixed(2)} kg</td>
+          <td style="padding:5px; font-size:10px; text-align:right; width:100px;">${(totKg * lb).toFixed(2)} lb</td></tr></table></div>`;
+      abrirModalVistaPdf(`Bodegas de exportación${contSolo ? " · " + contSolo : ""}`, html, `BODEGAS_EXPORTACION_${contSolo || "TODAS"}_${obtenerFechaHoyISO()}.pdf`, "landscape");
+    }
+
     // ==================== UBICACIONES: VALIDACIÓN Y EXPORTACIÓN ====================
     const REGEX_PASILLO_VALIDO = /^PASILLO (?:[A-N]{1,2}|S)$/;
     function ubicacionValida(u) {
       u = String(u || "").trim().toUpperCase();
-      return REGEX_POSICION_RACK.test(u) || REGEX_PASILLO_VALIDO.test(u) || u === "CABECERA" || u === "PERCHA DE MUESTRA" || u === "PREEMBARQUE";
+      return REGEX_POSICION_RACK.test(u) || REGEX_PASILLO_VALIDO.test(u) || u === "CABECERA" || u === "PERCHA DE MUESTRA" || u === "PREEMBARQUE" || esUbicBodegaExp(u);
     }
     function distanciaEdicion(a, b) {
       const m = a.length, n = b.length;
@@ -14265,9 +14411,13 @@
     }
 
     // ==================== VERSIÓN E INFORMACIÓN DE LA APP ====================
-    const APP_VERSION = "5.45.26";
-    const APP_FECHA_VERSION = "11/12/2026 · build 3";
+    const APP_VERSION = "5.47.26";
+    const APP_FECHA_VERSION = "11/12/2026";
     const NOVEDADES_VERSION = [
+      "Movimiento a bodega de exportación por contenedor, con reporte de su contenido",
+      "Talla 31/40 en HLSO, EZPEEL y PYD",
+      "Aviso en embarque cuando cambia la clase o el color del pallet",
+      "Impresión y PDF nativos: los documentos ya no se recortan",
       "Tallas por producto (cola y entero) y lotes de pesca viva HOV / HLV",
       "Egreso por lote y botón TODO para sacar el pallet completo",
       "Fotos de embarque: carga masiva por filas y por lotes",
