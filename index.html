@@ -8441,9 +8441,9 @@
       document.body.classList.add("imprimiendo-pdf");
       const horizontal = orientacionPdfActual === "landscape";
       if (!estiloPaginaImpresion) { estiloPaginaImpresion = document.createElement("style"); document.head.appendChild(estiloPaginaImpresion); }
-      estiloPaginaImpresion.textContent = `@page { size: A4 ${horizontal ? "landscape" : "portrait"}; margin: 12mm 12mm 14mm 12mm; }`;
+      estiloPaginaImpresion.textContent = `@page { size: A4 ${horizontal ? "landscape" : "portrait"}; margin: 12mm 18mm 14mm 15mm; }`;
       const area = document.getElementById("areaImpresionPDF");
-      const util = Math.round((horizontal ? 268 : 182) * 96 / 25.4);   // ancho útil con margen de seguridad
+      const util = Math.round((horizontal ? 260 : 173) * 96 / 25.4);   // ancho útil con margen de seguridad
       area.style.zoom = "";
       area.style.width = util + "px";
       area.style.boxSizing = "border-box";
@@ -8485,16 +8485,16 @@
       doc.open();
       doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(titulo || "Documento")}</title>
         <style>${estilosDeLaApp()}</style>
-        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 12mm 12mm 14mm 12mm;
+        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 12mm 18mm 14mm 15mm;
             @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
           .num-pagina { visibility: hidden; }
           body { padding: 0 !important; } .no-imprimir { display: none !important; }</style>
-        </head><body><div id="docAjustado" style="width:${orientacion === "landscape" ? 1013 : 688}px">${html}</div></body></html>`);
+        </head><body><div id="docAjustado" style="width:${orientacion === "landscape" ? 982 : 653}px">${html}</div></body></html>`);
       doc.close();
       // Si una tabla es más ancha que la hoja, se reduce para que entre completa (no se corta a la derecha)
       try {
         const cont = doc.getElementById("docAjustado");
-        const util = orientacion === "landscape" ? 1013 : 688;
+        const util = orientacion === "landscape" ? 982 : 653;
         const real = anchoRealContenido(cont);
         if (real > util) cont.style.zoom = String(util / real);
       } catch (e) {}
@@ -8519,7 +8519,8 @@
     // Arma el PDF A4 con márgenes seguros: todo el ancho del reporte entra en la hoja (si una tabla es más
     // ancha se reduce proporcionalmente), las hojas se cortan entre filas (nunca a media línea) y cada hoja
     // lleva su número; el "1/1" del encabezado se reemplaza por el total real (1/N).
-    const MARGEN_PDF = { sup: 12, inf: 14, izq: 12, der: 12 };   // mm (margen seguro para cualquier impresora)
+    // Márgenes amplios: algunas impresoras no imprimen los últimos milímetros del borde derecho
+    const MARGEN_PDF = { sup: 12, inf: 14, izq: 15, der: 18 };   // mm
     // Ancho real que ocupa el contenido (incluye tablas o textos que se salen del contenedor)
     function anchoRealContenido(el) {
       const base = el.getBoundingClientRect();
