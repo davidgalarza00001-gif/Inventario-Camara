@@ -7135,8 +7135,9 @@
         controlador: document.getElementById("embControlador").value.trim().toUpperCase(),
         supervisor: document.getElementById("embSupervisor").value.trim().toUpperCase(),
         inspectorCalidad: document.getElementById("embInspectorCalidad").value.trim().toUpperCase(),
-        estadoFinal: "LLENO", guardadoEn: obtenerFechaHoraActual(),
-        items: itemsEmbarqueActual
+        estadoFinal: document.getElementById("embEstadoFinal").value || "LLENO", guardadoEn: obtenerFechaHoraActual(),
+        items: itemsEmbarqueActual,
+        fotos: fotosEmbarqueActual
       };
       const num = normCont(b.contenedor);
       if (!num) return;
@@ -7151,8 +7152,39 @@
       const cajas = items.reduce((a, it) => a + Number(it.cajasCargar || 0), 0);
       enviarEnVivo({ action: "live_save", tipo: "EMBARQUE", id: "EMB-" + num, usuario: usuarioActual ? usuarioActual.usuario : "",
         resumen: { contenedor: b.contenedor, contrato: b.contrato || "", destino: b.destino || "", pallets: new Set(items.map(it => clavePallet(it.pallet))).size, cajas, guardado: !!borrador },
-        datos: { ...b, items, fotos: null } });
+        datos: { ...b, items, fotos: fotosCompactasParaCompartir(b.fotos) } });
     }
+    // Fotos para que otro usuario continúe: solo los links de Drive (las miniaturas pesan demasiado)
+    function miniaturaDrive(url) {
+      const m = String(url || "").match(/\/d\/([^/?#]+)/) || String(url || "").match(/[?&]id=([^&#]+)/);
+      return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w400` : "";
+    }
+    function fotosCompactasParaCompartir(fotos) {
+      const out = { filas: {}, lotes: {} };
+      if (!fotos) return out;
+      ["filas", "lotes"].forEach(t => Object.entries(fotos[t] || {}).forEach(([k, lista]) => {
+        const l = (lista || []).filter(f => f && f.url).map(f => ({ id: f.id, url: f.url, thumb: miniaturaDrive(f.url), estado: "subida", fecha: f.fecha || "", usuario: f.usuario || "" }));
+        if (l.length) out[t][k] = l;
+      }));
+      return out;
+    }
+    // Junta las fotos de dos equipos sin repetir (por id)
+    function unirFotosEmbarque(a, b) {
+      const out = { filas: {}, lotes: {} };
+      ["filas", "lotes"].forEach(t => [a, b].forEach(src => Object.entries((src || {})[t] || {}).forEach(([k, lista]) => {
+        const dest = out[t][k] = out[t][k] || [];
+        (lista || []).forEach(f => { if (f && !dest.some(x => x.id === f.id)) dest.push({ ...f }); });
+      })));
+      return out;
+    }
+    // Cada cambio en los datos del embarque se comparte (con espera para no saturar)
+    document.addEventListener("DOMContentLoaded", () => {
+      ["embContenedor", "embContrato", "embCliente", "embDestino", "embEquipo", "embTermografo", "embSelloNaviera", "embOtrosSellos",
+        "embControlador", "embSupervisor", "embInspectorCalidad"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener("change", () => { if (itemsEmbarqueActual.length) publicarEmbarqueEnVivo(); });
+      });
+    });
 
     let envivoTimer = null, envivoDatos = null;
     function abrirEnVivo() {
@@ -7295,9 +7327,9 @@
         try { guardarBorradorEmbarque(); } catch (e) {}
       }
       if (x.usuario !== yoUsuario() && !confirm(`¿Continuar el embarque ${x.datos.contenedor} que empezó ${x.usuario}?\nSus pallets pasarán a tu nombre.`)) return;
-      const b = { ...x.datos, id: "DRAFT-" + Date.now(), fotos: { filas: {}, lotes: {} } };
+      const b = { ...x.datos, id: "DRAFT-" + Date.now(), guardadoEn: obtenerFechaHoraActual(), fotos: unirFotosEmbarque(x.datos.fotos, null) };
       const idx = borradoresEmbarque.findIndex(z => normCont(z.contenedor) === normCont(b.contenedor));
-      if (idx !== -1) borradoresEmbarque[idx] = { ...b, id: borradoresEmbarque[idx].id, fotos: borradoresEmbarque[idx].fotos || b.fotos };
+      if (idx !== -1) borradoresEmbarque[idx] = { ...b, id: borradoresEmbarque[idx].id, fotos: unirFotosEmbarque(borradoresEmbarque[idx].fotos, b.fotos) };
       else borradoresEmbarque.unshift(b);
       guardarBorradoresEmbarqueLocal();
       renderBorradoresEmbarque();
@@ -8384,6 +8416,14 @@
       let cambio = false;
       recorrerFotos(f => { if (f.id === id) { f.url = url; f.estado = "subida"; cambio = true; } });
       if (cambio) { guardarBorradoresEmbarqueLocal(); renderFotosEmbarque(); if (typeof renderRondaSeguridad === "function" && rondaSeguridad) renderRondaSeguridad(); }
+      if (cambio) {
+        const tiene = fs => ["filas", "lotes"].some(t => Object.values((fs || {})[t] || {}).some(l => (l || []).some(f => f.id === id)));
+        clearTimeout(aplicarResultadoFoto._t);
+        aplicarResultadoFoto._t = setTimeout(() => {
+          if (tiene(fotosEmbarqueActual) && itemsEmbarqueActual.length) publicarEmbarqueEnVivo();
+          borradoresEmbarque.filter(b => tiene(b.fotos)).forEach(b => publicarEmbarqueEnVivo(b));
+        }, 1500);
+      }
     }
 
     // Sube las fotos en grupos (hasta 5 por envío): una sola carga para muchas fotos
