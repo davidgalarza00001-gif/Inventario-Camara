@@ -80,9 +80,6 @@
     })();
   </script>
   <style>
-    @keyframes exitoPop { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(1); } }
-    @keyframes exitoCheck { to { stroke-dashoffset: 0; } }
-    .exito-pop { animation: exitoPop .35s ease-out both; }
     .nav-inf { color: #ADE8F4; opacity: .8; }
     .nav-inf.activo { color: #ffffff; opacity: 1; }
     .acc-rap { display: flex; align-items: center; gap: 8px; min-width: 170px; padding: 11px 16px; border-radius: 16px; color: #fff;
@@ -151,7 +148,6 @@
     .celda-mapa:active { transform: scale(.92); }
     @keyframes pulsoMapa { 0%,100% { box-shadow: 0 0 0 0 rgba(0,150,199,.9); } 50% { box-shadow: 0 0 0 6px rgba(0,150,199,0); } }
     .celda-resaltada { animation: pulsoMapa 1s ease-in-out 4; outline: 3px solid #0096C7; z-index: 1; }
-    .exito-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: exitoCheck .45s .25s ease-out forwards; }
     * { -webkit-tap-highlight-color: transparent; }
     /* Utilidades extra (no incluidas en el Tailwind precompilado) */
     .bg-orange-800{background-color:#9a3412}.focus\:border-orange-600:focus{border-color:#ea580c}.h-8{height:2rem}.w-8{width:2rem}.hover\:bg-orange-700:hover{background-color:#c2410c}.bg-sky-600{background-color:#0284c7}.hover\:bg-sky-700:hover{background-color:#0369a1}.border-sky-400{border-color:#38bdf8}.break-all{word-break:break-all}.capitalize{text-transform:capitalize}.col-span-1{grid-column:span 1/span 1}.col-span-full{grid-column:1/-1}
@@ -233,10 +229,6 @@
     .rs-temp { display:flex; gap:4px; }
     .rs-temp button { width:30px; border-radius:10px; background:#dbeafe; color:#1e3a8a; font-weight:800; font-size:13px; }
     .rs-temp input { width:100%; min-width:0; text-align:center; font-size:14px; font-weight:800; padding:6px 4px; border-radius:11px; border:1.5px solid #93c5fd; background:#eff6ff; color:#1e3a8a; outline:none; }
-    .rs-fotos { display:flex; align-items:center; gap:4px; flex-wrap:wrap; grid-column:1 / -1; }
-    .rs-fotos > button { width:32px; height:30px; border-radius:10px; background:#dbeafe; font-size:14px; }
-    .rs-fotos img { width:30px; height:30px; object-fit:cover; border-radius:8px; border:2px solid #93c5fd; }
-    .rs-fotos img.subida { border-color:#1d4ed8; }
     /* Si se imprime con Ctrl+P / menú del navegador mientras está abierta la vista previa:
        solo sale el documento y se ajusta al ancho de la hoja (no se corta a la derecha) */
     @media print {
@@ -255,7 +247,6 @@
     .ronda-temp { width:64px; flex-shrink:0; }
     .ronda-card.falta { border-color:#f59e0b; }
     /* Tallas que no aplican al producto elegido */
-    .talla-off { opacity: .22; text-decoration: line-through; pointer-events: none; filter: grayscale(1); }
     @keyframes tallaIn { from { opacity: 0; transform: translateY(6px) scale(.94); } to { opacity: 1; transform: none; } }
     .talla-chip { animation: tallaIn .22s ease-out both; }
     /* Listas largas desplazables (Embarques realizados) */
@@ -341,54 +332,18 @@
     /* Fluidez: toques sin retardo en celulares y desplazamiento suave */
     button, a, input, select, label { touch-action: manipulation; }
     html { -webkit-text-size-adjust: 100%; }
-    /* ===== Pantalla de inicio limpia: fondo blanco, letras azules, logo en la "O" ===== */
-    .splash-marca { display: flex; align-items: center; gap: .02em; font-family: "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800;
-      font-size: clamp(46px, 15vw, 96px); letter-spacing: .02em; color: #03045E; line-height: 1; animation: splashIn .5s ease-out both; }
-    .splash-o { display: inline-block; width: .86em; height: .86em; margin: 0 .03em; }
-    .splash-o svg { width: 100%; height: 100%; display: block; }
+    /* ===== Pantalla de inicio: fondo blanco, "noah" en azul con la O tecnológica ===== */
     .splash-noah { width: min(68vw, 300px); animation: splashIn .5s ease-out both; }
     .splash-noah svg { display: block; width: 100%; height: auto; }
-    .splash-o .noah-orbita { animation: noahGiro 1.4s .2s cubic-bezier(.6,0,.25,1) both; transform-box: view-box; transform-origin: 174px 110px; }
     .splash-sub { margin-top: 14px; font-size: 12px; font-weight: 800; letter-spacing: .32em; color: #0077B6; animation: splashIn .5s .12s ease-out both; }
     .splash-barra { width: min(46vw, 180px); height: 3px; margin-top: 22px; border-radius: 9999px; background: #e0f2fe; overflow: hidden; }
     .splash-barra > div { height: 100%; width: 0; background: #0077B6; border-radius: inherit; animation: techCarga 1.8s ease-out forwards; }
     @keyframes splashIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     .login-fondo { background: linear-gradient(180deg, #ffffff 0%, #eef7fd 100%); }
-    /* ===== Entrada tecnológica (splash + acceso) — solo CSS, liviano para celulares ===== */
-    .tech-fondo { background: radial-gradient(120% 80% at 50% 0%, #0a3d7a 0%, #03045E 45%, #01022b 100%); overflow: hidden; }
-    .tech-grid { position: absolute; inset: -50%; background-image: linear-gradient(rgba(0,180,216,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(0,180,216,.13) 1px, transparent 1px);
-      background-size: 38px 38px; transform: perspective(520px) rotateX(58deg) translateY(-8%); transform-origin: center top; animation: techGrid 6s linear infinite;
-      -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 70%); pointer-events: none; }
-    @keyframes techGrid { to { background-position: 0 38px, 0 0; } }
-    .tech-scan { position: absolute; left: 0; right: 0; height: 120px; top: -120px; pointer-events: none;
-      background: linear-gradient(180deg, transparent, rgba(72,202,228,.16), transparent); animation: techScan 2.4s .2s ease-in-out infinite; }
-    @keyframes techScan { to { top: 100%; } }
-    .tech-esquina { position: absolute; width: 26px; height: 26px; border-color: rgba(144,224,239,.75); border-style: solid; border-width: 0; opacity: 0; animation: techFade .5s .3s forwards; }
-    .tech-esquina.tl { top: 18px; left: 18px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
-    .tech-esquina.tr { top: 18px; right: 18px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
-    .tech-esquina.bl { bottom: 18px; left: 18px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
-    .tech-esquina.br { bottom: 18px; right: 18px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
-    @keyframes techFade { to { opacity: 1; } }
-    .tech-nucleo { position: relative; width: min(58vw, 250px); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
-    .tech-anillo { position: absolute; inset: 0; border-radius: 9999px; border: 2px solid transparent; }
-    .tech-anillo.a1 { border-top-color: #48CAE4; border-right-color: rgba(72,202,228,.35); animation: techGiro 1.6s linear infinite; box-shadow: 0 0 28px rgba(72,202,228,.25); }
-    .tech-anillo.a2 { inset: 9%; border-bottom-color: #90E0EF; border-left-color: rgba(144,224,239,.3); animation: techGiro 2.4s linear infinite reverse; }
-    @keyframes techGiro { to { transform: rotate(360deg); } }
-    .tech-disco { width: 74%; aspect-ratio: 1; border-radius: 9999px; background: #fff; display: flex; align-items: center; justify-content: center; padding: 13%;
-      box-shadow: 0 0 0 6px rgba(0,180,216,.18), 0 0 46px rgba(72,202,228,.55); animation: techLatido 2s ease-in-out infinite; }
-    @keyframes techLatido { 50% { box-shadow: 0 0 0 10px rgba(0,180,216,.10), 0 0 64px rgba(72,202,228,.75); } }
-    .tech-titulo { color: #CAF0F8; font-size: 12px; letter-spacing: .38em; text-shadow: 0 0 12px rgba(72,202,228,.7); }
-    .tech-datos { display: flex; gap: 14px; margin-top: 14px; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: rgba(202,240,248,.75);
-      opacity: 0; animation: techFade .5s .9s forwards; flex-wrap: wrap; justify-content: center; }
-    .tech-datos span { display: inline-flex; align-items: center; gap: 6px; }
+    /* ===== Acceso: indicador en línea y botón ===== */
     .tech-led { display: inline-block; width: 7px; height: 7px; border-radius: 9999px; background: #34d399; box-shadow: 0 0 8px #34d399; animation: techLed 1.2s ease-in-out infinite; }
     @keyframes techLed { 50% { opacity: .35; } }
-    .tech-barra { width: min(62vw, 260px); height: 4px; border-radius: 9999px; background: rgba(144,224,239,.16); margin-top: 22px; overflow: hidden; }
-    .tech-barra > div { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, #0096C7, #48CAE4, #CAF0F8); box-shadow: 0 0 12px #48CAE4;
-      animation: techCarga 1.9s cubic-bezier(.4,.1,.2,1) forwards; }
     @keyframes techCarga { to { width: 100%; } }
-    .tech-estado { margin-top: 9px; font-size: 10px; letter-spacing: .14em; color: rgba(144,224,239,.8); font-family: ui-monospace, Menlo, Consolas, monospace; min-height: 14px; }
-    #overlayLogin .tech-grid { opacity: .7; }
     .login-tech-card { position: relative; z-index: 1; border: 1px solid #bae6fd; box-shadow: 0 18px 44px rgba(3,4,94,.12) !important;
       animation: loginIn .45s cubic-bezier(.2,.9,.25,1.1) both; }
     @keyframes loginIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
@@ -396,7 +351,7 @@
       font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
     .login-btn-tech { background: linear-gradient(90deg, #0077B6, #0096C7 55%, #00B4D8); background-size: 200% 100%; box-shadow: 0 8px 22px rgba(0,150,199,.35) !important; animation: loginBrillo 3s ease-in-out infinite; }
     @keyframes loginBrillo { 50% { background-position: 100% 0; } }
-    @media (prefers-reduced-motion: reduce) { .tech-grid, .tech-scan, .tech-anillo, .tech-disco, .tech-led, .login-btn-tech { animation: none !important; } }
+    @media (prefers-reduced-motion: reduce) { .tech-led, .login-btn-tech, .splash-noah, .noah-logo-entrada, .noah-logo-entrada * { animation: none !important; } }
     /* Cambio de módulo con un fundido corto (se siente más fluido) */
     section[id^="view-"]:not(.hidden) { animation: vistaIn .22s ease-out both; }
     @keyframes vistaIn { from { opacity: 0; } to { opacity: 1; } }
@@ -2947,7 +2902,7 @@
       <div class="info-cabecera">
         <button type="button" onclick="cerrarInfoApp()" class="info-cerrar" aria-label="Cerrar">✕</button>
         <div class="info-logo" data-logo-noah="splash"></div>
-        <p class="info-version no-traducir">Versión <span class="app-version-num">5.47.26</span></p>
+        <p class="info-version no-traducir">Versión <span class="app-version-num">5.51.26</span></p>
         <p class="info-by no-traducir">By <strong>Jorman Galarza</strong></p>
       </div>
       <div id="infoAppCuerpo" class="p-4 space-y-3 text-xs text-slate-700"></div>
@@ -2973,8 +2928,6 @@
       </div>
     </div>
   </div>
-  <input type="file" id="inputFotoRonda" accept="image/*" class="hidden" onchange="procesarFotoRonda(this)" />
-  <input type="file" id="inputFotoRondaCam" accept="image/*" capture="environment" class="hidden" onchange="procesarFotoRonda(this)" />
 
 
   <!-- ESCÁNER QR -->
@@ -2986,17 +2939,6 @@
       </div>
       <div id="lectorQR" class="w-full rounded-2xl overflow-hidden bg-slate-900 min-h-[260px]"></div>
       <p id="msgEscaner" class="text-xs font-semibold text-slate-500 text-center">Apunta la cámara al código QR o de barras del pallet.</p>
-    </div>
-  </div>
-
-  <!-- PANEL DE ALERTAS -->
-  <div id="modalAlertas" class="fixed inset-0 bg-slate-950/70 z-[60] hidden items-start justify-center p-4 pt-16" onclick="if(event.target===this) cerrarPanelAlertas()">
-    <div class="bg-white rounded-3xl w-full max-w-md max-h-[80vh] overflow-y-auto p-4 space-y-2 shadow-2xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-base text-slate-900">🔔 Alertas de la cámara</h3>
-        <button type="button" onclick="cerrarPanelAlertas()" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
-      </div>
-      <div id="listaAlertas" class="space-y-2"></div>
     </div>
   </div>
 
@@ -3442,7 +3384,6 @@
       renderSeguridad();
       renderContenedoresEmbarque();
       refrescarUxDatos();
-      setInterval(actualizarAlertas, 60000);
       // Los tiempos en planta de los contenedores avanzan solos
       setInterval(() => { if (tabActual === "seguridad") renderSeguridad(); }, 60000);
       setInterval(() => { if (tabActual === "embarques" && !document.hidden) cargarPendientesRemotos(); }, 25000);
@@ -3580,13 +3521,11 @@
       });
     }
 
-    let timerExito = null;
     // Aviso inmediato (sin pantalla intermedia): la operación ya quedó guardada en el equipo
     function mostrarExito(detalle) {
       sonidoFeedback("ok");
       showToast("✅ " + (detalle || "Operación exitosa"));
     }
-    function cerrarExito() {}
 
     // Registros del "ciclo actual" de un pallet (desde la última vez que quedó en 0), en orden cronológico.
     // Si el pallet está en 0 (egresado por completo) no tiene ciclo actual: se puede volver a ingresar sin problema.
@@ -5669,72 +5608,6 @@
       mostrarExito(`Movimiento: pallet ${registro.pallet} · ${registro.ubicacionAnterior || 'S/U'} ➔ ${nuevaUbic}`);
     }
 
-    // ==================== CONSTRUIR HTML DEL ACTA PDF DE EGRESO INTERNO ====================
-    function construirHtmlActaPdfEgresoInterno(info) {
-      const r = info.registro;
-      const headerIso = construirEncabezadoIsoPdf(
-        `ACTA DE EGRESO DE CÁMARA FRÍA (${info.motivo})<br/><span style='font-size:10.5px; color:#be123c;'>COLD STORAGE DISPATCH RECORD (${info.motivo})</span>`,
-        "Control Interno de Retiro de Producto / Internal Product Withdrawal Control",
-        "FOR-BOD-005",
-        "29/01/2026"
-      );
-
-      return `
-        <div style="font-family: Arial, sans-serif; color: #0f172a; background:#ffffff; padding:16px; border-radius:8px; border:1px solid #cbd5e1;">
-          ${headerIso}
-
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:4px 2px; border-bottom:1px solid #cbd5e1;">
-            <div style="font-size:12px; font-weight:bold; color:#be123c;">N° ${info.secuencial}</div>
-            <div style="font-size:10px;">Fecha/Hora · Date/Time: <strong>${info.fechaHora}</strong></div>
-          </div>
-
-          <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:10.5px;">
-            <tr>
-              <td style="border:1px solid #cbd5e1; padding:6px; background:#fff1f2;"><strong>Motivo / Reason:</strong> ${info.motivo}</td>
-              <td style="border:1px solid #cbd5e1; padding:6px; background:#fff1f2;"><strong>Orden / SPC N°:</strong> ${info.spc}</td>
-            </tr>
-            <tr>
-              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Solicitado por / Requested by:</strong> ${info.solicitante}</td>
-              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Despachado por / Dispatched by:</strong> ${usuarioActual ? usuarioActual.usuario : 'OPERADOR CÁMARA'}</td>
-            </tr>
-          </table>
-
-          <table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:16px;">
-            <thead>
-              <tr style="background:#be123c; color:#ffffff;">${["Pallet", "Producto<br/>Product", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color", "Condición<br/>Status", "Lote<br/>Lot", "Ubicación<br/>Location", "Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs", "Toneladas<br/>Tons"].map(t => `<th style="border:1px solid #be123c; padding:4px;">${t}</th>`).join("")}</tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="border:1px solid #cbd5e1; padding:4px; font-weight:bold;">${esc(r.pallet)}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.descripcion)}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.presentacion)}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.talla)}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.clase || '-')}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(r.color || '-')}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.condicion || '-')}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.loteExportacion || r.loteReal || '-')}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px;">${esc(r.ubicacionAnterior || r.nuevaUbicacion || '-')}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right; font-weight:bold;">-${info.cajas}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">${formatearKilosStr(info.kilos)}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">${info.libras.toFixed(2)}</td>
-                <td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">${(Number(info.kilos || 0) / 1000).toFixed(3)}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="font-size:10px; margin-bottom:28px;"><strong>Observaciones / Remarks:</strong> ${info.observaciones || 'Ninguna / None'}</div>
-
-          <div style="display:flex; justify-content:space-between; margin-top:34px; font-size:10px; text-align:center;">
-            <div style="width:45%; border-top:1px solid #334155; padding-top:5px;">
-              <strong>Entrega Cámara Fría</strong><br/>Cold Storage Delivery
-            </div>
-            <div style="width:45%; border-top:1px solid #334155; padding-top:5px;">
-              <strong>Recibe Conforme (${info.solicitante})</strong><br/>Received By
-            </div>
-          </div>
-        </div>
-      `;
-    }
 
     // ==================== PREVISUALIZAR PDF ANTES DE GUARDAR EGRESO ====================
     function prepararPreviewEgreso(e) {
@@ -6486,10 +6359,6 @@
       });
       return filas;
     }
-    function ordenarParaEstiba(items) {
-      return [...items].sort((a, b) => obtenerNumeroFila(a.estiba) - obtenerNumeroFila(b.estiba)
-        || String(a.loteExportacion || "").localeCompare(String(b.loteExportacion || "")) || String(a.pallet).localeCompare(String(b.pallet)));
-    }
     // Tabla de la app: cada fila de estiba muestra arriba su total acumulado y cierra con el subtotal
     // (texto a la izquierda para que se vea en el celular sin desplazar la tabla)
     function intercalarSubtotalesEstiba(items, filasHtml) {
@@ -6813,19 +6682,6 @@
       showToast(`▶ Embarque ${b.contenedor} cargado para continuar.`);
     }
 
-    function eliminarBorradorEmbarque(idx) {
-      const borr = borradoresEmbarque[idx];
-      const cEnCarga = borr ? buscarContenedorEnPlanta(borr.contenedor) : null;
-      if (cEnCarga && cEnCarga.estado === "INCOMPLETO" && !Number(cEnCarga.cajas || 0)) {
-        actualizarContenedor(cEnCarga.id, { estado: "VACIO" }, { estado: "VACIO", fechaLleno: "" });
-      }
-      const enSrv = borr && ((envivoDatos || {}).enCurso || []).find(e => e.id === "EMB-" + normCont(borr.contenedor));
-      if (borr && (!enSrv || enSrv.usuario === yoUsuario())) enviarEnVivo({ action: "live_delete", id: "EMB-" + normCont(borr.contenedor) });
-      borradoresEmbarque.splice(idx, 1);
-      guardarBorradoresEmbarqueLocal();
-      renderBorradoresEmbarque();
-      if (borr) soltarPalletsSinUso((borr.items || []).map(it => it.pallet));
-    }
 
     // ==================== PREVISUALIZAR Y CERRAR EMBARQUE DEFINITIVAMENTE ====================
     function prepararPreviewEmbarque() {
@@ -8168,11 +8024,6 @@
       };
     }
 
-    function actualizarBadgeFotoFila() {
-      const b = document.getElementById("badgeFotosFilaSel");
-      const fila = document.getElementById("embPosicionEstiba").value;
-      if (b) b.textContent = (fotosEmbarqueActual.filas[fila] || []).length;
-    }
 
     // Las fotos fila a fila se toman dentro de su propia sección (no interrumpen la carga de pallets)
     function abrirFotosEmbarque(forzarAbrir) {
@@ -8184,9 +8035,6 @@
     }
 
     let destinoFotoEmbarque = null;
-    function tomarFotoFilaSeleccionada() {
-      tomarFotoEmbarque("filas", document.getElementById("embPosicionEstiba").value);
-    }
     function tomarFotoEmbarque(tipo, clave) {
       if (!normCont(document.getElementById("embContenedor").value)) {
         showToast("⚠️ Primero escribe o elige el número de contenedor.");
@@ -8417,7 +8265,6 @@
       const badge = document.getElementById("badgeFotosEmbarque");
       badge.textContent = nFalt ? `${total} fotos · faltan ${nFalt}` : `${total} fotos · completo ✓`;
       badge.className = "px-2.5 py-1 rounded-lg text-[11px] font-extrabold " + (nFalt ? "bg-amber-400 text-slate-950" : "bg-emerald-500 text-white");
-      actualizarBadgeFotoFila();
     }
 
     // ---------- Cola de subida de fotos (IndexedDB) ----------
@@ -8934,33 +8781,6 @@
     async function generarPdfLimpio(html, nombre, orientacion, opciones = {}) {
       if (!opciones.imprimir) showToast("💾 En Destino elige «Guardar como PDF» y toca Guardar.");
       imprimirNativo(html, orientacion, nombre, opciones.ventana);
-    }
-    async function generarPdfLimpioImagen(html, nombre, orientacion, opciones = {}) {
-      if (typeof html2pdf === "undefined") { showToast("⏳ Preparando PDF…"); try { await cargarLib("pdf"); } catch (e) {} }
-      if (typeof html2pdf === "undefined") {
-        // Sin la librería (sin señal): impresión directa del navegador
-        if (opciones.ventana) opciones.ventana.close();
-        imprimirHtml(html, orientacion, nombre);
-        return;
-      }
-      showToast("⏳ Generando documento…");
-      let pdf;
-      try { pdf = await construirPdfNumerado(html, orientacion); }
-      catch (e) { console.error(e); if (opciones.ventana) opciones.ventana.close(); imprimirHtml(html, orientacion, nombre); return; }
-      if (!opciones.imprimir) { pdf.save(nombre); return; }
-      const url = pdf.output("bloburl");
-      if (opciones.ventana) { opciones.ventana.location.href = url; return; }
-      const ifr = document.createElement("iframe");
-      ifr.style.cssText = "position:fixed; right:0; bottom:0; width:0; height:0; border:0; opacity:0;";
-      ifr.onload = () => {
-        setTimeout(() => {
-          try { ifr.contentWindow.focus(); ifr.contentWindow.print(); }
-          catch (e) { window.open(url, "_blank"); }
-        }, 250);
-        setTimeout(() => ifr.remove(), 120000);
-      };
-      ifr.src = url;
-      document.body.appendChild(ifr);
     }
     async function descargarArchivoPdfActual() {
       await generarPdfLimpio(document.getElementById("areaImpresionPDF").innerHTML, nombreArchivoPdfActual, orientacionPdfActual);
@@ -10821,7 +10641,6 @@
     function accionDesdeFicha(tipo, pallet) {
       if (!operacionPermitida(tipo)) { showToast("🚫 No tienes acceso a esa operación."); return; }
       cerrarFichaPallet();
-      cerrarPanelAlertas();
       switchTab("registro");
       setTipoMovimiento(tipo);
       const id = tipo === "Movimiento" ? "buscarPalletMov" : "buscarPalletEgreso";
@@ -11618,86 +11437,10 @@
       showToast(`📍 Nueva ubicación elegida: ${cod}`);
     }
 
-    // ==================== UX: ALERTAS AUTOMÁTICAS ====================
-    const HORAS_ALERTA_PISO = 24;
-    const DIAS_ALERTA_BLOQUEADO = 15;
-    const PCT_ALERTA_CAPACIDAD = 85;
 
-    function calcularAlertas() {
-      const alertas = [];
-      const { activos, porPos, piso } = ocupacionActual();
-      const capA = calcularCapacidadCamara(activos);
-      const pct = capA.pct;
-      if (pct >= PCT_ALERTA_CAPACIDAD) {
-        alertas.push({ nivel: "alta", icono: "🏬", titulo: `Cámara al ${pct.toFixed(1)}% de su capacidad real`, detalle: capA.excedente > 0 ? `Excedente: ${capA.excedente} posiciones de pallets en piso sin percha (${capA.piso.total} pallets en piso).` : `Quedan ${capA.libre} perchas libres después de subir el piso.` });
-      }
-      const ahora = Date.now();
-      activos.forEach(p => {
-        const key = clavePallet(p.pallet);
-        const regs = indicePallets()[key] || [];
-        const fechas = regs.map(r => parseFechaRegistro(r.fechaIngreso) || parseFechaRegistro(r.fechaEgreso)).filter(Boolean);
-        const ultima = fechas.length ? Math.max(...fechas.map(d => d.getTime())) : null;
-        const primera = fechas.length ? Math.min(...fechas.map(d => d.getTime())) : null;
-        const u = String(p.ubicacion || "").toUpperCase();
-
-        if (!REGEX_POSICION_RACK.test(u) && ultima && (ahora - ultima) > HORAS_ALERTA_PISO * 3600e3) {
-          alertas.push({ nivel: "media", icono: "📦", pallet: p.pallet, titulo: `Pallet ${p.pallet} lleva ${Math.floor((ahora - ultima) / 3600e3)} h en ${u || "S/U"}`, detalle: "Está en el piso: conviene subirlo a una percha." });
-        }
-        const cond = normalizarCondicion(p.condicion);
-        if (cond === "BLOQUEADO" && primera && (ahora - primera) > DIAS_ALERTA_BLOQUEADO * 86400e3) {
-          alertas.push({ nivel: "media", icono: "🚫", pallet: p.pallet, titulo: `Pallet ${p.pallet} BLOQUEADO hace ${Math.floor((ahora - primera) / 86400e3)} días`, detalle: `${p.stockActual} cj · ${p.descripcion || ""} ${p.talla || ""}. Define su destino.` });
-        }
-        const plazo = estadoPlazoAgregarCartones(key);
-        if (plazo.existe && plazo.permitido && plazo.restanteMs < 2 * 3600e3) {
-          alertas.push({ nivel: "info", icono: "⏱", pallet: p.pallet, titulo: `Pallet ${p.pallet}: quedan ${textoTiempoRestante(plazo.restanteMs)} para agregar cartones`, detalle: `Plazo de ${HORAS_LIMITE_AGREGAR_CARTONES} h desde su ingreso.` });
-        }
-      });
-      const orden = { alta: 0, media: 1, info: 2 };
-      return alertas.sort((a, b) => orden[a.nivel] - orden[b.nivel]);
-    }
-
-    let alertasActuales = [];
-    // Las alertas (campana) se quitaron del panel superior: no se calculan, así la app va más rápida
-    function actualizarAlertas() {
-      return;
-      alertasActuales = calcularAlertas();
-      const badge = document.getElementById("badgeAlertas");
-      if (!badge) return;
-      badge.textContent = alertasActuales.length > 99 ? "99+" : alertasActuales.length;
-      badge.classList.toggle("hidden", !alertasActuales.length);
-      badge.classList.toggle("flex", !!alertasActuales.length);
-      const modal = document.getElementById("modalAlertas");
-      if (modal && !modal.classList.contains("hidden")) renderListaAlertas();
-    }
-
-    function renderListaAlertas() {
-      const estilo = { alta: "border-rose-300 bg-rose-50", media: "border-amber-300 bg-amber-50", info: "border-sky-300 bg-sky-50" };
-      document.getElementById("listaAlertas").innerHTML = alertasActuales.length ? alertasActuales.map(a => `
-        <button type="button" ${a.pallet ? `onclick="abrirFichaPallet('${esc(a.pallet)}')"` : `onclick="cerrarPanelAlertas(); switchTab('graficos')"`}
-          class="w-full text-left flex gap-2.5 p-2.5 rounded-xl border ${estilo[a.nivel]} hover:brightness-95">
-          <span class="text-lg leading-none">${a.icono}</span>
-          <span><span class="block text-xs font-extrabold text-slate-900">${esc(a.titulo)}</span>
-          <span class="block text-[11px] text-slate-600">${esc(a.detalle)}</span></span>
-        </button>`).join("") : `<p class="text-sm text-slate-500 text-center py-6">✅ Todo en orden. No hay alertas.</p>`;
-    }
-
-    function abrirPanelAlertas() {
-      actualizarAlertas();
-      renderListaAlertas();
-      const m = document.getElementById("modalAlertas");
-      m.classList.remove("hidden");
-      m.classList.add("flex");
-    }
-
-    function cerrarPanelAlertas() {
-      const m = document.getElementById("modalAlertas");
-      m.classList.add("hidden");
-      m.classList.remove("flex");
-    }
 
     // Refresca todo lo visual nuevo cuando cambian los datos
     function refrescarUxDatos() {
-      actualizarAlertas();
       actualizarBotonRepetirIngreso();
       if (!document.getElementById("view-mapa").classList.contains("hidden")) { renderMapa("mapaPrincipalCont", "ver"); renderUbicacionesRevisar(); renderConsolidacionInteligente(); }
       if (!document.getElementById("view-seguridad").classList.contains("hidden")) renderSeguridad();
@@ -12023,11 +11766,6 @@
       aplicarRangoFechaBusq();
     }
 
-    function toggleSoloAptosBusq() {
-      busqLimiteDetalle = 100;
-      busqSoloAptos = !busqSoloAptos;
-      renderBusqueda();
-    }
 
     function limpiarFiltrosBusqueda() {
       FILTROS_BUSQ.forEach(({ campo }) => {
@@ -14226,11 +13964,6 @@
       cont.innerHTML = resumen + (lista.length ? (tarjetas || `<p class="text-center text-slate-400 p-6">Nada en este filtro.</p>`) : `<p class="text-center text-slate-400 p-6">No hay contenedores dentro de planta.</p>`);
       actualizarProgresoRonda();
     }
-    function cambiarNavieraRonda(id, v) {
-      if (!rondaSeguridad.unidades[id]) return;
-      rondaSeguridad.unidades[id].naviera = String(v || "").toUpperCase();
-      guardarRonda();
-    }
 
     function actualizarProgresoRonda() {
       const lista = contenedoresEnPlanta();
@@ -14267,39 +14000,6 @@
       inp.focus();
     }
 
-    let destinoFotoRonda = null;
-    function tomarFotoRonda(id, camara) {
-      destinoFotoRonda = id;
-      const inp = document.getElementById(camara ? "inputFotoRondaCam" : "inputFotoRonda");
-      inp.value = "";
-      inp.click();
-    }
-    async function procesarFotoRonda(input) {
-      const file = input.files && input.files[0];
-      const id = destinoFotoRonda;
-      if (!file || !id || !rondaSeguridad) return;
-      const c = contenedores.find(x => x.id === id);
-      try {
-        const meta = { tipo: "TEMPERATURA", contenedor: c ? c.contenedor : "", contrato: c ? c.contrato || "" : "", doc: "", fila: "", lote: "", detalle: rondaSeguridad.turno };
-        const { foto, grande } = await crearFoto(file, meta);
-        const paraCompartir = await comprimirImagen(file, 1100, 0.7);
-        try { await idbFoto("put", "S_" + foto.id, paraCompartir); } catch (e) { window["_fotoS_" + foto.id] = paraCompartir; }
-        rondaSeguridad.unidades[id].fotos.push(foto);
-        guardarRonda();
-        rondaListaParaEnviar = null;
-        renderRondaSeguridad();
-        sonidoFeedback("ok");
-        await encolarSubidaFoto(foto.id, grande, meta, `SEGURIDAD/${turnoActual().fechaISO}`, `TEMP_${meta.contenedor}_${foto.id}`);
-      } catch (e) {
-        console.error(e);
-        showToast("❌ No se pudo procesar la foto. Intenta de nuevo.");
-      }
-    }
-    function quitarFotoRonda(id, fotoId) {
-      const u = rondaSeguridad.unidades[id];
-      u.fotos = (u.fotos || []).filter(f => f.id !== fotoId);
-      guardarRonda(); rondaListaParaEnviar = null; renderRondaSeguridad();
-    }
 
     function textoReporteInventario(lista) {
       const t = turnoActual();
@@ -14735,9 +14435,10 @@
     }
 
     // ==================== VERSIÓN E INFORMACIÓN DE LA APP ====================
-    const APP_VERSION = "5.47.26";
+    const APP_VERSION = "5.51.26";
     const APP_FECHA_VERSION = "11/12/2026";
     const NOVEDADES_VERSION = [
+      "Código depurado: se quitaron funciones y estilos que ya no se usaban (app más liviana)",
       "Guía de transporte FOR-BD-001 con número consecutivo y 4 hojas por departamento",
       "Embarques pendientes compartidos: cualquier usuario puede continuar la carga",
       "Movimiento a bodega de exportación por contenedor, con reporte de su contenido",
