@@ -235,7 +235,9 @@
        solo sale el documento y se ajusta al ancho de la hoja (no se corta a la derecha) */
     @media print {
       body.imprimiendo-pdf > *:not(#modalVistaPdf) { display: none !important; }
-      body.imprimiendo-pdf #modalVistaPdf { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; }
+      html, body.imprimiendo-pdf { margin: 0 !important; padding: 0 !important; }
+      body.imprimiendo-pdf #modalVistaPdf { position: static !important; display: block !important; background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      body.imprimiendo-pdf #modalVistaPdf > div { width: auto !important; padding: 0 !important; margin: 0 !important; border: 0 !important; }
       body.imprimiendo-pdf #modalVistaPdf > div { max-width: none !important; max-height: none !important; box-shadow: none !important; border-radius: 0 !important; overflow: visible !important; }
       body.imprimiendo-pdf #modalVistaPdf > div > div:first-child { display: none !important; }
       body.imprimiendo-pdf #modalVistaPdf > div > div:last-child { padding: 0 !important; overflow: visible !important; background: #fff !important; }
@@ -265,6 +267,19 @@
     .foto-stg-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 2px solid rgba(255,255,255,.2); }
     .foto-stg-item select { width: 100%; margin-top: 3px; padding: 3px 4px; border-radius: 8px; background: #fff; color: #0f172a; font-size: 10px; font-weight: 800; }
     .foto-detalle > summary { cursor: pointer; font-size: 11px; font-weight: 800; color: #cbd5e1; padding: 4px 0; }
+    /* Versión e Información */
+    .app-version-pill { padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; color: #CAF0F8; background: rgba(0,180,216,.18); border: 1px solid rgba(72,202,228,.45); white-space: nowrap; }
+    .splash-version { margin-top: 14px; font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: .08em; animation: splashIn .5s .2s ease-out both; }
+    .info-cabecera { position: relative; text-align: center; padding: 26px 20px 18px; background: linear-gradient(180deg, #f0f9ff, #fff); border-bottom: 1px solid #e0f2fe; }
+    .info-cerrar { position: absolute; top: 12px; right: 14px; width: 30px; height: 30px; border-radius: 9999px; background: #f1f5f9; color: #475569; font-weight: 800; }
+    .info-logo { width: 170px; margin: 0 auto; }
+    .info-logo svg { width: 100%; height: auto; display: block; }
+    .info-version { margin-top: 8px; font-size: 13px; font-weight: 800; color: #0077B6; letter-spacing: .06em; }
+    .info-by { margin-top: 2px; font-size: 12px; color: #475569; }
+    .info-empresa { text-align: center; padding: 10px; border-radius: 16px; background: #f8fbff; border: 1px solid #e0f2fe; }
+    .info-kpi { text-align: center; padding: 8px 4px; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0; }
+    .info-kpi b { display: block; font-size: 16px; color: #03045E; }
+    .info-kpi span { display: block; font-size: 9.5px; font-weight: 700; color: #64748b; line-height: 1.15; }
     /* Campo obligatorio pendiente */
     .campo-pendiente { outline: 2.5px solid #e11d48 !important; outline-offset: 2px; border-radius: 12px; background-color: #fff1f2 !important;
       animation: pendienteSacude .35s ease-in-out 2; }
@@ -456,6 +471,7 @@
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V5.45.26</span> · ROSASUD S.A.S.</p>
   </div>
 
   <!-- ==================== PANTALLA DE ACCESO / IDENTIFICACIÓN ==================== -->
@@ -487,6 +503,9 @@
           Ingresar al Sistema
         </button>
       </form>
+      <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
+        noah <span class="app-version-txt">V5.45.26</span> · ℹ️ Información
+      </button>
     </div>
   </div>
 
@@ -537,6 +556,7 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V5.45.26</span></button>
         <button type="button" id="btnEnVivo" onclick="abrirEnVivo()" title="En vivo: lo que hace cada usuario" class="hidden px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500/25 border border-sky-300/40 text-sky-100">📡</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / English" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 EN</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -2739,6 +2759,16 @@
           <button type="button" onclick="crearUsuarioSuperAdmin(this)" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl text-xs font-extrabold">Crear usuario</button>
         </div>
 
+        <!-- Embarques pendientes por completar: el SuperAdmin los puede borrar -->
+        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase text-sky-900">🚚 Embarques pendientes por completar (<span id="saEmbCount">0</span>)</p>
+            <button type="button" onclick="renderEmbPendientesSuperAdmin(true)" class="px-2 py-1 rounded-lg bg-white border border-sky-300 text-[10px] font-extrabold text-sky-800">🔄</button>
+          </div>
+          <p class="text-[10px] text-sky-900/70">Guardados temporales o cargas sin cerrar de cualquier usuario. Al borrarlos, sus pallets quedan libres.</p>
+          <div id="saEmbPendientes" class="space-y-1.5 text-xs max-h-64 overflow-y-auto"></div>
+        </div>
+
         <!-- Pallets tomados: solo el SuperAdmin los desvincula -->
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3 space-y-2">
           <p class="text-xs font-extrabold uppercase text-amber-900">🔒 Pallets tomados en la app de un usuario (<span id="saTomadosCount">0</span>)</p>
@@ -2821,6 +2851,19 @@
   <div id="modalContenedor" class="fixed inset-0 bg-slate-950/70 z-[60] hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarModalContenedor()">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
       <div id="contenidoModalContenedor" class="p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- INFORMACIÓN DE LA APP -->
+  <div id="modalInfoApp" onclick="if(event.target===this) cerrarInfoApp()" class="fixed inset-0 bg-slate-950/60 z-[90] hidden items-end sm:items-center justify-center sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl info-app">
+      <div class="info-cabecera">
+        <button type="button" onclick="cerrarInfoApp()" class="info-cerrar" aria-label="Cerrar">✕</button>
+        <div class="info-logo" data-logo-noah="splash"></div>
+        <p class="info-version no-traducir">Versión <span class="app-version-num">5.45.26</span></p>
+        <p class="info-by no-traducir">By <strong>Jorman Galarza</strong></p>
+      </div>
+      <div id="infoAppCuerpo" class="p-4 space-y-3 text-xs text-slate-700"></div>
     </div>
   </div>
 
@@ -3794,6 +3837,8 @@
       document.getElementById("modalSuperAdmin").classList.add("flex");
       if (superAdminValidado) {
         renderListaUsuariosSuperAdmin();
+        renderPalletsTomadosSuperAdmin();
+        renderEmbPendientesSuperAdmin(true);
       }
     }
 
@@ -3809,7 +3854,7 @@
         document.getElementById("boxSuperAdminAuth").classList.add("hidden");
         document.getElementById("panelSuperAdminContenido").classList.remove("hidden");
         renderModulosNuevoUsuarioSA();
-        renderListaUsuariosSuperAdmin(); renderPalletsTomadosSuperAdmin();
+        renderListaUsuariosSuperAdmin(); renderPalletsTomadosSuperAdmin(); renderEmbPendientesSuperAdmin(true);
         aplicarPermisos();
         if (scriptUrl) syncFromSheets();
       } else {
@@ -7031,7 +7076,10 @@
           <div class="ev-item">
             <div><strong>${esc(x.resumen.contenedor || "-")}</strong> · ${x.resumen.pallets || 0} pallets · ${Number(x.resumen.cajas || 0).toLocaleString()} cj
               <div class="ev-sub">👤 ${esc(x.usuario)} · ${x.resumen.guardado ? "guardado temporal" : "cargando"} · ${hace(x.actualizado)}${x.resumen.contrato ? " · " + esc(x.resumen.contrato) : ""}${x.resumen.destino ? " · " + esc(x.resumen.destino) : ""}</div></div>
-            ${x.datos ? `<button type="button" onclick="continuarEmbarqueRemoto('${esc(x.id)}')">▶ Continuar aquí</button>` : ""}
+            <div style="display:flex; gap:6px; flex-wrap:wrap">
+              ${x.datos ? `<button type="button" onclick="continuarEmbarqueRemoto('${esc(x.id)}')">▶ Continuar aquí</button>` : ""}
+              ${superAdminValidado ? `<button type="button" style="background:#e11d48" onclick="borrarEmbarqueAdmin('${esc(x.id)}')">🗑 Borrar</button>` : ""}
+            </div>
           </div>`).join("") : vacio("Ningún contenedor en carga."))}
         ${sec("📋 Inventarios en curso", auds.length ? auds.map(x => {
           const pct = x.resumen.total ? Math.round(x.resumen.contados * 100 / x.resumen.total) : 0;
@@ -7049,6 +7097,63 @@
         }).join(""))}
         <p class="ev-sub" style="text-align:center">Actualizado ${esc(String(d.hora || obtenerFechaHoraActual()).slice(11, 19))} · se refresca cada 10 s</p>`;
     }
+    // ---- SuperAdmin: borrar embarques pendientes por completar (de cualquier usuario) ----
+    async function borrarEmbarqueAdmin(id) {
+      if (!superAdminValidado) { showToast("🚫 Solo el SuperAdministrador puede borrar embarques pendientes."); return; }
+      const x = ((envivoDatos || {}).enCurso || []).find(e => e.id === id);
+      const cont = x ? (x.resumen.contenedor || id.replace(/^EMB-/, "")) : id.replace(/^EMB-/, "");
+      if (!confirm(`¿Borrar el embarque pendiente ${cont}${x ? " de " + x.usuario : ""}?\nSe elimina su avance y sus pallets quedan libres. No afecta el inventario.`)) return;
+      const pallets = x && x.datos ? (x.datos.items || []).map(it => it.pallet) : [];
+      if (envivoDatos) envivoDatos.enCurso = (envivoDatos.enCurso || []).filter(e => e.id !== id);
+      renderEnVivo(); renderEmbPendientesSuperAdmin();
+      const resp = await enviarAccionContenedor({ action: "emb_borrar_admin", contenedor: cont, pallets, superAdmin: true,
+        usuario: usuarioActual ? usuarioActual.usuario : "" });
+      if (resp && resp.status === "ok") {
+        aplicarTomadosServidor(resp.tomados);
+        mostrarFlashExito(`Embarque ${cont} borrado`);
+      } else showToast("⚠️ No se pudo borrar (sin conexión). Intenta de nuevo.");
+    }
+    // Lista de embarques pendientes dentro del panel del SuperAdmin
+    async function renderEmbPendientesSuperAdmin(recargar) {
+      const cont = document.getElementById("saEmbPendientes");
+      if (!cont || !superAdminValidado) return;
+      if (recargar && scriptUrl) {
+        cont.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">Cargando…</p>`;
+        try { const r = await fetchConTiempo(scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "live=1"); envivoDatos = await r.json(); } catch (e) {}
+      }
+      const embs = ((envivoDatos || {}).enCurso || []).filter(x => x.tipo === "EMBARQUE");
+      document.getElementById("saEmbCount").textContent = embs.length;
+      cont.innerHTML = embs.length ? embs.map(x => `
+        <div class="flex items-center justify-between gap-2 bg-white border border-sky-200 rounded-xl px-2.5 py-2">
+          <div class="min-w-0"><span class="font-extrabold text-slate-900">🚚 ${esc(x.resumen.contenedor || "-")}</span>
+            <span class="text-[11px] text-slate-500"> · 👤 ${esc(x.usuario)} · ${x.resumen.pallets || 0} pallets · ${Number(x.resumen.cajas || 0).toLocaleString()} cj · ${hace(x.actualizado)}</span></div>
+          <button type="button" onclick="borrarEmbarqueAdmin('${esc(x.id)}')" class="shrink-0 px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-[11px] font-extrabold">🗑 Borrar</button>
+        </div>`).join("") : `<p class="text-[11px] text-slate-400 text-center py-2">No hay embarques pendientes.</p>`;
+    }
+    // En el equipo del dueño: si el SuperAdmin borró su embarque pendiente, se quita de su app
+    function aplicarEmbBorrados(lista) {
+      if (!Array.isArray(lista) || !lista.length) return;
+      let vistos = {};
+      try { vistos = JSON.parse(localStorage.getItem("emb_borrados_vistos_v1") || "{}"); } catch (e) {}
+      lista.forEach(b => {
+        const k = b.cont + "|" + b.fecha;
+        if (vistos[k]) return;
+        vistos[k] = 1;
+        const antes = borradoresEmbarque.length;
+        const quitados = borradoresEmbarque.filter(d => normCont(d.contenedor) === b.cont && (!d.guardadoEn || String(d.guardadoEn) <= String(b.fecha)));
+        borradoresEmbarque = borradoresEmbarque.filter(d => !quitados.includes(d));
+        let quito = false;
+        if (borradoresEmbarque.length !== antes) { quito = true; guardarBorradoresEmbarqueLocal(); renderBorradoresEmbarque(); }
+        const actual = normCont(document.getElementById("embContenedor").value);
+        if (actual === b.cont && itemsEmbarqueActual.length && !(b.por && yoUsuario() === b.por)) {
+          itemsEmbarqueActual = []; fotosEmbarqueActual = { filas: {}, lotes: {} };
+          limpiarFormularioEmbarque(); renderTablaEmbarque(); quito = true;
+        }
+        if (quito && !(b.por && yoUsuario() === b.por)) showToast(`🗑 El SuperAdministrador borró el embarque pendiente ${b.cont}.`);
+      });
+      try { localStorage.setItem("emb_borrados_vistos_v1", JSON.stringify(vistos)); } catch (e) {}
+    }
+
     function continuarEmbarqueRemoto(id) {
       const x = ((envivoDatos || {}).enCurso || []).find(e => e.id === id);
       if (!x || !x.datos) return;
@@ -8336,18 +8441,19 @@
       document.body.classList.add("imprimiendo-pdf");
       const horizontal = orientacionPdfActual === "landscape";
       if (!estiloPaginaImpresion) { estiloPaginaImpresion = document.createElement("style"); document.head.appendChild(estiloPaginaImpresion); }
-      estiloPaginaImpresion.textContent = `@page { size: A4 ${horizontal ? "landscape" : "portrait"}; margin: 12mm 10mm 14mm 10mm; }`;
+      estiloPaginaImpresion.textContent = `@page { size: A4 ${horizontal ? "landscape" : "portrait"}; margin: 12mm 12mm 14mm 12mm; }`;
       const area = document.getElementById("areaImpresionPDF");
-      const util = Math.round((horizontal ? 277 : 190) * 96 / 25.4);
+      const util = Math.round((horizontal ? 268 : 182) * 96 / 25.4);   // ancho útil con margen de seguridad
       area.style.zoom = "";
       area.style.width = util + "px";
-      const real = Math.max(area.scrollWidth, util);
+      area.style.boxSizing = "border-box";
+      const real = Math.max(anchoRealContenido(area), util);
       if (real > util) area.style.zoom = String(util / real);
     });
     window.addEventListener("afterprint", () => {
       document.body.classList.remove("imprimiendo-pdf");
       const area = document.getElementById("areaImpresionPDF");
-      if (area) { area.style.zoom = ""; area.style.width = ""; }
+      if (area) { area.style.zoom = ""; area.style.width = ""; area.style.boxSizing = ""; }
     });
 
     function cerrarModalPdf() {
@@ -8379,17 +8485,18 @@
       doc.open();
       doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(titulo || "Documento")}</title>
         <style>${estilosDeLaApp()}</style>
-        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 12mm 10mm 14mm 10mm;
+        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 12mm 12mm 14mm 12mm;
             @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
           .num-pagina { visibility: hidden; }
           body { padding: 0 !important; } .no-imprimir { display: none !important; }</style>
-        </head><body><div id="docAjustado" style="width:${orientacion === "landscape" ? 1047 : 718}px">${html}</div></body></html>`);
+        </head><body><div id="docAjustado" style="width:${orientacion === "landscape" ? 1013 : 688}px">${html}</div></body></html>`);
       doc.close();
       // Si una tabla es más ancha que la hoja, se reduce para que entre completa (no se corta a la derecha)
       try {
         const cont = doc.getElementById("docAjustado");
-        const util = orientacion === "landscape" ? 1047 : 718;
-        if (cont.scrollWidth > util) cont.style.zoom = String(util / cont.scrollWidth);
+        const util = orientacion === "landscape" ? 1013 : 688;
+        const real = anchoRealContenido(cont);
+        if (real > util) cont.style.zoom = String(util / real);
       } catch (e) {}
       const imprimir = () => {
         try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { console.error(e); }
@@ -8412,7 +8519,17 @@
     // Arma el PDF A4 con márgenes seguros: todo el ancho del reporte entra en la hoja (si una tabla es más
     // ancha se reduce proporcionalmente), las hojas se cortan entre filas (nunca a media línea) y cada hoja
     // lleva su número; el "1/1" del encabezado se reemplaza por el total real (1/N).
-    const MARGEN_PDF = { sup: 12, inf: 14, izq: 10, der: 10 };   // mm
+    const MARGEN_PDF = { sup: 12, inf: 14, izq: 12, der: 12 };   // mm (margen seguro para cualquier impresora)
+    // Ancho real que ocupa el contenido (incluye tablas o textos que se salen del contenedor)
+    function anchoRealContenido(el) {
+      const base = el.getBoundingClientRect();
+      let max = el.scrollWidth;
+      el.querySelectorAll("table, tr, td, th, div, span, img, p, strong").forEach(n => {
+        const r = n.getBoundingClientRect();
+        if (r.width) max = Math.max(max, Math.ceil(r.right - base.left));
+      });
+      return max;
+    }
     // Documento jsPDF en blanco (la librería viene dentro de html2pdf)
     async function nuevoPdfA4(horizontal) {
       return html2pdf().set({ margin: 0, jsPDF: { unit: "mm", format: "a4", orientation: horizontal ? "landscape" : "portrait" } })
@@ -8433,9 +8550,11 @@
       document.body.appendChild(caja);
       try {
         // Ancho real del contenido (una tabla puede pasarse del ancho): se escala para que entre completo
-        const W = Math.max(ancho, Math.ceil(hoja.scrollWidth));
+        const medido = anchoRealContenido(hoja);
+        const W = medido > ancho ? medido + 24 : ancho;            // pequeño margen extra si algo se sale
+        hoja.style.width = W + "px";                                 // la hoja se ensancha: nada queda fuera de la captura
         const H = Math.ceil(hoja.scrollHeight);
-        const base = hoja.getBoundingClientRect();
+        const base = hoja.getBoundingClientRect();   // (medido ya con el ancho final)
         const rel = el => { const r = el.getBoundingClientRect(); return { top: r.top - base.top, bottom: r.bottom - base.top, left: r.left - base.left, width: r.width, height: r.height }; };
         // Puntos donde se puede cortar la hoja (inicio de cada fila, tabla, bloque de firmas o foto)
         const cortes = new Set([H]);
@@ -8448,8 +8567,10 @@
         const listaCortes = [...cortes].sort((a, b) => a - b);
 
         const escala = Math.min(2, 30000 / Math.max(H, 1));        // límite de tamaño del lienzo en celulares
+        // html2pdf recorta lo que pasa del ancho de su hoja interna: se usa una hoja auxiliar tan ancha como el contenido
+        const anchoCapturaMm = Math.ceil((W + 8) * 25.4 / 96);
         const canvas = await html2pdf().set({
-          jsPDF: { unit: "mm", format: "a4", orientation: horizontal ? "landscape" : "portrait" }, margin: 0,
+          jsPDF: { unit: "mm", format: [anchoCapturaMm, Math.max(anchoCapturaMm * 2, 600)], orientation: "portrait" }, margin: 0,
           pagebreak: { mode: [] },
           html2canvas: { scale: escala, width: W, scrollX: 0, scrollY: 0, useCORS: true, backgroundColor: "#ffffff" }
         }).from(hoja).toCanvas().get("canvas");
@@ -13980,6 +14101,7 @@
         const texto = await res.text();
         let data = JSON.parse(texto);
         if (data && Array.isArray(data.tomados)) aplicarTomadosServidor(data.tomados);
+        if (data && Array.isArray(data.embBorrados)) { try { aplicarEmbBorrados(data.embBorrados); } catch (e) { console.error(e); } }
         if (data && data.gz) data = JSON.parse(await descomprimirGzipBase64(data.gz));
         if (data.version) versionServidor = String(data.version);
         if (data.status === "ok" && (data.sinCambios || texto === ultimoTextoSync)) {
@@ -14049,6 +14171,72 @@
         syncEnCurso = false;
       }
     }
+
+    // ==================== VERSIÓN E INFORMACIÓN DE LA APP ====================
+    const APP_VERSION = "5.45.26";
+    const APP_FECHA_VERSION = "11/12/2026";
+    const NOVEDADES_VERSION = [
+      "Tallas por producto (cola y entero) y lotes de pesca viva HOV / HLV",
+      "Egreso por lote y botón TODO para sacar el pallet completo",
+      "Fotos de embarque: carga masiva por filas y por lotes",
+      "Sugerencias de movimiento hacia pallets incompletos iguales",
+      "Bloqueo de pallets por usuario y control del SuperAdmin",
+      "Ajuste de cartones desde el inventario sin ensuciar los reportes",
+      "Campos pendientes marcados en rojo y sincronización más estable"
+    ];
+    function abrirInfoApp() {
+      const mapa = calcularMapaPallets();
+      const activos = Object.values(mapa).filter(p => p.stockActual > 0);
+      const cajas = activos.reduce((a, p) => a + p.stockActual, 0);
+      const kilos = activos.reduce((a, p) => a + Number(p.pesoKg || 0) * p.stockActual, 0);
+      let enPlanta = 0; try { enPlanta = contenedoresEnPlanta().length; } catch (e) {}
+      const conectado = !!scriptUrl;
+      const pill = (t, v) => `<div class="info-kpi"><b>${v}</b><span>${t}</span></div>`;
+      const fila = (t, v) => `<div class="flex justify-between gap-3 py-1.5 border-b border-slate-100"><span class="text-slate-500">${t}</span><strong class="text-right text-slate-900">${v}</strong></div>`;
+      const modulos = usuarioActual && usuarioActual.modulos && usuarioActual.modulos !== "TODOS" ? String(usuarioActual.modulos).split(",") : ["Todos los módulos"];
+      document.getElementById("infoAppCuerpo").innerHTML = `
+        <div class="info-empresa">
+          <p class="text-[10px] font-extrabold uppercase tracking-[.2em] text-sky-700">En uso en</p>
+          <p class="text-base font-extrabold text-[#03045E]">ROSASUD S.A.S.</p>
+          <p class="text-[11px] text-slate-500">Inventario de cámara fría · camarón de exportación · Ecuador 🇪🇨</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          ${pill("Pallets en cámara", activos.length.toLocaleString())}
+          ${pill("Cajas en stock", cajas.toLocaleString())}
+          ${pill("Toneladas", (kilos / 1000).toLocaleString("es-EC", { maximumFractionDigits: 1 }))}
+          ${pill("Contenedores en planta", enPlanta)}
+          ${pill("Movimientos", registros.length.toLocaleString())}
+          ${pill("Fotos por subir", fotosPendientes.length)}
+        </div>
+        <div>
+          ${fila("Aplicación", "noah · Inventario Cámara Fría")}
+          ${fila("Versión", "V" + APP_VERSION + " · " + APP_FECHA_VERSION)}
+          ${fila("Desarrollador", "Jorman Galarza")}
+          ${fila("Usuario en sesión", esc(usuarioActual ? usuarioActual.usuario : "Sin sesión"))}
+          ${fila("Base de datos", conectado ? "🟢 Google Sheets conectado" : "🟠 Modo local (sin conexión)")}
+          ${fila("Envíos pendientes", colaEnvio.length ? "⏳ " + colaEnvio.length : "✓ Al día")}
+          ${fila("Idioma", "Español · English · 中文")}
+        </div>
+        <div>
+          <p class="text-[10px] font-extrabold uppercase text-slate-500 mb-1">Tus módulos</p>
+          <div class="flex flex-wrap gap-1">${modulos.map(m => `<span class="px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 font-bold text-[10px] capitalize">${esc(m)}</span>`).join("")}</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <p class="text-[10px] font-extrabold uppercase text-slate-500 mb-1.5">✨ Novedades de la V${APP_VERSION}</p>
+          <ul class="space-y-1">${NOVEDADES_VERSION.map(n => `<li class="flex gap-1.5"><span class="text-sky-600">•</span><span>${esc(n)}</span></li>`).join("")}</ul>
+        </div>
+        <p class="text-center text-[10px] text-slate-400 pt-1">© ${new Date().getFullYear()} noah · Hecho en Ecuador para ROSASUD S.A.S.<br/>Trazabilidad de cada pallet, del ingreso al embarque.</p>`;
+      const m = document.getElementById("modalInfoApp");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function cerrarInfoApp() {
+      const m = document.getElementById("modalInfoApp");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".app-version-txt").forEach(e => e.textContent = "V" + APP_VERSION);
+      document.querySelectorAll(".app-version-num").forEach(e => e.textContent = APP_VERSION);
+    });
 
     // ==================== CAMPOS OBLIGATORIOS PENDIENTES ====================
     // Al guardar, todos los campos obligatorios vacíos de esa operación se marcan en rojo con su nombre.
