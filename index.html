@@ -154,7 +154,7 @@
     .exito-check { stroke-dasharray: 48; stroke-dashoffset: 48; animation: exitoCheck .45s .25s ease-out forwards; }
     * { -webkit-tap-highlight-color: transparent; }
     /* Utilidades extra (no incluidas en el Tailwind precompilado) */
-    .bg-sky-600{background-color:#0284c7}.hover\:bg-sky-700:hover{background-color:#0369a1}.border-sky-400{border-color:#38bdf8}.break-all{word-break:break-all}.capitalize{text-transform:capitalize}.col-span-1{grid-column:span 1/span 1}.col-span-full{grid-column:1/-1}
+    .bg-orange-800{background-color:#9a3412}.focus\:border-orange-600:focus{border-color:#ea580c}.h-8{height:2rem}.w-8{width:2rem}.hover\:bg-orange-700:hover{background-color:#c2410c}.bg-sky-600{background-color:#0284c7}.hover\:bg-sky-700:hover{background-color:#0369a1}.border-sky-400{border-color:#38bdf8}.break-all{word-break:break-all}.capitalize{text-transform:capitalize}.col-span-1{grid-column:span 1/span 1}.col-span-full{grid-column:1/-1}
     .disabled\:opacity-40:disabled{opacity:.4}.gap-x-2{column-gap:.5rem}.hover\:bg-slate-200:hover{background-color:#e2e8f0}.hover\:text-sky-700:hover{color:#0369a1}
     .m-1{margin:.25rem}.max-h-64{max-height:16rem}.mt-2\.5{margin-top:.625rem}.placeholder\:font-semibold::placeholder{font-weight:600}
     .placeholder\:text-slate-400::placeholder{color:#94a3b8}.text-\[\#03045E\]{color:#03045E}.text-amber-900\/70{color:rgba(120,53,15,.7)}
@@ -275,6 +275,8 @@
     .foto-detalle > summary { cursor: pointer; font-size: 11px; font-weight: 800; color: #cbd5e1; padding: 4px 0; }
     .btn-margen-pdf { padding: 3px 9px; border-radius: 8px; background: #334155; color: #e2e8f0; font-weight: 800; }
     .btn-margen-pdf.activo { background: #14b8a6; color: #042f2e; }
+    .guia-puerto { padding: 12px 8px; border-radius: 12px; border: 2px solid #fed7aa; background: #fff7ed; color: #9a3412; font-size: 13px; font-weight: 800; }
+    .guia-puerto.activo { background: #ea580c; border-color: #ea580c; color: #fff; }
     .mov-modo-btn { padding: 10px 8px; border-radius: 12px; border: 2px solid #c7d2fe; background: #fff; color: #3730a3; font-size: 12px; font-weight: 800; }
     .mov-modo-btn.activo { background: #4f46e5; border-color: #4f46e5; color: #fff; }
     .mov-modo-btn[data-modo="bodega"].activo { background: #0369a1; border-color: #0369a1; }
@@ -2886,6 +2888,56 @@
   <div id="modalContenedor" class="fixed inset-0 bg-slate-950/70 z-[60] hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarModalContenedor()">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
       <div id="contenidoModalContenedor" class="p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- GUÍA DE TRANSPORTE FOR-BD-001 -->
+  <div id="modalGuiaTransporte" onclick="if(event.target===this) cerrarGuiaTransporte()" class="fixed inset-0 bg-slate-950/60 hidden items-end sm:items-center justify-center sm:p-4" style="z-index:85">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl" style="max-height:92vh; max-height:92dvh; overflow-y:auto">
+      <div class="p-4 border-b border-slate-100 flex items-start justify-between gap-2">
+        <div>
+          <h3 class="font-extrabold text-base text-slate-900">🚚 Guía de transporte</h3>
+          <p id="guiaSubtitulo" class="text-[11px] text-slate-500"></p>
+        </div>
+        <button type="button" onclick="cerrarGuiaTransporte()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-extrabold">✕</button>
+      </div>
+      <form id="formGuiaTransporte" novalidate onsubmit="generarGuiaTransporte(event)" class="p-4 space-y-3">
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">Puerto *</label>
+          <input type="hidden" id="guiaPuerto" required />
+          <div class="grid grid-cols-2 gap-1.5" id="guiaPuertos">
+            <button type="button" data-p="CONTECON" onclick="elegirPuertoGuia(this)" class="guia-puerto">CONTECON</button>
+            <button type="button" data-p="TPG" onclick="elegirPuertoGuia(this)" class="guia-puerto">TPG</button>
+            <button type="button" data-p="DP WORLD" onclick="elegirPuertoGuia(this)" class="guia-puerto">DP WORLD</button>
+            <button type="button" data-p="NAPORTEC" onclick="elegirPuertoGuia(this)" class="guia-puerto">NAPORTEC</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Nombre del chofer *</label>
+          <input type="text" id="guiaChofer" required list="guiaListaChoferes" autocomplete="off" oninput="this.value=this.value.toUpperCase(); autocompletarChofer()"
+            class="w-full bg-slate-50 border-2 border-slate-300 focus:border-orange-600 rounded-xl px-3 py-2.5 text-sm font-bold uppercase outline-none" />
+          <datalist id="guiaListaChoferes"></datalist>
+        </div>
+        <div>
+          <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Empresa de transporte *</label>
+          <input type="text" id="guiaEmpresa" required list="guiaListaEmpresas" autocomplete="off" oninput="this.value=this.value.toUpperCase()"
+            class="w-full bg-slate-50 border-2 border-slate-300 focus:border-orange-600 rounded-xl px-3 py-2.5 text-sm font-bold uppercase outline-none" />
+          <datalist id="guiaListaEmpresas"></datalist>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Cédula o RUC *</label>
+            <input type="text" id="guiaCedula" required inputmode="numeric" autocomplete="off" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,13)"
+              class="w-full bg-slate-50 border-2 border-slate-300 focus:border-orange-600 rounded-xl px-3 py-2.5 text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-extrabold uppercase text-slate-600 mb-1">Placa *</label>
+            <input type="text" id="guiaPlaca" required autocomplete="off" placeholder="GBC-4521" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9-]/g,'')"
+              class="w-full bg-slate-50 border-2 border-slate-300 focus:border-orange-600 rounded-xl px-3 py-2.5 text-sm font-bold uppercase outline-none" />
+          </div>
+        </div>
+        <button type="submit" id="btnGenerarGuia" class="w-full py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-sm shadow-lg">📄 Generar guía (4 hojas)</button>
+      </form>
     </div>
   </div>
 
@@ -7668,6 +7720,8 @@
             <button type="button" onclick="reimprimirPdfEmbarqueDia('${emb.contenedor}', 'resumen')" class="px-2.5 py-1.5 bg-teal-700 text-white rounded-lg font-extrabold text-[11px]">📊 Egreso</button>
             <button type="button" id="btnPL_${esc(normCont(emb.contenedor))}" onclick="iniciarPL('${emb.contenedor}')" title="${pl ? "Enviado " + esc(pl) + " · toca para reenviar" : "Enviar PL al grupo"}"
               class="px-2.5 py-1.5 ${pl ? "bg-emerald-900" : "bg-emerald-600"} text-white rounded-lg font-extrabold text-[11px]">${pl ? `✅ PL enviado ${esc(String(pl).slice(11, 16))}` : "🚀 Iniciar PL"}</button>
+            ${(() => { const g = guiaDe(emb.contenedor, emb.doc); return `<button type="button" onclick="abrirGuiaTransporte('${esc(emb.contenedor)}')" title="Guía de transporte FOR-BD-001"
+              class="px-2.5 py-1.5 ${g ? "bg-orange-800" : "bg-orange-600"} text-white rounded-lg font-extrabold text-[11px]">🚚 ${g ? esc(g.numero) : "Guía"}</button>`; })()}
           </div>
         </div>`;
       };
@@ -14490,6 +14544,7 @@
             waAutoActivo = data.waAuto;
             try { localStorage.setItem("seg_wa_auto_v1", waAutoActivo ? "1" : ""); } catch (e) {}
           }
+          if (Array.isArray(data.guias)) { try { data.guias.forEach(g => guardarGuiaLocal(g)); } catch (e) {} }
           if (Array.isArray(data.reportesTurno)) {
             reportesTurnoServidor = data.reportesTurno;
             try { localStorage.setItem("seg_reportes_turno_v1", JSON.stringify(reportesTurnoServidor)); } catch (e) {}
@@ -14532,10 +14587,159 @@
       }
     }
 
+    // ==================== GUÍA DE TRANSPORTE (FOR-BD-001) ====================
+    const DEPARTAMENTOS_GUIA = [["EXPORTACIONES", "#0077B6"], ["BODEGA / CÁMARA FRÍA", "#0f766e"], ["SEGURIDAD FÍSICA", "#b45309"], ["TRANSPORTISTA", "#7c3aed"]];
+    let guiaEmbActual = null;
+    function leerGuiasLocal() { try { return JSON.parse(localStorage.getItem("guias_transporte_v1") || "{}"); } catch (e) { return {}; } }
+    function claveGuia(cont, doc) { return normCont(cont) + "|" + String(doc || "").trim().toUpperCase(); }
+    function guardarGuiaLocal(g) {
+      if (!g || !g.numero) return;
+      const m = leerGuiasLocal();
+      m[claveGuia(g.contenedor, g.doc)] = g;
+      try { localStorage.setItem("guias_transporte_v1", JSON.stringify(m)); } catch (e) {}
+    }
+    function guiaDe(cont, doc) { return leerGuiasLocal()[claveGuia(cont, doc)] || null; }
+
+    function abrirGuiaTransporte(cont) {
+      const emb = (window._embarquesDelDiaCache || {})[cont];
+      if (!emb) { showToast("⚠️ No se encontró el embarque de este contenedor."); return; }
+      guiaEmbActual = emb;
+      const previa = guiaDe(emb.contenedor, emb.doc);
+      document.getElementById("guiaSubtitulo").textContent = `Contenedor ${emb.contenedor}${emb.doc ? " · " + emb.doc : ""} · ${emb.totalCajas.toLocaleString()} cajas` +
+        (previa ? ` · Guía ${previa.numero} (se reimprime con el mismo número)` : "");
+      limpiarPendientes(document.getElementById("modalGuiaTransporte"));
+      document.getElementById("guiaPuerto").value = previa ? previa.puerto : "";
+      document.querySelectorAll(".guia-puerto").forEach(b => b.classList.toggle("activo", !!previa && b.dataset.p === previa.puerto));
+      document.getElementById("guiaChofer").value = previa ? previa.chofer : "";
+      document.getElementById("guiaEmpresa").value = previa ? previa.empresa : "";
+      document.getElementById("guiaCedula").value = previa ? previa.cedula : "";
+      document.getElementById("guiaPlaca").value = previa ? previa.placa : "";
+      // Sugerencias con choferes y empresas ya usados
+      const todas = Object.values(leerGuiasLocal());
+      document.getElementById("guiaListaChoferes").innerHTML = [...new Set(todas.map(g => g.chofer).filter(Boolean))].sort().map(v => `<option value="${esc(v)}"></option>`).join("");
+      document.getElementById("guiaListaEmpresas").innerHTML = [...new Set(todas.map(g => g.empresa).filter(Boolean))].sort().map(v => `<option value="${esc(v)}"></option>`).join("");
+      const m = document.getElementById("modalGuiaTransporte");
+      m.classList.remove("hidden"); m.classList.add("flex");
+    }
+    function cerrarGuiaTransporte() {
+      const m = document.getElementById("modalGuiaTransporte");
+      m.classList.add("hidden"); m.classList.remove("flex");
+    }
+    function elegirPuertoGuia(btn) {
+      document.getElementById("guiaPuerto").value = btn.dataset.p;
+      document.querySelectorAll(".guia-puerto").forEach(b => b.classList.toggle("activo", b === btn));
+      btn.parentElement.parentElement.classList.remove("campo-pendiente");
+    }
+    // Si el chofer ya hizo otra guía, se llenan solos sus datos
+    function autocompletarChofer() {
+      const nombre = document.getElementById("guiaChofer").value.trim();
+      const g = Object.values(leerGuiasLocal()).filter(x => x.chofer === nombre).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
+      if (!g) return;
+      if (!document.getElementById("guiaEmpresa").value) document.getElementById("guiaEmpresa").value = g.empresa;
+      if (!document.getElementById("guiaCedula").value) document.getElementById("guiaCedula").value = g.cedula;
+      if (!document.getElementById("guiaPlaca").value) document.getElementById("guiaPlaca").value = g.placa;
+    }
+    async function generarGuiaTransporte(e) {
+      if (e) e.preventDefault();
+      const emb = guiaEmbActual;
+      if (!emb) return;
+      limpiarPendientes(document.getElementById("modalGuiaTransporte"));
+      const campos = ["guiaPuerto", "guiaChofer", "guiaEmpresa", "guiaCedula", "guiaPlaca"].map(id => document.getElementById(id));
+      if (marcarPendientes(campos.filter(el => !String(el.value || "").trim()), "Completa los datos de la guía")) return;
+      const ced = document.getElementById("guiaCedula").value;
+      if (!(ced.length === 10 || ced.length === 13)) { marcarPendientes([document.getElementById("guiaCedula")], "La cédula debe tener 10 dígitos o el RUC 13"); return; }
+      const datos = { contenedor: emb.contenedor, doc: emb.doc || "", puerto: document.getElementById("guiaPuerto").value,
+        chofer: document.getElementById("guiaChofer").value.trim().toUpperCase(), empresa: document.getElementById("guiaEmpresa").value.trim().toUpperCase(),
+        cedula: ced, placa: document.getElementById("guiaPlaca").value.trim().toUpperCase(),
+        usuario: usuarioActual ? usuarioActual.usuario : "", cajas: emb.totalCajas };
+      const btn = document.getElementById("btnGenerarGuia");
+      btn.disabled = true; btn.textContent = "⏳ Generando número de guía…";
+      let guia = null;
+      try {
+        if (scriptUrl) {
+          const resp = await enviarAccionContenedor({ action: "guia_crear", ...datos });
+          if (resp && resp.status === "ok" && resp.guia) guia = resp.guia;
+          else { showToast("⚠️ " + ((resp && resp.message) || "Sin conexión: no se pudo asignar el número de guía. Intenta de nuevo.")); return; }
+        } else {
+          // Modo local (sin servidor): numeración en este equipo
+          const previa = guiaDe(emb.contenedor, emb.doc);
+          const anio = String(new Date().getFullYear());
+          const max = Object.values(leerGuiasLocal()).reduce((a, g) => { const m = String(g.numero).match(/^GT-(\d{4})-(\d+)$/); return m && m[1] === anio ? Math.max(a, +m[2]) : a; }, 0);
+          guia = { ...datos, numero: previa ? previa.numero : `GT-${anio}-${String(max + 1).padStart(4, "0")}`, fecha: previa ? previa.fecha : obtenerFechaHoraActual() };
+        }
+      } finally { btn.disabled = false; btn.textContent = "📄 Generar guía (4 hojas)"; }
+      guia = { ...datos, ...guia, contenedor: emb.contenedor, doc: emb.doc || "" };
+      guardarGuiaLocal(guia);
+      cerrarGuiaTransporte();
+      renderEmbarquesDelDia();
+      abrirModalVistaPdf(`Guía de transporte ${guia.numero}`, construirHtmlGuiaTransporte(emb, guia), `GUIA_${guia.numero}_${normCont(emb.contenedor)}.pdf`, "portrait");
+    }
+    function construirHtmlGuiaTransporte(emb, g) {
+      const cReg = contenedores.filter(c => normCont(c.contenedor) === normCont(emb.contenedor)).pop() || {};
+      const sellos = partirSellos(emb.sellos);
+      const fmt = f => { const t = String(f || ""); return t.length >= 16 ? `${t.slice(8, 10)}/${t.slice(5, 7)}/${t.slice(0, 4)} ${t.slice(11, 16)}` : (t || "-"); };
+      const impresion = fmt(obtenerFechaHoraActual());
+      // Detalle: tipo de producto + presentación + talla
+      const grupos = {};
+      emb.items.forEach(it => {
+        const k = [it.descripcion, it.presentacion, it.talla].map(x => String(x || "").toUpperCase()).join("|");
+        const gr = grupos[k] = grupos[k] || { producto: it.descripcion || "-", presentacion: it.presentacion || "-", talla: it.talla || "-", cajas: 0 };
+        gr.cajas += Number(it.cajasCargar || 0);
+      });
+      const lineas = Object.values(grupos).sort((a, b) => String(a.producto).localeCompare(b.producto) || String(a.presentacion).localeCompare(b.presentacion) || ordenTalla(a.talla) - ordenTalla(b.talla));
+      const total = lineas.reduce((a, l) => a + l.cajas, 0);
+      const th = 'style="border:1px solid #1e3a8a; padding:4px; background:#1e3a8a; color:#fff; font-size:9px; text-align:center;"';
+      const td = 'style="border:1px solid #cbd5e1; padding:4px 6px; font-size:10px;"';
+      const tdC = 'style="border:1px solid #cbd5e1; padding:4px 6px; font-size:10px; text-align:center;"';
+      const tdR = 'style="border:1px solid #cbd5e1; padding:4px 6px; font-size:10px; text-align:right;"';
+      const lab = 'style="font-size:8.5px; color:#475569; font-weight:bold; text-transform:uppercase;"';
+      const val = 'style="font-size:10.5px; color:#0f172a; font-weight:bold;"';
+      const celda = (t, v, extra) => `<td style="border:1px solid #cbd5e1; padding:5px 7px; vertical-align:top; ${extra || ""}"><div ${lab}>${t}</div><div ${val}>${v}</div></td>`;
+      const barra = t => `<div style="background:#03045E; color:#fff; font-size:10px; font-weight:bold; padding:4px 8px; margin-top:8px;">${t}</div>`;
+      const filas = lineas.map((l, i) => `<tr><td ${tdC}>${i + 1}</td><td ${td}><b>${esc(l.producto)}</b></td><td ${td}>${esc(l.presentacion)}</td><td ${tdC}><b>${esc(l.talla)}</b></td><td ${tdR}><b>${l.cajas.toLocaleString("en-US")}</b></td></tr>`).join("");
+      const hoja = (dep, n) => `<div style="font-family: Arial, sans-serif; color:#0f172a; ${n < DEPARTAMENTOS_GUIA.length - 1 ? "page-break-after:always;" : ""}">
+        ${construirEncabezadoIsoPdf(`GUÍA DE TRANSPORTE<br/><span style='font-size:10.5px; color:#0077B6;'>TRANSPORT GUIDE · CONTAINER DISPATCH NOTE</span>`,
+          "Despacho de contenedor refrigerado desde planta hacia puerto / Refrigerated container dispatch from plant to port", "FOR-BD-001", "11/12/2026")
+          .replace('<span class="num-pagina" style="display:inline-block; min-width:34px;">1/1</span>', `${n + 1}/${DEPARTAMENTOS_GUIA.length}`)}
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:-4px 0 8px; gap:8px;">
+          <div style="font-size:15px; font-weight:900; color:#be123c;">N° ${esc(g.numero)}</div>
+          <div style="padding:4px 12px; border:2px solid ${dep[1]}; color:${dep[1]}; font-size:11px; font-weight:900; border-radius:6px; letter-spacing:.5px;">${dep[0]}</div>
+          <div style="font-size:9.5px;">Emisión / Issued: <b>${fmt(g.fecha)}</b></div>
+        </div>
+        ${barra("1. DATOS DEL CONTENEDOR / CONTAINER DATA")}
+        <table style="width:100%; border-collapse:collapse;">
+          <tr>${celda("Contenedor / Container", `<span style="font-size:13px;">${esc(emb.contenedor)}</span>`)}${celda("Naviera / Shipping line", esc(cReg.naviera || "-"))}${celda("Doc. embarque / Shipping doc.", esc(emb.doc || "-"))}</tr>
+          <tr>${celda("Sello naviera / Shipping line seal", esc(sellos.naviera || "-"))}${celda("Otros sellos / Other seals", esc(sellos.otros || "-"))}${celda("Carga · Sellado / Loaded · Sealed", `${fmt(cReg.fechaLleno || emb.fechaHora)}<br/>${fmt(cReg.fechaSellado)}`)}</tr>
+        </table>
+        ${barra("2. PUERTO DE ENTREGA / DELIVERY PORT")}
+        <div style="border:1px solid #cbd5e1; padding:7px 8px; font-size:14px; font-weight:900;">${esc(g.puerto)}</div>
+        ${barra("3. DATOS DEL TRANSPORTISTA / CARRIER DATA")}
+        <table style="width:100%; border-collapse:collapse;">
+          <tr>${celda("Nombre del chofer / Driver name", esc(g.chofer), "width:40%")}${celda("Cédula o RUC / ID", esc(g.cedula))}${celda("Placa / Plate", `<span style="font-size:13px;">${esc(g.placa)}</span>`)}</tr>
+          <tr>${celda("Empresa de transporte / Carrier company", esc(g.empresa))}${celda("Hora de salida de planta / Departure time", fmt(g.fecha))}<td style="border:1px solid #cbd5e1;"></td></tr>
+        </table>
+        ${barra("4. DETALLE GENERAL DE LA CARGA / CARGO SUMMARY")}
+        <table style="width:100%; border-collapse:collapse;"><thead><tr>
+          <th ${th}>#</th><th ${th}>Tipo de producto<br/>Product type</th><th ${th}>Presentación<br/>Packing</th><th ${th}>Talla<br/>Size</th><th ${th}>Cantidad (cajas)<br/>Quantity (boxes)</th></tr></thead>
+          <tbody>${filas}<tr style="background:#cbd5e1; font-weight:bold;"><td colspan="4" ${tdR}>TOTAL DESPACHADO / TOTAL DISPATCHED</td><td ${tdR}>${total.toLocaleString("en-US")}</td></tr></tbody></table>
+        <div style="border:1px solid #cbd5e1; padding:6px 8px; margin-top:8px; font-size:9.5px;"><b>Observaciones / Remarks:</b> <span style="color:#94a3b8;">__________________________________________________</span></div>
+        <table style="width:100%; margin-top:42px; border-collapse:collapse;"><tr>
+          <td style="width:46%; text-align:center; vertical-align:top;"><div style="border-top:1.5px solid #0f172a; padding-top:4px; font-size:10px; font-weight:bold;">DESPACHADO POR / DISPATCHED BY</div>
+            <div style="font-size:9px; color:#334155; margin-top:3px; text-align:left;">Nombre: ${esc(usuarioActual ? usuarioActual.usuario : g.usuario || "")}<br/>Fecha y hora: ${impresion}</div></td>
+          <td style="width:8%;"></td>
+          <td style="width:46%; text-align:center; vertical-align:top;"><div style="border-top:1.5px solid #0f172a; padding-top:4px; font-size:10px; font-weight:bold;">TRANSPORTISTA / CARRIER</div>
+            <div style="font-size:9px; color:#334155; margin-top:3px; text-align:left;">Nombre: ${esc(g.chofer)}<br/>C.I. / RUC: ${esc(g.cedula)} · Placa: ${esc(g.placa)}<br/>Recibí conforme el contenedor sellado.</div></td></tr></table>
+        <div style="margin-top:10px; font-size:8px; color:#94a3b8; text-align:center;">${dep[0]} · Guía ${esc(g.numero)} · noah V${APP_VERSION}</div>
+      </div>`;
+      return DEPARTAMENTOS_GUIA.map(hoja).join("");
+    }
+
     // ==================== VERSIÓN E INFORMACIÓN DE LA APP ====================
     const APP_VERSION = "5.47.26";
     const APP_FECHA_VERSION = "11/12/2026";
     const NOVEDADES_VERSION = [
+      "Guía de transporte FOR-BD-001 con número consecutivo y 4 hojas por departamento",
+      "Embarques pendientes compartidos: cualquier usuario puede continuar la carga",
       "Movimiento a bodega de exportación por contenedor, con reporte de su contenido",
       "Talla 31/40 en HLSO, EZPEEL y PYD",
       "Aviso en embarque cuando cambia la clase o el color del pallet",
