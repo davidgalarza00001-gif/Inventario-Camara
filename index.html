@@ -8487,41 +8487,64 @@
     function estilosDeLaApp() {
       return [...document.querySelectorAll("style")].map(st => st.textContent).join("\n");
     }
+    // Documento HTML listo para imprimir con la impresión NATIVA del navegador (texto nítido, sin capturas).
+    // El ancho se ajusta solo dentro del área imprimible: nunca se corta el lado derecho.
+    function construirDocImpresion(html, orientacion, titulo) {
+      const horizontal = orientacion === "landscape";
+      return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(String(titulo || "Documento").replace(/\.pdf$/i, ""))}</title>
+        <style>${estilosDeLaApp()}</style>
+        <style>@page { ${reglaPagina(horizontal).replace(/;$/, "")};
+            @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
+          html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; overflow: visible !important; }
+          #docAjustado { width: 100%; box-sizing: border-box; overflow: visible; }
+          #docAjustado table { max-width: 100%; }
+          #docAjustado td, #docAjustado th { overflow-wrap: anywhere; word-break: normal; }
+          #docAjustado img { max-width: 100%; }
+          .num-pagina { visibility: hidden; }
+          .no-imprimir { display: none !important; }</style>
+        <script>
+          function ajustarAncho() {
+            var c = document.getElementById("docAjustado");
+            if (!c) return;
+            c.style.zoom = "";
+            var util = c.clientWidth, base = c.getBoundingClientRect().left, real = c.scrollWidth;
+            var todos = c.getElementsByTagName("*");
+            for (var i = 0; i < todos.length; i++) { var r = todos[i].getBoundingClientRect(); if (r.width) real = Math.max(real, Math.ceil(r.right - base)); }
+            if (real > util + 1) c.style.zoom = (util / real * 0.99).toFixed(4);
+          }
+          window.addEventListener("load", ajustarAncho);
+          window.addEventListener("beforeprint", ajustarAncho);
+        <\/script>
+        </head><body><div id="docAjustado">${html}</div></body></html>`;
+    }
     function imprimirHtml(html, orientacion, titulo) {
+      const horizontal = orientacion === "landscape";
       const ifr = document.createElement("iframe");
       ifr.setAttribute("aria-hidden", "true");
-      ifr.style.cssText = "position:fixed; right:0; bottom:0; width:0; height:0; border:0; opacity:0;";
+      // El marco mide lo mismo que el área imprimible de la hoja: lo que se ve al medir = lo que se imprime
+      ifr.style.cssText = `position:fixed; left:-12000px; top:0; width:${anchoUtilPx(horizontal)}px; height:1200px; border:0; opacity:0; pointer-events:none;`;
       document.body.appendChild(ifr);
       const doc = ifr.contentDocument;
       doc.open();
-      doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(titulo || "Documento")}</title>
-        <style>${estilosDeLaApp()}</style>
-        <style>@page { ${reglaPagina(orientacion === "landscape").replace(/;$/, "")};
-            @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
-          .num-pagina { visibility: hidden; }
-          body { padding: 0 !important; } .no-imprimir { display: none !important; }</style>
-        </head><body><div id="docAjustado" style="width:${anchoUtilPx(orientacion === "landscape") - 8}px">${html}</div></body></html>`);
+      doc.write(construirDocImpresion(html, orientacion, titulo));
       doc.close();
-      // Si una tabla es más ancha que la hoja, se reduce para que entre completa (no se corta a la derecha)
-      try {
-        const cont = doc.getElementById("docAjustado");
-        const util = anchoUtilPx(orientacion === "landscape") - 8;
-        const real = anchoRealContenido(cont);
-        if (real > util) cont.style.zoom = String(util / real);
-      } catch (e) {}
       const imprimir = () => {
-        try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { console.error(e); }
+        try { ifr.contentWindow.ajustarAncho && ifr.contentWindow.ajustarAncho(); ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { console.error(e); }
         setTimeout(() => ifr.remove(), 60000);
       };
       // Espera a que carguen las imágenes (fotos, logos) antes de imprimir
       const imgs = [...doc.images].filter(i => !i.complete);
-      if (!imgs.length) setTimeout(imprimir, 150);
-      else Promise.all(imgs.map(i => new Promise(ok => { i.onload = i.onerror = ok; }))).then(() => setTimeout(imprimir, 100));
+      if (!imgs.length) setTimeout(imprimir, 250);
+      else Promise.all(imgs.map(i => new Promise(ok => { i.onload = i.onerror = ok; }))).then(() => setTimeout(imprimir, 150));
     }
-    // Imprimir = el mismo PDF que se descarga (misma paginación y números de página "1/3, 2/3, 3/3").
-    // En computadora se manda directo a la impresora; en celular se abre el PDF para imprimir o compartir.
+    // Imprimir: en computadora se usa la impresión nativa del navegador; en celular se abre el PDF para imprimir o compartir.
     async function imprimirDocumentoActual() {
-      const esCelular = window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
+      const esCelular = window.matchMedia && window.matchMedia("(pointer:coarse)").matches && !window.matchMedia("(pointer:fine)").matches;
+      // Computadora: impresión nativa del navegador (texto real, se ajusta al área imprimible de la impresora)
+      if (!esCelular) {
+        imprimirHtml(document.getElementById("areaImpresionPDF").innerHTML, orientacionPdfActual, nombreArchivoPdfActual);
+        return;
+      }
       const ventana = esCelular ? window.open("", "_blank") : null;   // se abre ya, si no el navegador la bloquea
       if (ventana) ventana.document.write("<p style='font-family:sans-serif;padding:20px'>Preparando documento…</p>");
       await generarPdfLimpio(document.getElementById("areaImpresionPDF").innerHTML, nombreArchivoPdfActual, orientacionPdfActual, { imprimir: true, ventana });
@@ -8686,6 +8709,13 @@
       document.body.appendChild(ifr);
     }
     async function descargarArchivoPdfActual() {
+      const esCelular = window.matchMedia && window.matchMedia("(pointer:coarse)").matches && !window.matchMedia("(pointer:fine)").matches;
+      if (!esCelular) {
+        // Computadora: el PDF lo arma el propio navegador (idéntico a lo impreso, nunca se corta)
+        showToast("💾 En Destino elige «Guardar como PDF» y toca Guardar.");
+        imprimirHtml(document.getElementById("areaImpresionPDF").innerHTML, orientacionPdfActual, nombreArchivoPdfActual);
+        return;
+      }
       await generarPdfLimpio(document.getElementById("areaImpresionPDF").innerHTML, nombreArchivoPdfActual, orientacionPdfActual);
     }
 
