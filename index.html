@@ -267,6 +267,8 @@
     .foto-stg-item img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; border: 2px solid rgba(255,255,255,.2); }
     .foto-stg-item select { width: 100%; margin-top: 3px; padding: 3px 4px; border-radius: 8px; background: #fff; color: #0f172a; font-size: 10px; font-weight: 800; }
     .foto-detalle > summary { cursor: pointer; font-size: 11px; font-weight: 800; color: #cbd5e1; padding: 4px 0; }
+    .btn-margen-pdf { padding: 3px 9px; border-radius: 8px; background: #334155; color: #e2e8f0; font-weight: 800; }
+    .btn-margen-pdf.activo { background: #14b8a6; color: #042f2e; }
     /* Versión e Información */
     .app-version-pill { padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; color: #CAF0F8; background: rgba(0,180,216,.18); border: 1px solid rgba(72,202,228,.45); white-space: nowrap; }
     .splash-version { margin-top: 14px; font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: .08em; animation: splashIn .5s .2s ease-out both; }
@@ -2704,6 +2706,13 @@
           </button>
           <button type="button" onclick="cerrarModalPdf()" class="text-slate-300 hover:text-white font-bold text-lg px-1">✕</button>
         </div>
+      </div>
+      <div class="bg-slate-800 text-slate-200 px-4 py-2 flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+        <span>📏 Márgenes de impresión:</span>
+        <button type="button" data-m="normal" onclick="cambiarMargenImpresion('normal')" class="btn-margen-pdf">Normal</button>
+        <button type="button" data-m="amplio" onclick="cambiarMargenImpresion('amplio')" class="btn-margen-pdf">Amplio</button>
+        <button type="button" data-m="maximo" onclick="cambiarMargenImpresion('maximo')" class="btn-margen-pdf">Máximo</button>
+        <span class="text-slate-400 font-semibold">Si la impresora corta el borde, sube el margen.</span>
       </div>
       <div class="p-4 overflow-y-auto bg-slate-100 flex-1">
         <div id="areaImpresionPDF" class="bg-white p-6 rounded-xl shadow border border-slate-200 text-slate-900 text-xs"></div>
@@ -8429,6 +8438,8 @@
       if (marco) marco.style.maxWidth = orientacion === "landscape" ? "1120px" : "";
       area.style.minWidth = orientacion === "landscape" ? "1000px" : "";
       nombreArchivoPdfActual = nombreArchivo;
+      const mk = Object.keys(MARGENES_IMPRESION).find(k => MARGENES_IMPRESION[k] === margenImpresion());
+      document.querySelectorAll(".btn-margen-pdf").forEach(b => b.classList.toggle("activo", b.dataset.m === mk));
       document.getElementById("modalVistaPdf").classList.remove("hidden");
       document.getElementById("modalVistaPdf").classList.add("flex");
     }
@@ -8441,9 +8452,9 @@
       document.body.classList.add("imprimiendo-pdf");
       const horizontal = orientacionPdfActual === "landscape";
       if (!estiloPaginaImpresion) { estiloPaginaImpresion = document.createElement("style"); document.head.appendChild(estiloPaginaImpresion); }
-      estiloPaginaImpresion.textContent = `@page { size: A4 ${horizontal ? "landscape" : "portrait"}; margin: 12mm 18mm 14mm 15mm; }`;
+      estiloPaginaImpresion.textContent = `@page { ${reglaPagina(horizontal)} }`;
       const area = document.getElementById("areaImpresionPDF");
-      const util = Math.round((horizontal ? 260 : 173) * 96 / 25.4);   // ancho útil con margen de seguridad
+      const util = anchoUtilPx(horizontal) - 8;   // ancho útil con margen de seguridad
       area.style.zoom = "";
       area.style.width = util + "px";
       area.style.boxSizing = "border-box";
@@ -8485,16 +8496,16 @@
       doc.open();
       doc.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(titulo || "Documento")}</title>
         <style>${estilosDeLaApp()}</style>
-        <style>@page { size: A4 ${orientacion === "landscape" ? "landscape" : "portrait"}; margin: 12mm 18mm 14mm 15mm;
+        <style>@page { ${reglaPagina(orientacion === "landscape").replace(/;$/, "")};
             @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
           .num-pagina { visibility: hidden; }
           body { padding: 0 !important; } .no-imprimir { display: none !important; }</style>
-        </head><body><div id="docAjustado" style="width:${orientacion === "landscape" ? 982 : 653}px">${html}</div></body></html>`);
+        </head><body><div id="docAjustado" style="width:${anchoUtilPx(orientacion === "landscape") - 8}px">${html}</div></body></html>`);
       doc.close();
       // Si una tabla es más ancha que la hoja, se reduce para que entre completa (no se corta a la derecha)
       try {
         const cont = doc.getElementById("docAjustado");
-        const util = orientacion === "landscape" ? 982 : 653;
+        const util = anchoUtilPx(orientacion === "landscape") - 8;
         const real = anchoRealContenido(cont);
         if (real > util) cont.style.zoom = String(util / real);
       } catch (e) {}
@@ -8519,8 +8530,32 @@
     // Arma el PDF A4 con márgenes seguros: todo el ancho del reporte entra en la hoja (si una tabla es más
     // ancha se reduce proporcionalmente), las hojas se cortan entre filas (nunca a media línea) y cada hoja
     // lleva su número; el "1/1" del encabezado se reemplaza por el total real (1/N).
-    // Márgenes amplios: algunas impresoras no imprimen los últimos milímetros del borde derecho
-    const MARGEN_PDF = { sup: 12, inf: 14, izq: 15, der: 18 };   // mm
+    // Márgenes de impresión ajustables (cada impresora deja un borde distinto sin imprimir).
+    // Se eligen en la vista previa y se recuerdan en este equipo.
+    const MARGENES_IMPRESION = {
+      normal: { txt: "Normal", sup: 12, inf: 14, izq: 15, der: 18 },
+      amplio: { txt: "Amplio", sup: 14, inf: 16, izq: 20, der: 26 },
+      maximo: { txt: "Máximo", sup: 16, inf: 18, izq: 25, der: 34 }
+    };
+    function margenImpresion() {
+      let k = "amplio";
+      try { k = localStorage.getItem("pdf_margen_v1") || "amplio"; } catch (e) {}
+      return MARGENES_IMPRESION[k] || MARGENES_IMPRESION.amplio;
+    }
+    function cambiarMargenImpresion(k) {
+      try { localStorage.setItem("pdf_margen_v1", k); } catch (e) {}
+      document.querySelectorAll(".btn-margen-pdf").forEach(b => b.classList.toggle("activo", b.dataset.m === k));
+      showToast(`📏 Márgenes de impresión: ${MARGENES_IMPRESION[k].txt}`);
+    }
+    // Ancho útil en px (96 dpi) de una hoja A4 con los márgenes elegidos
+    function anchoUtilPx(horizontal) {
+      const m = margenImpresion();
+      return Math.floor(((horizontal ? 297 : 210) - m.izq - m.der) * 96 / 25.4);
+    }
+    function reglaPagina(horizontal) {
+      const m = margenImpresion();
+      return `size: A4 ${horizontal ? "landscape" : "portrait"}; margin: ${m.sup}mm ${m.der}mm ${m.inf}mm ${m.izq}mm;`;
+    }
     // Ancho real que ocupa el contenido (incluye tablas o textos que se salen del contenedor)
     function anchoRealContenido(el) {
       const base = el.getBoundingClientRect();
@@ -8538,7 +8573,7 @@
     }
     async function construirPdfNumerado(html, orientacion) {
       const horizontal = orientacion === "landscape";
-      const M = MARGEN_PDF;
+      const M = margenImpresion();
       const pw = horizontal ? 297 : 210, ph = horizontal ? 210 : 297;
       const anchoUtilMm = pw - M.izq - M.der, altoUtilMm = ph - M.sup - M.inf;
       const ancho = Math.round(anchoUtilMm * 96 / 25.4);          // px de diseño = ancho útil a 96 dpi
