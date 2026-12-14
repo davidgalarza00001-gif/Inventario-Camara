@@ -439,7 +439,7 @@
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V5.51.26</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V5.54.26</span> · ROSASUD S.A.S.</p>
   </div>
 
   <!-- ==================== PANTALLA DE ACCESO / IDENTIFICACIÓN ==================== -->
@@ -472,7 +472,7 @@
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V5.51.26</span> · ℹ️ Información
+        noah <span class="app-version-txt">V5.54.26</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -524,7 +524,7 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V5.51.26</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V5.54.26</span></button>
         <button type="button" id="btnEnVivo" onclick="abrirEnVivo()" title="En vivo: lo que hace cada usuario" class="hidden px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500/25 border border-sky-300/40 text-sky-100">📡</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / English" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 EN</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -975,11 +975,39 @@
         <div id="sugerenciaMovimiento" class="hidden space-y-2"></div>
 
         <div id="bloqueCapturaMovimiento" class="hidden space-y-3">
+          <!-- Confirmación obligatoria de la cantidad física del pallet antes de moverlo -->
+          <div id="movCantBox" class="bg-white rounded-2xl p-3.5 shadow-sm border-2 border-amber-400 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-900">
+                3. Confirmar cantidad del pallet / 确认箱数 *
+              </label>
+              <span id="movCantEstado" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">⏳ Sin confirmar</span>
+            </div>
+            <p class="text-xs font-semibold text-slate-600">El sistema registra <strong id="movCantSistema" class="text-slate-900 text-sm">0</strong> cajas en este pallet. Cuenta las cajas y confirma antes de moverlo.</p>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="movCantBtnAceptar" onclick="aceptarCantidadMov()"
+                class="py-2.5 rounded-xl border-2 border-emerald-600 bg-white text-emerald-700 text-sm font-extrabold">✓ Aceptar cantidad</button>
+              <button type="button" id="movCantBtnEditar" onclick="editarCantidadMov()"
+                class="py-2.5 rounded-xl border-2 border-indigo-600 bg-white text-indigo-700 text-sm font-extrabold">✏️ Editar cantidad</button>
+            </div>
+            <div id="movCantEditarBox" class="hidden space-y-1.5">
+              <label class="block text-[11px] font-extrabold uppercase text-indigo-900">Cajas contadas físicamente *</label>
+              <div class="flex items-stretch gap-2">
+                <input type="number" id="movCantContada" min="1" step="1" inputmode="numeric" placeholder="Ej. 48"
+                  oninput="previewCantidadMov()"
+                  class="flex-1 min-w-0 bg-indigo-50/50 border-2 border-indigo-400 focus:border-indigo-700 rounded-xl px-3 py-2.5 text-lg font-extrabold text-indigo-950 outline-none" />
+                <button type="button" onclick="confirmarCantidadEditadaMov()"
+                  class="shrink-0 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">Confirmar</button>
+              </div>
+              <p id="movCantPreview" class="text-[11px] font-bold text-slate-500"></p>
+            </div>
+          </div>
+
           <div class="bg-white rounded-2xl p-3.5 shadow-sm border-2 border-indigo-500/30 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
               <div>
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-indigo-800">
-                  3. Seleccionar Nueva Ubicación / 选择新库位 *
+                  4. Seleccionar Nueva Ubicación / 选择新库位 *
                 </label>
                 <p class="text-[11px] text-slate-500">Elige una percha de la cámara o una bodega de exportación</p>
               </div>
@@ -1273,13 +1301,15 @@
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-1.5">
                   3. Cantidad a Egresar (Cajas) / 出库数量 *
                 </label>
-                <div class="flex items-center bg-rose-50/70 border-2 border-rose-500/50 focus-within:border-rose-600 rounded-xl overflow-hidden">
-                  <span class="px-3.5 py-2.5 bg-rose-600 text-white font-extrabold text-xl select-none">-</span>
-                  <input type="number" id="cantidadEgresoInput" min="1" step="1" required placeholder="50"
-                    oninput="actualizarVistaPreviaSaldo()"
-                    class="w-full bg-transparent px-3 py-2.5 text-lg font-extrabold text-rose-900 outline-none min-w-0" />
-                  <button type="button" onclick="egresarTodoElPallet()" title="Poner todas las cajas"
-                    class="shrink-0 m-1 px-3 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold leading-tight">📦 TODO</button>
+                <div class="flex items-stretch gap-2">
+                  <div class="flex-1 min-w-0 flex items-center bg-rose-50/70 border-2 border-rose-500/50 focus-within:border-rose-600 rounded-xl overflow-hidden">
+                    <span class="px-3.5 py-2.5 bg-rose-600 text-white font-extrabold text-xl select-none">-</span>
+                    <input type="number" id="cantidadEgresoInput" min="1" step="1" required placeholder="50"
+                      oninput="actualizarVistaPreviaSaldo()"
+                      class="w-full bg-transparent px-3 py-2.5 text-lg font-extrabold text-rose-900 outline-none min-w-0" />
+                  </div>
+                  <button type="button" onclick="egresarTodoElPallet()" title="Poner todas las cajas del pallet"
+                    class="shrink-0 px-4 rounded-xl border-2 border-rose-600 bg-white hover:bg-rose-50 text-rose-700 text-xs font-extrabold leading-tight">📦 TODO</button>
                 </div>
                 <p id="textoSaldoRestante" class="text-[11px] font-bold text-slate-500 mt-1"></p>
                 <!-- Pallet con 2 o más lotes: elegir de cuál se da de baja -->
@@ -2414,11 +2444,21 @@
       </div>
 
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
-        <h3 class="text-xs font-extrabold uppercase text-slate-700">Detalle por pallet (<span id="busqCountDetalle">0</span> líneas)</h3>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-xs font-extrabold uppercase text-slate-700">Detalle por pallet (<span id="busqCountDetalle">0</span> líneas)</h3>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span id="busqSelInfo" class="text-[11px] font-extrabold text-slate-500">0 pallets seleccionados</span>
+            <button type="button" onclick="seleccionarVisiblesBusq()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-sky-500 text-slate-700 text-[11px] font-extrabold">☑ Seleccionar todos (filtro)</button>
+            <button type="button" onclick="limpiarSeleccionBusq()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-rose-500 text-slate-700 text-[11px] font-extrabold">✕ Quitar selección</button>
+            <button type="button" id="busqBtnImprimirSel" onclick="generarPdfBusqueda(true)" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-[11px] font-extrabold disabled:opacity-40" disabled>🖨️ Imprimir seleccionados</button>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-500">Marca la casilla ☐ de cada pallet que quieras imprimir. Toca la fila para ver su trazabilidad.</p>
         <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[28rem] overflow-y-auto">
           <table class="w-full text-left border-collapse text-xs">
             <thead class="sticky top-0">
               <tr class="bg-slate-800 text-white">
+                <th class="p-2 text-center w-8"><input type="checkbox" id="busqChkTodos" onclick="event.stopPropagation(); this.checked ? seleccionarVisiblesBusq() : limpiarSeleccionBusq()" class="w-4 h-4 accent-sky-500 align-middle" title="Seleccionar todos los pallets del filtro" /></th>
                 <th class="p-2">Pallet</th><th class="p-2">Ubicación</th><th class="p-2">Producto</th><th class="p-2">Presentación</th>
                 <th class="p-2">Talla</th><th class="p-2">Clase/Color</th><th class="p-2">Meta</th><th class="p-2">Condición</th><th class="p-2">Observación</th>
                 <th class="p-2">Lote Exp.</th><th class="p-2">Lote Real</th><th class="p-2">Congelación</th>
@@ -2834,7 +2874,7 @@
 
   <!-- FICHA DEL PALLET (LÍNEA DE TIEMPO) -->
   <div id="modalFichaPallet" class="fixed inset-0 bg-slate-950/70 z-[60] hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarFichaPallet()">
-    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
       <div id="contenidoFichaPallet" class="p-4 space-y-3"></div>
     </div>
   </div>
@@ -2902,7 +2942,7 @@
       <div class="info-cabecera">
         <button type="button" onclick="cerrarInfoApp()" class="info-cerrar" aria-label="Cerrar">✕</button>
         <div class="info-logo" data-logo-noah="splash"></div>
-        <p class="info-version no-traducir">Versión <span class="app-version-num">5.51.26</span></p>
+        <p class="info-version no-traducir">Versión <span class="app-version-num">5.54.26</span></p>
         <p class="info-by no-traducir">By <strong>Jorman Galarza</strong></p>
       </div>
       <div id="infoAppCuerpo" class="p-4 space-y-3 text-xs text-slate-700"></div>
@@ -3322,6 +3362,7 @@
     }
 
     let registros = JSON.parse(localStorage.getItem("inv_camara_v2") || "[]");
+    try { registros.forEach(r => normalizarRegistroApp(r)); } catch (e) {}
     let borradoresEmbarque = JSON.parse(localStorage.getItem("emb_borradores_v1") || "[]");
     let historialConsolidacionesLocal = JSON.parse(localStorage.getItem("inv_consolidaciones_v1") || "[]");
     let listaUsuariosRemota = [];
@@ -3636,6 +3677,61 @@
 
     function clavePallet(v) {
       return String(v === null || v === undefined ? "" : v).trim().toUpperCase();
+    }
+
+    // ---- Datos uniformes con la app: talla "26-30" → "26/30", producto sin chino, condición de 4 opciones ----
+    function limpiarProductoApp(v) {
+      const PRODUCTOS_APP_CODIGOS = ["PASTA DE CAMARON", "HLSO", "HOSO", "EZPEEL", "PYD", "MUESTRAS"];
+      const n = quitarTildes(String(v || "")).replace(/[　-〿㐀-鿿＀-￯]+/g, "").replace(/\s+/g, " ").trim().toUpperCase();
+      const compacto = n.replace(/^EZ[ -]PEEL/, "EZPEEL");
+      return PRODUCTOS_APP_CODIGOS.find(p => compacto === p || compacto.indexOf(p + " ") === 0 || compacto.indexOf(p + "(") === 0) || n;
+    }
+    function normalizarRegistroApp(r) {
+      if (!r || typeof r !== "object") return r;
+      if (r.talla) r.talla = String(r.talla).trim().toUpperCase().replace(/\s*-\s*/g, "/");
+      if (r.descripcion) r.descripcion = limpiarProductoApp(r.descripcion);
+      if (r.condicion) r.condicion = normalizarCondicion(r.condicion);
+      return r;
+    }
+
+    // ---- Lote de exportación de cada línea ----
+    // Si una línea con cajas no tiene lote (ingresos antiguos o sin digitar) se toma el lote que el mismo
+    // pallet tiene en sus otras líneas del mismo ciclo (si tiene uno solo; si tiene varios, el de la línea
+    // siguiente más cercana). Así la Búsqueda y los egresos no muestran cajas "SIN LOTE" que sí tienen lote.
+    let cacheLotes = { ref: null, ver: -1, mapa: null };
+    function lotesResueltos(lista = registros) {
+      if (lista === registros && cacheLotes.ref === registros && cacheLotes.ver === versionDatos) return cacheLotes.mapa;
+      const res = new Map();
+      const porPallet = {};
+      [...lista].reverse().forEach(r => {           // cronológico: más antiguo primero
+        const p = clavePallet(r.pallet);
+        if (p) (porPallet[p] = porPallet[p] || []).push(r);
+      });
+      Object.values(porPallet).forEach(filas => {
+        // Ciclos del pallet: se reinicia cuando el stock llega a 0
+        let stock = 0, ciclo = [];
+        const ciclos = [ciclo];
+        filas.forEach(r => {
+          ciclo.push(r);
+          stock += Number(r.cantidadIngreso || 0) - Math.abs(Number(r.cantidadEgreso || 0));
+          if (stock <= 0 && (Number(r.cantidadIngreso || 0) || Number(r.cantidadEgreso || 0))) { stock = 0; ciclo = []; ciclos.push(ciclo); }
+        });
+        ciclos.forEach(c => {
+          const lotes = c.map(r => String(r.loteExportacion || "").trim().toUpperCase());
+          const distintos = [...new Set(lotes.filter(Boolean))];
+          c.forEach((r, i) => {
+            let l = lotes[i];
+            if (!l && distintos.length === 1) l = distintos[0];
+            else if (!l && distintos.length > 1) {
+              for (let j = i + 1; j < c.length && !l; j++) l = lotes[j];
+              for (let j = i - 1; j >= 0 && !l; j--) l = lotes[j];
+            }
+            res.set(r, l || "");
+          });
+        });
+      });
+      if (lista === registros) { cacheLotes.ref = registros; cacheLotes.ver = versionDatos; cacheLotes.mapa = res; }
+      return res;
     }
 
     // Stock real único: en la lista local solo el registro más reciente de cada pallet
@@ -4416,8 +4512,10 @@
     function calcularMapaPalletsSinCache(lista) {
       const mapa = {};
       const cronologico = [...lista].reverse();
+      const lotesRes = lotesResueltos(lista);
 
       cronologico.forEach(r => {
+        const loteFila = lotesRes.get(r) || "";
         const p = clavePallet(r.pallet);
         if (!p) return;
         const inc = Number(r.cantidadIngreso || 0);
@@ -4440,7 +4538,7 @@
             cliente: r.cliente || "",
             ubicacion: ubicMasReciente === UBIC_BAJA ? "" : ubicMasReciente,
             loteReal: r.loteReal || "",
-            loteExportacion: r.loteExportacion || "",
+            loteExportacion: loteFila,
             fechaFabricacion: r.fechaFabricacion || "",
             stockActual: 0,
             subLotesMap: {}
@@ -4457,7 +4555,7 @@
             if (r.pesoKg) mapa[p].pesoKg = r.pesoKg;
             if (r.cliente) mapa[p].cliente = r.cliente;
             if (r.loteReal) mapa[p].loteReal = r.loteReal;
-            if (r.loteExportacion) mapa[p].loteExportacion = r.loteExportacion;
+            if (loteFila) mapa[p].loteExportacion = loteFila;
             if (r.fechaFabricacion) mapa[p].fechaFabricacion = r.fechaFabricacion;
           }
           if (r.condicion) {
@@ -4472,7 +4570,7 @@
           }
         }
 
-        const loteKey = (r.loteExportacion || "SIN LOTE").trim().toUpperCase();
+        const loteKey = loteFila || "SIN LOTE";
         if (inc > 0) {
           mapa[p].subLotesMap[loteKey] = (mapa[p].subLotesMap[loteKey] || 0) + inc;
         }
@@ -4609,6 +4707,7 @@
       }
 
       palletSeleccionadoObj = encontrado;
+      if (esMov) resetCantidadMov(encontrado);
       const prefix = esMov ? "movVis" : "vis";
       document.getElementById(prefix + "Producto").textContent = encontrado.descripcion || "-";
       document.getElementById(prefix + "Talla").textContent = encontrado.talla || "-";
@@ -5551,12 +5650,44 @@
         return;
       }
 
+      // La cantidad del pallet debe estar confirmada (aceptada o editada) antes de moverlo
+      if (movCantConfirmada === null || movCantPallet !== clavePallet(palletSeleccionadoObj.pallet)) {
+        showToast("⚠️ Confirma la cantidad del pallet antes de moverlo (Aceptar o Editar).");
+        const box = document.getElementById("movCantBox");
+        if (box) { box.scrollIntoView({ behavior: "smooth", block: "center" }); box.classList.add("ring-4", "ring-rose-400"); setTimeout(() => box.classList.remove("ring-4", "ring-rose-400"), 1800); }
+        sonidoFeedback("error");
+        return;
+      }
+
       const fechaHoraMov = obtenerFechaHoraActual();
       const obsMov = document.getElementById("observacionesMov").value.trim();
       const ubicParsed = extraerBloqueYPercha(nuevaUbic);
-      // La línea nueva del movimiento lleva todos los datos del pallet: su stock y su peso
-      const stockMov = Number(palletSeleccionadoObj.stockActual || 0);
+      // La línea nueva del movimiento lleva todos los datos del pallet: su stock (el confirmado) y su peso
+      const stockSistemaMov = Math.max(0, Number(palletSeleccionadoObj.stockActual || 0));
+      const stockMov = movCantConfirmada;
+      const difMov = stockMov - stockSistemaMov;
       const pesosMov = calcularConversionesPeso(palletSeleccionadoObj.pesoKg, stockMov);
+      const nuevos = [];
+      if (difMov !== 0) {
+        // Conteo distinto al sistema: primero un ajuste (+ o −) por la diferencia, luego el movimiento
+        const p = palletSeleccionadoObj;
+        const convAj = calcularConversionesPeso(p.pesoKg, Math.abs(difMov));
+        const ubAj = extraerBloqueYPercha(p.ubicacion || "");
+        nuevos.push({
+          id: "AJM-" + Date.now() + "-" + Math.floor(Math.random() * 1000), sku: "",
+          ubicacionAnterior: p.ubicacion || "", nuevaUbicacion: p.ubicacion || "",
+          descripcion: p.descripcion, pallet: p.pallet, pesoKg: p.pesoKg || "", cliente: p.cliente || "",
+          presentacion: p.presentacion, talla: p.talla, clase: p.clase, condicion: p.condicion || "COMPLETO",
+          cantidadIngreso: difMov > 0 ? difMov : 0, fechaIngreso: difMov > 0 ? fechaHoraMov : "",
+          cantidadEgreso: difMov < 0 ? difMov : 0, fechaEgreso: difMov < 0 ? fechaHoraMov : "",
+          stockReal: stockMov, motivo: "Ajuste movimiento",
+          observaciones: `AJUSTE CONTEO MOVIMIENTO: conteo ${stockMov} cj vs sistema ${stockSistemaMov} cj (${difMov > 0 ? "+" : ""}${difMov})`,
+          sinMeta: p.sinMeta, loteReal: p.loteReal || "", loteExportacion: p.loteExportacion || "", color: p.color,
+          fechaFabricacion: p.fechaFabricacion || "", usuario: usuarioActual ? usuarioActual.usuario : "",
+          tipoCongelacion: p.tipoCongelacion || "", bloque: ubAj.bloque, percha: ubAj.percha,
+          kilos: convAj.kilos, libras: convAj.libras, toneladas: convAj.toneladas, noSumar: true
+        });
+      }
 
       const registro = {
         id: "MOV-" + Date.now() + "-" + Math.floor(Math.random() * 1000),
@@ -5577,7 +5708,8 @@
         fechaEgreso: "",
         stockReal: stockMov,
         motivo: "Reubicacion",
-        observaciones: (esUbicBodegaExp(nuevaUbic) ? `BODEGA EXPORTACIÓN · CONTENEDOR: ${contDeBodegaExp(nuevaUbic)}` + (obsMov ? " | " + obsMov : "") : (obsMov || `Traslado a ${nuevaUbic}`)),
+        observaciones: (esUbicBodegaExp(nuevaUbic) ? `BODEGA EXPORTACIÓN · CONTENEDOR: ${contDeBodegaExp(nuevaUbic)}` + (obsMov ? " | " + obsMov : "") : (obsMov || `Traslado a ${nuevaUbic}`)) +
+          ` | CANTIDAD CONFIRMADA: ${stockMov} cj` + (difMov ? ` (sistema ${stockSistemaMov})` : ""),
         sinMeta: palletSeleccionadoObj.sinMeta,
         loteReal: palletSeleccionadoObj.loteReal || "",
         loteExportacion: palletSeleccionadoObj.loteExportacion || "",
@@ -5597,7 +5729,8 @@
         ["nuevaUbicacion", "ubicacionAnterior", "bloque", "percha", "stockReal", "kilos", "libras", "toneladas"].forEach(k => { r[k] = ""; });
       });
       versionDatos++;
-      await persistirRegistros([registro]);
+      nuevos.push(registro);
+      await persistirRegistros(nuevos);
 
       document.getElementById("nuevaUbicacionInput").value = "";
       document.getElementById("badgeNuevaUbicacionSel").textContent = "NINGUNA";
@@ -5605,7 +5738,77 @@
       renderGridPosiciones();
       buscarDatosPalletGenerico("mov");
       if (modoDestinoMov === "bodega") aplicarContBodegaMov();   // el contenedor queda listo para el siguiente pallet
-      mostrarExito(`Movimiento: pallet ${registro.pallet} · ${registro.ubicacionAnterior || 'S/U'} ➔ ${nuevaUbic}`);
+      mostrarExito(`Movimiento: pallet ${registro.pallet} · ${registro.ubicacionAnterior || 'S/U'} ➔ ${nuevaUbic} · ${stockMov} cj` + (difMov ? ` (ajuste ${difMov > 0 ? "+" : ""}${difMov})` : ""));
+    }
+
+    // ---- Movimiento: confirmación obligatoria de la cantidad del pallet ----
+    let movCantConfirmada = null;   // cajas confirmadas (null = sin confirmar)
+    let movCantPallet = "";
+    function pintarEstadoCantidadMov(tipo, texto) {
+      const est = document.getElementById("movCantEstado");
+      const box = document.getElementById("movCantBox");
+      const btnA = document.getElementById("movCantBtnAceptar"), btnE = document.getElementById("movCantBtnEditar");
+      if (!est || !box) return;
+      est.textContent = texto;
+      est.className = "text-[11px] font-extrabold px-2 py-0.5 rounded-full " +
+        (tipo === "ok" ? "bg-emerald-100 text-emerald-800" : tipo === "edit" ? "bg-indigo-100 text-indigo-800" : "bg-amber-100 text-amber-800");
+      box.className = "bg-white rounded-2xl p-3.5 shadow-sm border-2 space-y-2.5 " +
+        (tipo === "ok" ? "border-emerald-500" : tipo === "edit" ? "border-indigo-500" : "border-amber-400");
+      btnA.className = "py-2.5 rounded-xl border-2 border-emerald-600 text-sm font-extrabold " + (tipo === "ok" && document.getElementById("movCantEditarBox").classList.contains("hidden") ? "bg-emerald-600 text-white" : "bg-white text-emerald-700");
+      btnE.className = "py-2.5 rounded-xl border-2 border-indigo-600 text-sm font-extrabold " + (tipo === "edit" ? "bg-indigo-600 text-white" : "bg-white text-indigo-700");
+    }
+    function resetCantidadMov(p) {
+      movCantConfirmada = null;
+      movCantPallet = p ? clavePallet(p.pallet) : "";
+      const s = document.getElementById("movCantSistema");
+      if (s) s.textContent = p ? Math.max(0, Number(p.stockActual || 0)).toLocaleString() : "0";
+      const caja = document.getElementById("movCantEditarBox");
+      if (caja) caja.classList.add("hidden");
+      const inp = document.getElementById("movCantContada");
+      if (inp) inp.value = "";
+      const pv = document.getElementById("movCantPreview");
+      if (pv) pv.textContent = "";
+      pintarEstadoCantidadMov("", "⏳ Sin confirmar");
+    }
+    function aceptarCantidadMov() {
+      if (!palletSeleccionadoObj) { showToast("⚠️ Primero busca un pallet."); return; }
+      movCantPallet = clavePallet(palletSeleccionadoObj.pallet);
+      movCantConfirmada = Math.max(0, Number(palletSeleccionadoObj.stockActual || 0));
+      document.getElementById("movCantEditarBox").classList.add("hidden");
+      pintarEstadoCantidadMov("ok", `✓ Confirmado: ${movCantConfirmada} cj`);
+      document.getElementById("movCantPreview").textContent = "";
+    }
+    function editarCantidadMov() {
+      if (!palletSeleccionadoObj) { showToast("⚠️ Primero busca un pallet."); return; }
+      movCantConfirmada = null;
+      const caja = document.getElementById("movCantEditarBox");
+      caja.classList.remove("hidden");
+      pintarEstadoCantidadMov("edit", "✏️ Editando · sin confirmar");
+      const inp = document.getElementById("movCantContada");
+      inp.value = Math.max(0, Number(palletSeleccionadoObj.stockActual || 0));
+      previewCantidadMov();
+      setTimeout(() => { inp.focus(); inp.select(); }, 50);
+    }
+    function previewCantidadMov() {
+      const pv = document.getElementById("movCantPreview");
+      if (!palletSeleccionadoObj || !pv) return;
+      // Si cambian el número después de confirmar, vuelve a quedar sin confirmar
+      if (movCantConfirmada !== null) { movCantConfirmada = null; pintarEstadoCantidadMov("edit", "✏️ Editando · sin confirmar"); }
+      const sis = Math.max(0, Number(palletSeleccionadoObj.stockActual || 0));
+      const v = Number(document.getElementById("movCantContada").value);
+      if (!(v > 0) || !Number.isInteger(v)) { pv.textContent = "Escribe las cajas contadas (número entero mayor a 0)."; pv.className = "text-[11px] font-bold text-rose-600"; return; }
+      const d = v - sis;
+      pv.textContent = d === 0 ? "Igual al sistema: no se registra ajuste." : `Diferencia ${d > 0 ? "+" : ""}${d} cj: se registrará un "Ajuste movimiento" y el pallet quedará con ${v} cj.`;
+      pv.className = "text-[11px] font-bold " + (d === 0 ? "text-emerald-700" : "text-amber-700");
+    }
+    function confirmarCantidadEditadaMov() {
+      if (!palletSeleccionadoObj) { showToast("⚠️ Primero busca un pallet."); return; }
+      const v = Number(document.getElementById("movCantContada").value);
+      if (!(v > 0) || !Number.isInteger(v)) { showToast("⚠️ Escribe una cantidad válida (mayor a 0). Si el pallet está vacío, haz un egreso."); return; }
+      movCantPallet = clavePallet(palletSeleccionadoObj.pallet);
+      movCantConfirmada = v;
+      const sis = Math.max(0, Number(palletSeleccionadoObj.stockActual || 0));
+      pintarEstadoCantidadMov(v === sis ? "ok" : "edit", v === sis ? `✓ Confirmado: ${v} cj` : `✓ Confirmado: ${v} cj (sistema ${sis})`);
     }
 
 
@@ -10574,24 +10777,69 @@
       const plazo = estadoPlazoAgregarCartones(key);
       const cond = normalizarCondicion(info.condicion);
       const colorCond = { COMPLETO: "bg-emerald-600", SOBRANTE: "bg-amber-500", BLOQUEADO: "bg-rose-600", MUESTRAS: "bg-purple-600" }[cond];
-      const items = regs.map(r => {
+      // Trazabilidad detallada: cada línea con fecha/hora, usuario, cantidad, saldo, ubicación, lote y documento
+      let saldoTraz = 0, totIn = 0, totOut = 0, primerIngreso = null;
+      const datoObs = (obs, et) => { const m = String(obs || "").match(new RegExp(et + ":\\s*([^|]+)", "i")); return m ? m[1].trim() : ""; };
+      const fmtFH = v => { const d = parseFechaRegistro(v); return d ? formatearFechaHoraCorta(d) : (v || "Sin fecha"); };
+      const eventos = regs.map(r => {
         const inc = Number(r.cantidadIngreso || 0);
         const out = Math.abs(Number(r.cantidadEgreso || 0));
-        const cons = normMotivo(r.motivo).includes("CONSOLIDACION");
-        const fecha = r.fechaIngreso || r.fechaEgreso || "Sin fecha";
+        const mot = normMotivo(r.motivo);
+        const cons = mot.includes("CONSOLIDACION");
+        const ajuste = mot.includes("AJUSTE") || /^\s*AJUSTE /i.test(String(r.observaciones || ""));
+        const emb = mot.includes("EMBARQUE");
+        saldoTraz += inc - out; totIn += inc; totOut += out;
+        const fechaRaw = (out > 0 ? r.fechaEgreso : "") || r.fechaIngreso || r.fechaEgreso || "";
+        if (inc > 0 && !cons && !ajuste && !primerIngreso) primerIngreso = { fecha: fechaRaw, usuario: r.usuario || "" };
         let icono, titulo, color;
-        if (inc > 0 && cons) { icono = "🔗"; titulo = `Consolidación: entran +${inc} cj`; color = "bg-purple-100"; }
-        else if (inc > 0) { icono = "📥"; titulo = `Ingreso +${inc} cj en ${r.nuevaUbicacion || r.ubicacionAnterior || "S/U"}`; color = "bg-teal-100"; }
+        if (ajuste) { icono = "⚖️"; titulo = inc > 0 ? `Ajuste +${inc} cj` : out > 0 ? `Ajuste −${out} cj` : "Ajuste de datos"; color = "bg-amber-100"; }
+        else if (inc > 0 && cons) { icono = "🔗"; titulo = `Consolidación: entran +${inc} cj`; color = "bg-purple-100"; }
+        else if (inc > 0) { icono = "📥"; titulo = `Ingreso +${inc} cj`; color = "bg-teal-100"; }
         else if (out > 0 && cons) { icono = "🔗"; titulo = `Consolidación: salen −${out} cj`; color = "bg-purple-100"; }
-        else if (out > 0) { icono = "📤"; titulo = `Egreso −${out} cj · ${r.motivo || ""}`; color = "bg-rose-100"; }
-        else { icono = "🔄"; titulo = `Movimiento ${r.ubicacionAnterior || "S/U"} ➔ ${r.nuevaUbicacion || "-"}`; color = "bg-indigo-100"; }
-        return `
+        else if (out > 0 && emb) { icono = "🚢"; titulo = `Embarque −${out} cj`; color = "bg-sky-100"; }
+        else if (out > 0) { icono = "📤"; titulo = `Egreso −${out} cj`; color = "bg-rose-100"; }
+        else { icono = "🔄"; titulo = "Movimiento de ubicación"; color = "bg-indigo-100"; }
+        const ubicTxt = (r.ubicacionAnterior && r.nuevaUbicacion && r.ubicacionAnterior !== r.nuevaUbicacion)
+          ? `${r.ubicacionAnterior} ➔ ${r.nuevaUbicacion}` : (r.nuevaUbicacion || r.ubicacionAnterior || "");
+        const cont = datoObs(r.observaciones, "CONTENEDOR"), doc = datoObs(r.observaciones, "DOC");
+        const det = [
+          ["🕒", fmtFH(fechaRaw)],
+          ["👤", r.usuario || "Sin usuario"],
+          ["📍", ubicTxt || (saldoTraz <= 0 ? "Sin ubicación (stock 0)" : "")],
+          ["🏷️", r.loteExportacion ? "Lote " + r.loteExportacion : ""],
+          ["📋", r.motivo || ""],
+          ["🚚", cont ? "Contenedor " + cont : ""],
+          ["📄", doc ? "Doc. " + doc : ""],
+          ["✅", r.condicion ? normalizarCondicion(r.condicion) : ""]
+        ].filter(x => x[1]);
+        return { r, icono, titulo, color, det, saldo: saldoTraz, fechaRaw, cambio: inc - out };
+      });
+      const items = eventos.slice().reverse().map(ev => `
           <li class="relative pl-10 pb-3">
-            <span class="absolute left-0 top-0 w-7 h-7 rounded-full ${color} flex items-center justify-center text-sm">${icono}</span>
-            <p class="text-xs font-extrabold text-slate-800">${esc(titulo)}</p>
-            <p class="text-[10px] text-slate-500">${esc(fecha)}${r.usuario ? " · " + esc(r.usuario) : ""}${r.observaciones ? " · " + esc(String(r.observaciones).slice(0, 80)) : ""}</p>
-          </li>`;
-      }).join("");
+            <span class="absolute left-0 top-0 w-7 h-7 rounded-full ${ev.color} flex items-center justify-center text-sm">${ev.icono}</span>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 space-y-1">
+              <div class="flex items-start justify-between gap-2">
+                <p class="text-xs font-extrabold text-slate-800">${esc(ev.titulo)}</p>
+                <span class="shrink-0 px-1.5 py-0.5 rounded bg-white border border-slate-300 text-[10px] font-extrabold text-slate-700" title="Saldo del pallet después de esta operación">Saldo: ${ev.saldo.toLocaleString()} cj</span>
+              </div>
+              <div class="flex flex-wrap gap-x-2.5 gap-y-0.5 text-[10.5px] text-slate-600">
+                ${ev.det.map(([ic, t]) => `<span>${ic} ${esc(t)}</span>`).join("")}
+              </div>
+              ${ev.r.observaciones ? `<p class="text-[10.5px] text-slate-500 break-words">📝 ${esc(ev.r.observaciones)}</p>` : ""}
+              <p class="text-[9.5px] text-slate-400">ID ${esc(ev.r.id || "-")}</p>
+            </div>
+          </li>`).join("");
+      const ultimo = eventos[eventos.length - 1];
+      const dIng = primerIngreso ? parseFechaRegistro(primerIngreso.fecha) : null;
+      const diasCamara = dIng && info.stockActual > 0 ? Math.max(0, Math.floor((Date.now() - dIng.getTime()) / 86400000)) : null;
+      const resumenTraz = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="bg-teal-50 border border-teal-200 rounded-xl p-2"><span class="block text-[10px] text-teal-700">Total ingresado</span><strong class="text-teal-900">+${totIn.toLocaleString()} cj</strong></div>
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-2"><span class="block text-[10px] text-rose-700">Total egresado</span><strong class="text-rose-900">−${totOut.toLocaleString()} cj</strong></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><span class="block text-[10px] text-slate-500">Primer ingreso</span><strong>${primerIngreso ? esc(fmtFH(primerIngreso.fecha)) : "-"}</strong><span class="block text-[10px] text-slate-500">${primerIngreso && primerIngreso.usuario ? "👤 " + esc(primerIngreso.usuario) : ""}</span></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><span class="block text-[10px] text-slate-500">Última operación</span><strong>${ultimo ? esc(fmtFH(ultimo.fechaRaw)) : "-"}</strong><span class="block text-[10px] text-slate-500">${ultimo && ultimo.r.usuario ? "👤 " + esc(ultimo.r.usuario) : ""}</span></div>
+        </div>
+        ${diasCamara !== null ? `<p class="text-[11px] font-bold text-slate-600">🧊 ${diasCamara} día${diasCamara === 1 ? "" : "s"} en cámara · ${regs.length} operaciones registradas</p>` : ""}`;
 
       const textoPlazo = !plazo.existe ? "" : plazo.permitido
         ? `<span class="px-2 py-1 rounded-lg bg-amber-100 text-amber-800 text-[10px] font-extrabold">⏱ Se pueden agregar cartones por ${textoTiempoRestante(plazo.restanteMs)} más</span>`
@@ -10623,9 +10871,13 @@
           <button type="button" onclick="accionDesdeFicha('Egreso', '${esc(key)}')" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold" ${info.stockActual > 0 ? "" : "disabled style='opacity:.4'"}>📤 Egresar</button>
           <button type="button" onclick="generarEtiquetaQR('${esc(key)}')" class="py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">🏷️ Etiqueta</button>
         </div>
-        <div>
-          <p class="text-[11px] font-extrabold uppercase text-slate-500 mb-2">Historial del pallet (${regs.length})</p>
-          <ul class="border-l-2 border-slate-200 ml-3.5 -mb-3">${items}</ul>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-[11px] font-extrabold uppercase text-slate-500">Trazabilidad del pallet (${regs.length}) · más reciente arriba</p>
+            <button type="button" onclick="imprimirTrazabilidadPallet('${esc(key)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold">🖨️ Imprimir</button>
+          </div>
+          ${resumenTraz}
+          <ul class="border-l-2 border-slate-200 ml-3.5 -mb-3 pt-1">${items}</ul>
         </div>`;
       const m = document.getElementById("modalFichaPallet");
       m.classList.remove("hidden");
@@ -10636,6 +10888,43 @@
       const m = document.getElementById("modalFichaPallet");
       m.classList.add("hidden");
       m.classList.remove("flex");
+    }
+
+    // Trazabilidad del pallet en PDF (todas sus operaciones con usuario, fecha/hora, cantidad y saldo)
+    function imprimirTrazabilidadPallet(pallet) {
+      const key = clavePallet(pallet);
+      const info = calcularMapaPallets()[key];
+      const regs = (indicePallets()[key] || []).slice().reverse();
+      if (!info || !regs.length) { showToast(`⚠️ No se encontró el pallet ${key}.`); return; }
+      const td = 'style="border:1px solid #cbd5e1; padding:3px 4px;"', tdR = 'style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;"';
+      const th = 'style="border:1px solid #075985; padding:4px; background:#075985; color:#fff;"';
+      const datoObs = (obs, et) => { const m = String(obs || "").match(new RegExp(et + ":\\s*([^|]+)", "i")); return m ? m[1].trim() : ""; };
+      let saldo = 0;
+      const filas = regs.map((r, i) => {
+        const inc = Number(r.cantidadIngreso || 0), out = Math.abs(Number(r.cantidadEgreso || 0));
+        saldo += inc - out;
+        const f = (out > 0 ? r.fechaEgreso : "") || r.fechaIngreso || r.fechaEgreso || "";
+        const d = parseFechaRegistro(f);
+        const ubic = (r.ubicacionAnterior && r.nuevaUbicacion && r.ubicacionAnterior !== r.nuevaUbicacion) ? `${r.ubicacionAnterior} → ${r.nuevaUbicacion}` : (r.nuevaUbicacion || r.ubicacionAnterior || "-");
+        const docs = [datoObs(r.observaciones, "CONTENEDOR"), datoObs(r.observaciones, "DOC")].filter(Boolean).join(" / ");
+        return `<tr><td ${td}>${i + 1}</td><td ${td}>${esc(d ? formatearFechaHoraCorta(d) : f || "-")}</td><td ${td}>${esc(r.motivo || (inc || out ? "-" : "Movimiento"))}</td>
+          <td ${tdR}>${inc ? "+" + inc : ""}</td><td ${tdR}>${out ? "−" + out : ""}</td><td ${tdR}><strong>${saldo}</strong></td>
+          <td ${td}>${esc(ubic)}</td><td ${td}>${esc(r.loteExportacion || "-")}</td><td ${td}>${esc(normalizarCondicion(r.condicion))}</td>
+          <td ${td}>${esc(docs || "-")}</td><td ${td}><strong>${esc(r.usuario || "-")}</strong></td><td ${td}>${esc(r.observaciones || "")}</td></tr>`;
+      }).join("");
+      const html = `<div style="font-family: Arial, sans-serif; color:#0f172a;">
+        ${construirEncabezadoIsoPdf("TRAZABILIDAD DE PALLET<br/><span style='font-size:10.5px; color:#075985;'>PALLET TRACEABILITY</span>", "Historial completo de operaciones / Full operation history", CODIGO_FORMATO_CONSULTA, obtenerFechaHoyISO())}
+        <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:8px;"><tr>
+          <td ${td}><strong>Pallet:</strong> ${esc(info.pallet)}</td><td ${td}><strong>Producto:</strong> ${esc(info.descripcion || "-")} · ${esc(info.presentacion || "-")} · Talla ${esc(info.talla || "-")}</td>
+          <td ${td}><strong>Clase/Color:</strong> ${esc(info.clase || "-")} / ${esc(info.color || "-")}</td><td ${td}><strong>Lotes:</strong> ${esc(info.lotesTexto || info.loteExportacion || "-")}</td>
+          <td ${td}><strong>Stock actual:</strong> ${info.stockActual} cj · ${esc(info.ubicacion || "S/U")}</td></tr></table>
+        <table style="width:100%; border-collapse:collapse; font-size:8.5px;"><thead><tr>
+          <th ${th}>#</th><th ${th}>Fecha / hora</th><th ${th}>Motivo</th><th ${th}>Entra</th><th ${th}>Sale</th><th ${th}>Saldo</th>
+          <th ${th}>Ubicación</th><th ${th}>Lote exp.</th><th ${th}>Condición</th><th ${th}>Contenedor / Doc.</th><th ${th}>Usuario</th><th ${th}>Observaciones</th></tr></thead>
+          <tbody>${filas}</tbody></table>
+        <p style="font-size:9px; color:#64748b; margin-top:6px;">Emitido / Issued: ${obtenerFechaHoraActual()} · ${esc(usuarioActual ? usuarioActual.usuario : "")}</p></div>`;
+      cerrarFichaPallet();
+      abrirModalVistaPdf(`Trazabilidad pallet ${info.pallet}`, html, `TRAZABILIDAD_${info.pallet}.pdf`, "landscape");
     }
 
     function accionDesdeFicha(tipo, pallet) {
@@ -11543,6 +11832,8 @@
         x.todas.push(o);
       });
       const grupos = {};
+      const lotesRes = lotesResueltos();
+      const stockCorrido = {};
       const atributos = r => ({
         producto: (r.descripcion || "").toUpperCase() || "S/P",
         presentacion: (r.presentacion || "").toUpperCase() || "S/P",
@@ -11550,7 +11841,7 @@
         clase: (r.clase || "").toUpperCase() || "S/C",
         color: (r.color || "").toUpperCase() || "S/C",
         meta: normalizarMeta(r.sinMeta),
-        loteExportacion: (r.loteExportacion || "").trim().toUpperCase() || "SIN LOTE",
+        loteExportacion: lotesRes.get(r) || (r.loteExportacion || "").trim().toUpperCase() || "SIN LOTE",
         loteReal: (r.loteReal || "").trim().toUpperCase() || "SIN LOTE",
         pesoKg: Number(r.pesoKg || 0),
         fechaFabricacion: r.fechaFabricacion || ""
@@ -11582,7 +11873,32 @@
           };
           tomar(g[k]);                                                                    // 1) misma combinación
           Object.values(g).filter(x => x.loteExportacion === a.loteExportacion).forEach(tomar); // 2) mismo lote
-          Object.values(g).forEach(tomar);                                                // 3) resto del pallet
+          Object.values(g).filter(x => x.loteExportacion === "SIN LOTE").forEach(tomar); // 3) cajas sin lote
+          Object.values(g).forEach(tomar);                                                // 4) resto del pallet
+        }
+        // Pallet en 0: empieza un ciclo nuevo (no arrastra sub-lotes del ciclo anterior)
+        stockCorrido[p] = (stockCorrido[p] || 0) + inc - out;
+        if (stockCorrido[p] <= 0) { stockCorrido[p] = 0; grupos[p] = {}; }
+      });
+
+      // Cuadre con el stock real del pallet: los sub-lotes nunca suman más (ni menos) que su saldo
+      Object.entries(grupos).forEach(([p, g]) => {
+        const pal = mapaPal[p];
+        if (!pal || pal.stockActual <= 0) return;
+        const subs = Object.values(g).filter(x => x.cajas > 0);
+        let dif = subs.reduce((t, x) => t + x.cajas, 0) - pal.stockActual;
+        if (dif > 0) {
+          const orden = subs.filter(x => x.loteExportacion === "SIN LOTE").concat(subs.filter(x => x.loteExportacion !== "SIN LOTE"));
+          orden.forEach(x => { if (dif <= 0) return; const t = Math.min(x.cajas, dif); x.cajas -= t; dif -= t; });
+        } else if (dif < 0) {
+          const lote = String(pal.loteExportacion || "").trim().toUpperCase() || "SIN LOTE";
+          const dest = subs.filter(x => x.loteExportacion === lote).pop() || subs[subs.length - 1];
+          if (dest) dest.cajas += -dif;
+          else {
+            const base = { descripcion: pal.descripcion, presentacion: pal.presentacion, talla: pal.talla, clase: pal.clase, color: pal.color,
+              sinMeta: pal.sinMeta, loteExportacion: pal.loteExportacion, loteReal: pal.loteReal, pesoKg: pal.pesoKg, fechaFabricacion: pal.fechaFabricacion };
+            g["_CUADRE"] = { ...atributos(base), loteExportacion: lote, cajas: -dif };
+          }
         }
       });
 
@@ -11983,8 +12299,12 @@
         </tr>`).join("") : vacio(11);
 
       const resVista = res.slice(0, busqLimiteDetalle);
-      document.getElementById("busqTablaDetalle").innerHTML = res.length ? resVista.map(x => `
-        <tr class="hover:bg-sky-50 cursor-pointer" onclick="abrirFichaPallet('${esc(x.pallet)}')" title="Ver ficha del pallet">
+      busqUltimosPallets = [...new Set(res.map(x => clavePallet(x.pallet)))];
+      document.getElementById("busqTablaDetalle").innerHTML = res.length ? resVista.map(x => {
+        const kp = clavePallet(x.pallet), marcado = busqPalletsSel.has(kp);
+        return `
+        <tr class="${marcado ? "bg-sky-100" : ""} hover:bg-sky-50 cursor-pointer" onclick="abrirFichaPallet('${esc(x.pallet)}')" title="Ver trazabilidad del pallet">
+          <td class="p-2 text-center" onclick="event.stopPropagation()"><input type="checkbox" data-pallet="${esc(kp)}" ${marcado ? "checked" : ""} onclick="event.stopPropagation(); toggleSelPalletBusq(this.dataset.pallet, this.checked)" class="w-4 h-4 accent-sky-600 align-middle" /></td>
           <td class="p-2 font-extrabold text-slate-900">${esc(x.pallet)}</td>
           <td class="p-2 font-bold text-indigo-800">${esc(x.ubicacion)}</td>
           <td class="p-2">${esc(x.producto)}</td><td class="p-2">${esc(x.presentacion)}</td>
@@ -11998,15 +12318,61 @@
           <td class="p-2 text-right font-extrabold">${x.cajas.toLocaleString()}</td>
           <td class="p-2 text-right">${formatearKilosStr(x.kilos)}</td>
           <td class="p-2 text-right">${x.libras.toFixed(2)}</td>
-        </tr>`).join("") + (res.length > resVista.length ? `
-        <tr><td colspan="18" class="p-2 text-center">
+        </tr>`; }).join("") + (res.length > resVista.length ? `
+        <tr><td colspan="19" class="p-2 text-center">
           <button type="button" onclick="busqLimiteDetalle += 100; renderBusqueda()" class="px-4 py-2 rounded-xl bg-sky-700 text-white text-xs font-extrabold">
             Mostrar 100 líneas más (${(res.length - resVista.length).toLocaleString()} restantes) · el PDF incluye todo
-          </button></td></tr>` : "") : vacio(18);
+          </button></td></tr>` : "") : vacio(19);
+      actualizarInfoSelBusq();
     }
 
-    function generarPdfBusqueda() {
-      const { res, grupos, totales } = obtenerResultadosBusqueda();
+    // ---- Selección de pallets específicos para imprimir ----
+    let busqPalletsSel = new Set();
+    let busqUltimosPallets = [];
+    function actualizarInfoSelBusq() {
+      const info = document.getElementById("busqSelInfo"), btn = document.getElementById("busqBtnImprimirSel"), chk = document.getElementById("busqChkTodos");
+      const n = busqPalletsSel.size;
+      if (info) { info.textContent = `${n} pallet${n === 1 ? "" : "s"} seleccionado${n === 1 ? "" : "s"}`; info.className = "text-[11px] font-extrabold " + (n ? "text-sky-800" : "text-slate-500"); }
+      if (btn) { btn.disabled = !n; btn.textContent = n ? `🖨️ Imprimir seleccionados (${n})` : "🖨️ Imprimir seleccionados"; }
+      if (chk) chk.checked = busqUltimosPallets.length > 0 && busqUltimosPallets.every(p => busqPalletsSel.has(p));
+    }
+    function toggleSelPalletBusq(pallet, marcado) {
+      const k = clavePallet(pallet);
+      if (marcado) busqPalletsSel.add(k); else busqPalletsSel.delete(k);
+      // Un pallet mixto aparece en varias líneas: todas sus casillas quedan iguales
+      document.querySelectorAll('#busqTablaDetalle input[type="checkbox"]').forEach(c => {
+        if (c.dataset.pallet === k) { c.checked = marcado; const tr = c.closest("tr"); if (tr) tr.classList.toggle("bg-sky-100", marcado); }
+      });
+      actualizarInfoSelBusq();
+    }
+    function seleccionarVisiblesBusq() {
+      busqUltimosPallets.forEach(p => busqPalletsSel.add(p));
+      renderBusqueda();
+      showToast(`☑ ${busqPalletsSel.size} pallets seleccionados`);
+    }
+    function limpiarSeleccionBusq() {
+      busqPalletsSel.clear();
+      renderBusqueda();
+    }
+
+    function generarPdfBusqueda(soloSeleccion) {
+      let { res, grupos, totales } = obtenerResultadosBusqueda();
+      if (soloSeleccion === true) {
+        if (!busqPalletsSel.size) { showToast("⚠️ Marca al menos un pallet para imprimir."); return; }
+        // Pallets elegidos (aunque ya no cumplan los filtros actuales se imprimen igual)
+        res = construirFilasInventarioBusqueda().filter(x => busqPalletsSel.has(clavePallet(x.pallet)))
+          .sort((a, b) => ORDEN_NUM.compare(a.producto, b.producto) || ORDEN_NUM.compare(a.talla, b.talla) || ORDEN_NUM.compare(a.pallet, b.pallet));
+        totales = { cajas: 0, kilos: 0, libras: 0, aptas: 0, pallets: 0 };
+        res.forEach(x => {
+          const conv = calcularConversionesPeso(x.pesoKg, x.cajas);
+          x.kilos = conv.kilos; x.libras = conv.libras;
+          totales.cajas += x.cajas; totales.kilos += conv.kilos; totales.libras += conv.libras;
+          if (x.apto) totales.aptas += x.cajas;
+        });
+        totales.pallets = new Set(res.map(x => x.pallet)).size;
+        grupos = agruparResultadosBusqueda(res);
+        if (!res.length) { showToast("⚠️ Los pallets seleccionados ya no tienen stock."); return; }
+      }
       if (!res.length) {
         showToast("⚠️ No hay stock disponible con estos filtros para generar el PDF.");
         return;
@@ -12020,6 +12386,7 @@
         .filter(({ campo }) => busqSel[campo].size)
         .map(({ campo }) => `<div style="margin:1px 0;"><strong>${ETIQUETAS_BUSQ[campo]}:</strong> ${ordenarOpciones(campo, [...busqSel[campo]]).map(esc).join(", ")}</div>`);
       if (busqSoloAptos) filtrosAplicados.push(`<div><strong>Solo producto apto para embarque</strong></div>`);
+      if (soloSeleccion === true) filtrosAplicados.splice(0, filtrosAplicados.length, `<div style="margin:1px 0;"><strong>Pallets seleccionados (${totales.pallets}):</strong> ${[...new Set(res.map(x => x.pallet))].map(esc).join(", ")}</div>`);
       if (busqFechaDesde || busqFechaHasta) filtrosAplicados.unshift(`<div style="margin:1px 0;"><strong>Fecha de ingreso / Entry date:</strong> ${esc(textoRangoFechaBusq())}</div>`);
 
       const filasResumen = grupos.map((g, i) => `
@@ -14226,7 +14593,7 @@
         if (data.status === "ok") {
           setSyncEstado("ok", `✓ Sincronizado ${horaCorta()}`);
           if (Array.isArray(data.records)) {
-            registros = data.records;
+            registros = data.records.map(normalizarRegistroApp);
             guardarRegistrosLocal();
             actualizarSugerenciasClientes();
             actualizarInventarioPorPallet();
@@ -14435,9 +14802,15 @@
     }
 
     // ==================== VERSIÓN E INFORMACIÓN DE LA APP ====================
-    const APP_VERSION = "5.51.26";
-    const APP_FECHA_VERSION = "11/12/2026";
+    const APP_VERSION = "5.54.26";
+    const APP_FECHA_VERSION = "14/12/2026";
     const NOVEDADES_VERSION = [
+      "Búsqueda: lotes corregidos (las cajas con lote ya no salen como SIN LOTE)",
+      "Búsqueda: selecciona pallets específicos e imprime solo esos",
+      "Movimiento: la cantidad del pallet se acepta o se edita antes de moverlo",
+      "Egreso: botón TODO separado del campo de cantidad",
+      "Trazabilidad del pallet con usuario, fecha/hora, cantidad, saldo, lote y documento (y PDF)",
+      "Datos uniformes con la app: talla 26/30, producto sin chino y condición",
       "Código depurado: se quitaron funciones y estilos que ya no se usaban (app más liviana)",
       "Guía de transporte FOR-BD-001 con número consecutivo y 4 hojas por departamento",
       "Embarques pendientes compartidos: cualquier usuario puede continuar la carga",
