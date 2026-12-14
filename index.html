@@ -11786,8 +11786,15 @@
     function renderMapa(contId, modo) {
       const cont = document.getElementById(contId);
       if (!cont) return;
-      const { porPos, piso, activos } = ocupacionActual();
+      const { porPos, piso: pisoTodo, activos } = ocupacionActual();
       const bloqueSel = estadoMapa[contId];
+      // Bodegas de exportación (BODEGA EXP <contenedor>) se ven aparte, como un bloque más
+      const piso = {}, bodegas = {};
+      Object.entries(pisoTodo).forEach(([u, lista]) => {
+        if (esUbicBodegaExp(u)) (bodegas[contDeBodegaExp(u)] = bodegas[contDeBodegaExp(u)] || []).push(...lista);
+        else piso[u] = lista;
+      });
+      const totalBod = Object.values(bodegas).reduce((a, l) => a + l.length, 0);
 
       const resumenBloques = BLOQUES_RACK.map(b => {
         const cods = codigosBloque(b);
@@ -11808,9 +11815,16 @@
           class="rounded-xl border-2 p-1.5 text-left col-span-2 ${bloqueSel === "PISO" ? "border-amber-500 bg-amber-50" : "border-slate-200 bg-white hover:border-amber-400"}">
           <span class="flex items-center justify-between text-[11px] font-extrabold text-amber-800">Piso / Pasillos<span class="text-[9px]">${totalPiso} pallets</span></span>
         </button>`;
+      const btnBodegas = `
+        <button type="button" onclick="seleccionarBloqueMapa('${contId}', '${modo}', 'BODEGAS')"
+          class="rounded-xl border-2 p-1.5 text-left col-span-2 ${bloqueSel === "BODEGAS" ? "border-blue-700 bg-blue-50" : "border-slate-200 bg-white hover:border-blue-500"}">
+          <span class="flex items-center justify-between text-[11px] font-extrabold text-blue-900">🚚 Bodegas exportación<span class="text-[9px]">${Object.keys(bodegas).length} · ${totalBod} pallets</span></span>
+        </button>`;
 
       let detalle = "";
-      if (bloqueSel === "PISO") {
+      if (bloqueSel === "BODEGAS") {
+        detalle = htmlBodegasExpMapa(contId, modo, bodegas);
+      } else if (bloqueSel === "PISO") {
         if (modo === "elegir") {
           detalle = `<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${PASILLOS_LISTA.map(u => `
             <button type="button" onclick="elegirUbicacionDesdeMapa('${u}')" class="py-2.5 rounded-xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-xs font-extrabold text-amber-900">
@@ -11868,15 +11882,150 @@
 
       cont.innerHTML = `
         <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-3">
-          <div class="grid grid-cols-4 sm:grid-cols-9 gap-1.5">${resumenBloques}${btnPiso}</div>
+          <div class="grid grid-cols-4 sm:grid-cols-9 gap-1.5">${resumenBloques}${btnPiso}${btnBodegas}</div>
           <div>${detalle}</div>
         </div>`;
 
       if (contId === "mapaPrincipalCont") {
         const capM = calcularCapacidadCamara(activos);
         document.getElementById("mapaResumen").textContent =
-          `${activos.length} pallets activos · ${capM.perchasOcupadas} perchas ocupadas · ${capM.vacias} vacías · ${totalPiso} pallets en piso · ocupación real ${capM.pct.toFixed(1)}%`;
+          `${activos.length} pallets activos · ${capM.perchasOcupadas} perchas ocupadas · ${capM.vacias} vacías · ${totalPiso} pallets en piso · ${totalBod} en bodegas de exportación · ocupación real ${capM.pct.toFixed(1)}%`;
       }
+    }
+
+
+    // ---------- Mapa: bodegas de exportación vistas como un bloque ----------
+    // Cada contenedor-bodega se dibuja como el contenedor por dentro: 2 columnas de posiciones desde el
+    // fondo hasta la puerta, con cada pallet en orden de llegada, más su resumen y el detalle completo.
+    const POSICIONES_BODEGA_EXP = 20;   // contenedor de 40' ≈ 20 pallets (2 × 10)
+    function datosBodegaExp(cont, lista) {
+      const idx = indicePallets(), fIng = fechasIngresoPorPallet();
+      const pals = lista.map(p => {
+        const ub = String(p.ubicacion || "").toUpperCase();
+        const mov = (idx[clavePallet(p.pallet)] || []).find(r => String(r.nuevaUbicacion || "").toUpperCase() === ub) || {};
+        const fMov = mov.fechaIngreso || mov.fechaEgreso || "";
+        return Object.assign({}, p, { _fecha: fMov, _usuario: mov.usuario || "", _fIng: fIng[clavePallet(p.pallet)] || "", _kg: Number(p.pesoKg || 0) * p.stockActual });
+      }).sort((a, b) => String(a._fecha).localeCompare(String(b._fecha)) || ORDEN_NUM.compare(a.pallet, b.pallet));
+      const c = (typeof contenedores !== "undefined" ? contenedores : []).filter(x => normCont(x.contenedor) === cont && !x.fechaSalida).pop() || null;
+      return { cont, pals, info: c, cajas: pals.reduce((a, p) => a + p.stockActual, 0), kg: pals.reduce((a, p) => a + p._kg, 0) };
+    }
+    function htmlBodegasExpMapa(contId, modo, bodegas) {
+      const claveSel = contId + "_bod";
+      const enPlanta = (() => { try { return contenedoresEnPlanta().map(c => normCont(c.contenedor)).filter(Boolean); } catch (e) { return []; } })();
+      const todas = [...new Set(Object.keys(bodegas).concat(modo === "elegir" ? enPlanta : []))].sort();
+      if (!todas.length) return `<p class="text-xs text-slate-400 p-3 text-center">No hay pallets en bodegas de exportación. Para usar una, mueve un pallet con el destino “Bodega exportación” y el número de contenedor.</p>`;
+      // Modo elegir (Movimiento): se escoge la bodega como destino
+      if (modo === "elegir") {
+        return `<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${todas.map(c => {
+          const l = bodegas[c] || [];
+          return `<button type="button" onclick="elegirUbicacionDesdeMapa('${esc(PREFIJO_BODEGA_EXP + c)}')" class="py-2.5 rounded-xl border-2 border-blue-300 bg-blue-50 hover:bg-blue-100 text-xs font-extrabold text-blue-900">
+            🚚 ${esc(c)}<span class="block text-[9px] font-bold text-blue-700">${l.length} pallets · ${l.reduce((a, p) => a + p.stockActual, 0)} cj</span></button>`;
+        }).join("")}</div>`;
+      }
+      if (!estadoMapa[claveSel] || !bodegas[estadoMapa[claveSel]]) estadoMapa[claveSel] = todas[0];
+      const sel = estadoMapa[claveSel];
+      const chips = todas.map(c => {
+        const l = bodegas[c] || [];
+        const n = l.length, pct = Math.min(100, Math.round(n / POSICIONES_BODEGA_EXP * 100));
+        const act = c === sel;
+        return `<button type="button" onclick="estadoMapa['${claveSel}']='${esc(c)}'; renderMapa('${contId}', '${modo}')"
+          class="rounded-xl border-2 p-1.5 text-left min-w-[8.5rem] ${act ? "border-blue-700 bg-blue-50" : "border-slate-200 bg-white hover:border-blue-400"}">
+          <span class="flex items-center justify-between gap-2 text-[11px] font-extrabold text-blue-950">🚚 ${esc(c)}<span class="text-[9px] text-slate-500">${n}/${POSICIONES_BODEGA_EXP}</span></span>
+          <span class="block text-[9px] font-bold text-slate-500">${l.reduce((a, p) => a + p.stockActual, 0).toLocaleString()} cj</span>
+          <span class="block h-1.5 mt-1 rounded-full bg-slate-200 overflow-hidden"><span class="block h-full ${pct >= 100 ? "bg-rose-500" : pct >= 75 ? "bg-amber-500" : "bg-blue-600"}" style="width:${pct}%"></span></span>
+        </button>`;
+      }).join("");
+      const d = datosBodegaExp(sel, bodegas[sel] || []);
+      const posiciones = Math.max(POSICIONES_BODEGA_EXP, Math.ceil(d.pals.length / 2) * 2);
+      const filas = posiciones / 2;
+      const reservas = (typeof reservasPicking === "function") ? reservasPicking() : {};
+      const celda = (p, n) => {
+        if (!p) return `<div class="h-16 rounded-lg border-2 border-dashed border-slate-300 bg-white flex items-center justify-center text-[9px] font-bold text-slate-300">${n}</div>`;
+        const cls = COLOR_CELDA_COND[normalizarCondicion(p.condicion)] || "bg-slate-500 text-white border-slate-600";
+        const res = reservas[clavePallet(p.pallet)];
+        return `<button type="button" onclick="abrirFichaPallet('${esc(p.pallet)}')" data-pallet="${esc(clavePallet(p.pallet))}"
+          title="Posición ${n} · ${esc(p.pallet)} · ${esc(p.descripcion || "")} ${esc(p.talla || "")} · ${p.stockActual} cj"
+          class="celda-mapa relative h-16 w-full rounded-lg border-2 px-1.5 py-1 text-left overflow-hidden ${cls}">
+          <span class="block text-[11px] font-extrabold leading-tight truncate">${esc(p.pallet)}</span>
+          <span class="block text-[9px] font-bold leading-tight truncate opacity-90">${esc(p.descripcion || "")} ${esc(p.talla || "")}</span>
+          <span class="block text-[9px] font-bold leading-tight truncate opacity-90">${esc(p.loteExportacion || "")}</span>
+          <span class="absolute bottom-0.5 right-1 text-[10px] font-extrabold">${p.stockActual}</span>
+          <span class="absolute top-0.5 right-1 text-[8px] font-bold opacity-80">${n}</span>
+          ${res ? `<span class="absolute bottom-0.5 left-1 text-[9px]" title="Reservado en ${esc(res.ids.join(", "))}">📋</span>` : ""}
+        </button>`;
+      };
+      // Posición 1 = fondo del contenedor (lo primero que entró), la última fila queda en la puerta
+      const grid = Array.from({ length: filas }, (_, f) => `
+        <div class="grid grid-cols-[1.6rem_1fr_1fr] gap-1 items-center">
+          <span class="text-[9px] font-extrabold text-slate-400 text-center">${f + 1}</span>
+          ${celda(d.pals[f * 2], f * 2 + 1)}${celda(d.pals[f * 2 + 1], f * 2 + 2)}
+        </div>`).join("");
+      // Resumen por producto · presentación · talla · lote
+      const res = {};
+      d.pals.forEach(p => {
+        const subs = (p.subLotes && p.subLotes.length ? p.subLotes : [{ lote: p.loteExportacion || "SIN LOTE", cajas: p.stockActual }]).filter(x => x.cajas > 0);
+        subs.forEach(sl => {
+          const k = [p.descripcion, p.presentacion, p.talla, p.clase, p.color, normalizarMeta(p.sinMeta), sl.lote].join("|");
+          const g = res[k] = res[k] || { prod: p.descripcion, pres: p.presentacion, talla: p.talla, clase: p.clase, color: p.color, meta: normalizarMeta(p.sinMeta), lote: sl.lote, cajas: 0, kg: 0, pallets: new Set() };
+          g.cajas += sl.cajas; g.kg += Number(p.pesoKg || 0) * sl.cajas; g.pallets.add(clavePallet(p.pallet));
+        });
+      });
+      const resumen = Object.values(res).sort((a, b) => ORDEN_NUM.compare(a.prod, b.prod) || ordenTalla(a.talla) - ordenTalla(b.talla) || ORDEN_NUM.compare(a.lote, b.lote));
+      const conds = {};
+      d.pals.forEach(p => { const c = normalizarCondicion(p.condicion); conds[c] = (conds[c] || 0) + 1; });
+      const ci = d.info;
+      const dias = ci && ci.fechaIngreso ? Math.max(0, (Date.now() - (parseFechaRegistro(ci.fechaIngreso) || new Date()).getTime()) / 86400000) : null;
+      const dato = (t, v) => `<div class="bg-white border border-blue-100 rounded-lg p-1.5"><span class="block text-[9px] text-slate-400">${t}</span><strong class="text-[11px]">${v}</strong></div>`;
+      return `
+        <div class="flex gap-1.5 overflow-x-auto pb-1">${chips}</div>
+        <div class="mt-2 border-2 border-blue-200 bg-blue-50/40 rounded-2xl p-2.5 space-y-2.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <p class="text-base font-extrabold text-blue-950">🚚 Bodega exportación · ${esc(sel)}</p>
+              <p class="text-[11px] font-bold text-slate-600">${d.pals.length} pallet(s) · ${d.cajas.toLocaleString()} cj · ${formatearKilosStr(d.kg)} kg · ${(d.kg * 2.20462262).toLocaleString("en-US", { maximumFractionDigits: 2 })} lb</p>
+              <p class="text-[11px] flex flex-wrap gap-1 mt-1">${Object.entries(conds).map(([c, n]) => `${badgeCondicion(c)}<span class="font-bold text-slate-600">${n}</span>`).join(" ")}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="abrirReporteBodegasExp('${esc(sel)}')" class="px-3 py-1.5 rounded-lg bg-blue-800 text-white text-[11px] font-extrabold">🖨️ Reporte de esta bodega</button>
+              <button type="button" onclick="abrirReporteBodegasExp()" class="px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-blue-800 text-[11px] font-extrabold">🖨️ Todas las bodegas</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+            ${dato("Booking", esc(ci && ci.booking || "-"))}${dato("Contrato", esc(ci && ci.contrato || "-"))}${dato("Naviera", esc(ci && ci.naviera || "-"))}
+            ${dato("Estado unidad", esc(ci ? (ci.estatusInventario || ci.estado || "-") : "No registrada en Seguridad"))}${dato("Días en planta", dias === null ? "-" : dias.toFixed(1))}
+          </div>
+          <div class="grid lg:grid-cols-[minmax(16rem,22rem)_1fr] gap-3">
+            <div class="bg-white border-2 border-slate-300 rounded-xl p-2 space-y-1">
+              <p class="text-[10px] font-extrabold uppercase text-slate-500 text-center">⬆ Fondo del contenedor</p>
+              ${grid}
+              <p class="text-[10px] font-extrabold uppercase text-slate-500 text-center">🚪 Puerta</p>
+              <p class="text-[9px] text-slate-400 text-center">Orden de llegada a la bodega · ${d.pals.length} de ${posiciones} posiciones</p>
+            </div>
+            <div class="space-y-2 min-w-0">
+              <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white">
+                <table class="w-full text-left border-collapse text-[11px] whitespace-nowrap">
+                  <thead><tr class="bg-blue-900 text-white"><th class="p-1.5">Producto</th><th class="p-1.5">Pres.</th><th class="p-1.5">Talla</th><th class="p-1.5">Clase/Color</th><th class="p-1.5">Meta</th><th class="p-1.5">Lote</th><th class="p-1.5 text-center">Pallets</th><th class="p-1.5 text-right">Cajas</th><th class="p-1.5 text-right">Kilos</th></tr></thead>
+                  <tbody class="divide-y divide-slate-100">${resumen.map(g => `<tr><td class="p-1.5 font-bold">${esc(g.prod || "-")}</td><td class="p-1.5">${esc(g.pres || "-")}</td><td class="p-1.5 font-bold">${esc(g.talla || "-")}</td><td class="p-1.5">${esc(g.clase || "-")} / ${esc(g.color || "-")}</td><td class="p-1.5">${esc(textoMeta(g.meta))}</td><td class="p-1.5">${esc(g.lote)}</td><td class="p-1.5 text-center">${g.pallets.size}</td><td class="p-1.5 text-right font-extrabold">${g.cajas.toLocaleString()}</td><td class="p-1.5 text-right">${formatearKilosStr(g.kg)}</td></tr>`).join("")}
+                  <tr class="bg-blue-50 font-extrabold"><td colspan="6" class="p-1.5 text-right">TOTAL</td><td class="p-1.5 text-center">${d.pals.length}</td><td class="p-1.5 text-right">${d.cajas.toLocaleString()}</td><td class="p-1.5 text-right">${formatearKilosStr(d.kg)}</td></tr></tbody>
+                </table>
+              </div>
+              <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white max-h-80 overflow-y-auto">
+                <table class="w-full text-left border-collapse text-[11px] whitespace-nowrap">
+                  <thead class="sticky top-0"><tr class="bg-slate-800 text-white"><th class="p-1.5">Pos.</th><th class="p-1.5">Pallet</th><th class="p-1.5">Producto</th><th class="p-1.5">Talla</th><th class="p-1.5">Condición</th><th class="p-1.5">Lote exp.</th><th class="p-1.5">Lote real</th><th class="p-1.5">F. fabricación</th><th class="p-1.5">F. ingreso</th><th class="p-1.5">Llegó a bodega</th><th class="p-1.5">Movió</th><th class="p-1.5 text-right">Cajas</th><th class="p-1.5 text-right">Kilos</th></tr></thead>
+                  <tbody class="divide-y divide-slate-100">${d.pals.map((p, i) => `
+                    <tr class="hover:bg-blue-50 cursor-pointer" onclick="abrirFichaPallet('${esc(p.pallet)}')">
+                      <td class="p-1.5 text-slate-400">${i + 1}</td><td class="p-1.5 font-extrabold">${esc(p.pallet)}</td>
+                      <td class="p-1.5">${esc(p.descripcion || "-")} · ${esc(p.presentacion || "-")}</td><td class="p-1.5 font-bold">${esc(p.talla || "-")}</td>
+                      <td class="p-1.5">${badgeCondicion(normalizarCondicion(p.condicion))}</td><td class="p-1.5">${esc(p.lotesTexto || p.loteExportacion || "-")}</td>
+                      <td class="p-1.5">${esc(p.loteReal || "-")}</td><td class="p-1.5">${esc(String(p.fechaFabricacion || "-").slice(0, 10))}</td>
+                      <td class="p-1.5">${esc(String(p._fIng || "-").slice(0, 10))}</td><td class="p-1.5">${esc(String(p._fecha || "-").slice(0, 16))}</td>
+                      <td class="p-1.5">${esc(p._usuario || "-")}</td><td class="p-1.5 text-right font-extrabold">${p.stockActual}</td><td class="p-1.5 text-right">${formatearKilosStr(p._kg)}</td>
+                    </tr>`).join("")}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>`;
     }
 
     // Varios pallets en la misma posición: muestra el detalle de todos
@@ -12431,7 +12580,8 @@
       if (!info) { showToast(`⚠️ No existe el pallet ${key}.`); return; }
       if (info.stockActual <= 0) { showToast(`ℹ️ El pallet ${key} ya no tiene stock.`); abrirFichaPallet(key); return; }
       const u = String(info.ubicacion || "").toUpperCase();
-      estadoMapa.mapaPrincipalCont = REGEX_POSICION_RACK.test(u) ? u.match(/^([A-NS])/)[1] : "PISO";
+      estadoMapa.mapaPrincipalCont = REGEX_POSICION_RACK.test(u) ? u.match(/^([A-NS])/)[1] : (esUbicBodegaExp(u) ? "BODEGAS" : "PISO");
+      if (esUbicBodegaExp(u)) estadoMapa.mapaPrincipalCont_bod = contDeBodegaExp(u);
       renderMapa("mapaPrincipalCont", "ver");
       const el = document.querySelector(`#mapaPrincipalCont [data-pallet="${key}"]`);
       if (el) {
@@ -15623,6 +15773,7 @@
     const APP_VERSION = "5.55.26";
     const APP_FECHA_VERSION = "14/12/2026";
     const NOVEDADES_VERSION = [
+      "Mapa: bodegas de exportación vistas como un bloque, con resumen y detalle de cada pallet",
       "Picking de pedidos en Embarque: reserva, mueve a ubicación de picking, valida y embarca",
       "Lo reservado en un picking no se ofrece en pickings nuevos ni en sugerencias",
       "Sugerencias para embarcar con parámetros: la app arma la carga con lo disponible",
