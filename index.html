@@ -14577,6 +14577,7 @@
         const params = [];
         if (conVersion) params.push("v=" + encodeURIComponent(versionServidor));
         if (SOPORTA_GZIP) params.push("z=1");          // datos comprimidos: ~10 veces menos megas
+        if (forzar === true) params.push("f=1");       // Actualizar a mano: el servidor lee la hoja de nuevo (sin caché)
         const url = params.length ? scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + params.join("&") : scriptUrl;
         const res = await fetchConTiempo(url, {}, 30000);
         const texto = await res.text();
