@@ -439,7 +439,7 @@
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V5.54.26</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V5.55.26</span> · ROSASUD S.A.S.</p>
   </div>
 
   <!-- ==================== PANTALLA DE ACCESO / IDENTIFICACIÓN ==================== -->
@@ -472,7 +472,7 @@
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V5.54.26</span> · ℹ️ Información
+        noah <span class="app-version-txt">V5.55.26</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -524,7 +524,7 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V5.54.26</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V5.55.26</span></button>
         <button type="button" id="btnEnVivo" onclick="abrirEnVivo()" title="En vivo: lo que hace cada usuario" class="hidden px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500/25 border border-sky-300/40 text-sky-100">📡</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / English" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 EN</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -1936,6 +1936,21 @@
       <!-- Cabecera del Contenedor, Sellos, Termógrafo y Responsables -->
       <div id="embPendientesUbicar" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-3 space-y-2"></div>
 
+      <!-- PICKING DE PEDIDOS: reserva, mueve, valida y embarca -->
+      <div class="bg-white rounded-2xl p-3 shadow-sm border-2 border-indigo-400/60 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button type="button" onclick="alternarPlegable('embCuerpoPicking', this)" class="flex items-center gap-2 text-left">
+            <span class="text-sm font-extrabold text-indigo-950">📋 Picking de pedidos (<span id="countPickingActivos">0</span> activos)</span>
+            <span class="flecha-plegable text-lg text-slate-500">⌄</span>
+          </button>
+          <button type="button" onclick="abrirEditorPicking()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">+ Nuevo picking</button>
+        </div>
+        <div id="embCuerpoPicking" class="space-y-2">
+          <p class="text-[11px] text-slate-500">Consolida cada pedido: la app propone los pallets, los mueves a la ubicación de picking, validas y embarcas. Lo reservado no se ofrece en otros pickings.</p>
+          <div id="panelPickingLista" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
       <!-- Contenedores vacíos en planta (registrados por Seguridad Física): casilla aparte y desplegable -->
       <div class="bg-white rounded-2xl p-3 shadow-sm border border-sky-200">
         <button type="button" onclick="alternarPlegable('embCuerpoVacios', this)" class="w-full flex items-center justify-between gap-2 text-left">
@@ -2420,8 +2435,14 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-500/40 space-y-2.5">
         <div>
           <h3 class="text-sm font-extrabold text-emerald-900">🚢 Sugerencias para embarcar</h3>
-          <p class="text-[11px] text-slate-500">Arma grupos de producto que se pueden embarcar juntos, sobre lo que está filtrado arriba.</p>
+          <p class="text-[11px] text-slate-500">Escribe lo que necesitas embarcar y la app te dice qué pallets tomar y dónde están. Solo usa lo disponible: COMPLETO, sin bloqueos y sin lo reservado en pickings.</p>
         </div>
+        <div class="bg-emerald-50/50 border border-emerald-200 rounded-xl p-2.5 space-y-2">
+          <p class="text-[11px] font-extrabold uppercase text-emerald-900">🧮 Planificar embarque con parámetros</p>
+          <div id="planCampos" class="space-y-1.5"></div>
+          <div id="planResultado" class="space-y-2"></div>
+        </div>
+        <p class="text-[11px] font-extrabold uppercase text-slate-500 pt-1">Grupos que se pueden embarcar juntos (según los filtros de arriba)</p>
         <div id="sugReglas" class="flex flex-wrap gap-1.5"></div>
         <div id="sugLista" class="space-y-2"></div>
       </div>
@@ -2872,6 +2893,16 @@
     </button>
   </nav>
 
+  <!-- PICKING (nuevo / detalle) -->
+  <div id="modalPicking" class="fixed inset-0 bg-slate-950/70 z-[55] hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarModalPicking()">
+    <div class="bg-slate-50 w-full sm:max-w-4xl rounded-t-3xl sm:rounded-3xl max-h-[94vh] overflow-y-auto shadow-2xl">
+      <div id="contenidoPicking" class="p-4 space-y-3"></div>
+    </div>
+  </div>
+  <datalist id="dlPlanProd"></datalist><datalist id="dlPlanPres"></datalist><datalist id="dlPlanTalla"></datalist>
+  <datalist id="dlPlanClase"></datalist><datalist id="dlPlanColor"></datalist><datalist id="dlPlanMeta"></datalist>
+  <datalist id="dlPlanLote"></datalist><datalist id="dlUbicPicking"></datalist>
+
   <!-- FICHA DEL PALLET (LÍNEA DE TIEMPO) -->
   <div id="modalFichaPallet" class="fixed inset-0 bg-slate-950/70 z-[60] hidden items-end sm:items-center justify-center sm:p-4" onclick="if(event.target===this) cerrarFichaPallet()">
     <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl">
@@ -2942,7 +2973,7 @@
       <div class="info-cabecera">
         <button type="button" onclick="cerrarInfoApp()" class="info-cerrar" aria-label="Cerrar">✕</button>
         <div class="info-logo" data-logo-noah="splash"></div>
-        <p class="info-version no-traducir">Versión <span class="app-version-num">5.54.26</span></p>
+        <p class="info-version no-traducir">Versión <span class="app-version-num">5.55.26</span></p>
         <p class="info-by no-traducir">By <strong>Jorman Galarza</strong></p>
       </div>
       <div id="infoAppCuerpo" class="p-4 space-y-3 text-xs text-slate-700"></div>
@@ -6392,6 +6423,12 @@
       }
 
       if (!verificarPalletLibre(cod)) return;
+      // Pallet reservado en un picking: avisar antes de usarlo fuera de ese picking
+      const resPick = reservasPicking()[clavePallet(cod)];
+      if (resPick && !itemsEmbarqueActual.some(it => it.picking && resPick.ids.includes(it.picking))) {
+        try { reproducirAlertaSonoraBloqueo(); } catch (e) {}
+        if (!confirm(`📋 El pallet ${cod} tiene ${resPick.cajas} cj reservadas en el picking ${resPick.ids.join(", ")}.\n\n¿Usarlo de todos modos en este embarque?`)) return;
+      }
 
       const condActual = (pal.condicion || "").toUpperCase();
       const prodActual = (pal.descripcion || "").toUpperCase();
@@ -7094,6 +7131,7 @@
           sellos
         });
         asignarDocAFotosEmbarque(contenedor, secEmb, contrato);
+        try { marcarPickingsEmbarcados(itemsEmbarqueActual, secEmb, contenedor); } catch (e) { console.error(e); }
 
         enviarEnVivo({ action: "live_delete", id: "EMB-" + normCont(contenedor) });
         const idxDraft = borradoresEmbarque.findIndex(b => b.contenedor === contenedor);
@@ -7518,6 +7556,780 @@
       showToast(`✅ ${p.pallet} movido a ${destino}`);
     }
 
+    // ==================== PICKING DE PEDIDOS (V5.55.26) ====================
+    // Un picking reserva cajas de pallets para un pedido. Lo reservado en un picking ABIERTO o VALIDADO
+    // no se ofrece en pickings nuevos ni en las sugerencias de embarque. Flujo: crear → mover a la
+    // ubicación de picking → validar cada pallet → proceder a embarcar (se carga en la planilla).
+    const CODIGO_FORMATO_PICKING = "FOR-BD-013"; // Ajusta al código oficial de tu sistema de gestión
+    const ESTADOS_PICK_ACTIVOS = ["ABIERTO", "VALIDADO"];
+    let pickings = (() => { try { return JSON.parse(localStorage.getItem("pickings_v1") || "[]"); } catch (e) { return []; } })();
+    let pickEdit = null;       // picking nuevo en edición
+    let pickVerId = "";        // picking abierto en detalle
+    let pickVerHistorial = false;
+    let planParams = { producto: "", presentacion: "", tallas: "", clase: "", color: "", meta: "", lote: "", cajas: "", estrategia: "fifo" };
+    let planResultado = null;
+
+    function guardarPickingsLocal() { try { localStorage.setItem("pickings_v1", JSON.stringify(pickings)); } catch (e) {} }
+    function pickingsActivos() { return pickings.filter(p => ESTADOS_PICK_ACTIVOS.includes(p.estado)); }
+    function pickingPorId(id) { return pickings.find(p => p.id === id); }
+    function upsertPickingLocal(p) {
+      const i = pickings.findIndex(x => x.id === p.id || (p._idPrevio && x.id === p._idPrevio));
+      if (i === -1) pickings.unshift(p); else pickings[i] = p;
+      guardarPickingsLocal();
+    }
+    function aplicarPickingsServidor(lista) {
+      if (!Array.isArray(lista)) return;
+      const pend = pickings.filter(p => p._pendiente && !lista.some(x => x.id === p.id));
+      pickings = lista.concat(pend).sort((a, b) => String(b.fecha || "").localeCompare(String(a.fecha || "")));
+      guardarPickingsLocal();
+      try { renderPanelPicking(); if (pickVerId) renderDetallePicking(); } catch (e) { console.error(e); }
+      if (pend.length) setTimeout(reenviarPickingsPendientes, 1500);
+    }
+    async function reenviarPickingsPendientes() {
+      for (const p of pickings.filter(x => x._pendiente)) await guardarPickingServidor(p, String(p.id).startsWith("TMP-"));
+    }
+
+    // Reservas por pallet y lote de los pickings activos (opcionalmente sin uno)
+    function reservasPicking(excluirId) {
+      const r = {};
+      pickingsActivos().forEach(p => {
+        if (p.id === excluirId) return;
+        (p.items || []).forEach(it => {
+          const k = clavePallet(it.pallet);
+          const x = r[k] = r[k] || { cajas: 0, ids: [], porLote: {} };
+          const c = Number(it.cajas || 0);
+          x.cajas += c;
+          x.porLote[it.lote || "SIN LOTE"] = (x.porLote[it.lote || "SIN LOTE"] || 0) + c;
+          if (!x.ids.includes(p.id)) x.ids.push(p.id);
+        });
+      });
+      return r;
+    }
+    // Resta reservas (por lote primero y luego lo que sobre) a las filas de la Búsqueda → cajasDisp
+    function restarReservasFilas(filas, reservas) {
+      const porPal = {};
+      filas.forEach(x => (porPal[clavePallet(x.pallet)] = porPal[clavePallet(x.pallet)] || []).push({ ...x, cajasDisp: x.cajas }));
+      Object.entries(porPal).forEach(([k, subs]) => {
+        const res = reservas[k];
+        if (!res) return;
+        let suelto = 0;
+        Object.entries(res.porLote).forEach(([lote, cj]) => {
+          let pend = cj;
+          subs.filter(s => s.loteExportacion === lote).forEach(s => { const t = Math.min(s.cajasDisp, pend); s.cajasDisp -= t; pend -= t; });
+          suelto += pend;
+        });
+        subs.forEach(s => { const t = Math.min(s.cajasDisp, suelto); s.cajasDisp -= t; suelto -= t; });
+      });
+      return Object.values(porPal).flat().filter(x => x.cajasDisp > 0);
+    }
+    function sumarReservaUso(uso, items) {
+      items.forEach(it => {
+        const k = clavePallet(it.pallet);
+        const x = uso[k] = uso[k] || { cajas: 0, ids: [], porLote: {} };
+        x.cajas += Number(it.cajas || 0);
+        x.porLote[it.lote || "SIN LOTE"] = (x.porLote[it.lote || "SIN LOTE"] || 0) + Number(it.cajas || 0);
+      });
+    }
+
+    // ---------- Motor del planificador (sugerencias con parámetros y picking) ----------
+    function cumpleParamPlan(x, l) {
+      const eq = (v, p) => !String(p || "").trim() || String(v || "").trim().toUpperCase() === String(p).trim().toUpperCase();
+      const tallas = String(l.tallas || "").split(/[,;]+/).map(t => normTalla(t)).filter(Boolean);
+      return eq(x.producto, l.producto) && eq(x.presentacion, l.presentacion) && (!tallas.length || tallas.includes(normTalla(x.talla))) &&
+        eq(x.clase, l.clase) && eq(x.color, l.color) && eq(x.meta, l.meta) && eq(x.loteExportacion, l.lote);
+    }
+    // l: parámetros de una línea · uso: reservas acumuladas (pickings activos + líneas ya calculadas)
+    function planificarLinea(l, uso, estrategia) {
+      const mapa = calcularMapaPallets();
+      const cand = restarReservasFilas(construirFilasInventarioBusqueda().filter(x => x.apto && cumpleParamPlan(x, l)), uso)
+        .filter(x => !palletTomadoPorOtro(x.pallet));
+      const porPal = {};
+      cand.forEach(x => {
+        const k = clavePallet(x.pallet);
+        const pp = porPal[k] = porPal[k] || { k, pallet: x.pallet, ubicacion: x.ubicacion, fechaIngreso: x.fechaIngreso || "", subs: [], total: 0 };
+        pp.subs.push(x); pp.total += x.cajasDisp;
+      });
+      let lista = Object.values(porPal);
+      const fifo = (a, b) => String(a.fechaIngreso || "9999").localeCompare(String(b.fechaIngreso || "9999")) || ORDEN_NUM.compare(a.pallet, b.pallet);
+      if (estrategia === "completos") lista.sort((a, b) => b.total - a.total || fifo(a, b));
+      else if (estrategia === "ubicacion") lista.sort((a, b) => ORDEN_NUM.compare(a.ubicacion, b.ubicacion) || fifo(a, b));
+      else lista.sort(fifo);
+      const disponible = lista.reduce((a, pp) => a + pp.total, 0);
+      const objetivo = Math.max(0, Math.floor(Number(l.cajas) || 0));
+      let resto = objetivo || Infinity;
+      const items = [];
+      const tomar = (pp, n) => {
+        pp.usado = true;
+        let pend = n;
+        pp.subs.forEach(s => {
+          if (pend <= 0) return;
+          const t = Math.min(s.cajasDisp, pend);
+          if (t <= 0) return;
+          pend -= t;
+          const stockPal = mapa[pp.k] ? Number(mapa[pp.k].stockActual || 0) : s.cajas;
+          items.push({
+            pallet: s.pallet, producto: s.producto, presentacion: s.presentacion, talla: s.talla, clase: s.clase, color: s.color,
+            meta: s.meta, lote: s.loteExportacion, cajas: t, cajasPallet: stockPal, ubicacionOrigen: s.ubicacion,
+            fechaIngreso: s.fechaIngreso || "", pesoKg: s.pesoKg || 0, parcial: t < stockPal
+          });
+        });
+        resto -= (n - pend);
+      };
+      if (estrategia === "completos" && objetivo) {
+        lista.forEach(pp => { if (resto > 0 && pp.total <= resto) tomar(pp, pp.total); });
+        if (resto > 0) {
+          const libres = lista.filter(pp => !pp.usado);
+          const parc = libres.slice().sort((a, b) => a.total - b.total).find(pp => pp.total >= resto) || libres[0];
+          if (parc) tomar(parc, Math.min(parc.total, resto));
+        }
+      } else {
+        lista.forEach(pp => { if (resto > 0) tomar(pp, Math.min(pp.total, resto)); });
+      }
+      const total = items.reduce((a, it) => a + it.cajas, 0);
+      return { items, total, objetivo, faltan: objetivo ? Math.max(0, objetivo - total) : 0, disponible, palletsDisp: lista.length };
+    }
+
+    // Opciones (datalists) con lo que hay disponible para embarcar
+    function actualizarOpcionesPlan() {
+      const filas = restarReservasFilas(construirFilasInventarioBusqueda().filter(x => x.apto), reservasPicking());
+      const llenar = (id, campo) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const conteo = {};
+        filas.forEach(x => { const v = x[campo]; if (v) conteo[v] = (conteo[v] || 0) + x.cajasDisp; });
+        el.innerHTML = Object.keys(conteo).sort(ORDEN_NUM.compare).map(v => `<option value="${esc(v)}">${conteo[v].toLocaleString()} cj</option>`).join("");
+      };
+      llenar("dlPlanProd", "producto"); llenar("dlPlanPres", "presentacion"); llenar("dlPlanTalla", "talla"); llenar("dlPlanClase", "clase");
+      llenar("dlPlanColor", "color"); llenar("dlPlanMeta", "meta"); llenar("dlPlanLote", "loteExportacion");
+      const dlU = document.getElementById("dlUbicPicking");
+      if (dlU) {
+        const conts = (typeof contenedores !== "undefined" ? contenedores : []).filter(c => !c.fechaSalida && c.contenedor).map(c => "BODEGA EXP " + normCont(c.contenedor));
+        dlU.innerHTML = [...new Set(PASILLOS_LISTA.concat(conts))].map(u => `<option value="${esc(u)}"></option>`).join("");
+      }
+    }
+    function htmlCamposPlan(obj, ruta) {
+      // ruta: expresión JS que apunta al objeto de parámetros (ej. "planParams" o "pickEdit.lineas[0]")
+      const campo = (k, etq, dl, ph, extra = "") => `
+        <label class="block ${extra}"><span class="block text-[10px] font-extrabold uppercase text-slate-500 mb-0.5">${etq}</span>
+          <input type="text" value="${esc(obj[k] || "")}" ${dl ? `list="${dl}"` : ""} placeholder="${ph}" autocomplete="off"
+            oninput="this.value=this.value.toUpperCase(); ${ruta}.${k}=this.value"
+            class="w-full bg-white border border-slate-300 focus:border-emerald-600 rounded-lg px-2 py-1.5 text-xs font-extrabold uppercase outline-none" /></label>`;
+      return `<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          ${campo("producto", "Producto", "dlPlanProd", "CUALQUIERA")}${campo("presentacion", "Presentación", "dlPlanPres", "CUALQUIERA")}
+          ${campo("tallas", "Tallas (separa con coma)", "dlPlanTalla", "EJ. 26/30, 31/35")}${campo("clase", "Clase", "dlPlanClase", "CUALQUIERA")}
+          ${campo("color", "Color", "dlPlanColor", "CUALQUIERA")}${campo("meta", "Metabisulfito", "dlPlanMeta", "CUALQUIERA")}
+          ${campo("lote", "Lote exp.", "dlPlanLote", "CUALQUIERA")}
+          <label class="block"><span class="block text-[10px] font-extrabold uppercase text-emerald-800 mb-0.5">Cajas a embarcar</span>
+            <input type="number" min="0" step="1" inputmode="numeric" value="${esc(obj.cajas || "")}" placeholder="TODO lo disponible"
+              oninput="${ruta}.cajas=this.value" class="w-full bg-emerald-50 border-2 border-emerald-500 rounded-lg px-2 py-1 text-sm font-extrabold outline-none" /></label>
+        </div>`;
+    }
+    const ESTRATEGIAS_PLAN = [["fifo", "Lo más antiguo primero (FIFO)"], ["completos", "Menos pallets (pallets enteros)"], ["ubicacion", "Menos recorrido (por ubicación)"]];
+    function htmlEstrategia(valor, ruta) {
+      return `<select onchange="${ruta}=this.value" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-extrabold outline-none">
+        ${ESTRATEGIAS_PLAN.map(([v, t]) => `<option value="${v}" ${valor === v ? "selected" : ""}>${t}</option>`).join("")}</select>`;
+    }
+
+    // ---------- Planificador en "Sugerencias para embarcar" ----------
+    function renderPlanificadorEmbarque() {
+      const cont = document.getElementById("planCampos");
+      if (!cont) return;
+      actualizarOpcionesPlan();
+      if (!cont.dataset.listo) {
+        cont.innerHTML = htmlCamposPlan(planParams, "planParams") + `
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[10px] font-extrabold uppercase text-slate-500">Prioridad</span>${htmlEstrategia(planParams.estrategia, "planParams.estrategia")}
+            <button type="button" onclick="calcularPlanEmbarque()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🧮 Calcular</button>
+            <button type="button" onclick="limpiarPlanEmbarque()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 text-xs font-extrabold">Limpiar</button>
+          </div>`;
+        cont.dataset.listo = "1";
+      }
+    }
+    function limpiarPlanEmbarque() {
+      planParams = { producto: "", presentacion: "", tallas: "", clase: "", color: "", meta: "", lote: "", cajas: "", estrategia: "fifo" };
+      planResultado = null;
+      const cont = document.getElementById("planCampos"); if (cont) delete cont.dataset.listo;
+      renderPlanificadorEmbarque();
+      document.getElementById("planResultado").innerHTML = "";
+    }
+    function calcularPlanEmbarque() {
+      planResultado = planificarLinea(planParams, reservasPicking(), planParams.estrategia);
+      renderPlanResultado();
+    }
+    function htmlTablaItemsPlan(items, quitarFn) {
+      const th = t => `<th class="p-1.5">${t}</th>`;
+      return `<div class="overflow-x-auto border border-slate-200 rounded-xl max-h-80 overflow-y-auto">
+        <table class="w-full text-left border-collapse text-[11px] whitespace-nowrap">
+          <thead class="sticky top-0"><tr class="bg-emerald-900 text-white">${th("#")}${th("Ubicación")}${th("Pallet")}${th("Producto")}${th("Pres.")}${th("Talla")}${th("Clase/Color")}${th("Meta")}${th("Lote")}${th("F. ingreso")}<th class="p-1.5 text-right">Tomar</th><th class="p-1.5 text-right">Pallet</th>${quitarFn ? th("") : ""}</tr></thead>
+          <tbody class="divide-y divide-slate-100">${items.map((it, i) => `
+            <tr class="${it.parcial ? "bg-amber-50" : ""}">
+              <td class="p-1.5 text-slate-400">${i + 1}</td><td class="p-1.5 font-extrabold text-indigo-800">📍 ${esc(it.ubicacionOrigen || "S/U")}</td>
+              <td class="p-1.5 font-extrabold">${esc(it.pallet)}</td><td class="p-1.5">${esc(it.producto)}</td><td class="p-1.5">${esc(it.presentacion)}</td>
+              <td class="p-1.5 font-bold">${esc(it.talla)}</td><td class="p-1.5">${esc(it.clase)} / ${esc(it.color)}</td><td class="p-1.5">${esc(it.meta)}</td>
+              <td class="p-1.5">${esc(it.lote)}</td><td class="p-1.5">${esc(String(it.fechaIngreso || "").slice(0, 10) || "-")}</td>
+              <td class="p-1.5 text-right font-extrabold text-emerald-800">${it.cajas.toLocaleString()}</td>
+              <td class="p-1.5 text-right text-slate-500">${Number(it.cajasPallet || 0).toLocaleString()}${it.parcial ? ' <span class="text-amber-700 font-extrabold">parcial</span>' : ""}</td>
+              ${quitarFn ? `<td class="p-1.5"><button type="button" onclick="${quitarFn}(${i})" class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-extrabold" title="Quitar">✕</button></td>` : ""}
+            </tr>`).join("")}</tbody></table></div>`;
+    }
+    function resumenTallasItems(items) {
+      const t = {};
+      items.forEach(it => { t[it.talla] = (t[it.talla] || 0) + it.cajas; });
+      return Object.entries(t).sort((a, b) => ordenTalla(a[0]) - ordenTalla(b[0])).map(([k, v]) => `<span class="px-1.5 py-0.5 rounded bg-white border border-emerald-200">${esc(k)} <strong class="text-emerald-700">${v.toLocaleString()}</strong></span>`).join(" ");
+    }
+    function renderPlanResultado() {
+      const box = document.getElementById("planResultado");
+      if (!box) return;
+      const r = planResultado;
+      if (!r) { box.innerHTML = ""; return; }
+      if (!r.items.length) {
+        box.innerHTML = `<p class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5">Sin producto disponible con esos parámetros (se excluye lo BLOQUEADO, lo que no está COMPLETO, lo reservado en pickings activos y los pallets que otro usuario tiene en su app).</p>`;
+        return;
+      }
+      const nPal = new Set(r.items.map(it => clavePallet(it.pallet))).size;
+      const kilos = r.items.reduce((a, it) => a + Number(it.pesoKg || 0) * it.cajas, 0);
+      box.innerHTML = `
+        <div class="bg-emerald-50 border-2 border-emerald-300 rounded-xl p-2.5 space-y-1.5">
+          <div class="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p class="text-xs font-extrabold text-emerald-900">Propuesta: ${r.total.toLocaleString()} cj en ${nPal} pallet${nPal === 1 ? "" : "s"} · ${formatearKilosStr(kilos)} kg</p>
+              <p class="text-[11px] font-bold text-slate-600">Disponible que cumple: ${r.disponible.toLocaleString()} cj en ${r.palletsDisp} pallets${r.objetivo ? ` · Pedido: ${r.objetivo.toLocaleString()} cj` : ""}</p>
+            </div>
+            ${r.faltan ? `<span class="px-2 py-1 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-extrabold">⚠️ Faltan ${r.faltan.toLocaleString()} cj</span>` : `<span class="px-2 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✓ Pedido cubierto</span>`}
+          </div>
+          <p class="text-[11px]">${resumenTallasItems(r.items)}</p>
+        </div>
+        ${htmlTablaItemsPlan(r.items, "quitarItemPlan")}
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="crearPickingDesdePlan()" class="py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">📋 Crear picking con esto</button>
+          <button type="button" onclick="pdfPlanEmbarque()" class="py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold">🖨️ PDF de la propuesta</button>
+        </div>`;
+    }
+    function quitarItemPlan(i) {
+      if (!planResultado) return;
+      planResultado.items.splice(i, 1);
+      planResultado.total = planResultado.items.reduce((a, it) => a + it.cajas, 0);
+      planResultado.faltan = planResultado.objetivo ? Math.max(0, planResultado.objetivo - planResultado.total) : 0;
+      renderPlanResultado();
+    }
+    function crearPickingDesdePlan() {
+      if (!planResultado || !planResultado.items.length) return;
+      abrirEditorPicking({ lineas: [{ ...planParams }], estrategia: planParams.estrategia, propuesta: planResultado.items.map(it => ({ ...it, linea: 0 })) });
+    }
+    function pdfPlanEmbarque() {
+      const r = planResultado;
+      if (!r || !r.items.length) return;
+      const filtros = ["producto", "presentacion", "tallas", "clase", "color", "meta", "lote"].filter(k => planParams[k]).map(k => `${k}: ${planParams[k]}`).join(" · ") || "Sin filtros";
+      abrirModalVistaPdf("Propuesta de embarque", htmlPdfItemsPicking({
+        titulo: "PROPUESTA DE EMBARQUE<br/><span style='font-size:10.5px; color:#075985;'>SHIPPING PROPOSAL</span>",
+        cabecera: [["Parámetros", filtros], ["Pedido", r.objetivo ? r.objetivo + " cj" : "Todo lo disponible"], ["Propuesta", r.total + " cj"], ["Prioridad", (ESTRATEGIAS_PLAN.find(e => e[0] === planParams.estrategia) || [])[1] || ""]],
+        items: r.items, conCheck: false
+      }), `PROPUESTA_EMBARQUE_${obtenerFechaHoyISO()}.pdf`, "landscape");
+    }
+
+    // ---------- Editor de picking nuevo ----------
+    function lineaPickVacia() { return { producto: "", presentacion: "", tallas: "", clase: "", color: "", meta: "", lote: "", cajas: "" }; }
+    function abrirEditorPicking(pre = {}) {
+      const cont = String((document.getElementById("embContenedor") || {}).value || "").trim().toUpperCase();
+      pickEdit = {
+        cliente: pre.cliente || "", contrato: pre.contrato || "", contenedor: pre.contenedor || cont, destino: pre.destino || "",
+        ubicacionPicking: pre.ubicacionPicking || "", obs: "", estrategia: pre.estrategia || "fifo",
+        lineas: pre.lineas && pre.lineas.length ? pre.lineas : [lineaPickVacia()], propuesta: pre.propuesta || null
+      };
+      pickVerId = "";
+      actualizarOpcionesPlan();
+      renderEditorPicking();
+      abrirModalPicking();
+    }
+    function abrirModalPicking() { const m = document.getElementById("modalPicking"); m.classList.remove("hidden"); m.classList.add("flex"); }
+    function cerrarModalPicking() { const m = document.getElementById("modalPicking"); m.classList.add("hidden"); m.classList.remove("flex"); pickVerId = ""; pickEdit = null; }
+    function renderEditorPicking() {
+      const e = pickEdit, box = document.getElementById("contenidoPicking");
+      if (!e || !box) return;
+      const inp = (k, etq, ph, dl = "", req = false) => `<label class="block"><span class="block text-[10px] font-extrabold uppercase ${req ? "text-indigo-800" : "text-slate-500"} mb-0.5">${etq}${req ? " *" : ""}</span>
+        <input type="text" value="${esc(e[k] || "")}" ${dl ? `list="${dl}"` : ""} placeholder="${ph}" autocomplete="off" oninput="this.value=this.value.toUpperCase(); pickEdit.${k}=this.value"
+          class="w-full bg-white border border-slate-300 focus:border-indigo-600 rounded-lg px-2 py-1.5 text-xs font-extrabold uppercase outline-none" /></label>`;
+      const prop = e.propuesta || [];
+      const totProp = prop.reduce((a, it) => a + it.cajas, 0);
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div><h3 class="text-base font-extrabold text-indigo-950">📋 Nuevo picking</h3>
+            <p class="text-[11px] text-slate-500">Arma el pedido, calcula la propuesta y guárdalo: esas cajas quedan reservadas y no se ofrecen en otros pickings.</p></div>
+          <button type="button" onclick="cerrarModalPicking()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-sm font-extrabold">✕</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+          ${inp("cliente", "Cliente", "CLIENTE", "listaClientesSugeridos")}${inp("contrato", "Contrato / Pedido", "EJ. CT-2026-0145", "", true)}
+          ${inp("contenedor", "Contenedor", "OPCIONAL", "listaContenedoresVacios")}${inp("destino", "Destino", "OPCIONAL")}
+          ${inp("ubicacionPicking", "Ubicación de picking", "EJ. CABECERA / BODEGA EXP XXXX", "dlUbicPicking")}${inp("obs", "Observación", "OPCIONAL")}
+        </div>
+        <div class="space-y-2">
+          ${e.lineas.map((l, i) => `
+            <div class="border-2 border-emerald-200 rounded-xl p-2.5 space-y-1.5 bg-white">
+              <div class="flex items-center justify-between"><span class="text-xs font-extrabold text-emerald-900">Línea ${i + 1} del pedido</span>
+                ${e.lineas.length > 1 ? `<button type="button" onclick="quitarLineaPicking(${i})" class="px-2 py-0.5 rounded bg-rose-50 text-rose-700 text-[11px] font-extrabold">✕ Quitar</button>` : ""}</div>
+              ${htmlCamposPlan(l, `pickEdit.lineas[${i}]`)}
+            </div>`).join("")}
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="pickEdit.lineas.push(lineaPickVacia()); renderEditorPicking()" class="px-3 py-1.5 rounded-lg bg-white border-2 border-emerald-600 text-emerald-700 text-xs font-extrabold">+ Agregar línea</button>
+            <span class="text-[10px] font-extrabold uppercase text-slate-500 ml-1">Prioridad</span>${htmlEstrategia(e.estrategia, "pickEdit.estrategia")}
+            <button type="button" onclick="calcularPropuestaPicking()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">🧮 Calcular propuesta</button>
+          </div>
+        </div>
+        <div id="pickEditPropuesta" class="space-y-2">
+          ${prop.length ? `
+            <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2.5 space-y-1">
+              <p class="text-xs font-extrabold text-indigo-900">Propuesta: ${totProp.toLocaleString()} cj en ${new Set(prop.map(it => clavePallet(it.pallet))).size} pallets · ordenada por ubicación para el recorrido</p>
+              ${e.lineas.map((l, i) => {
+                const cj = prop.filter(it => it.linea === i).reduce((a, it) => a + it.cajas, 0);
+                const obj = Math.floor(Number(l.cajas) || 0);
+                return `<p class="text-[11px] font-bold ${obj && cj < obj ? "text-rose-700" : "text-slate-600"}">Línea ${i + 1}: ${cj.toLocaleString()} cj${obj ? ` de ${obj.toLocaleString()}` : ""}${obj && cj < obj ? ` · ⚠️ faltan ${(obj - cj).toLocaleString()}` : " ✓"}</p>`;
+              }).join("")}
+            </div>
+            ${htmlTablaItemsPlan(prop, "quitarItemPropuestaPicking")}
+            <button type="button" onclick="guardarNuevoPicking()" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-extrabold">💾 Guardar picking y reservar ${totProp.toLocaleString()} cj</button>`
+          : (e.propuesta ? `<p class="text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl p-2.5">No hay producto disponible para estas líneas.</p>` : "")}
+        </div>`;
+    }
+    function quitarLineaPicking(i) { pickEdit.lineas.splice(i, 1); pickEdit.propuesta = null; renderEditorPicking(); }
+    function quitarItemPropuestaPicking(i) { pickEdit.propuesta.splice(i, 1); renderEditorPicking(); }
+    function calcularPropuestaPicking() {
+      const e = pickEdit;
+      if (!e.lineas.some(l => Object.keys(l).some(k => String(l[k] || "").trim()))) { showToast("⚠️ Escribe al menos un parámetro en la línea del pedido."); return; }
+      const uso = reservasPicking();
+      const items = [];
+      e.lineas.forEach((l, i) => {
+        const r = planificarLinea(l, uso, e.estrategia);
+        r.items.forEach(it => { it.linea = i; items.push(it); });
+        sumarReservaUso(uso, r.items);
+      });
+      e.propuesta = items.sort((a, b) => ORDEN_NUM.compare(a.ubicacionOrigen, b.ubicacionOrigen) || ORDEN_NUM.compare(a.pallet, b.pallet));
+      renderEditorPicking();
+    }
+    async function guardarNuevoPicking() {
+      const e = pickEdit;
+      if (!e || !e.propuesta || !e.propuesta.length) { showToast("⚠️ Calcula la propuesta antes de guardar."); return; }
+      if (!String(e.contrato || "").trim()) { showToast("⚠️ Escribe el contrato o número de pedido."); return; }
+      // Revisión final: lo propuesto sigue libre (otro picking pudo reservarlo mientras tanto)
+      const libres = {};
+      restarReservasFilas(construirFilasInventarioBusqueda(), reservasPicking()).forEach(x => {
+        const k = clavePallet(x.pallet) + "|" + x.loteExportacion; libres[k] = (libres[k] || 0) + x.cajasDisp;
+      });
+      const ocupados = e.propuesta.filter(it => { const k = clavePallet(it.pallet) + "|" + it.lote; libres[k] = (libres[k] || 0) - it.cajas; return libres[k] < 0; });
+      if (ocupados.length) { showToast(`⚠️ ${[...new Set(ocupados.map(it => it.pallet))].join(", ")} ya no está disponible. Calcula de nuevo.`); return; }
+      const ahora = obtenerFechaHoraActual(), usr = usuarioActual ? usuarioActual.usuario : "";
+      const p = {
+        id: "TMP-" + Date.now(), rev: 0, estado: "ABIERTO", fecha: ahora, usuario: usr,
+        cliente: e.cliente, contrato: e.contrato, contenedor: normCont(e.contenedor || ""), destino: e.destino,
+        ubicacionPicking: String(e.ubicacionPicking || "").trim().toUpperCase(), obs: e.obs, estrategia: e.estrategia,
+        lineas: e.lineas.map(l => ({ ...l })),
+        items: e.propuesta.map(it => ({ ...it, movido: false, validado: false })),
+        historial: [{ fecha: ahora, usuario: usr, accion: `Creado: ${e.propuesta.reduce((a, it) => a + it.cajas, 0)} cj` }]
+      };
+      const r = await guardarPickingServidor(p, true);
+      if (!r.ok) return;
+      sonidoFeedback("ok");
+      showToast(`✅ Picking ${r.picking.id} guardado · cajas reservadas`);
+      planResultado = null; renderPlanResultado();
+      pickEdit = null;
+      verPicking(r.picking.id);
+      renderPanelPicking();
+    }
+
+    // ---------- Servidor ----------
+    async function guardarPickingServidor(p, nuevo) {
+      if (!scriptUrl) {
+        if (String(p.id).startsWith("TMP-")) {
+          const anio = String(new Date().getFullYear());
+          const max = pickings.reduce((m, x) => { const mm = String(x.id).match(/^PCK-(\d{4})-(\d+)$/); return mm && mm[1] === anio ? Math.max(m, Number(mm[2])) : m; }, 0);
+          p._idPrevio = p.id; p.id = `PCK-${anio}-${String(max + 1).padStart(4, "0")}`;
+        }
+        p.rev = Number(p.rev || 0) + 1;
+        upsertPickingLocal(p); delete p._idPrevio;
+        return { ok: true, picking: p };
+      }
+      const envio = { ...p }; delete envio._pendiente; delete envio._idPrevio;
+      const resp = await enviarAccionContenedor({ action: "picking_save", picking: envio, nuevo: !!nuevo });
+      if (resp && resp.status === "ok" && resp.picking) {
+        resp.picking._idPrevio = p.id;
+        upsertPickingLocal(resp.picking); delete resp.picking._idPrevio;
+        guardarPickingsLocal();
+        return { ok: true, picking: resp.picking };
+      }
+      if (resp && resp.status === "conflicto") {
+        try { reproducirAlertaSonoraBloqueo(); } catch (err) {}
+        alert("⚠️ No se pudo guardar: estas cajas ya están reservadas en otro picking o ya no existen.\n\n" + (resp.conflictos || []).join("\n") + "\n\nCalcula la propuesta de nuevo.");
+        return { ok: false };
+      }
+      if (resp && resp.status === "desactualizado" && resp.picking) {
+        upsertPickingLocal(resp.picking);
+        return { ok: false, desactualizado: true, picking: resp.picking };
+      }
+      if (resp && resp.status === "error") { showToast("⚠️ " + (resp.message || "No se pudo guardar el picking")); return { ok: false }; }
+      // Sin conexión: queda pendiente y se reenvía en la próxima sincronización
+      p._pendiente = true;
+      upsertPickingLocal(p);
+      showToast("📶 Sin conexión: el picking se guardó en este equipo y se enviará al recuperar la señal.");
+      return { ok: true, picking: p };
+    }
+    // Aplica un cambio al picking; si otro usuario lo cambió antes, se toma su versión y se vuelve a aplicar
+    async function accionPicking(id, mutador, textoHistorial) {
+      for (let intento = 0; intento < 2; intento++) {
+        const actual = pickingPorId(id);
+        if (!actual) { showToast("⚠️ Picking no encontrado."); return false; }
+        const p = JSON.parse(JSON.stringify(actual));
+        if (mutador(p) === false) return false;
+        if (textoHistorial) (p.historial = p.historial || []).push({ fecha: obtenerFechaHoraActual(), usuario: usuarioActual ? usuarioActual.usuario : "", accion: textoHistorial });
+        const r = await guardarPickingServidor(p, false);
+        if (r.ok) { renderPanelPicking(); if (pickVerId === id) renderDetallePicking(); return true; }
+        if (!r.desactualizado) return false;
+      }
+      showToast("⚠️ El picking cambió en otro equipo. Revisa y vuelve a intentar.");
+      if (pickVerId === id) renderDetallePicking();
+      return false;
+    }
+
+    // ---------- Panel en Embarque ----------
+    function badgeEstadoPicking(e) {
+      const c = { ABIERTO: "bg-amber-100 text-amber-800", VALIDADO: "bg-emerald-100 text-emerald-800", EMBARCADO: "bg-sky-100 text-sky-800", ANULADO: "bg-slate-200 text-slate-600" }[e] || "bg-slate-100 text-slate-700";
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${c}">${esc(e)}</span>`;
+    }
+    function progresoPicking(p) {
+      const pals = [...new Set((p.items || []).map(it => clavePallet(it.pallet)))];
+      const val = pals.filter(k => (p.items || []).filter(it => clavePallet(it.pallet) === k).every(it => it.validado)).length;
+      const mov = pals.filter(k => (p.items || []).filter(it => clavePallet(it.pallet) === k).every(it => it.movido)).length;
+      return { pallets: pals.length, validados: val, movidos: mov, cajas: (p.items || []).reduce((a, it) => a + Number(it.cajas || 0), 0) };
+    }
+    function renderPanelPicking() {
+      const box = document.getElementById("panelPickingLista");
+      if (!box) return;
+      const activos = pickingsActivos();
+      const cnt = document.getElementById("countPickingActivos");
+      if (cnt) cnt.textContent = activos.length;
+      const recientes = pickings.filter(p => !ESTADOS_PICK_ACTIVOS.includes(p.estado)).slice(0, pickVerHistorial ? 30 : 0);
+      const tarjeta = p => {
+        const g = progresoPicking(p);
+        const pct = g.pallets ? Math.round(g.validados / g.pallets * 100) : 0;
+        return `
+        <div class="border-2 ${p.estado === "VALIDADO" ? "border-emerald-400" : p.estado === "ABIERTO" ? "border-amber-300" : "border-slate-200"} bg-white rounded-xl p-2.5 space-y-1.5">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900">${esc(p.id)} ${badgeEstadoPicking(p.estado)} ${p._pendiente ? '<span class="text-[10px] font-extrabold text-amber-700">📶 por enviar</span>' : ""}</p>
+              <p class="text-[11px] font-bold text-slate-600 truncate">Contrato ${esc(p.contrato || "-")}${p.cliente ? " · " + esc(p.cliente) : ""}${p.contenedor ? " · 🚛 " + esc(p.contenedor) : ""}${p.ubicacionPicking ? " · 📍 " + esc(p.ubicacionPicking) : ""}</p>
+              <p class="text-[10px] text-slate-400">${esc(p.usuario || "")} · ${esc(String(p.fecha || "").slice(0, 16))}${p.docEmbarque ? " · " + esc(p.docEmbarque) : ""}</p>
+            </div>
+            <div class="text-right shrink-0"><p class="text-base font-extrabold text-indigo-900 leading-none">${g.cajas.toLocaleString()} cj</p><p class="text-[10px] font-bold text-slate-500">${g.pallets} pallets</p></div>
+          </div>
+          ${ESTADOS_PICK_ACTIVOS.includes(p.estado) ? `
+          <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${pct}%"></div></div>
+          <p class="text-[10px] font-bold text-slate-500">Movidos ${g.movidos}/${g.pallets} · Validados ${g.validados}/${g.pallets}</p>` : ""}
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="verPicking('${esc(p.id)}')" class="flex-1 py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-extrabold">🔎 Ver detalle</button>
+            ${p.estado === "VALIDADO" ? `<button type="button" onclick="cargarPickingEnEmbarque('${esc(p.id)}')" class="flex-1 py-1.5 rounded-lg bg-blue-700 text-white text-[11px] font-extrabold">🚢 Embarcar</button>` : ""}
+          </div>
+        </div>`;
+      };
+      box.innerHTML = (activos.length ? activos.map(tarjeta).join("") : `<p class="text-xs text-slate-400 text-center p-2">No hay pickings activos. Crea uno con “+ Nuevo picking”.</p>`) +
+        `<button type="button" onclick="pickVerHistorial=!pickVerHistorial; renderPanelPicking()" class="w-full py-1.5 rounded-lg bg-slate-50 text-slate-500 text-[11px] font-extrabold">${pickVerHistorial ? "Ocultar" : "Ver"} pickings embarcados / anulados</button>` +
+        recientes.map(tarjeta).join("");
+    }
+
+    // ---------- Detalle del picking ----------
+    function verPicking(id) {
+      pickVerId = id; pickEdit = null;
+      renderDetallePicking();
+      abrirModalPicking();
+    }
+    function itemsPorPalletPicking(p) {
+      const mapa = calcularMapaPallets();
+      const g = {};
+      (p.items || []).forEach((it, i) => {
+        const k = clavePallet(it.pallet);
+        const x = g[k] = g[k] || { k, pallet: it.pallet, items: [], cajas: 0, idx: [] };
+        x.items.push(it); x.idx.push(i); x.cajas += Number(it.cajas || 0);
+      });
+      return Object.values(g).map(x => {
+        const pal = mapa[x.k];
+        x.ubicActual = pal ? (pal.ubicacion || "S/U") : "S/U";
+        x.stock = pal ? Number(pal.stockActual || 0) : 0;
+        x.condicion = pal ? normalizarCondicion(pal.condicion) : "";
+        x.movido = x.items.every(it => it.movido);
+        x.validado = x.items.every(it => it.validado);
+        x.problema = x.stock < x.cajas ? `Stock actual ${x.stock} cj (menor a lo reservado)` : (x.condicion && x.condicion !== "COMPLETO" ? `Condición actual ${x.condicion}` : "");
+        x.enUbicPicking = p.ubicacionPicking && String(x.ubicActual).toUpperCase() === String(p.ubicacionPicking).toUpperCase();
+        return x;
+      }).sort((a, b) => Number(a.validado) - Number(b.validado) || ORDEN_NUM.compare(a.ubicActual, b.ubicActual) || ORDEN_NUM.compare(a.pallet, b.pallet));
+    }
+    function renderDetallePicking() {
+      const p = pickingPorId(pickVerId), box = document.getElementById("contenidoPicking");
+      if (!box) return;
+      if (!p) { box.innerHTML = `<p class="p-4 text-sm text-slate-500">Picking no encontrado.</p>`; return; }
+      const activo = ESTADOS_PICK_ACTIVOS.includes(p.estado);
+      const grupos = itemsPorPalletPicking(p);
+      const g = progresoPicking(p);
+      const resumenLineas = (p.lineas || []).map((l, i) => {
+        const cj = (p.items || []).filter(it => it.linea === i).reduce((a, it) => a + Number(it.cajas || 0), 0);
+        const desc = ["producto", "presentacion", "tallas", "clase", "color", "meta", "lote"].map(k => l[k]).filter(Boolean).join(" · ") || "Cualquier producto";
+        return `<p class="text-[11px] font-bold text-slate-700">Línea ${i + 1}: ${esc(desc)} → <span class="text-indigo-800">${cj.toLocaleString()} cj</span>${Number(l.cajas) ? ` de ${Number(l.cajas).toLocaleString()}` : ""}</p>`;
+      }).join("");
+      box.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h3 class="text-base font-extrabold text-indigo-950">📋 ${esc(p.id)} ${badgeEstadoPicking(p.estado)}</h3>
+            <p class="text-[11px] font-bold text-slate-600">Contrato ${esc(p.contrato || "-")}${p.cliente ? " · " + esc(p.cliente) : ""}${p.destino ? " · 🌍 " + esc(p.destino) : ""}</p>
+            <p class="text-[10px] text-slate-400">Creado por ${esc(p.usuario || "-")} · ${esc(String(p.fecha || "").slice(0, 16))}${p.docEmbarque ? " · Embarque " + esc(p.docEmbarque) : ""}</p>
+          </div>
+          <button type="button" onclick="cerrarModalPicking()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-sm font-extrabold">✕</button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs">
+          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2"><span class="block text-[10px] text-indigo-700">Cajas reservadas</span><strong class="text-indigo-950 text-base">${g.cajas.toLocaleString()}</strong></div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><span class="block text-[10px] text-slate-500">Pallets</span><strong class="text-base">${g.pallets}</strong></div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-2"><span class="block text-[10px] text-amber-700">Movidos</span><strong class="text-base">${g.movidos}/${g.pallets}</strong></div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2"><span class="block text-[10px] text-emerald-700">Validados</span><strong class="text-base">${g.validados}/${g.pallets}</strong></div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 space-y-0.5">${resumenLineas}<p class="text-[11px]">${resumenTallasItems((p.items || []).map(it => ({ ...it, cajas: Number(it.cajas || 0) })))}</p></div>
+        ${activo ? `
+        <div class="bg-white border-2 border-indigo-200 rounded-xl p-2.5 space-y-1.5">
+          <div class="flex flex-wrap items-end gap-1.5">
+            <label class="flex-1 min-w-[12rem]"><span class="block text-[10px] font-extrabold uppercase text-indigo-800 mb-0.5">📍 Ubicación de picking (a dónde se mueven los pallets)</span>
+              <input type="text" id="pickUbicDestino" list="dlUbicPicking" value="${esc(p.ubicacionPicking || "")}" oninput="this.value=this.value.toUpperCase()" placeholder="EJ. CABECERA / BODEGA EXP ${esc(p.contenedor || "XXXX")}"
+                class="w-full bg-indigo-50/50 border-2 border-indigo-300 rounded-lg px-2 py-1.5 text-xs font-extrabold uppercase outline-none" /></label>
+            <button type="button" onclick="guardarUbicPicking()" class="px-3 py-2 rounded-lg bg-indigo-100 text-indigo-800 text-[11px] font-extrabold">Guardar</button>
+            <button type="button" onclick="moverTodosPicking()" class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">🔄 Mover todos</button>
+          </div>
+        </div>` : ""}
+        <div class="space-y-1.5">
+          ${grupos.map(x => `
+            <div class="border-2 ${x.validado ? "border-emerald-400 bg-emerald-50/40" : x.problema ? "border-rose-300 bg-rose-50/40" : "border-slate-200 bg-white"} rounded-xl p-2 space-y-1">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-sm font-extrabold text-slate-900"><button type="button" onclick="abrirFichaPallet('${esc(x.pallet)}')" class="underline decoration-dotted">${esc(x.pallet)}</button>
+                    <span class="ml-1 px-2 py-0.5 rounded-lg ${x.enUbicPicking ? "bg-emerald-600 text-white" : "bg-indigo-100 text-indigo-900"} text-xs font-extrabold">📍 ${esc(x.ubicActual)}</span></p>
+                  ${x.items.map(it => `<p class="text-[11px] font-bold text-slate-600">${esc(it.producto)} · ${esc(it.presentacion)} · ${esc(it.talla)} · ${esc(it.clase)}/${esc(it.color)} · ${esc(it.meta)} · Lote ${esc(it.lote)} → <span class="text-indigo-800">${Number(it.cajas).toLocaleString()} cj</span></p>`).join("")}
+                  ${x.problema ? `<p class="text-[11px] font-extrabold text-rose-700">⚠️ ${esc(x.problema)}</p>` : ""}
+                  ${x.items[0].validadoPor ? `<p class="text-[10px] text-emerald-700 font-bold">✓ Validado por ${esc(x.items[0].validadoPor)} · ${esc(String(x.items[0].validadoEn || "").slice(0, 16))}</p>` : ""}
+                  ${x.items[0].movidoPor ? `<p class="text-[10px] text-indigo-700 font-bold">🔄 Movido por ${esc(x.items[0].movidoPor)} · ${esc(String(x.items[0].movidoEn || "").slice(0, 16))}</p>` : ""}
+                </div>
+                <div class="text-right shrink-0"><p class="text-base font-extrabold text-indigo-900 leading-none">${x.cajas.toLocaleString()} cj</p><p class="text-[10px] font-bold text-slate-500">de ${x.stock.toLocaleString()} en el pallet${x.cajas < x.stock ? " · parcial" : ""}</p></div>
+              </div>
+              ${activo ? `
+              <div class="flex flex-wrap gap-1.5">
+                ${!x.enUbicPicking && p.ubicacionPicking ? `<button type="button" onclick="moverPalletPicking('${esc(x.k)}')" class="flex-1 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">🔄 Mover a ${esc(p.ubicacionPicking)}</button>` : ""}
+                ${x.validado ? `<button type="button" onclick="desvalidarPalletPicking('${esc(x.k)}')" class="flex-1 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-600 text-[11px] font-extrabold">↩ Quitar validación</button>`
+                  : `<button type="button" onclick="validarPalletPicking('${esc(x.k)}')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✓ Validar</button>`}
+                ${!x.validado ? `<button type="button" onclick="quitarPalletPicking('${esc(x.k)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-extrabold" title="Quitar este pallet del picking (libera la reserva)">✕</button>` : ""}
+              </div>` : ""}
+            </div>`).join("")}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="pdfPicking('${esc(p.id)}')" class="py-2.5 rounded-xl bg-sky-700 text-white text-xs font-extrabold">🖨️ Hoja de picking (PDF)</button>
+          ${activo ? `<button type="button" onclick="validarTodoPicking()" class="py-2.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ Validar todos</button>` : `<span></span>`}
+          ${p.estado === "VALIDADO" ? `<button type="button" onclick="cargarPickingEnEmbarque('${esc(p.id)}')" class="col-span-2 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-extrabold">🚢 Proceder a embarcar (${g.cajas.toLocaleString()} cj)</button>`
+            : activo ? `<p class="col-span-2 text-center text-[11px] font-bold text-slate-500">Valida todos los pallets para poder embarcar.</p>` : ""}
+          ${activo ? `<button type="button" onclick="anularPicking('${esc(p.id)}')" class="col-span-2 py-2 rounded-xl bg-white border border-rose-300 text-rose-700 text-[11px] font-extrabold">Anular picking (libera las cajas reservadas)</button>` : ""}
+        </div>
+        ${(p.historial || []).length ? `<details class="text-[11px] text-slate-600"><summary class="font-extrabold cursor-pointer">Historial (${p.historial.length})</summary>
+          <ul class="mt-1 space-y-0.5">${p.historial.slice().reverse().map(h => `<li>🕒 ${esc(String(h.fecha || "").slice(0, 16))} · 👤 ${esc(h.usuario || "-")} · ${esc(h.accion || "")}</li>`).join("")}</ul></details>` : ""}`;
+    }
+    function recalcEstadoPicking(p) {
+      if (!ESTADOS_PICK_ACTIVOS.includes(p.estado)) return;
+      p.estado = (p.items || []).length && p.items.every(it => it.validado) ? "VALIDADO" : "ABIERTO";
+    }
+    async function guardarUbicPicking() {
+      const u = String((document.getElementById("pickUbicDestino") || {}).value || "").trim().toUpperCase();
+      await accionPicking(pickVerId, p => { p.ubicacionPicking = u; }, `Ubicación de picking: ${u || "(vacía)"}`);
+    }
+    // Mueve el pallet completo a la ubicación de picking (registro de movimiento normal en la base)
+    async function moverPalletPicking(k, sinRender) {
+      const p = pickingPorId(pickVerId);
+      const u = String((document.getElementById("pickUbicDestino") || {}).value || (p && p.ubicacionPicking) || "").trim().toUpperCase();
+      if (!p || !u) { showToast("⚠️ Escribe la ubicación de picking."); return false; }
+      if (!verificarPalletLibre(k)) return false;
+      const pal = calcularMapaPallets()[k];
+      if (!pal || pal.stockActual <= 0) { showToast(`⚠️ El pallet ${k} no tiene stock.`); return false; }
+      if (String(pal.ubicacion || "").toUpperCase() !== u) {
+        const fh = obtenerFechaHoraActual();
+        const parsed = extraerBloqueYPercha(u);
+        const stock = Number(pal.stockActual || 0);
+        const conv = calcularConversionesPeso(pal.pesoKg, stock);
+        const reg = {
+          id: "MOV-" + Date.now() + "-" + Math.floor(Math.random() * 1000), sku: "",
+          ubicacionAnterior: pal.ubicacion || "", nuevaUbicacion: u,
+          descripcion: pal.descripcion, pallet: pal.pallet, pesoKg: pal.pesoKg || "", cliente: pal.cliente || "",
+          presentacion: pal.presentacion, talla: pal.talla, clase: pal.clase, condicion: pal.condicion || "COMPLETO",
+          cantidadIngreso: 0, fechaIngreso: fh, cantidadEgreso: 0, fechaEgreso: "", stockReal: stock,
+          motivo: "Reubicacion", observaciones: `PICKING ${p.id} · CONTRATO: ${p.contrato || "-"}` + (esUbicBodegaExp(u) ? ` | BODEGA EXPORTACIÓN · CONTENEDOR: ${contDeBodegaExp(u)}` : ""),
+          sinMeta: pal.sinMeta, loteReal: pal.loteReal || "", loteExportacion: pal.loteExportacion || "", color: pal.color,
+          fechaFabricacion: pal.fechaFabricacion || "", usuario: usuarioActual ? usuarioActual.usuario : "",
+          tipoCongelacion: pal.tipoCongelacion || "", bloque: parsed.bloque, percha: parsed.percha,
+          kilos: conv.kilos || "", libras: conv.libras || "", toneladas: conv.toneladas || ""
+        };
+        (indicePallets()[k] || []).forEach(r => {
+          ["nuevaUbicacion", "ubicacionAnterior", "bloque", "percha", "stockReal", "kilos", "libras", "toneladas"].forEach(c => { r[c] = ""; });
+        });
+        versionDatos++;
+        await persistirRegistros([reg]);
+      }
+      const usr = usuarioActual ? usuarioActual.usuario : "", fh2 = obtenerFechaHoraActual();
+      const ok = await accionPicking(p.id, x => {
+        x.ubicacionPicking = u;
+        x.items.forEach(it => { if (clavePallet(it.pallet) === k) { it.movido = true; it.movidoPor = usr; it.movidoEn = fh2; } });
+      }, `Pallet ${k} movido a ${u}`);
+      if (ok && !sinRender) showToast(`✅ ${k} movido a ${u}`);
+      return ok;
+    }
+    async function moverTodosPicking() {
+      const p = pickingPorId(pickVerId);
+      const u = String((document.getElementById("pickUbicDestino") || {}).value || "").trim().toUpperCase();
+      if (!p || !u) { showToast("⚠️ Escribe la ubicación de picking."); return; }
+      const pend = itemsPorPalletPicking(p).filter(x => String(x.ubicActual).toUpperCase() !== u);
+      if (!pend.length) { showToast("✓ Todos los pallets ya están en " + u); return; }
+      if (!confirm(`¿Mover ${pend.length} pallet(s) a ${u}?`)) return;
+      let n = 0;
+      for (const x of pend) { if (await moverPalletPicking(x.k, true)) n++; }
+      showToast(`✅ ${n} de ${pend.length} pallets movidos a ${u}`);
+    }
+    async function validarPalletPicking(k) {
+      const p = pickingPorId(pickVerId);
+      const x = p && itemsPorPalletPicking(p).find(g => g.k === k);
+      if (!x) return;
+      if (x.stock < x.cajas) { try { reproducirAlertaSonoraBloqueo(); } catch (e) {} alert(`⚠️ El pallet ${k} tiene ${x.stock} cj y el picking reserva ${x.cajas} cj. Ajusta el inventario o quita el pallet del picking.`); return; }
+      if (x.condicion && x.condicion !== "COMPLETO") { alert(`⚠️ El pallet ${k} está ${x.condicion}: no es apto para embarque.`); return; }
+      if (p.ubicacionPicking && !x.enUbicPicking && !confirm(`El pallet ${k} está en ${x.ubicActual}, no en ${p.ubicacionPicking}.\n¿Validarlo de todos modos?`)) return;
+      const usr = usuarioActual ? usuarioActual.usuario : "", fh = obtenerFechaHoraActual();
+      await accionPicking(p.id, q => {
+        q.items.forEach(it => { if (clavePallet(it.pallet) === k) { it.validado = true; it.validadoPor = usr; it.validadoEn = fh; } });
+        recalcEstadoPicking(q);
+      }, `Pallet ${k} validado (${x.cajas} cj en ${x.ubicActual})`);
+      sonidoFeedback("ok");
+    }
+    async function desvalidarPalletPicking(k) {
+      await accionPicking(pickVerId, q => {
+        q.items.forEach(it => { if (clavePallet(it.pallet) === k) { it.validado = false; it.validadoPor = ""; it.validadoEn = ""; } });
+        recalcEstadoPicking(q);
+      }, `Validación quitada al pallet ${k}`);
+    }
+    async function validarTodoPicking() {
+      const p = pickingPorId(pickVerId);
+      if (!p) return;
+      const grupos = itemsPorPalletPicking(p).filter(x => !x.validado);
+      const malos = grupos.filter(x => x.problema);
+      if (malos.length) { alert("⚠️ No se puede validar todo. Revisa:\n" + malos.map(x => `${x.pallet}: ${x.problema}`).join("\n")); return; }
+      const fuera = p.ubicacionPicking ? grupos.filter(x => !x.enUbicPicking) : [];
+      if (!confirm(`¿Confirmas que revisaste físicamente ${grupos.length} pallet(s)?` + (fuera.length ? `\n\n⚠️ ${fuera.length} no están en ${p.ubicacionPicking}.` : ""))) return;
+      const usr = usuarioActual ? usuarioActual.usuario : "", fh = obtenerFechaHoraActual();
+      await accionPicking(p.id, q => {
+        q.items.forEach(it => { if (!it.validado) { it.validado = true; it.validadoPor = usr; it.validadoEn = fh; } });
+        recalcEstadoPicking(q);
+      }, `Validados ${grupos.length} pallets`);
+    }
+    async function quitarPalletPicking(k) {
+      if (!confirm(`¿Quitar el pallet ${k} del picking? Sus cajas quedan libres.`)) return;
+      await accionPicking(pickVerId, q => {
+        q.items = q.items.filter(it => clavePallet(it.pallet) !== k);
+        if (!q.items.length) q.estado = "ANULADO"; else recalcEstadoPicking(q);
+      }, `Pallet ${k} quitado del picking`);
+    }
+    async function anularPicking(id) {
+      const motivo = prompt("Motivo para anular el picking (se liberan las cajas reservadas):", "");
+      if (motivo === null) return;
+      await accionPicking(id, q => { q.estado = "ANULADO"; }, `Anulado${motivo ? ": " + motivo : ""}`);
+      showToast("Picking anulado · cajas liberadas");
+    }
+
+    // ---------- Proceder a embarcar ----------
+    function cargarPickingEnEmbarque(id) {
+      const p = pickingPorId(id);
+      if (!p || p.estado !== "VALIDADO") { showToast("⚠️ El picking debe estar VALIDADO para embarcar."); return; }
+      const mapa = calcularMapaPallets();
+      const grupos = itemsPorPalletPicking(p);
+      const malos = grupos.filter(x => x.problema);
+      if (malos.length) { alert("⚠️ Hay pallets con cambios desde la validación:\n" + malos.map(x => `${x.pallet}: ${x.problema}`).join("\n")); return; }
+      const bloqueados = grupos.filter(x => palletTomadoPorOtro(x.k));
+      if (bloqueados.length) { showToast(avisoPalletTomado(bloqueados[0].k, palletTomadoPorOtro(bloqueados[0].k))); return; }
+      const yaEnPlanilla = new Set(itemsEmbarqueActual.map(it => clavePallet(it.pallet)));
+      if (itemsEmbarqueActual.length && !confirm(`La planilla de embarque ya tiene ${itemsEmbarqueActual.length} línea(s). ¿Agregar el picking ${p.id} a esa carga?`)) return;
+      const setVal = (idc, v) => { const el = document.getElementById(idc); if (el && v && !el.value.trim()) el.value = v; };
+      setVal("embContenedor", p.contenedor); setVal("embContrato", p.contrato); setVal("embCliente", p.cliente); setVal("embDestino", p.destino);
+      const estiba = (document.getElementById("embPosicionEstiba") || {}).value || "";
+      let n = 0;
+      (p.items || []).forEach(it => {
+        const k = clavePallet(it.pallet), pal = mapa[k];
+        if (!pal || yaEnPlanilla.has(k)) return;
+        itemsEmbarqueActual.push({
+          uid: Date.now() + Math.random(), pallet: pal.pallet, descripcion: pal.descripcion, presentacion: pal.presentacion,
+          talla: pal.talla, clase: pal.clase, color: pal.color, sinMeta: pal.sinMeta, tipoCongelacion: pal.tipoCongelacion,
+          condicion: pal.condicion, pesoKg: Number(pal.pesoKg || 0), loteReal: pal.loteReal,
+          loteExportacion: it.lote || pal.loteExportacion || "SIN LOTE", fechaFabricacion: pal.fechaFabricacion || "",
+          ubicacionActual: pal.ubicacion, stockOriginal: pal.stockActual, cajasCargar: Number(it.cajas || 0), estiba,
+          picking: p.id
+        });
+        n++;
+      });
+      renderTablaEmbarque();
+      actualizarInfoContenedorEmbarque();
+      const numCont = document.getElementById("embContenedor").value.trim();
+      tomarPalletsApp(grupos.map(x => x.k), numCont.toUpperCase());
+      if (numCont) { marcarContenedorEnCarga(numCont); publicarEmbarqueEnVivo(); }
+      cerrarModalPicking();
+      switchTab("embarques");
+      const cuerpo = document.getElementById("embCuerpoPlanilla");
+      if (cuerpo && cuerpo.classList.contains("hidden")) cuerpo.classList.remove("hidden");
+      setTimeout(() => { const t = document.getElementById("embCuerpoPlanilla"); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+      showToast(`🚢 Picking ${p.id}: ${n} línea(s) cargadas en la planilla. Asigna la fila de estiba y cierra el embarque.`);
+    }
+    // Al cerrar un embarque: los pickings cuyos pallets se embarcaron quedan EMBARCADOS
+    function marcarPickingsEmbarcados(items, doc, contenedor) {
+      const cargados = {};
+      (items || []).forEach(it => { const k = clavePallet(it.pallet); cargados[k] = (cargados[k] || 0) + Number(it.cajasCargar || 0); });
+      pickingsActivos().forEach(p => {
+        const porPal = {};
+        (p.items || []).forEach(it => { const k = clavePallet(it.pallet); porPal[k] = (porPal[k] || 0) + Number(it.cajas || 0); });
+        const ks = Object.keys(porPal);
+        const desdePicking = (items || []).some(it => it.picking === p.id);
+        if (!ks.length || !(desdePicking || ks.every(k => cargados[k]))) return;
+        const faltan = ks.filter(k => (cargados[k] || 0) < porPal[k]);
+        accionPicking(p.id, q => { q.estado = "EMBARCADO"; q.docEmbarque = doc; q.contenedor = normCont(contenedor || q.contenedor || ""); q.fechaEmbarque = obtenerFechaHoraActual(); },
+          `Embarcado en ${contenedor} (${doc})` + (faltan.length ? ` · ⚠️ con menos cajas en: ${faltan.join(", ")}` : ""));
+      });
+    }
+
+    // ---------- Hoja de picking (PDF) ----------
+    function htmlPdfItemsPicking({ titulo, cabecera, items, conCheck, mapaUbic }) {
+      const td = 'style="border:1px solid #cbd5e1; padding:3px 4px;"', tdR = 'style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;"';
+      const th = 'style="border:1px solid #312e81; padding:4px; background:#312e81; color:#fff;"';
+      const lista = items.slice().sort((a, b) => ORDEN_NUM.compare((mapaUbic && mapaUbic[clavePallet(a.pallet)]) || a.ubicacionOrigen || "", (mapaUbic && mapaUbic[clavePallet(b.pallet)]) || b.ubicacionOrigen || "") || ORDEN_NUM.compare(a.pallet, b.pallet));
+      let tot = 0, kg = 0;
+      const filas = lista.map((it, i) => {
+        tot += Number(it.cajas || 0); kg += Number(it.pesoKg || 0) * Number(it.cajas || 0);
+        const ub = (mapaUbic && mapaUbic[clavePallet(it.pallet)]) || it.ubicacionOrigen || "S/U";
+        return `<tr><td ${td}>${i + 1}</td><td ${td}><strong>${esc(ub)}</strong></td><td ${td}><strong>${esc(it.pallet)}</strong></td><td ${td}>${esc(it.producto)}</td><td ${td}>${esc(it.presentacion)}</td>
+          <td ${td}>${esc(it.talla)}</td><td ${td}>${esc(it.clase)} / ${esc(it.color)}</td><td ${td}>${esc(textoMeta(it.meta))}</td><td ${td}>${esc(it.lote)}</td>
+          <td ${tdR}><strong>${Number(it.cajas).toLocaleString()}</strong></td><td ${tdR}>${Number(it.cajasPallet || 0).toLocaleString()}</td>
+          ${conCheck ? `<td style="border:1px solid #cbd5e1; padding:3px 4px; text-align:center; font-size:12px;">${it.validado ? "✔" : "☐"}</td><td ${td}>${esc(it.validadoPor || "")}</td>` : ""}</tr>`;
+      }).join("");
+      return `<div style="font-family: Arial, sans-serif; color:#0f172a;">
+        ${construirEncabezadoIsoPdf(titulo, "Pallets a tomar ordenados por ubicación / Pallets to pick sorted by location", CODIGO_FORMATO_PICKING, obtenerFechaHoyISO())}
+        <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:8px;"><tr>${cabecera.map(([k, v]) => `<td ${td}><strong>${esc(k)}:</strong> ${esc(v || "-")}</td>`).join("")}</tr></table>
+        <table style="width:100%; border-collapse:collapse; font-size:9px;"><thead><tr>
+          <th ${th}>#</th><th ${th}>Ubicación<br/>Location</th><th ${th}>Pallet</th><th ${th}>Producto<br/>Product</th><th ${th}>Presentación<br/>Packing</th><th ${th}>Talla<br/>Size</th>
+          <th ${th}>Clase / Color</th><th ${th}>Metabisulfito</th><th ${th}>Lote</th><th ${th}>Tomar<br/>Pick</th><th ${th}>Cajas pallet</th>${conCheck ? `<th ${th}>OK</th><th ${th}>Validó</th>` : ""}</tr></thead>
+          <tbody>${filas}<tr style="background:#e0e7ff; font-weight:bold;"><td colspan="9" ${tdR}>TOTAL</td><td ${tdR}>${tot.toLocaleString()}</td><td ${tdR}>${formatearKilosStr(kg)} kg</td>${conCheck ? `<td colspan="2" ${td}></td>` : ""}</tr></tbody></table>
+        ${typeof firmasPdf === "function" ? firmasPdf(["Preparó picking<br/>Picked by", "Validó<br/>Checked by", "Supervisor de Embarque<br/>Shipping Supervisor"]) : ""}
+        <p style="font-size:9px; color:#64748b; margin-top:6px;">Emitido / Issued: ${obtenerFechaHoraActual()} · ${esc(usuarioActual ? usuarioActual.usuario : "")}</p></div>`;
+    }
+    function pdfPicking(id) {
+      const p = pickingPorId(id);
+      if (!p) return;
+      const mapa = calcularMapaPallets();
+      const ubic = {};
+      (p.items || []).forEach(it => { const k = clavePallet(it.pallet); ubic[k] = mapa[k] ? (mapa[k].ubicacion || "S/U") : "S/U"; });
+      abrirModalVistaPdf(`Hoja de picking ${p.id}`, htmlPdfItemsPicking({
+        titulo: `HOJA DE PICKING ${esc(p.id)}<br/><span style='font-size:10.5px; color:#075985;'>PICKING LIST</span>`,
+        cabecera: [["Contrato", p.contrato], ["Cliente", p.cliente], ["Contenedor", p.contenedor], ["Ubicación picking", p.ubicacionPicking], ["Estado", p.estado], ["Creado", `${p.usuario || ""} ${String(p.fecha || "").slice(0, 16)}`]],
+        items: p.items || [], conCheck: true, mapaUbic: ubic
+      }), `PICKING_${p.id}.pdf`, "landscape");
+    }
+
     // ==================== INICIAR PL (mensaje a WhatsApp al cerrar el contenedor) ====================
     function textoPL(emb) {
       const grupos = {};
@@ -7670,6 +8482,7 @@
 
     function renderEmbarquesDelDia() {
       try { renderPendientesPreembarque(); } catch (e) { console.error(e); }
+      try { renderPanelPicking(); } catch (e) { console.error(e); }
       const fechaTarget = fechaFiltroGlobal || obtenerFechaHoyISO();
       const lblFecha = document.getElementById("embDiaFechaLabel");
       const badgeTot = document.getElementById("embDiaTotalBadge");
@@ -12188,7 +13001,9 @@
           <select onchange="setMaxTallasSug(Number(this.value))" class="bg-transparent outline-none font-extrabold">
             ${[1, 2, 3, 4].map(n => `<option value="${n}" ${sugReglas.maxTallas === n ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
 
-      const base = filas.filter(x => !sugReglas.completo || x.apto);
+      try { renderPlanificadorEmbarque(); } catch (e) { console.error(e); }
+      // Lo reservado en pickings activos no se sugiere
+      const base = restarReservasFilas(filas.filter(x => !sugReglas.completo || x.apto), reservasPicking()).map(x => ({ ...x, cajas: x.cajasDisp }));
       const grupos = {};
       base.forEach(x => {
         const k = [x.producto,
@@ -12300,12 +13115,13 @@
 
       const resVista = res.slice(0, busqLimiteDetalle);
       busqUltimosPallets = [...new Set(res.map(x => clavePallet(x.pallet)))];
+      const reservasBusq = reservasPicking();
       document.getElementById("busqTablaDetalle").innerHTML = res.length ? resVista.map(x => {
         const kp = clavePallet(x.pallet), marcado = busqPalletsSel.has(kp);
         return `
         <tr class="${marcado ? "bg-sky-100" : ""} hover:bg-sky-50 cursor-pointer" onclick="abrirFichaPallet('${esc(x.pallet)}')" title="Ver trazabilidad del pallet">
           <td class="p-2 text-center" onclick="event.stopPropagation()"><input type="checkbox" data-pallet="${esc(kp)}" ${marcado ? "checked" : ""} onclick="event.stopPropagation(); toggleSelPalletBusq(this.dataset.pallet, this.checked)" class="w-4 h-4 accent-sky-600 align-middle" /></td>
-          <td class="p-2 font-extrabold text-slate-900">${esc(x.pallet)}</td>
+          <td class="p-2 font-extrabold text-slate-900">${esc(x.pallet)}${reservasBusq[kp] ? ` <span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-extrabold" title="Reservado en picking">📋 ${esc(reservasBusq[kp].ids.join(", "))}</span>` : ""}</td>
           <td class="p-2 font-bold text-indigo-800">${esc(x.ubicacion)}</td>
           <td class="p-2">${esc(x.producto)}</td><td class="p-2">${esc(x.presentacion)}</td>
           <td class="p-2 font-bold">${esc(x.talla)}</td><td class="p-2">${esc(x.clase)} / ${esc(x.color)}</td>
@@ -14613,6 +15429,7 @@
             try { localStorage.setItem("seg_wa_auto_v1", waAutoActivo ? "1" : ""); } catch (e) {}
           }
           if (Array.isArray(data.guias)) { try { data.guias.forEach(g => guardarGuiaLocal(g)); } catch (e) {} }
+          if (Array.isArray(data.pickings)) { try { aplicarPickingsServidor(data.pickings); } catch (e) { console.error(e); } }
           if (Array.isArray(data.reportesTurno)) {
             reportesTurnoServidor = data.reportesTurno;
             try { localStorage.setItem("seg_reportes_turno_v1", JSON.stringify(reportesTurnoServidor)); } catch (e) {}
@@ -14803,9 +15620,12 @@
     }
 
     // ==================== VERSIÓN E INFORMACIÓN DE LA APP ====================
-    const APP_VERSION = "5.54.26";
+    const APP_VERSION = "5.55.26";
     const APP_FECHA_VERSION = "14/12/2026";
     const NOVEDADES_VERSION = [
+      "Picking de pedidos en Embarque: reserva, mueve a ubicación de picking, valida y embarca",
+      "Lo reservado en un picking no se ofrece en pickings nuevos ni en sugerencias",
+      "Sugerencias para embarcar con parámetros: la app arma la carga con lo disponible",
       "Búsqueda: lotes corregidos (las cajas con lote ya no salen como SIN LOTE)",
       "Búsqueda: selecciona pallets específicos e imprime solo esos",
       "Movimiento: la cantidad del pallet se acepta o se edita antes de moverlo",
