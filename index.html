@@ -445,7 +445,7 @@
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.55.26</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.56.26</span> · ROSASUD S.A.S.</p>
   </div>
 
   <!-- ==================== PANTALLA DE ACCESO / IDENTIFICACIÓN ==================== -->
@@ -478,7 +478,7 @@
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.55.26</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.56.26</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -530,7 +530,7 @@
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.55.26</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.56.26</span></button>
         <button type="button" id="btnEnVivo" onclick="abrirEnVivo()" title="En vivo: lo que hace cada usuario" class="hidden px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500/25 border border-sky-300/40 text-sky-100">📡</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / English" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 EN</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -1414,6 +1414,12 @@
               <div id="invAlcanceChips" class="grid grid-cols-4 sm:grid-cols-9 gap-1.5"></div>
             </div>
             <div id="invResumenAlcance" class="bg-teal-50 border border-teal-200 rounded-xl p-3 text-xs font-bold text-teal-950"></div>
+            <div>
+              <label for="invEquipo" class="block text-[11px] font-extrabold uppercase text-teal-900 mb-1">👥 Personas que realizan el inventario *</label>
+              <input type="text" id="invEquipo" autocomplete="off" oninput="this.value=this.value.toUpperCase()" placeholder="NOMBRES Y APELLIDOS, SEPARADOS POR COMA"
+                class="w-full bg-teal-50/40 border-2 border-teal-500/50 focus:border-teal-700 rounded-xl px-3 py-2.5 text-sm font-extrabold uppercase outline-none" />
+              <p class="text-[10px] text-slate-500 mt-1">Obligatorio. Escribe el nombre completo de cada persona que cuenta (ej. JUAN PÉREZ, MARÍA LÓPEZ).</p>
+            </div>
             <button type="button" onclick="iniciarAuditoria()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-lg shadow-teal-600/30">
               ▶ INICIAR INVENTARIO
             </button>
@@ -2504,9 +2510,9 @@
         <div class="flex flex-wrap items-center justify-end gap-2">
           <div class="flex flex-wrap items-center gap-1.5">
             <span id="busqSelInfo" class="text-[11px] font-extrabold text-slate-500">0 pallets seleccionados</span>
-            <button type="button" onclick="seleccionarVisiblesBusq()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-sky-500 text-slate-700 text-[11px] font-extrabold">☑ Seleccionar todos (filtro)</button>
+            <button type="button" onclick="seleccionarVisiblesBusq()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-sky-500 text-slate-700 text-[11px] font-extrabold">☑ Seleccionar los de la tabla</button>
             <button type="button" onclick="limpiarSeleccionBusq()" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-rose-500 text-slate-700 text-[11px] font-extrabold">✕ Quitar selección</button>
-            <button type="button" id="busqBtnImprimirSel" onclick="generarPdfBusqueda(true)" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-[11px] font-extrabold disabled:opacity-40" disabled>🖨️ Imprimir seleccionados</button>
+            <button type="button" id="busqBtnImprimirSel" onclick="imprimirSeleccionBusq()" class="px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-[11px] font-extrabold disabled:opacity-40" disabled>🖨️ Imprimir seleccionados</button>
           </div>
         </div>
         <p class="text-[11px] text-slate-500">Marca la casilla ☐ de cada pallet que quieras imprimir. Toca la fila para ver su trazabilidad.</p>
@@ -3042,7 +3048,7 @@
       <div class="info-cabecera">
         <button type="button" onclick="cerrarInfoApp()" class="info-cerrar" aria-label="Cerrar">✕</button>
         <div class="info-logo" data-logo-noah="splash"></div>
-        <p class="info-version no-traducir">Versión <span class="app-version-num">6.55.26</span></p>
+        <p class="info-version no-traducir">Versión <span class="app-version-num">6.56.26</span></p>
         <p class="info-by no-traducir">By <strong>Jorman Galarza</strong></p>
       </div>
       <div id="infoAppCuerpo" class="p-4 space-y-3 text-xs text-slate-700"></div>
@@ -8433,7 +8439,7 @@
       ordenes = lista.concat(pend);
       guardarOrdenesLocal();
       try { if (tabActual === "seguimiento") renderSeguimiento(); llenarSelectPIEmbarque(); } catch (e) { console.error(e); }
-      if (pend.length) setTimeout(() => pend.forEach(o => guardarOrdenServidor(o)), 1500);
+      if (pend.length) setTimeout(() => guardarPIServidor(pend, []), 1500);
     }
     const ordenesPendientes = () => ordenes.filter(o => o.estado !== "CERRADA" && o.estado !== "ANULADA");
     function lotesDeOrden(o) { return [...new Set(String(o.lotes || "").toUpperCase().split(/[\s,;\/]+/).map(x => x.trim()).filter(Boolean))]; }
@@ -8442,6 +8448,8 @@
       if (!t) return "";
       if (c === "talla") return normTalla(t);
       if (c === "producto") return limpiarProductoApp(t);
+      // Presentación: "10*2LB", "10 X 2 LBS" y "10X2LBS" son lo mismo
+      if (c === "presentacion") return t.replace(/\s+/g, "").replace(/[*×]/g, "X").replace(/LBS\b/g, "LB").replace(/KGS\b/g, "KG");
       return t;
     }
 
@@ -8480,59 +8488,6 @@
       r.dias = Math.max(0, Math.floor((fin - inicio) / 86400000));
       r.estadoAvance = !r.producido ? "SIN PRODUCCIÓN" : r.embarcado >= cant && cant ? "EMBARCADA" : r.producido >= cant ? "PRODUCIDA" : "EN PRODUCCIÓN";
       return r;
-    }
-
-    // ---------- Vista ----------
-    function renderSeguimiento() {
-      const lista = document.getElementById("segLista");
-      if (!lista) return;
-      const txt = quitarTildes(segTexto).toUpperCase();
-      const base = ordenes.filter(o => o.estado !== "ANULADA")
-        .filter(o => segFiltro === "TODAS" || (segFiltro === "CERRADAS" ? o.estado === "CERRADA" : o.estado !== "CERRADA"))
-        .filter(o => !txt || quitarTildes([o.pi, o.cliente, o.lotes, o.producto, o.talla].join(" ")).toUpperCase().includes(txt))
-        .map(o => ({ o, c: calcularOrden(o) }))
-        .sort((a, b) => ORDEN_NUM.compare(String(a.o.pi), String(b.o.pi)) || ORDEN_NUM.compare(a.o.id, b.o.id));
-      const pend = ordenesPendientes().map(o => calcularOrden(o));
-      const k = (t, v, cls = "") => `<div class="bg-white border border-slate-200 rounded-xl p-2"><span class="block text-[10px] text-slate-500">${t}</span><strong class="text-base ${cls}">${v}</strong></div>`;
-      document.getElementById("segKpis").innerHTML =
-        k("Órdenes pendientes", pend.length) +
-        k("Cajas pedidas", pend.reduce((a, c) => a + c.cantidad, 0).toLocaleString()) +
-        k("Producidas", pend.reduce((a, c) => a + c.producido, 0).toLocaleString(), "text-teal-700") +
-        k("Embarcadas", pend.reduce((a, c) => a + c.embarcado, 0).toLocaleString(), "text-blue-700") +
-        k("Con alertas", pend.filter(c => c.alertas.length).length, pend.some(c => c.alertas.length) ? "text-rose-600" : "");
-      document.querySelectorAll(".seg-filtro").forEach(b => b.classList.toggle("activo", b.dataset.f === segFiltro));
-      const barra = (pct, cls) => `<div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${cls}" style="width:${pct}%"></div></div>`;
-      const colorEstado = { "SIN PRODUCCIÓN": "bg-slate-100 text-slate-600", "EN PRODUCCIÓN": "bg-amber-100 text-amber-800", "PRODUCIDA": "bg-teal-100 text-teal-800", "EMBARCADA": "bg-blue-100 text-blue-800" };
-      lista.innerHTML = base.length ? base.map(({ o, c }) => `
-        <div class="border-2 ${c.alertas.length ? "border-rose-300" : o.estado === "CERRADA" ? "border-slate-200 opacity-80" : "border-slate-200"} bg-white rounded-xl overflow-hidden">
-          <button type="button" onclick="segAbierta = segAbierta === '${esc(o.id)}' ? '' : '${esc(o.id)}'; renderSeguimiento()" class="w-full text-left p-2.5 space-y-1.5 hover:bg-slate-50">
-            <div class="flex flex-wrap items-start justify-between gap-2">
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-slate-900">PI ${esc(o.pi || "-")} <span class="text-slate-400 font-bold">· ${esc(o.cliente || "SIN CLIENTE")}</span>
-                  <span class="ml-1 px-1.5 py-0.5 rounded text-[9px] font-extrabold ${colorEstado[c.estadoAvance]}">${c.estadoAvance}</span>
-                  ${o.estado === "CERRADA" ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-slate-200 text-slate-600">CERRADA</span>' : ""}
-                  ${c.alertas.length ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-rose-100 text-rose-700">⚠️ ${c.alertas.length} alerta${c.alertas.length > 1 ? "s" : ""}</span>` : ""}
-                  ${o._pendiente ? '<span class="text-[9px] font-extrabold text-amber-700">📶 por enviar</span>' : ""}</p>
-                <p class="text-[11px] font-bold text-slate-600 truncate">${esc(o.producto || "-")} · ${esc(o.presentacion || "-")} · ${esc(o.talla || "-")} · ${esc(o.clase || "-")}/${esc(o.color || "-")}</p>
-                <p class="text-[10px] text-slate-500 truncate">🏷️ ${esc(c.lotes.join(", ") || "Sin lotes")}</p>
-              </div>
-              <div class="text-right shrink-0">
-                <p class="text-sm font-extrabold text-slate-900 leading-none">${c.cantidad.toLocaleString()} cj</p>
-                <p class="text-[10px] font-bold text-slate-500">${c.primer ? "1er pallet " + esc(fmtFechaMs(c.primer)) : "Sin pallets"}</p>
-                <p class="text-[10px] font-extrabold ${c.dias > 15 ? "text-rose-600" : "text-slate-600"}">⏱ ${c.dias} día${c.dias === 1 ? "" : "s"} abierta</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px] font-bold">
-              <span class="text-teal-800">Producido ${c.producido.toLocaleString()} cj · ${c.pctProd}%</span>
-              <span class="text-blue-800 text-right">Embarcado ${c.embarcado.toLocaleString()} cj · ${c.pctEmb}%</span>
-              ${barra(c.pctProd, "bg-teal-500")}${barra(c.pctEmb, "bg-blue-600")}
-              <span class="text-slate-500">En cámara/bodega: ${c.stock.toLocaleString()} cj</span>
-              <span class="text-slate-500 text-right">${c.faltaProducir ? `Falta producir ${c.faltaProducir.toLocaleString()}` : "✓ Producción completa"}</span>
-            </div>
-          </button>
-          ${segAbierta === o.id ? detalleOrdenHtml(o, c) : ""}
-        </div>`).join("")
-        : `<p class="text-xs text-slate-400 text-center p-4">${segFiltro === "PENDIENTES" ? "No hay órdenes pendientes." : "No hay órdenes."} Crea una con “+ Nueva orden”.</p>`;
     }
 
     function detalleOrdenHtml(o, c) {
@@ -8585,22 +8540,134 @@
                 </tr>`).join("")}</tbody>
             </table>
           </div>
-          ${o.obs ? `<p class="text-[10.5px] text-slate-600">📝 ${esc(o.obs)}</p>` : ""}
-          <p class="text-[10px] text-slate-400">Creada por ${esc(o.usuario || "-")} · ${esc(String(o.fecha || "").slice(0, 16))}${o.fechaCierre ? " · Cerrada " + esc(String(o.fechaCierre).slice(0, 16)) : ""}</p>
+          <p class="text-[10px] text-slate-400">Línea creada por ${esc(o.usuario || "-")} · ${esc(String(o.fecha || "").slice(0, 16))}</p>
+        </div>`;
+    }
+
+    // ---------- Vista: una tarjeta por PI con sus lotes (V6.56.26) ----------
+    let segLineaAbierta = "";
+    function lineasDePI(pi, incluirAnuladas) {
+      return ordenes.filter(o => String(o.pi).toUpperCase() === String(pi).toUpperCase() && (incluirAnuladas || o.estado !== "ANULADA"));
+    }
+    function estadoPI(lineas) { return lineas.length && lineas.every(o => o.estado === "CERRADA") ? "CERRADA" : "ABIERTA"; }
+    function resumenPI(lineas) {
+      const cs = lineas.map(o => ({ o, c: calcularOrden(o) }));
+      const t = { pedido: 0, producido: 0, embarcado: 0, stock: 0, alertas: 0, primer: 0, porPres: {} };
+      cs.forEach(({ o, c }) => {
+        t.pedido += c.cantidad; t.producido += Math.min(c.producido, c.cantidad || c.producido); t.embarcado += Math.min(c.embarcado, c.cantidad || c.embarcado);
+        t.stock += c.stock; t.alertas += c.alertas.length;
+        if (c.primer && (!t.primer || c.primer < t.primer)) t.primer = c.primer;
+        const kp = o.presentacion || "SIN PRESENTACIÓN";
+        const g = t.porPres[kp] = t.porPres[kp] || { pedido: 0, producido: 0, embarcado: 0 };
+        g.pedido += c.cantidad; g.producido += c.producido; g.embarcado += c.embarcado;
+      });
+      t.pctProd = t.pedido ? Math.min(100, Math.round(t.producido / t.pedido * 100)) : 0;
+      t.pctEmb = t.pedido ? Math.min(100, Math.round(t.embarcado / t.pedido * 100)) : 0;
+      const o0 = lineas[0] || {};
+      const inicio = t.primer || (parseFechaRegistro(o0.fecha) || new Date()).getTime();
+      const cierre = estadoPI(lineas) === "CERRADA" ? lineas.map(o => parseFechaRegistro(o.fechaCierre)).filter(Boolean).sort((a, b) => b - a)[0] : null;
+      t.dias = Math.max(0, Math.floor(((cierre ? cierre.getTime() : Date.now()) - inicio) / 86400000));
+      t.lineas = cs;
+      return t;
+    }
+    function renderSeguimiento() {
+      const lista = document.getElementById("segLista");
+      if (!lista) return;
+      const txt = quitarTildes(segTexto).toUpperCase();
+      const pis = {};
+      ordenes.filter(o => o.estado !== "ANULADA").forEach(o => { const k = String(o.pi || "SIN PI").toUpperCase(); (pis[k] = pis[k] || []).push(o); });
+      let grupos = Object.entries(pis).map(([pi, ls]) => ({ pi, ls, estado: estadoPI(ls) }))
+        .filter(g => segFiltro === "TODAS" || (segFiltro === "CERRADAS" ? g.estado === "CERRADA" : g.estado !== "CERRADA"))
+        .filter(g => !txt || quitarTildes([g.pi].concat(g.ls.map(o => [o.cliente, o.lotes, o.producto, o.talla, o.presentacion].join(" "))).join(" ")).toUpperCase().includes(txt))
+        .sort((a, b) => ORDEN_NUM.compare(a.pi, b.pi));
+      const pendientes = Object.values(pis).filter(ls => estadoPI(ls) !== "CERRADA").map(resumenPI);
+      const k = (t, v, cls = "") => `<div class="bg-white border border-slate-200 rounded-xl p-2"><span class="block text-[10px] text-slate-500">${t}</span><strong class="text-base ${cls}">${v}</strong></div>`;
+      document.getElementById("segKpis").innerHTML =
+        k("PI pendientes", pendientes.length) +
+        k("Cajas pedidas", pendientes.reduce((a, t) => a + t.pedido, 0).toLocaleString()) +
+        k("Producidas", pendientes.reduce((a, t) => a + t.producido, 0).toLocaleString(), "text-teal-700") +
+        k("Embarcadas", pendientes.reduce((a, t) => a + t.embarcado, 0).toLocaleString(), "text-blue-700") +
+        k("PI con alertas", pendientes.filter(t => t.alertas).length, pendientes.some(t => t.alertas) ? "text-rose-600" : "");
+      document.querySelectorAll(".seg-filtro").forEach(b => b.classList.toggle("activo", b.dataset.f === segFiltro));
+      const barra = (pct, cls) => `<div class="h-1.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${cls}" style="width:${pct}%"></div></div>`;
+      lista.innerHTML = grupos.length ? grupos.map(g => {
+        const t = resumenPI(g.ls);
+        const abierta = segAbierta === g.pi;
+        const cliente = g.ls.find(o => o.cliente) ? g.ls.find(o => o.cliente).cliente : "SIN CLIENTE";
+        return `
+        <div class="border-2 ${t.alertas ? "border-rose-300" : "border-slate-200"} ${g.estado === "CERRADA" ? "opacity-80" : ""} bg-white rounded-xl overflow-hidden">
+          <button type="button" onclick="segAbierta = segAbierta === '${esc(g.pi)}' ? '' : '${esc(g.pi)}'; segLineaAbierta=''; renderSeguimiento()" class="w-full text-left p-2.5 space-y-1.5 hover:bg-slate-50">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900">${esc(g.pi)} <span class="text-slate-500 font-bold">· ${esc(cliente)}</span>
+                  ${g.estado === "CERRADA" ? '<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-slate-200 text-slate-600">CERRADA</span>' : ""}
+                  ${t.alertas ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-rose-100 text-rose-700">⚠️ ${t.alertas} alerta${t.alertas > 1 ? "s" : ""}</span>` : ""}
+                  ${g.ls.some(o => o._pendiente) ? '<span class="text-[9px] font-extrabold text-amber-700">📶 por enviar</span>' : ""}</p>
+                <p class="text-[10.5px] text-slate-600 truncate">🏷️ ${g.ls.length} lote${g.ls.length > 1 ? "s" : ""}: ${esc(g.ls.map(o => o.lotes).join(", "))}</p>
+                <p class="text-[10px] text-slate-500">${Object.entries(t.porPres).map(([p, x]) => `<span class="mr-2">${esc(p)}: <strong>${x.pedido.toLocaleString()}</strong> cj</span>`).join("")}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-sm font-extrabold text-slate-900 leading-none">${t.pedido.toLocaleString()} cj</p>
+                <p class="text-[10px] font-bold text-slate-500">${t.primer ? "1er pallet " + esc(fmtFechaMs(t.primer)) : "Sin pallets"}</p>
+                <p class="text-[10px] font-extrabold ${t.dias > 15 ? "text-rose-600" : "text-slate-600"}">⏱ ${t.dias} día${t.dias === 1 ? "" : "s"} abierta</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-0.5 text-[10px] font-bold">
+              <span class="text-teal-800">Producido ${t.producido.toLocaleString()} cj · ${t.pctProd}%</span>
+              <span class="text-blue-800 text-right">Embarcado ${t.embarcado.toLocaleString()} cj · ${t.pctEmb}%</span>
+              ${barra(t.pctProd, "bg-teal-500")}${barra(t.pctEmb, "bg-blue-600")}
+            </div>
+          </button>
+          ${abierta ? detallePIHtml(g.pi, g.ls, t, g.estado) : ""}
+        </div>`;
+      }).join("") : `<p class="text-xs text-slate-400 text-center p-4">${segFiltro === "PENDIENTES" ? "No hay órdenes pendientes." : "No hay órdenes."} Crea una con “+ Nueva orden”.</p>`;
+    }
+    function detallePIHtml(pi, ls, t, estado) {
+      const th = (x, r) => `<th class="p-1.5 ${r ? "text-right" : ""}">${x}</th>`;
+      const piJs = esc(pi).replace(/'/g, "\\'");
+      return `
+        <div class="border-t border-slate-200 bg-slate-50 p-2.5 space-y-2">
+          <div class="overflow-x-auto border border-slate-200 rounded-lg bg-white">
+            <table class="w-full text-left border-collapse text-[10.5px] whitespace-nowrap">
+              <thead><tr class="bg-indigo-900 text-white">${th("Lote")}${th("Producto")}${th("Presentación")}${th("Talla")}${th("Clase")}${th("Color")}${th("Pedido", 1)}${th("Producido", 1)}${th("Embarcado", 1)}${th("En cámara", 1)}${th("Avance", 1)}</tr></thead>
+              <tbody class="divide-y divide-slate-100">${t.lineas.map(({ o, c }) => {
+                const mal = campo => c.alertas.some(a => a.campo === CAMPOS_ORDEN_MATCH.find(x => x[0] === campo)[1]) ? "bg-rose-100 text-rose-800 font-extrabold" : "";
+                return `
+                <tr class="hover:bg-indigo-50 cursor-pointer ${segLineaAbierta === o.id ? "bg-indigo-50" : ""}" onclick="segLineaAbierta = segLineaAbierta === '${esc(o.id)}' ? '' : '${esc(o.id)}'; renderSeguimiento()" title="Ver los pallets de este lote">
+                  <td class="p-1.5 font-extrabold">${c.alertas.length ? "⚠️ " : ""}${esc(o.lotes)}</td>
+                  <td class="p-1.5 ${mal("producto")}">${esc(o.producto || "-")}</td><td class="p-1.5 ${mal("presentacion")}">${esc(o.presentacion || "-")}</td>
+                  <td class="p-1.5 ${mal("talla")}">${esc(o.talla || "-")}</td><td class="p-1.5 ${mal("clase")}">${esc(o.clase || "-")}</td><td class="p-1.5 ${mal("color")}">${esc(o.color || "-")}</td>
+                  <td class="p-1.5 text-right font-extrabold">${c.cantidad.toLocaleString()}</td><td class="p-1.5 text-right text-teal-800">${c.producido.toLocaleString()}</td>
+                  <td class="p-1.5 text-right text-blue-800">${c.embarcado.toLocaleString()}</td><td class="p-1.5 text-right">${c.stock.toLocaleString()}</td>
+                  <td class="p-1.5 text-right font-bold">${c.pctProd}% / ${c.pctEmb}%</td>
+                </tr>
+                ${segLineaAbierta === o.id ? `<tr><td colspan="11" class="p-0 whitespace-normal">${detalleOrdenHtml(o, c)}</td></tr>` : ""}`;
+              }).join("")}</tbody>
+              <tfoot>
+                ${Object.entries(t.porPres).map(([p, x]) => `<tr class="bg-indigo-50 font-bold"><td colspan="6" class="p-1.5 text-right">Subtotal ${esc(p)}</td><td class="p-1.5 text-right">${x.pedido.toLocaleString()}</td><td class="p-1.5 text-right">${x.producido.toLocaleString()}</td><td class="p-1.5 text-right">${x.embarcado.toLocaleString()}</td><td colspan="2"></td></tr>`).join("")}
+                <tr class="bg-indigo-100 font-extrabold"><td colspan="6" class="p-1.5 text-right">TOTAL PI</td><td class="p-1.5 text-right">${t.pedido.toLocaleString()}</td><td class="p-1.5 text-right">${t.producido.toLocaleString()}</td><td class="p-1.5 text-right">${t.embarcado.toLocaleString()}</td><td class="p-1.5 text-right">${t.stock.toLocaleString()}</td><td class="p-1.5 text-right">${t.pctProd}% / ${t.pctEmb}%</td></tr>
+              </tfoot>
+            </table>
+          </div>
+          <p class="text-[10px] text-slate-500">Toca un lote para ver sus pallets. Avance = producido / embarcado sobre lo pedido.</p>
+          ${ls[0] && ls[0].obs ? `<p class="text-[10.5px] text-slate-600">📝 ${esc(ls[0].obs)}</p>` : ""}
           <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="abrirFormOrden('${esc(o.id)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-extrabold">✏️ Editar</button>
-            ${o.estado === "CERRADA"
-              ? `<button type="button" onclick="cambiarEstadoOrden('${esc(o.id)}', 'ABIERTA')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-extrabold">↩ Reabrir</button>`
-              : `<button type="button" onclick="cambiarEstadoOrden('${esc(o.id)}', 'CERRADA')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✓ Cerrar orden</button>`}
-            <button type="button" onclick="cambiarEstadoOrden('${esc(o.id)}', 'ANULADA')" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-700 text-[11px] font-extrabold">Anular</button>
+            <button type="button" onclick="abrirFormOrden('${piJs}')" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white text-[11px] font-extrabold">✏️ Editar PI</button>
+            ${estado === "CERRADA"
+              ? `<button type="button" onclick="cambiarEstadoPI('${piJs}', 'ABIERTA')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-extrabold">↩ Reabrir</button>`
+              : `<button type="button" onclick="cambiarEstadoPI('${piJs}', 'CERRADA')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✓ Cerrar PI</button>`}
+            <button type="button" onclick="cambiarEstadoPI('${piJs}', 'ANULADA')" class="px-3 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-700 text-[11px] font-extrabold">Anular PI</button>
           </div>
         </div>`;
     }
 
-    // ---------- Crear / editar ----------
-    function abrirFormOrden(id) {
-      const o = id ? ordenes.find(x => x.id === id) : null;
-      segEdit = o ? JSON.parse(JSON.stringify(o)) : { id: "", pi: "", cliente: "", producto: "", lotes: "", talla: "", presentacion: "", cantidad: "", clase: "", color: "", obs: "", estado: "ABIERTA" };
+    // ---------- Crear / editar una PI con sus lotes ----------
+    function lineaOrdenVacia() { return { id: "", lotes: "", producto: "", presentacion: "", talla: "", clase: "", color: "", cantidad: "" }; }
+    function abrirFormOrden(pi) {
+      const ls = pi ? lineasDePI(pi) : [];
+      segEdit = ls.length
+        ? { piOriginal: pi, pi: ls[0].pi, cliente: (ls.find(o => o.cliente) || {}).cliente || "", obs: ls[0].obs || "", lineas: ls.map(o => JSON.parse(JSON.stringify(o))), quitar: [] }
+        : { piOriginal: "", pi: "", cliente: "", obs: "", lineas: [lineaOrdenVacia()], quitar: [] };
       actualizarOpcionesPlan();
       renderFormOrden();
       const m = document.getElementById("modalOrden"); m.classList.remove("hidden"); m.classList.add("flex");
@@ -8609,114 +8676,232 @@
     function renderFormOrden() {
       const e = segEdit, box = document.getElementById("contenidoOrden");
       if (!e || !box) return;
-      const inp = (k, etq, ph, dl = "", req = false, tipo = "text") => `<label class="block"><span class="block text-[10px] font-extrabold uppercase ${req ? "text-indigo-800" : "text-slate-500"} mb-0.5">${etq}${req ? " *" : ""}</span>
-        <input type="${tipo}" id="ord_${k}" value="${esc(e[k] || "")}" ${dl ? `list="${dl}"` : ""} placeholder="${ph}" autocomplete="off" ${tipo === "number" ? 'min="1" step="1" inputmode="numeric"' : ""}
-          oninput="${tipo === "number" ? "" : "this.value=this.value.toUpperCase(); "}segEdit.${k}=this.value${k === "lotes" ? "; previewLotesOrden()" : ""}"
+      const cab = (k, etq, ph, dl = "", req = false) => `<label class="block"><span class="block text-[10px] font-extrabold uppercase ${req ? "text-indigo-800" : "text-slate-500"} mb-0.5">${etq}${req ? " *" : ""}</span>
+        <input type="text" value="${esc(e[k] || "")}" ${dl ? `list="${dl}"` : ""} placeholder="${ph}" autocomplete="off" oninput="this.value=this.value.toUpperCase(); segEdit.${k}=this.value"
           class="w-full bg-white border border-slate-300 focus:border-indigo-600 rounded-lg px-2 py-1.5 text-xs font-extrabold uppercase outline-none" /></label>`;
+      const celda = (i, k, ph, dl, ancho, tipo = "text") => `<td class="p-0.5"><input type="${tipo}" value="${esc(e.lineas[i][k] || "")}" ${dl ? `list="${dl}"` : ""} placeholder="${ph}" autocomplete="off"
+          ${tipo === "number" ? 'min="1" step="1" inputmode="numeric"' : ""}
+          oninput="${tipo === "number" ? "" : "this.value=this.value.toUpperCase(); "}segEdit.lineas[${i}].${k}=this.value${k === "lotes" || k === "cantidad" ? "; previewLineaOrden(" + i + ")" : ""}"
+          class="${ancho} bg-white border border-slate-300 focus:border-indigo-600 rounded px-1.5 py-1 text-[11px] font-extrabold uppercase outline-none" /></td>`;
       box.innerHTML = `
         <div class="flex items-start justify-between gap-2">
-          <h3 class="text-base font-extrabold text-indigo-950">📈 ${e.id ? "Editar orden" : "Nueva orden"}</h3>
+          <div><h3 class="text-base font-extrabold text-indigo-950">📈 ${e.piOriginal ? "Editar orden" : "Nueva orden de pedido"}</h3>
+            <p class="text-[11px] text-slate-500">Una línea por lote, con su detalle y cantidad. Puedes pegar las filas copiadas de tu Excel de pedidos.</p></div>
           <button type="button" onclick="cerrarFormOrden()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-sm font-extrabold">✕</button>
         </div>
         <div class="grid grid-cols-2 gap-1.5">
-          ${inp("pi", "PI (orden)", "EJ. PI-2026-045", "", true)}${inp("cliente", "Cliente", "CLIENTE", "listaClientesSugeridos")}
-          <div class="col-span-2">${inp("lotes", "Lotes de exportación (uno o varios, separados por coma)", "EJ. VAE00088-26, VAE00089-26", "dlPlanLote", true)}</div>
-          <div id="ordPreviewLotes" class="col-span-2"></div>
-          ${inp("producto", "Tipo de producto", "HLSO / HOSO…", "dlPlanProd")}${inp("presentacion", "Presentación", "EJ. 10X2KG", "dlPlanPres")}
-          ${inp("talla", "Talla", "EJ. 26/30", "dlPlanTalla")}${inp("cantidad", "Cantidad (cajas)", "EJ. 1200", "", true, "number")}
-          ${inp("clase", "Clase", "EJ. A", "dlPlanClase")}${inp("color", "Color", "EJ. A2", "dlPlanColor")}
-          <div class="col-span-2">${inp("obs", "Observación", "OPCIONAL")}</div>
+          ${cab("pi", "Número de pedido (PI)", "EJ. PI-20261023US85", "", true)}${cab("cliente", "Cliente", "CLIENTE", "listaClientesSugeridos")}
+          <div class="col-span-2">${cab("obs", "Observación", "OPCIONAL")}</div>
         </div>
+        <details class="bg-white border border-indigo-200 rounded-xl p-2">
+          <summary class="cursor-pointer text-[11px] font-extrabold text-indigo-800">📋 Pegar desde Excel</summary>
+          <p class="text-[10.5px] text-slate-500 mt-1">Copia las filas de tu orden en Excel (puedes incluir la fila de títulos) y pégalas aquí. Se toman: cliente, número de pedido, lote, producto, talla, presentación, color, clase (si la tiene) y cantidad; lo demás se ignora.</p>
+          <textarea id="ordPegar" rows="4" class="mt-1 w-full border border-slate-300 rounded-lg p-2 text-[11px] font-mono outline-none" placeholder="Pega aquí…"></textarea>
+          <button type="button" onclick="procesarPegadoOrden()" class="mt-1 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold">Cargar filas</button>
+        </details>
+        <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white">
+          <table class="w-full text-left border-collapse">
+            <thead><tr class="bg-indigo-900 text-white text-[10px] uppercase">
+              <th class="p-1.5">Lote *</th><th class="p-1.5">Producto</th><th class="p-1.5">Presentación</th><th class="p-1.5">Talla</th><th class="p-1.5">Clase</th><th class="p-1.5">Color</th><th class="p-1.5">Cajas *</th><th></th></tr></thead>
+            <tbody>${e.lineas.map((l, i) => `
+              <tr class="border-t border-slate-100 align-top">
+                ${celda(i, "lotes", "LOTE", "dlPlanLote", "w-32")}${celda(i, "producto", "EZPEEL", "dlPlanProd", "w-24")}${celda(i, "presentacion", "10X2LBS", "dlPlanPres", "w-24")}
+                ${celda(i, "talla", "16/20", "dlPlanTalla", "w-16")}${celda(i, "clase", "A", "dlPlanClase", "w-12")}${celda(i, "color", "A2", "dlPlanColor", "w-12")}
+                ${celda(i, "cantidad", "0", "", "w-20", "number")}
+                <td class="p-0.5"><button type="button" onclick="quitarLineaOrden(${i})" class="px-1.5 py-1 rounded bg-rose-50 text-rose-700 text-[11px] font-extrabold" title="Quitar lote">✕</button></td>
+              </tr>
+              <tr><td colspan="8" class="px-1.5 pb-1"><div id="ordPrev_${i}"></div></td></tr>`).join("")}</tbody>
+          </table>
+        </div>
+        <button type="button" onclick="segEdit.lineas.push(lineaOrdenVacia()); renderFormOrden()" class="px-3 py-1.5 rounded-lg bg-white border-2 border-indigo-600 text-indigo-700 text-xs font-extrabold">+ Agregar lote</button>
+        <div id="ordTotales"></div>
         <button type="button" onclick="guardarOrden()" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-extrabold">💾 Guardar orden</button>`;
-      previewLotesOrden();
+      e.lineas.forEach((l, i) => previewLineaOrden(i, true));
+      totalesFormOrden();
     }
-    // Muestra lo que hay en la base para esos lotes y permite traer los datos al formulario
-    function previewLotesOrden() {
-      const box = document.getElementById("ordPreviewLotes");
-      if (!box || !segEdit) return;
-      const lotes = lotesDeOrden(segEdit);
-      if (!lotes.length) { box.innerHTML = ""; return; }
-      const c = calcularOrden(Object.assign({}, segEdit, { producto: "", presentacion: "", talla: "", clase: "", color: "" }));
-      if (!c.producido && !c.stock && !c.embarcado) {
-        box.innerHTML = `<p class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2">Todavía no hay pallets con ${lotes.length > 1 ? "esos lotes" : "ese lote"}. La orden queda abierta y se actualiza sola cuando ingresen.</p>`;
-        return;
-      }
-      const vals = campo => Object.entries(c.attrs[campo] || {}).sort((a, b) => b[1] - a[1]);
-      box.innerHTML = `<div class="bg-indigo-50 border border-indigo-200 rounded-lg p-2 space-y-1">
-        <p class="text-[11px] font-extrabold text-indigo-900">En la base: ${c.producido.toLocaleString()} cj producidas · ${c.embarcado.toLocaleString()} embarcadas · ${c.stock.toLocaleString()} en cámara${c.sinDatos.length ? ` · ⚠️ sin datos: ${esc(c.sinDatos.join(", "))}` : ""}</p>
-        <p class="text-[10.5px] text-slate-700">${CAMPOS_ORDEN_MATCH.map(([k, t]) => `<strong>${t}:</strong> ${vals(k).map(([v, cj]) => `${esc(v)} (${cj})`).join(", ") || "-"}`).join(" · ")}</p>
-        <button type="button" onclick="traerDatosLoteOrden()" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[10.5px] font-extrabold">⬇ Llenar los campos vacíos con estos datos</button>
-      </div>`;
+    // Lo que hay en la base para el lote de la línea, y diferencias con lo escrito
+    function previewLineaOrden(i, sinTotales) {
+      const box = document.getElementById("ordPrev_" + i);
+      const l = segEdit && segEdit.lineas[i];
+      if (!box || !l) return;
+      if (!sinTotales) totalesFormOrden();
+      if (!String(l.lotes || "").trim()) { box.innerHTML = ""; return; }
+      const c = calcularOrden(Object.assign({}, l));
+      if (!c.producido && !c.stock && !c.embarcado && !c.ajusteNeg) { box.innerHTML = `<p class="text-[10px] font-bold text-amber-700">Aún no hay pallets de este lote: se actualizará solo cuando ingresen.</p>`; return; }
+      const top = campo => Object.entries(c.attrs[campo] || {}).sort((a, b) => b[1] - a[1]).map(([v]) => v).join(" / ");
+      box.innerHTML = `<p class="text-[10px] font-bold ${c.alertas.length ? "text-rose-700" : "text-slate-500"}">En la base: ${c.producido.toLocaleString()} cj · ${esc(top("producto"))} · ${esc(top("presentacion"))} · ${esc(top("talla"))} · clase ${esc(top("clase"))} · ${esc(top("color"))}
+        ${c.alertas.length ? ` · ⚠️ ${esc(c.alertas.map(a => a.campo).join(", "))} distinto` : " ✓"}
+        <button type="button" onclick="llenarLineaDesdeBase(${i})" class="ml-1 underline text-indigo-700">llenar vacíos</button></p>`;
     }
-    function traerDatosLoteOrden() {
-      const c = calcularOrden(Object.assign({}, segEdit, { producto: "", presentacion: "", talla: "", clase: "", color: "" }));
+    function llenarLineaDesdeBase(i) {
+      const l = segEdit.lineas[i];
+      const c = calcularOrden(Object.assign({}, l, { producto: "", presentacion: "", talla: "", clase: "", color: "" }));
       CAMPOS_ORDEN_MATCH.forEach(([k]) => {
-        if (String(segEdit[k] || "").trim()) return;
+        if (String(l[k] || "").trim()) return;
         const top = Object.entries(c.attrs[k] || {}).sort((a, b) => b[1] - a[1])[0];
-        if (top) segEdit[k] = top[0];
+        if (top) l[k] = top[0];
       });
-      if (!segEdit.cantidad && c.producido) segEdit.cantidad = String(c.producido);
       renderFormOrden();
+    }
+    function totalesFormOrden() {
+      const box = document.getElementById("ordTotales");
+      if (!box || !segEdit) return;
+      const porLote = {}, porPres = {};
+      let tot = 0;
+      segEdit.lineas.forEach(l => {
+        const n = Math.floor(Number(l.cantidad) || 0);
+        if (!n) return;
+        tot += n;
+        const lo = String(l.lotes || "SIN LOTE").toUpperCase(), pr = String(l.presentacion || "SIN PRESENTACIÓN").toUpperCase();
+        porLote[lo] = (porLote[lo] || 0) + n; porPres[pr] = (porPres[pr] || 0) + n;
+      });
+      const chips = o => Object.entries(o).map(([k, v]) => `<span class="px-1.5 py-0.5 rounded bg-white border border-indigo-200">${esc(k)} <strong>${v.toLocaleString()}</strong></span>`).join(" ");
+      box.innerHTML = tot ? `<div class="bg-indigo-50 border border-indigo-200 rounded-xl p-2 space-y-1 text-[10.5px]">
+        <p><strong class="text-indigo-900">Total por lote:</strong> ${chips(porLote)}</p>
+        <p><strong class="text-indigo-900">Total por presentación:</strong> ${chips(porPres)}</p>
+        <p class="text-xs font-extrabold text-indigo-950">TOTAL ORDEN: ${tot.toLocaleString()} cajas</p></div>` : "";
+    }
+    function quitarLineaOrden(i) {
+      const l = segEdit.lineas[i];
+      if (l && l.id && !String(l.id).startsWith("TMP-")) segEdit.quitar.push(l.id);
+      segEdit.lineas.splice(i, 1);
+      if (!segEdit.lineas.length) segEdit.lineas.push(lineaOrdenVacia());
+      renderFormOrden();
+    }
+    // Lee filas copiadas de Excel (con o sin títulos). Toma solo los campos que usa el seguimiento.
+    function parseTSV(texto) {
+      const filas = []; let fila = [], celda = "", comillas = false;
+      const t = String(texto || "").replace(/\r/g, "");
+      for (let i = 0; i < t.length; i++) {
+        const ch = t[i];
+        if (comillas) {
+          if (ch === '"' && t[i + 1] === '"') { celda += '"'; i++; }
+          else if (ch === '"') comillas = false;
+          else celda += ch;
+        } else if (ch === '"' && !celda) comillas = true;
+        else if (ch === "\t") { fila.push(celda); celda = ""; }
+        else if (ch === "\n") { fila.push(celda); filas.push(fila); fila = []; celda = ""; }
+        else celda += ch;
+      }
+      if (celda || fila.length) { fila.push(celda); filas.push(fila); }
+      return filas.filter(f => f.some(x => String(x).trim()));
+    }
+    function numeroExcel(v) {
+      const t = String(v || "").trim().replace(/\s/g, "");
+      if (/^\d{1,3}([.,]\d{3})+$/.test(t)) return Number(t.replace(/[.,]/g, ""));   // 1.000 / 1,000
+      return Math.floor(Number(t.replace(",", ".")) || 0);
+    }
+    function procesarPegadoOrden() {
+      const filas = parseTSV((document.getElementById("ordPegar") || {}).value);
+      if (!filas.length) { showToast("⚠️ No hay nada pegado."); return; }
+      const norm = x => quitarTildes(String(x || "")).toUpperCase().split("\n")[0];
+      const titulos = filas[0].map(norm);
+      let idx = null, datos = filas;
+      const buscar = (...claves) => titulos.findIndex(t => claves.some(c => t.includes(c)));
+      if (titulos.some(t => t.includes("LOTE")) && titulos.some(t => t.includes("TALLA") || t.includes("MASTER") || t.includes("CANTIDAD"))) {
+        idx = { cliente: buscar("CLIENTE"), pi: buscar("PEDIDO", "PI", "ORDEN"), lote: buscar("LOTE"), producto: buscar("DESCRIP", "PRODUCTO"),
+          talla: buscar("TALLA"), presentacion: buscar("PRESENTA"), color: buscar("COLOR"), clase: buscar("CLASE"), cantidad: buscar("MASTER", "CANTIDAD", "CAJAS", "TOTAL") };
+        datos = filas.slice(1);
+      } else if (filas[0].length >= 12) {
+        // Mismo orden que el Excel de pedidos: Cliente, Pedido, Fecha, Lote, Puerto, Exportación, Proceso, Descripción, Talla, Presentación, Color, Masters
+        idx = { cliente: 0, pi: 1, lote: 3, producto: 7, talla: 8, presentacion: 9, color: 10, clase: -1, cantidad: 11 };
+      } else {
+        showToast("⚠️ Copia también la fila de títulos del Excel para saber qué es cada columna."); return;
+      }
+      const v = (f, k) => idx[k] >= 0 ? String(f[idx[k]] || "").trim() : "";
+      const nuevas = datos.map(f => ({
+        id: "", lotes: v(f, "lote").toUpperCase(), producto: normCampoOrden("producto", v(f, "producto")), presentacion: v(f, "presentacion").toUpperCase(),
+        talla: normCampoOrden("talla", v(f, "talla")), clase: v(f, "clase").toUpperCase(), color: v(f, "color").toUpperCase(), cantidad: String(numeroExcel(v(f, "cantidad")) || ""),
+        _pi: v(f, "pi").toUpperCase(), _cliente: v(f, "cliente").toUpperCase()
+      })).filter(l => l.lotes);
+      if (!nuevas.length) { showToast("⚠️ No se encontraron filas con lote."); return; }
+      if (!segEdit.pi && nuevas[0]._pi) segEdit.pi = nuevas[0]._pi;
+      if (!segEdit.cliente && nuevas[0]._cliente) segEdit.cliente = nuevas[0]._cliente;
+      const otrasPI = [...new Set(nuevas.map(l => l._pi).filter(p => p && p !== segEdit.pi))];
+      nuevas.forEach(l => { delete l._pi; delete l._cliente; });
+      segEdit.lineas = segEdit.lineas.filter(l => String(l.lotes || "").trim() || String(l.cantidad || "").trim()).concat(nuevas);
+      renderFormOrden();
+      showToast(`✅ ${nuevas.length} lote(s) cargados` + (otrasPI.length ? ` · ⚠️ había filas de otra PI: ${otrasPI.join(", ")}` : ""));
     }
     async function guardarOrden() {
       const e = segEdit;
       if (!e) return;
-      const faltan = [["pi", "PI"], ["lotes", "lotes"], ["cantidad", "cantidad"]].filter(([k]) => !String(e[k] || "").trim());
-      if (faltan.length) { showToast("⚠️ Falta: " + faltan.map(x => x[1]).join(", ")); return; }
-      if (!(Number(e.cantidad) > 0)) { showToast("⚠️ La cantidad debe ser mayor a 0."); return; }
-      const ahora = obtenerFechaHoraActual();
-      const o = Object.assign({}, e, {
-        pi: String(e.pi).trim().toUpperCase(), lotes: lotesDeOrden(e).join(", "), cantidad: Math.floor(Number(e.cantidad)),
-        talla: normCampoOrden("talla", e.talla), producto: normCampoOrden("producto", e.producto)
-      });
-      if (!o.id) { o.id = "TMP-" + Date.now(); o.fecha = ahora; o.usuario = usuarioActual ? usuarioActual.usuario : ""; o.estado = "ABIERTA"; }
-      const ok = await guardarOrdenServidor(o);
+      const pi = String(e.pi || "").trim().toUpperCase();
+      if (!pi) { showToast("⚠️ Escribe el número de pedido (PI)."); return; }
+      const lineas = e.lineas.filter(l => String(l.lotes || "").trim() || String(l.cantidad || "").trim());
+      if (!lineas.length) { showToast("⚠️ Agrega al menos un lote."); return; }
+      const malas = lineas.filter(l => !String(l.lotes || "").trim() || !(Number(l.cantidad) > 0));
+      if (malas.length) { showToast("⚠️ Cada línea necesita lote y cantidad mayor a 0."); return; }
+      const lotesRep = lineas.map(l => lotesDeOrden(l)[0]).filter((x, i, a) => a.indexOf(x) !== i);
+      if (lotesRep.length && !confirm(`El lote ${lotesRep[0]} está en más de una línea. ¿Guardar así?`)) return;
+      if (!e.piOriginal && lineasDePI(pi).length && !confirm(`Ya existe la PI ${pi}. ¿Agregar estos lotes a esa PI?`)) return;
+      const ahora = obtenerFechaHoraActual(), usr = usuarioActual ? usuarioActual.usuario : "";
+      const payload = lineas.map(l => Object.assign({}, l, {
+        pi, cliente: String(e.cliente || "").trim().toUpperCase(), obs: e.obs || "",
+        lotes: lotesDeOrden(l).join(", "), cantidad: Math.floor(Number(l.cantidad)),
+        talla: normCampoOrden("talla", l.talla), producto: normCampoOrden("producto", l.producto),
+        presentacion: String(l.presentacion || "").trim().toUpperCase(), clase: String(l.clase || "").trim().toUpperCase(), color: String(l.color || "").trim().toUpperCase(),
+        estado: l.estado && l.estado !== "ANULADA" ? l.estado : "ABIERTA", fecha: l.fecha || ahora, usuario: l.usuario || usr
+      }));
+      // Si se cambió el número de PI, las líneas antiguas que no se editaron se anulan
+      const quitar = e.quitar.slice();
+      if (e.piOriginal && e.piOriginal !== pi) lineasDePI(e.piOriginal).forEach(o => { if (!payload.some(x => x.id === o.id)) quitar.push(o.id); });
+      const ok = await guardarPIServidor(payload, quitar);
       if (!ok) return;
       cerrarFormOrden();
+      segAbierta = pi;
       sonidoFeedback("ok");
-      showToast("✅ Orden guardada");
+      showToast(`✅ PI ${pi} guardada · ${payload.length} lote(s)`);
       renderSeguimiento();
       llenarSelectPIEmbarque();
     }
-    async function guardarOrdenServidor(o) {
-      const upsert = x => { const i = ordenes.findIndex(y => y.id === x.id || (x._idPrevio && y.id === x._idPrevio)); if (i === -1) ordenes.unshift(x); else ordenes[i] = x; delete x._idPrevio; guardarOrdenesLocal(); };
+    async function guardarPIServidor(lineas, quitar) {
       if (!scriptUrl) {
-        if (String(o.id).startsWith("TMP-")) {
-          const anio = String(new Date().getFullYear());
-          const max = ordenes.reduce((m, x) => { const mm = String(x.id).match(/^ORD-(\d{4})-(\d+)$/); return mm && mm[1] === anio ? Math.max(m, Number(mm[2])) : m; }, 0);
-          o._idPrevio = o.id; o.id = `ORD-${anio}-${String(max + 1).padStart(4, "0")}`;
-        }
-        upsert(o); return true;
+        const anio = String(new Date().getFullYear());
+        lineas.forEach(l => {
+          if (!l.id || String(l.id).startsWith("TMP-")) {
+            const max = ordenes.reduce((m, x) => { const mm = String(x.id).match(/^ORD-(\d{4})-(\d+)$/); return mm && mm[1] === anio ? Math.max(m, Number(mm[2])) : m; }, 0);
+            l.id = `ORD-${anio}-${String(max + 1).padStart(4, "0")}`;
+            ordenes.unshift(l);
+          } else { const i = ordenes.findIndex(x => x.id === l.id); if (i === -1) ordenes.unshift(l); else ordenes[i] = l; }
+        });
+        (quitar || []).forEach(id => { const o = ordenes.find(x => x.id === id); if (o) o.estado = "ANULADA"; });
+        guardarOrdenesLocal();
+        return true;
       }
-      const envio = Object.assign({}, o); delete envio._pendiente; delete envio._idPrevio;
-      const resp = await enviarAccionContenedor({ action: "seg_save", orden: envio });
-      if (resp && resp.status === "ok" && resp.orden) { resp.orden._idPrevio = o.id; upsert(resp.orden); return true; }
-      if (resp && resp.status === "desactualizado" && resp.orden) { upsert(resp.orden); showToast("⚠️ La orden cambió en otro equipo. Revisa y vuelve a guardar."); renderSeguimiento(); return false; }
+      const resp = await enviarAccionContenedor({ action: "seg_save_pi", lineas: lineas.map(l => { const c = Object.assign({}, l); delete c._pendiente; return c; }), quitar: quitar || [] });
+      if (resp && resp.status === "ok" && Array.isArray(resp.ordenes)) { aplicarOrdenesServidor(resp.ordenes); return true; }
+      if (resp && resp.status === "desactualizado") { if (Array.isArray(resp.ordenes)) aplicarOrdenesServidor(resp.ordenes); showToast("⚠️ La PI cambió en otro equipo. Ábrela de nuevo y vuelve a guardar."); return false; }
       if (resp && resp.status === "error") { showToast("⚠️ " + (resp.message || "No se pudo guardar la orden")); return false; }
-      o._pendiente = true; upsert(o);
-      showToast("📶 Sin conexión: la orden se guardó en este equipo y se enviará al recuperar la señal.");
-      return true;
+      showToast("⚠️ Sin conexión: no se pudo guardar la orden. Inténtalo de nuevo con señal.");
+      return false;
     }
-    async function cambiarEstadoOrden(id, estado) {
-      const o = ordenes.find(x => x.id === id);
-      if (!o) return;
-      const txt = { CERRADA: "¿Cerrar la orden PI " + o.pi + "? Saldrá de las pendientes.", ABIERTA: "¿Reabrir la orden PI " + o.pi + "?", ANULADA: "¿Anular la orden PI " + o.pi + "? No se podrá usar en embarques." }[estado];
+    async function cambiarEstadoPI(pi, estado) {
+      const ls = lineasDePI(pi);
+      if (!ls.length) return;
+      const txt = { CERRADA: `¿Cerrar la PI ${pi}? Saldrá de las pendientes.`, ABIERTA: `¿Reabrir la PI ${pi}?`, ANULADA: `¿Anular la PI ${pi}? No se podrá usar en embarques.` }[estado];
       if (!confirm(txt)) return;
-      const n = Object.assign({}, o, { estado, fechaCierre: estado === "CERRADA" ? obtenerFechaHoraActual() : "" });
-      if (await guardarOrdenServidor(n)) { renderSeguimiento(); llenarSelectPIEmbarque(); }
+      const ahora = obtenerFechaHoraActual();
+      if (await guardarPIServidor(ls.map(o => Object.assign({}, o, { estado, fechaCierre: estado === "CERRADA" ? ahora : "" })), [])) {
+        if (estado === "ANULADA") segAbierta = "";
+        renderSeguimiento(); llenarSelectPIEmbarque();
+      }
     }
     function pdfOrdenesPendientes() {
-      const lista = ordenesPendientes().map(o => ({ o, c: calcularOrden(o) })).sort((a, b) => ORDEN_NUM.compare(String(a.o.pi), String(b.o.pi)));
+      const pis = {};
+      ordenesPendientes().forEach(o => (pis[String(o.pi).toUpperCase()] = pis[String(o.pi).toUpperCase()] || []).push(o));
+      const lista = Object.keys(pis).sort(ORDEN_NUM.compare).map(pi => ({ pi, t: resumenPI(pis[pi]) }));
       if (!lista.length) { showToast("No hay órdenes pendientes."); return; }
       const td = 'style="border:1px solid #cbd5e1; padding:3px 4px;"', tdR = 'style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;"';
       const th = 'style="border:1px solid #312e81; padding:4px; background:#312e81; color:#fff;"';
-      const filas = lista.map(({ o, c }) => `<tr><td ${td}><b>${esc(o.pi)}</b></td><td ${td}>${esc(o.cliente || "-")}</td><td ${td}>${esc(o.producto || "-")} · ${esc(o.presentacion || "-")}</td><td ${td}>${esc(o.talla || "-")}</td>
-        <td ${td}>${esc(o.clase || "-")} / ${esc(o.color || "-")}</td><td ${td}>${esc(c.lotes.join(", "))}</td><td ${tdR}>${c.cantidad.toLocaleString()}</td><td ${tdR}>${c.producido.toLocaleString()} (${c.pctProd}%)</td>
-        <td ${tdR}>${c.embarcado.toLocaleString()} (${c.pctEmb}%)</td><td ${tdR}>${c.stock.toLocaleString()}</td><td ${td}>${c.primer ? fmtFechaMs(c.primer) : "-"}</td><td ${tdR}>${c.dias}</td>
-        <td ${td} style="border:1px solid #cbd5e1; padding:3px 4px; color:#b91c1c;">${esc(c.alertas.map(a => a.campo + ": " + a.real).join(" · "))}</td></tr>`).join("");
+      const filas = lista.map(({ pi, t }) => t.lineas.map(({ o, c }, i) => `<tr>${i === 0 ? `<td ${td} rowspan="${t.lineas.length + 1}"><b>${esc(pi)}</b><br/>${esc(o.cliente || "")}<br/><span style="color:#64748b;">1er pallet ${t.primer ? fmtFechaMs(t.primer) : "-"} · ${t.dias} días</span></td>` : ""}
+        <td ${td}><b>${esc(o.lotes)}</b></td><td ${td}>${esc(o.producto || "-")}</td><td ${td}>${esc(o.presentacion || "-")}</td><td ${td}>${esc(o.talla || "-")}</td><td ${td}>${esc(o.clase || "-")}</td><td ${td}>${esc(o.color || "-")}</td>
+        <td ${tdR}>${c.cantidad.toLocaleString()}</td><td ${tdR}>${c.producido.toLocaleString()} (${c.pctProd}%)</td><td ${tdR}>${c.embarcado.toLocaleString()} (${c.pctEmb}%)</td><td ${tdR}>${c.stock.toLocaleString()}</td>
+        <td style="border:1px solid #cbd5e1; padding:3px 4px; color:#b91c1c;">${esc(c.alertas.map(a => a.campo + ": " + a.real).join(" · "))}</td></tr>`).join("") +
+        `<tr style="background:#e0e7ff; font-weight:bold;"><td colspan="6" ${tdR}>TOTAL ${esc(pi)}</td><td ${tdR}>${t.pedido.toLocaleString()}</td><td ${tdR}>${t.producido.toLocaleString()} (${t.pctProd}%)</td><td ${tdR}>${t.embarcado.toLocaleString()} (${t.pctEmb}%)</td><td ${tdR}>${t.stock.toLocaleString()}</td><td ${td}></td></tr>`).join("");
       const html = `<div style="font-family:Arial,sans-serif; color:#0f172a;">
         ${construirEncabezadoIsoPdf("SEGUIMIENTO DE ÓRDENES PENDIENTES<br/><span style='font-size:10.5px; color:#075985;'>PENDING ORDERS FOLLOW-UP</span>", "Avance por lote de exportación / Progress by export lot", CODIGO_FORMATO_CONSULTA, obtenerFechaHoyISO())}
-        <table style="width:100%; border-collapse:collapse; font-size:8.5px;"><thead><tr>${["PI", "Cliente", "Producto", "Talla", "Clase/Color", "Lotes", "Pedido", "Producido", "Embarcado", "En cámara", "1er pallet", "Días", "Alertas"].map(t => `<th ${th}>${t}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table>
+        <table style="width:100%; border-collapse:collapse; font-size:8.5px;"><thead><tr>${["PI / Cliente", "Lote", "Producto", "Presentación", "Talla", "Clase", "Color", "Pedido", "Producido", "Embarcado", "En cámara", "Alertas"].map(t => `<th ${th}>${t}</th>`).join("")}</tr></thead><tbody>${filas}</tbody></table>
         <p style="font-size:9px; color:#64748b; margin-top:6px;">Emitido / Issued: ${obtenerFechaHoraActual()} · ${esc(usuarioActual ? usuarioActual.usuario : "")}</p></div>`;
       abrirModalVistaPdf("Órdenes pendientes", html, `ORDENES_PENDIENTES_${obtenerFechaHoyISO()}.pdf`, "landscape");
     }
@@ -13791,6 +13976,7 @@
         </tr>`).join("") : vacio(11);
 
       const resVista = res.slice(0, busqLimiteDetalle);
+      busqVisiblesPallets = [...new Set(resVista.map(x => clavePallet(x.pallet)))];
       busqUltimosPallets = [...new Set(res.map(x => clavePallet(x.pallet)))];
       const reservasBusq = reservasPicking();
       document.getElementById("busqTablaDetalle").innerHTML = res.length ? resVista.map(x => {
@@ -13857,12 +14043,13 @@
     // ---- Selección de pallets específicos para imprimir ----
     let busqPalletsSel = new Set();
     let busqUltimosPallets = [];
+    let busqVisiblesPallets = [];     // solo los pallets que se ven en la tabla (lo que se imprime con "Seleccionar todos")
     function actualizarInfoSelBusq() {
       const info = document.getElementById("busqSelInfo"), btn = document.getElementById("busqBtnImprimirSel"), chk = document.getElementById("busqChkTodos");
       const n = busqPalletsSel.size;
       if (info) { info.textContent = `${n} pallet${n === 1 ? "" : "s"} seleccionado${n === 1 ? "" : "s"}`; info.className = "text-[11px] font-extrabold " + (n ? "text-sky-800" : "text-slate-500"); }
       if (btn) { btn.disabled = !n; btn.textContent = n ? `🖨️ Imprimir seleccionados (${n})` : "🖨️ Imprimir seleccionados"; }
-      if (chk) chk.checked = busqUltimosPallets.length > 0 && busqUltimosPallets.every(p => busqPalletsSel.has(p));
+      if (chk) chk.checked = busqVisiblesPallets.length > 0 && busqVisiblesPallets.every(p => busqPalletsSel.has(p));
     }
     function toggleSelPalletBusq(pallet, marcado) {
       const k = clavePallet(pallet);
@@ -13874,9 +14061,37 @@
       actualizarInfoSelBusq();
     }
     function seleccionarVisiblesBusq() {
-      busqUltimosPallets.forEach(p => busqPalletsSel.add(p));
+      busqVisiblesPallets.forEach(p => busqPalletsSel.add(p));
       renderBusqueda();
       showToast(`☑ ${busqPalletsSel.size} pallets seleccionados`);
+    }
+    // Imprime SOLO las líneas marcadas tal como se ven en la pantalla (con los filtros actuales), en formato corto
+    function imprimirSeleccionBusq() {
+      if (!busqPalletsSel.size) { showToast("⚠️ Marca al menos un pallet para imprimir."); return; }
+      const { res } = obtenerResultadosBusqueda();
+      const lista = res.filter(x => busqPalletsSel.has(clavePallet(x.pallet)));
+      if (!lista.length) { showToast("⚠️ Los pallets marcados no están en el resultado actual (revisa los filtros)."); return; }
+      const td = 'style="border:1px solid #cbd5e1; padding:4px 5px;"', tdR = 'style="border:1px solid #cbd5e1; padding:4px 5px; text-align:right;"';
+      const th = 'style="border:1px solid #075985; padding:5px; background:#075985; color:#fff;"';
+      let cj = 0, kg = 0;
+      const porLote = {};
+      const filas = lista.map((x, i) => {
+        const conv = calcularConversionesPeso(x.pesoKg, x.cajas);
+        cj += x.cajas; kg += conv.kilos;
+        porLote[x.loteExportacion] = (porLote[x.loteExportacion] || 0) + x.cajas;
+        return `<tr><td ${td}>${i + 1}</td><td ${td}><strong>${esc(x.pallet)}</strong></td><td ${td}>${esc(x.ubicacion || "S/U")}</td><td ${td}>${esc(x.producto)}</td>
+          <td ${td}>${esc(x.presentacion)}</td><td ${td}><strong>${esc(x.talla)}</strong></td><td ${td}>${esc(x.clase)}</td><td ${td}>${esc(x.color)}</td>
+          <td ${td}>${esc(x.loteExportacion)}</td><td ${tdR}><strong>${x.cajas.toLocaleString()}</strong></td><td ${tdR}>${formatearKilosStr(conv.kilos)}</td></tr>`;
+      }).join("");
+      const nPal = new Set(lista.map(x => clavePallet(x.pallet))).size;
+      const html = `<div style="font-family: Arial, sans-serif; color:#0f172a;">
+        ${construirEncabezadoIsoPdf("PALLETS SELECCIONADOS<br/><span style='font-size:10.5px; color:#075985;'>SELECTED PALLETS</span>", "Detalle de los pallets elegidos en Búsqueda / Pallets chosen in Search", CODIGO_FORMATO_CONSULTA, obtenerFechaHoyISO())}
+        <table style="width:100%; border-collapse:collapse; font-size:10px;"><thead><tr>
+          ${["#", "Pallet", "Ubicación", "Producto", "Presentación", "Talla", "Clase", "Color", "Lote exp.", "Cajas", "Kilos"].map(t => `<th ${th}>${t}</th>`).join("")}</tr></thead>
+          <tbody>${filas}<tr style="background:#e0f2fe; font-weight:bold;"><td colspan="9" ${tdR}>TOTAL · ${nPal} pallet${nPal === 1 ? "" : "s"}</td><td ${tdR}>${cj.toLocaleString()}</td><td ${tdR}>${formatearKilosStr(kg)}</td></tr></tbody></table>
+        ${Object.keys(porLote).length > 1 ? `<p style="font-size:9.5px; margin-top:6px;"><strong>Por lote:</strong> ${Object.entries(porLote).map(([l, c]) => `${esc(l)}: ${c.toLocaleString()} cj`).join(" · ")}</p>` : ""}
+        <p style="font-size:9px; color:#64748b; margin-top:6px;">Emitido / Issued: ${obtenerFechaHoraActual()} · ${esc(usuarioActual ? usuarioActual.usuario : "")}</p></div>`;
+      abrirModalVistaPdf(`Pallets seleccionados (${nPal})`, html, `PALLETS_SELECCIONADOS_${obtenerFechaHoyISO()}.pdf`, "landscape");
     }
     function limpiarSeleccionBusq() {
       busqPalletsSel.clear();
@@ -14097,6 +14312,16 @@
     function iniciarAuditoria() {
       const lista = palletsEnAlcance(invAlcanceSel);
       if (!lista.length) { showToast("⚠️ No hay pallets con stock en ese alcance."); return; }
+      // Nombres de quienes hacen el inventario: obligatorio (nombre y apellido de cada persona)
+      const inpEq = document.getElementById("invEquipo");
+      const equipo = String(inpEq.value || "").split(/[,;\n]+/).map(x => x.trim().replace(/\s+/g, " ").toUpperCase()).filter(Boolean);
+      if (!equipo.length || equipo.some(n => n.replace(/[^A-ZÁÉÍÓÚÑÜ]/g, "").length < 4)) {
+        marcarPendientes([inpEq], "Faltan las personas del inventario");
+        showToast("⚠️ Escribe el nombre de las personas que realizan el inventario.");
+        sonidoFeedback("error");
+        inpEq.focus();
+        return;
+      }
       const esperados = {};
       lista.forEach(p => {
         esperados[clavePallet(p.pallet)] = {
@@ -14109,6 +14334,7 @@
         id: obtenerSiguienteSecuencial("AUD"),
         inicio: obtenerFechaHoraActual(),
         responsable: usuarioActual ? usuarioActual.usuario : "AUDITOR",
+        equipo: equipo.join(", "),
         alcance: [...invAlcanceSel],
         alcanceTexto: textoAlcance(invAlcanceSel),
         esperados,
@@ -14146,7 +14372,7 @@
       });
       const pct = total ? (contados / total) * 100 : 0;
       document.getElementById("invTitulo").textContent = `${a.id} · ${a.alcanceTexto}`;
-      document.getElementById("invSubtitulo").textContent = `Inició ${a.inicio} · ${a.responsable} · ${contados} de ${total} pallets contados`;
+      document.getElementById("invSubtitulo").textContent = `Inició ${a.inicio} · ${a.responsable}${a.equipo ? " · 👥 " + a.equipo : ""} · ${contados} de ${total} pallets contados`;
       document.getElementById("invPctProgreso").textContent = `${pct.toFixed(0)}%`;
       document.getElementById("invBarra").style.width = `${pct}%`;
       document.getElementById("invKpiPend").textContent = total - contados;
@@ -14688,7 +14914,7 @@
         b.sis += l.cajasSistema; b.cont += l.cajasContadas;
       });
       return {
-        id: a.id, inicio: a.inicio, fin: fin || obtenerFechaHoraActual(), responsable: a.responsable, alcanceTexto: a.alcanceTexto,
+        id: a.id, inicio: a.inicio, fin: fin || obtenerFechaHoraActual(), responsable: a.responsable, equipo: a.equipo || "", alcanceTexto: a.alcanceTexto,
         lineas,
         resumen: {
           palletsEsperados: Object.keys(a.esperados).length, totalLineas,
@@ -14758,7 +14984,7 @@
             <div>
               <p class="text-[10px] font-bold uppercase text-slate-400">Resultado del inventario</p>
               <p class="text-lg font-extrabold text-slate-900">${esc(res.id)} · ${esc(res.alcanceTexto)}</p>
-              <p class="text-[11px] text-slate-500">${esc(res.inicio)} → ${esc(res.fin)} · ${esc(res.responsable)}</p>
+              <p class="text-[11px] text-slate-500">${esc(res.inicio)} → ${esc(res.fin)} · ${esc(res.responsable)}${res.equipo ? " · 👥 " + esc(res.equipo) : ""}</p>
             </div>
             <div class="flex gap-1.5">
               <button type="button" onclick="generarPdfAuditoria('${esc(res.id)}')" class="px-3 py-2 rounded-xl bg-teal-700 text-white text-xs font-extrabold">📄 Reporte PDF</button>
@@ -14814,7 +15040,7 @@
         const p = h.resumen.exactitudGeneral;
         return `<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
           <div><span class="font-extrabold text-slate-900">${esc(h.id)}</span> <span class="text-slate-500">· ${esc(h.alcanceTexto)}</span>
-            <p class="text-[11px] text-slate-500">${esc(h.fin)} · ${esc(h.responsable)} · ${h.resumen.totalLineas} pallets</p></div>
+            <p class="text-[11px] text-slate-500">${esc(h.fin)} · ${esc(h.responsable)}${h.equipo ? " · 👥 " + esc(h.equipo) : ""} · ${h.resumen.totalLineas} pallets</p></div>
           <div class="flex items-center gap-1.5">
             <span class="px-2 py-1 rounded-lg text-xs font-extrabold text-white" style="background:${colorExactitud(p)}">${p.toFixed(1)}%</span>
             <button type="button" onclick="verAuditoriaHistorial('${esc(h.id)}')" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] font-extrabold">👁 Ver</button>
@@ -14865,6 +15091,7 @@
           ${headerIso}
           <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:10px;">
             <tr><td ${td}><strong>N° Inventario:</strong> ${esc(res.id)}</td><td ${td}><strong>Alcance / Scope:</strong> ${esc(res.alcanceTexto)}</td><td ${td}><strong>Auditor:</strong> ${esc(res.responsable)}</td></tr>
+            <tr><td ${td} colspan="3"><strong>Personas que realizaron el inventario / Counted by:</strong> ${esc(res.equipo || "-")}</td></tr>
             <tr><td ${td}><strong>Inicio / Start:</strong> ${esc(res.inicio)}</td><td ${td}><strong>Fin / End:</strong> ${esc(res.fin)}</td><td ${td}><strong>Pallets auditados:</strong> ${r.totalLineas}</td></tr>
           </table>
 
@@ -14908,7 +15135,7 @@
 
 
           <div style="display:flex; justify-content:space-between; margin-top:30px; font-size:9.5px; text-align:center; gap:10px;">
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(res.responsable)}</strong><br/>Auditor / Inventariador<br/>Auditor / Stock counter</div>
+            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(res.equipo || res.responsable)}</strong><br/>Auditor / Inventariador<br/>Auditor / Stock counter</div>
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por<br/>Checked by</div>
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Control Interno / Calidad</strong><br/>Aprobado por<br/>Approved by</div>
           </div>
@@ -16107,7 +16334,7 @@
         if (SOPORTA_GZIP) params.push("z=1");          // datos comprimidos: ~10 veces menos megas
         if (forzar === true) params.push("f=1");       // Actualizar a mano: el servidor lee la hoja de nuevo (sin caché)
         const url = params.length ? scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + params.join("&") : scriptUrl;
-        const res = await fetchConTiempo(url, {}, 30000);
+        const res = await fetchConTiempo(url, {}, 60000);
         const texto = await res.text();
         let data = JSON.parse(texto);
         if (data && Array.isArray(data.tomados)) aplicarTomadosServidor(data.tomados);
@@ -16333,9 +16560,14 @@
     }
 
     // ==================== VERSIÓN E INFORMACIÓN DE LA APP ====================
-    const APP_VERSION = "6.55.26";
+    const APP_VERSION = "6.56.26";
     const APP_FECHA_VERSION = "15/12/2026";
     const NOVEDADES_VERSION = [
+      "Sincronización más rápida y estable: ya no se descarga toda la base cada pocos segundos",
+      "Los cambios hechos a mano en la hoja se ven en la app al actualizar",
+      "Búsqueda: imprimir seleccionados solo con las líneas de la tabla y columnas útiles",
+      "Inventario: nombres de las personas que lo realizan, obligatorio",
+      "Seguimiento por PI con varios lotes, cada uno con su detalle y cantidad; pegar desde Excel; totales por lote y presentación",
       "Nuevo módulo Seguimiento de órdenes (PI): avance por lote, alertas de datos distintos y detalle por pallet",
       "Embarque con PI opcional: % de avance y observación obligatoria si la carga no es igual a la orden",
       "Búsqueda: todo plegado al abrir y cuadre del lote (producido, ajustes, embarcado y stock)",
