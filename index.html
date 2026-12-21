@@ -453,6 +453,20 @@
     .min-w-\[120px\]{min-width:120px}.pt-0\.5{padding-top:.125rem}.pt-1\.5{padding-top:.375rem}.text-violet-700{color:#6d28d9}.text-violet-800{color:#5b21b6}
     .text-violet-950{color:#2e1065}.bg-emerald-50\/60{background-color:rgba(236,253,245,.6)}.max-h-96{max-height:24rem}.text-5xl{font-size:3rem;line-height:1}
     .text-emerald-900\/70{color:rgba(6,78,59,.7)}
+    /* Tarjetas plegables */
+    .plg-oculto{display:none!important}
+    .plg-header{cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .plg-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:6px;border-radius:10px;
+      background:rgba(15,23,42,.05);color:#334155;flex-shrink:0;vertical-align:middle;transition:background .15s}
+    .plg-btn:hover{background:rgba(15,23,42,.12)}
+    .plg-flecha{display:inline-block;font-size:14px;line-height:1;transition:transform .2s ease}
+    .plg-cerrada .plg-flecha{transform:rotate(-90deg)}
+    .plg-cerrada{padding-top:.6rem!important;padding-bottom:.6rem!important;opacity:.92}
+    .plg-cerrada:hover{opacity:1}
+    .plg-cerrada .plg-header p{display:none}
+    .plg-barra{display:flex;justify-content:flex-end;gap:6px;margin-bottom:-4px}
+    .plg-barra button{font-size:11px;font-weight:800;color:#475569;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:4px 10px}
+    .plg-barra button:hover{background:#f1f5f9}
   </style>
 </head>
 <body class="text-slate-800 pb-24">
@@ -1259,6 +1273,49 @@
           </button>
         </div>
 
+      
+        <!-- V6.66.26: Consolidación Inteligente (antes en Mapa) -->
+        <div id="cardConsolidacionInteligente" data-plg-defecto="cerrado" class="bg-white rounded-2xl p-3.5 shadow-sm border-2 border-purple-500/30 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="font-extrabold text-sm sm:text-base text-purple-950">🧠 Consolidación Inteligente</h2>
+              <p class="text-[11px] text-slate-500">Pallets con pocas cajas que se pueden juntar: mismo producto, presentación, talla y metabisulfito compatible.</p>
+            </div>
+            <button type="button" onclick="generarPdfConsolidacionInteligente()" class="px-3 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold shadow-sm">📄 PDF de todas las sugerencias</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2.5">
+            <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-2.5">
+              <label class="block text-[10px] font-extrabold uppercase text-purple-900 mb-1">Pallets con menos de</label>
+              <div class="flex items-center gap-1.5">
+                <input type="number" id="ciUmbral" min="1" step="1" value="30" onchange="renderConsolidacionInteligente()"
+                  class="w-20 bg-white border-2 border-purple-300 focus:border-purple-600 rounded-lg px-2 py-1.5 text-base font-extrabold outline-none" />
+                <span class="text-xs font-extrabold text-purple-900">cajas</span>
+              </div>
+            </div>
+            <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-2.5 space-y-1.5">
+              <p class="text-[10px] font-extrabold uppercase text-purple-900">Lotes</p>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" id="ciModoMismo" onclick="setModoLoteCI('mismo')" class="px-2.5 py-1.5 rounded-lg border-2 text-xs font-extrabold">🔒 Solo mismo lote</button>
+                <button type="button" id="ciModoVarios" onclick="setModoLoteCI('varios')" class="px-2.5 py-1.5 rounded-lg border-2 text-xs font-extrabold">🔀 Permitir varios lotes</button>
+              </div>
+              <div id="ciLotesBox" class="hidden space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <input type="text" id="ciBuscarLote" oninput="forzarMayusculasAlfanumerico(this); renderChipsLotesCI()" placeholder="🔍 BUSCAR LOTE"
+                    class="flex-1 bg-white border border-purple-300 rounded-lg px-2 py-1 text-[11px] font-extrabold uppercase outline-none" />
+                  <button type="button" onclick="ciLotesSel.clear(); renderConsolidacionInteligente()" class="px-2 py-1 rounded-md bg-white border border-purple-300 text-[10px] font-extrabold text-purple-800">Todos los lotes</button>
+                </div>
+                <div id="ciLotesChips" class="flex flex-wrap gap-1 max-h-28 overflow-y-auto"></div>
+                <p class="text-[10px] text-purple-800">Sin lotes marcados = se aceptan todos. Marca los lotes que quieres permitir mezclar.</p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl border border-slate-200 p-2"><p id="ciKpiPequenos" class="text-xl font-extrabold text-purple-800">0</p><p class="text-[9px] font-bold uppercase text-slate-500">Pallets pequeños</p></div>
+            <div class="rounded-xl border border-slate-200 p-2"><p id="ciKpiGrupos" class="text-xl font-extrabold text-slate-800">0</p><p class="text-[9px] font-bold uppercase text-slate-500">Consolidaciones sugeridas</p></div>
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2"><p id="ciKpiLibera" class="text-xl font-extrabold text-emerald-700">0</p><p class="text-[9px] font-bold uppercase text-emerald-700">Posiciones que se liberan</p></div>
+          </div>
+          <div id="ciLista" class="space-y-3"></div>
+        </div>
       </div>
 
       
@@ -2383,47 +2440,6 @@
       </div>
 
       
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border-2 border-purple-500/30 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-extrabold text-sm sm:text-base text-purple-950">🧠 Consolidación Inteligente</h2>
-            <p class="text-[11px] text-slate-500">Pallets con pocas cajas que se pueden juntar: mismo producto, presentación, talla y metabisulfito compatible.</p>
-          </div>
-          <button type="button" onclick="generarPdfConsolidacionInteligente()" class="px-3 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold shadow-sm">📄 PDF de todas las sugerencias</button>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-2.5">
-          <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-2.5">
-            <label class="block text-[10px] font-extrabold uppercase text-purple-900 mb-1">Pallets con menos de</label>
-            <div class="flex items-center gap-1.5">
-              <input type="number" id="ciUmbral" min="1" step="1" value="30" onchange="renderConsolidacionInteligente()"
-                class="w-20 bg-white border-2 border-purple-300 focus:border-purple-600 rounded-lg px-2 py-1.5 text-base font-extrabold outline-none" />
-              <span class="text-xs font-extrabold text-purple-900">cajas</span>
-            </div>
-          </div>
-          <div class="bg-purple-50/60 border border-purple-200 rounded-xl p-2.5 space-y-1.5">
-            <p class="text-[10px] font-extrabold uppercase text-purple-900">Lotes</p>
-            <div class="flex flex-wrap gap-1.5">
-              <button type="button" id="ciModoMismo" onclick="setModoLoteCI('mismo')" class="px-2.5 py-1.5 rounded-lg border-2 text-xs font-extrabold">🔒 Solo mismo lote</button>
-              <button type="button" id="ciModoVarios" onclick="setModoLoteCI('varios')" class="px-2.5 py-1.5 rounded-lg border-2 text-xs font-extrabold">🔀 Permitir varios lotes</button>
-            </div>
-            <div id="ciLotesBox" class="hidden space-y-1">
-              <div class="flex items-center gap-1.5">
-                <input type="text" id="ciBuscarLote" oninput="forzarMayusculasAlfanumerico(this); renderChipsLotesCI()" placeholder="🔍 BUSCAR LOTE"
-                  class="flex-1 bg-white border border-purple-300 rounded-lg px-2 py-1 text-[11px] font-extrabold uppercase outline-none" />
-                <button type="button" onclick="ciLotesSel.clear(); renderConsolidacionInteligente()" class="px-2 py-1 rounded-md bg-white border border-purple-300 text-[10px] font-extrabold text-purple-800">Todos los lotes</button>
-              </div>
-              <div id="ciLotesChips" class="flex flex-wrap gap-1 max-h-28 overflow-y-auto"></div>
-              <p class="text-[10px] text-purple-800">Sin lotes marcados = se aceptan todos. Marca los lotes que quieres permitir mezclar.</p>
-            </div>
-          </div>
-        </div>
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="rounded-xl border border-slate-200 p-2"><p id="ciKpiPequenos" class="text-xl font-extrabold text-purple-800">0</p><p class="text-[9px] font-bold uppercase text-slate-500">Pallets pequeños</p></div>
-          <div class="rounded-xl border border-slate-200 p-2"><p id="ciKpiGrupos" class="text-xl font-extrabold text-slate-800">0</p><p class="text-[9px] font-bold uppercase text-slate-500">Consolidaciones sugeridas</p></div>
-          <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-2"><p id="ciKpiLibera" class="text-xl font-extrabold text-emerald-700">0</p><p class="text-[9px] font-bold uppercase text-emerald-700">Posiciones que se liberan</p></div>
-        </div>
-        <div id="ciLista" class="space-y-3"></div>
-      </div>
     </section>
 
     
@@ -4229,7 +4245,7 @@ function generarPdfReporteIngresos(C) {
     M = C ? C.periodoTxt : U,
     T = C ? C.lista.filter(esIngresoModulo) : registros.filter(k => esIngresoModulo(k) && (k.fechaIngreso || "").slice(0, 10) === U);
   if (!T.length) return void showToast("⚠️ No hay ingresos registrados para ".concat(M, "."));
-  const g = verProximoSecuencial("ING");
+  const g = obtenerSiguienteSecuencial("ING");
   let v = 0,
     I = 0,
     B = 0,
@@ -4257,9 +4273,9 @@ function generarPdfReporteIngresos(C) {
       return "\n          <tr>\n            <td style=\"border:1px solid #cbd5e1; padding:4px; text-align:center;\">".concat(Y + 1, "</td>\n            <td ").concat(Z, ">").concat("<strong>" + esc(k.tipoCongelacion || "-") + "</strong>", "</td>\n            <td style=\"border:1px solid #cbd5e1; padding:4px; font-weight:bold;\">").concat(esc(k.pallet || "-"), "</td>\n            <td ").concat(Z, ">").concat(esc(k.descripcion || "-"), "</td>\n            <td ").concat(Z, ">").concat(esc(k.presentacion || "-"), "</td>\n            <td ").concat(Z, ">").concat(esc(k.talla || "-"), "</td>\n            <td style=\"border:1px solid #cbd5e1; padding:4px; text-align:center;\">").concat(esc(k.clase || "-"), "</td>\n            <td style=\"border:1px solid #cbd5e1; padding:4px; text-align:center;\">").concat(esc(k.color || "-"), "</td>\n            <td ").concat(y, ">").concat(esc(k.condicion || "-"), "</td>\n            <td ").concat(Z, ">").concat(esc(textoMeta(k.sinMeta)), "</td>\n            <td style=\"border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;\">").concat(esc(k.loteReal || "-"), "</td>\n            <td style=\"border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;\">").concat(esc(k.loteExportacion || "-"), "</td>\n            <td ").concat(Z, ">").concat(esc(k.nuevaUbicacion || k.ubicacionAnterior || "-"), "</td>\n            <td ").concat(y, ">").concat(P ? "🚫 " + esc(String(k.observaciones || "SIN OBSERVACIÓN").split("|")[0].trim()) : esc(String(k.observaciones || "").split("|")[0].trim()) || "-", "</td>\n            <td ").concat(Z, ">").concat(esc(k.usuario || "-"), "</td>\n            <td ").concat(L, "><strong>").concat(A.toLocaleString(), "</strong></td>\n            <td ").concat(L, ">").concat(formatearKilosStr(b.kilos), "</td>\n            <td ").concat(L, ">").concat(b.libras.toFixed(2), "</td>\n            <td ").concat(L, ">").concat(b.toneladas.toFixed(3), "</td>\n          </tr>\n        ") + (Y === orden.length - 1 || cong(orden[Y + 1]) !== cong(k) ? subtotal(cong(k)) : "");
     }).join(""),
     N = "\n        <div style=\"font-family: Arial, sans-serif; color: #0f172a;\">\n          ".concat(construirEncabezadoIsoPdf("ACTA DE INGRESO A CÁMARA FRÍA<br/><span style='font-size:11px; color:#0077B6;'>COLD STORAGE ENTRY RECORD</span>", "Control de Recepción y Almacenamiento / Cold Storage Reception Control", "FOR-BD-004", U), "\n\n          <div style=\"display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:4px 2px; border-bottom:1px solid #cbd5e1;\">\n            <div style=\"font-size:12px; font-weight:bold; color:#0077B6;\">N° ").concat(g, "</div>\n            <div style=\"font-size:10.5px;\">Periodo / Period: <strong>").concat(esc(M), "</strong> &nbsp;|&nbsp; Emisión / Issued: <strong>").concat(obtenerFechaHoraActual(), "</strong></div>\n          </div>\n\n          <table style=\"width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:14px;\">\n            <thead>\n              <tr style=\"background:#0077B6; color:#ffffff;\">").concat(COLUMNAS_MOV_PDF.ingreso.map(k => "<th style=\"border:1px solid #0077B6; padding:4px;\">".concat(k, "</th>")).join(""), "</tr>\n            </thead>\n            <tbody>").concat(R, "\n              <tr style=\"background:#e2e8f0; font-weight:bold;\">\n                <td colspan=\"15\" style=\"border:1px solid #94a3b8; padding:5px; text-align:right;\">TOTAL INGRESADO / TOTAL RECEIVED:</td>\n                <td style=\"border:1px solid #94a3b8; padding:5px; text-align:right;\">").concat(v.toLocaleString(), "</td>\n                <td style=\"border:1px solid #94a3b8; padding:5px; text-align:right;\">").concat(formatearKilosStr(I), "</td>\n                <td style=\"border:1px solid #94a3b8; padding:5px; text-align:right;\">").concat(B.toFixed(2), "</td>\n                <td style=\"border:1px solid #94a3b8; padding:5px; text-align:right;\">").concat(V.toFixed(3), "</td>\n              </tr>\n            </tbody>\n          </table>\n\n          ").concat(firmasPdf(["Recibe Cámara Fría<br/>Received by Cold Storage", "Entrega Producción<br/>Delivered by Production", "Supervisor de Cámara y Embarque<br/>Cold Storage & Shipping Supervisor"]), "\n        </div>\n      ");
-  obtenerSiguienteSecuencial("ING"), abrirModalVistaPdf("Acta de Ingreso (".concat(g, ")"), N, "".concat(g, "_INGRESO_").concat(U).concat(C ? "_" + C.sufijo : "", ".pdf"), "landscape");
+  abrirModalVistaPdf("Acta de Ingreso (".concat(g, ")"), N, "".concat(g, "_INGRESO_").concat(U).concat(C ? "_" + C.sufijo : "", ".pdf"), "landscape");
 }
-function generarReporteEgresos(C){const Uj=mL,U=C?C[Uj(0x7c1)]:fechaFiltroGlobal||obtenerFechaHoyISO(),M=C?C['periodoTxt']:U,T=(C?C['lista'][Uj(0x705)](esEgresoModulo):registros[Uj(0x705)](X=>esEgresoModulo(X)&&(X[Uj(0x80b)]||'')[Uj(0x70b)](0x0,0xa)===U))['reverse']();if(!T[Uj(0xe13)])return void showToast(Uj(0xd3e)[Uj(0x375)](M,'.'));const I=(X,H)=>{const Uu=Uj,w=(X||'')[Uu(0x250)](new RegExp(H+Uu(0x6d8)));return w?w[0x1]['trim']():'';},B=/^(SPC|DOC|SOL|CONTENEDOR|CONTRATO|ESTIBA|SELLOS|TERM|CTRL|SUP|INSP\. CALIDAD)\s*:/i,V=X=>String(X||'')['split']('|')['map'](H=>H['trim']())[Uj(0x705)](H=>H&&!B[Uj(0x4d1)](H))['join'](Uj(0xcc1)),Z=Uj(0x5ef),L='style=\x22border:1px\x20solid\x20#cbd5e1;\x20padding:3px\x204px;\x20text-align:right;\x20vertical-align:top;\x22';let R=0x0,N=0x0,k=0x0,Y=0x0;const A={},P=T['map']((X,H)=>{const Uo=Uj,w=Math['abs'](Number(X[Uo(0x1a5)])),W=calcularConversionesPeso(X['pesoKg'],w);R+=w,N+=W['kilos'],k+=W['libras'],Y+=W['toneladas'];const F=(X[Uo(0x337)]||'')[Uo(0xcdc)](/^Egreso - /i,'')||'-',G=A[F]=A[F]||{'cajas':0x0,'kilos':0x0,'n':0x0};G['cajas']+=w,G[Uo(0x572)]+=W['kilos'],G['n']++;const K=obsBloqueoPallet(X['pallet']),E=normalizarCondicion(X[Uo(0xbf4)]),J=['-'!==F?Uo(0xd60)+F:'',V(X[Uo(0x9eb)])][Uo(0x705)](Boolean)[Uo(0xd1e)](Uo(0xc5a));return'<tr>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20'['concat'](Z,'>')[Uo(0x375)](H+0x1,Uo(0x4f5))[Uo(0x375)](Z,'>')[Uo(0x375)](esc(I(X[Uo(0x9eb)],Uo(0xc57))||'-'),Uo(0x4f5))[Uo(0x375)](Z,'><strong>')[Uo(0x375)](esc(X['pallet']||'-'),Uo(0x26a))[Uo(0x375)](Z,'>')['concat'](esc(X[Uo(0x1bd)]||'-'),Uo(0x4f5))[Uo(0x375)](Z,'>')['concat'](esc(X['presentacion']||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20style=\x22border:1px\x20solid\x20#cbd5e1;\x20padding:3px\x204px;\x20vertical-align:top;\x20white-space:nowrap;\x22>')['concat'](esc(X[Uo(0xbff)]||'-'),Uo(0x4f5))[Uo(0x375)](Z,'>')[Uo(0x375)](esc(X[Uo(0xa2b)]||'-'),Uo(0x4f5))[Uo(0x375)](Z,'>')[Uo(0x375)](esc(X[Uo(0xb00)]||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20')['concat'](Z,'>')[Uo(0x375)](Uo(0x401)===E?Uo(0x748)['concat'](K?':\x20'+esc(K):'','</span>'):esc(E),Uo(0x3e3))['concat'](esc(X[Uo(0xad4)]||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20style=\x22border:1px\x20solid\x20#cbd5e1;\x20padding:3px\x204px;\x20vertical-align:top;\x20white-space:nowrap;\x22>')[Uo(0x375)](esc(X['loteExportacion']||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20')['concat'](L,'><strong>')['concat'](w['toLocaleString'](),'</strong></td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20')[Uo(0x375)](L,'>')[Uo(0x375)](formatearKilosStr(W['kilos']),Uo(0x4f5))['concat'](L,'>')[Uo(0x375)](W[Uo(0xecc)][Uo(0xdeb)](0x2),Uo(0x4f5))[Uo(0x375)](L,'>')[Uo(0x375)](W['toneladas'][Uo(0xdeb)](0x3),Uo(0x4f5))[Uo(0x375)](Z,'>')['concat'](esc(I(X['observaciones'],Uo(0x81d))||'-'),Uo(0x4f5))['concat'](Z,'>')['concat'](esc(X[Uo(0xa7b)]||'-'),Uo(0x4f5))['concat'](Z,'>')['concat'](esc(J||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</tr>');})[Uj(0xd1e)](''),y=verProximoSecuencial('EGR'),z=construirEncabezadoIsoPdf('ACTA\x20DE\x20EGRESO\x20DE\x20CÁMARA\x20FRÍA<br/><span\x20style=\x27font-size:11px;\x20color:#be123c;\x27>COLD\x20STORAGE\x20DISPATCH\x20RECORD</span>','Control\x20Interno\x20de\x20Retiro\x20de\x20Producto\x20/\x20Internal\x20Product\x20Withdrawal\x20Control',Uj(0x762),'29/01/2026'),S=COLUMNAS_MOV_PDF[Uj(0x914)][Uj(0x7fe)](X=>'<th\x20style=\x22border:1px\x20solid\x20#9f1239;\x20padding:4px;\x20background:#be123c;\x20color:#fff;'[Uj(0x375)](X['startsWith']('Observación')?Uj(0xd4e):'','\x22>')['concat'](X,'</th>'))['join'](''),Q=Object[Uj(0x533)](A)[Uj(0x7fe)](([X,H])=>'<tr><td\x20'[Uj(0x375)](Z,Uj(0xe08))[Uj(0x375)](esc(X),'</strong></td><td\x20')[Uj(0x375)](L,'>')[Uj(0x375)](H['n'],'</td><td\x20')['concat'](L,'>')['concat'](H['cajas'][Uj(0x3bd)](),Uj(0x727))['concat'](L,'>')['concat'](formatearKilosStr(H['kilos']),'</td></tr>'))[Uj(0xd1e)](''),O='<div\x20style=\x22font-family:\x20Arial,\x20sans-serif;\x20color:#0f172a;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20'[Uj(0x375)](z,'\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22display:flex;\x20justify-content:space-between;\x20align-items:center;\x20margin-bottom:10px;\x20padding:4px\x202px;\x20border-bottom:1px\x20solid\x20#cbd5e1;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:12px;\x20font-weight:bold;\x20color:#be123c;\x22>N°\x20')[Uj(0x375)](y,'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:10.5px;\x22>Periodo\x20/\x20Period:\x20<strong>')[Uj(0x375)](esc(M),Uj(0x52f))[Uj(0x375)](obtenerFechaHoraActual(),Uj(0x85a))['concat'](S,Uj(0x3d6))[Uj(0x375)](P,Uj(0xbb9))['concat'](L,'>')['concat'](R[Uj(0x3bd)](),'</td><td\x20')['concat'](L,'>')['concat'](formatearKilosStr(N),Uj(0x727))['concat'](L,'>')['concat'](k[Uj(0xdeb)](0x2),Uj(0x727))['concat'](L,'>')[Uj(0x375)](Y['toFixed'](0x3),'</td><td\x20colspan=\x223\x22\x20')['concat'](Z,'></td></tr></tbody>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</table>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<table\x20class=\x22no-cortar\x22\x20style=\x22border-collapse:collapse;\x20font-size:8.5px;\x20margin-top:10px;\x20min-width:40%;\x20page-break-inside:avoid;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<thead><tr\x20style=\x22background:#f1f5f9;\x22><th\x20')[Uj(0x375)](Z,Uj(0x2e5))[Uj(0x375)](Z,'>Líneas<br/>Lines</th><th\x20')[Uj(0x375)](Z,'>Cajas<br/>Boxes</th><th\x20')[Uj(0x375)](Z,Uj(0x919))[Uj(0x375)](Q,'</tbody>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</table>\x0a\x20\x20\x20\x20\x20\x20\x20\x20')['concat'](firmasPdf([Uj(0xd4a),'Recibe\x20Producción\x20/\x20Calidad<br/>Received\x20by\x20Production\x20/\x20Quality',Uj(0x5e6)]),'\x0a\x20\x20\x20\x20\x20\x20</div>');obtenerSiguienteSecuencial(Uj(0x25f)),abrirModalVistaPdf(Uj(0xcc0)['concat'](y,')'),O,''[Uj(0x375)](y,Uj(0xa32))[Uj(0x375)](U)[Uj(0x375)](C?'_'+C['sufijo']:'',Uj(0x4a9)),Uj(0x9e7));}
+function generarReporteEgresos(C){const Uj=mL,U=C?C[Uj(0x7c1)]:fechaFiltroGlobal||obtenerFechaHoyISO(),M=C?C['periodoTxt']:U,T=(C?C['lista'][Uj(0x705)](esEgresoModulo):registros[Uj(0x705)](X=>esEgresoModulo(X)&&(X[Uj(0x80b)]||'')[Uj(0x70b)](0x0,0xa)===U))['reverse']();if(!T[Uj(0xe13)])return void showToast(Uj(0xd3e)[Uj(0x375)](M,'.'));const I=(X,H)=>{const Uu=Uj,w=(X||'')[Uu(0x250)](new RegExp(H+Uu(0x6d8)));return w?w[0x1]['trim']():'';},B=/^(SPC|DOC|SOL|CONTENEDOR|CONTRATO|ESTIBA|SELLOS|TERM|CTRL|SUP|INSP\. CALIDAD)\s*:/i,V=X=>String(X||'')['split']('|')['map'](H=>H['trim']())[Uj(0x705)](H=>H&&!B[Uj(0x4d1)](H))['join'](Uj(0xcc1)),Z=Uj(0x5ef),L='style=\x22border:1px\x20solid\x20#cbd5e1;\x20padding:3px\x204px;\x20text-align:right;\x20vertical-align:top;\x22';let R=0x0,N=0x0,k=0x0,Y=0x0;const A={},P=T['map']((X,H)=>{const Uo=Uj,w=Math['abs'](Number(X[Uo(0x1a5)])),W=calcularConversionesPeso(X['pesoKg'],w);R+=w,N+=W['kilos'],k+=W['libras'],Y+=W['toneladas'];const F=(X[Uo(0x337)]||'')[Uo(0xcdc)](/^Egreso - /i,'')||'-',G=A[F]=A[F]||{'cajas':0x0,'kilos':0x0,'n':0x0};G['cajas']+=w,G[Uo(0x572)]+=W['kilos'],G['n']++;const K=obsBloqueoPallet(X['pallet']),E=normalizarCondicion(X[Uo(0xbf4)]),J=['-'!==F?Uo(0xd60)+F:'',V(X[Uo(0x9eb)])][Uo(0x705)](Boolean)[Uo(0xd1e)](Uo(0xc5a));return'<tr>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20'['concat'](Z,'>')[Uo(0x375)](H+0x1,Uo(0x4f5))[Uo(0x375)](Z,'>')[Uo(0x375)](esc(I(X[Uo(0x9eb)],Uo(0xc57))||'-'),Uo(0x4f5))[Uo(0x375)](Z,'><strong>')[Uo(0x375)](esc(X['pallet']||'-'),Uo(0x26a))[Uo(0x375)](Z,'>')['concat'](esc(X[Uo(0x1bd)]||'-'),Uo(0x4f5))[Uo(0x375)](Z,'>')['concat'](esc(X['presentacion']||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20style=\x22border:1px\x20solid\x20#cbd5e1;\x20padding:3px\x204px;\x20vertical-align:top;\x20white-space:nowrap;\x22>')['concat'](esc(X[Uo(0xbff)]||'-'),Uo(0x4f5))[Uo(0x375)](Z,'>')[Uo(0x375)](esc(X[Uo(0xa2b)]||'-'),Uo(0x4f5))[Uo(0x375)](Z,'>')[Uo(0x375)](esc(X[Uo(0xb00)]||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20')['concat'](Z,'>')[Uo(0x375)](Uo(0x401)===E?Uo(0x748)['concat'](K?':\x20'+esc(K):'','</span>'):esc(E),Uo(0x3e3))['concat'](esc(X[Uo(0xad4)]||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20style=\x22border:1px\x20solid\x20#cbd5e1;\x20padding:3px\x204px;\x20vertical-align:top;\x20white-space:nowrap;\x22>')[Uo(0x375)](esc(X['loteExportacion']||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20')['concat'](L,'><strong>')['concat'](w['toLocaleString'](),'</strong></td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<td\x20')[Uo(0x375)](L,'>')[Uo(0x375)](formatearKilosStr(W['kilos']),Uo(0x4f5))['concat'](L,'>')[Uo(0x375)](W[Uo(0xecc)][Uo(0xdeb)](0x2),Uo(0x4f5))[Uo(0x375)](L,'>')[Uo(0x375)](W['toneladas'][Uo(0xdeb)](0x3),Uo(0x4f5))[Uo(0x375)](Z,'>')['concat'](esc(I(X['observaciones'],Uo(0x81d))||'-'),Uo(0x4f5))['concat'](Z,'>')['concat'](esc(X[Uo(0xa7b)]||'-'),Uo(0x4f5))['concat'](Z,'>')['concat'](esc(J||'-'),'</td>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</tr>');})[Uj(0xd1e)](''),y=obtenerSiguienteSecuencial('EGR'),z=construirEncabezadoIsoPdf('ACTA\x20DE\x20EGRESO\x20DE\x20CÁMARA\x20FRÍA<br/><span\x20style=\x27font-size:11px;\x20color:#be123c;\x27>COLD\x20STORAGE\x20DISPATCH\x20RECORD</span>','Control\x20Interno\x20de\x20Retiro\x20de\x20Producto\x20/\x20Internal\x20Product\x20Withdrawal\x20Control',Uj(0x762),'29/01/2026'),S=COLUMNAS_MOV_PDF[Uj(0x914)][Uj(0x7fe)](X=>'<th\x20style=\x22border:1px\x20solid\x20#9f1239;\x20padding:4px;\x20background:#be123c;\x20color:#fff;'[Uj(0x375)](X['startsWith']('Observación')?Uj(0xd4e):'','\x22>')['concat'](X,'</th>'))['join'](''),Q=Object[Uj(0x533)](A)[Uj(0x7fe)](([X,H])=>'<tr><td\x20'[Uj(0x375)](Z,Uj(0xe08))[Uj(0x375)](esc(X),'</strong></td><td\x20')[Uj(0x375)](L,'>')[Uj(0x375)](H['n'],'</td><td\x20')['concat'](L,'>')['concat'](H['cajas'][Uj(0x3bd)](),Uj(0x727))['concat'](L,'>')['concat'](formatearKilosStr(H['kilos']),'</td></tr>'))[Uj(0xd1e)](''),O='<div\x20style=\x22font-family:\x20Arial,\x20sans-serif;\x20color:#0f172a;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20'[Uj(0x375)](z,'\x0a\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22display:flex;\x20justify-content:space-between;\x20align-items:center;\x20margin-bottom:10px;\x20padding:4px\x202px;\x20border-bottom:1px\x20solid\x20#cbd5e1;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:12px;\x20font-weight:bold;\x20color:#be123c;\x22>N°\x20')[Uj(0x375)](y,'</div>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<div\x20style=\x22font-size:10.5px;\x22>Periodo\x20/\x20Period:\x20<strong>')[Uj(0x375)](esc(M),Uj(0x52f))[Uj(0x375)](obtenerFechaHoraActual(),Uj(0x85a))['concat'](S,Uj(0x3d6))[Uj(0x375)](P,Uj(0xbb9))['concat'](L,'>')['concat'](R[Uj(0x3bd)](),'</td><td\x20')['concat'](L,'>')['concat'](formatearKilosStr(N),Uj(0x727))['concat'](L,'>')['concat'](k[Uj(0xdeb)](0x2),Uj(0x727))['concat'](L,'>')[Uj(0x375)](Y['toFixed'](0x3),'</td><td\x20colspan=\x223\x22\x20')['concat'](Z,'></td></tr></tbody>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</table>\x0a\x20\x20\x20\x20\x20\x20\x20\x20<table\x20class=\x22no-cortar\x22\x20style=\x22border-collapse:collapse;\x20font-size:8.5px;\x20margin-top:10px;\x20min-width:40%;\x20page-break-inside:avoid;\x22>\x0a\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20<thead><tr\x20style=\x22background:#f1f5f9;\x22><th\x20')[Uj(0x375)](Z,Uj(0x2e5))[Uj(0x375)](Z,'>Líneas<br/>Lines</th><th\x20')[Uj(0x375)](Z,'>Cajas<br/>Boxes</th><th\x20')[Uj(0x375)](Z,Uj(0x919))[Uj(0x375)](Q,'</tbody>\x0a\x20\x20\x20\x20\x20\x20\x20\x20</table>\x0a\x20\x20\x20\x20\x20\x20\x20\x20')['concat'](firmasPdf([Uj(0xd4a),'Recibe\x20Producción\x20/\x20Calidad<br/>Received\x20by\x20Production\x20/\x20Quality',Uj(0x5e6)]),'\x0a\x20\x20\x20\x20\x20\x20</div>');abrirModalVistaPdf(Uj(0xcc0)['concat'](y,')'),O,''[Uj(0x375)](y,Uj(0xa32))[Uj(0x375)](U)[Uj(0x375)](C?'_'+C['sufijo']:'',Uj(0x4a9)),Uj(0x9e7));}
 let embLoteSel = "", embLotePallet = "";
 
 // Cajas que quedan de cada lote del pallet, descontando lo ya cargado en este embarque
@@ -7890,6 +7906,8 @@ try {
 // 6. RESPUESTAS DEL SERVIDOR: cargas activas, pausa, expulsión, copia anterior ("stale")
 // =====================================================================================
 let enCargaServidor = [];
+let secuenciasServidor = {};
+try { secuenciasServidor = JSON.parse(localStorage.getItem("seq_srv_v1") || "{}") || {}; } catch (e) {}
 try { enCargaServidor = JSON.parse(localStorage.getItem("en_carga_v1") || "[]"); } catch (e) {}
 let v666FirmaCarga = "";
 function procesarAvisosServidor(v) {
@@ -7912,6 +7930,11 @@ function procesarAvisosServidor(v) {
     }, 200);
   }
   if (v.stale) setTimeout(() => { try { syncFromSheets(); } catch (e) {} }, 4000);
+  if (v.secuencias && typeof v.secuencias === "object" && !Array.isArray(v.secuencias)) {
+    secuenciasServidor = v.secuencias;
+    try { localStorage.setItem("seq_srv_v1", JSON.stringify(v.secuencias)); } catch (e) {}
+    try { actualizarPreviewSecuencialEmbarque(); } catch (e) {}
+  }
   if (Array.isArray(v.protegidos) && v.protegidos.length && v.message) showToast(v.message);
 }
 (function () {
@@ -8320,12 +8343,169 @@ setInterval(() => {
   const m = document.getElementById("modalSuperAdmin");
   if (m && !m.classList.contains("hidden") && superAdminValidado && !document.hidden) cargarEnLineaSA(true);
 }, 20000);
+// =====================================================================================
+// 7. NÚMERO DE DOCUMENTO (PDF) ÚNICO PARA TODOS LOS USUARIOS
+// =====================================================================================
+// Antes cada celular tenía su propio contador. Ahora el servidor entrega el número en el momento de generar el
+// documento. Sin conexión se usa un número provisional marcado con "-P<usuario>" para que nunca choque con uno real.
+function v666Documento(tipo, anio, n, sufijo) { return tipo + "-" + anio + "-" + String(n).padStart(4, "0") + (sufijo || ""); }
+obtenerSiguienteSecuencial = function (tipo) {
+  const anio = new Date().getFullYear(), clave = "seq_doc_" + tipo + "_" + anio;
+  const local = Number(localStorage.getItem(clave) || 0);
+  if (scriptUrl && navigator.onLine !== false && usuarioActual && usuarioActual.token) {
+    try {
+      const x = new XMLHttpRequest();
+      x.open("POST", urlConVersion(scriptUrl), false);                 // espera la respuesta: el número debe ser único
+      x.setRequestHeader("Content-Type", "text/plain;charset=utf-8");
+      x.send(JSON.stringify({ action: "seq_siguiente", tipo: tipo, anio: anio, local: local, usuario: usuarioActual.usuario }));
+      const r = JSON.parse(x.responseText || "{}");
+      try { procesarAvisosServidor(r); } catch (e) {}
+      if (r.status === "ok" && r.numero) {
+        localStorage.setItem(clave, String(r.numero));
+        secuenciasServidor[tipo + "_" + anio] = r.numero;
+        try { localStorage.setItem("seq_srv_v1", JSON.stringify(secuenciasServidor)); } catch (e) {}
+        return v666Documento(tipo, anio, r.numero);
+      }
+    } catch (e) { console.warn("Secuencial sin servidor", e); }
+  }
+  const claveP = "seq_prov_" + tipo + "_" + anio, np = Number(localStorage.getItem(claveP) || 0) + 1;
+  localStorage.setItem(claveP, String(np));
+  showToast("⚠️ Sin conexión: número provisional para este documento");
+  const usr = usuarioActual && usuarioActual.usuario ? String(usuarioActual.usuario).replace(/[^A-Z0-9]/gi, "").slice(0, 6).toUpperCase() : "";
+  return v666Documento(tipo, anio, np, "-P" + usr);
+};
+verProximoSecuencial = function (tipo) {
+  const anio = new Date().getFullYear();
+  const srv = Number(secuenciasServidor[tipo + "_" + anio] || 0), local = Number(localStorage.getItem("seq_doc_" + tipo + "_" + anio) || 0);
+  return v666Documento(tipo, anio, Math.max(srv, local) + 1);
+};
+
+// =====================================================================================
+// 8. TARJETAS PLEGABLES EN TODOS LOS MÓDULOS (abrir / cerrar, se recuerda por usuario)
+// =====================================================================================
+// Cualquier tarjeta de un módulo que tenga título se puede cerrar tocando su encabezado. Cada usuario ve sus
+// tarjetas como las dejó. Arriba de cada módulo: "Cerrar todo / Abrir todo". La Consolidación Inteligente empieza
+// cerrada y solo se calcula al abrirla (antes se calculaba siempre, aunque nadie la mirara).
+const PLG_CLAVE = "plegables_v1";
+let plgEstado = {};
+try { plgEstado = JSON.parse(localStorage.getItem(PLG_CLAVE) || "{}") || {}; } catch (e) {}
+function plgGuardar() { try { localStorage.setItem(PLG_CLAVE, JSON.stringify(plgEstado)); } catch (e) {} }
+function plgUsuario() { return usuarioActual && usuarioActual.usuario ? usuarioActual.usuario : "_"; }
+function plgTitulo(card) { return card.querySelector("[data-plg-titulo]") || null; }
+function plgClave(card) {
+  const sec = card.closest('section[id^="view-"]'), op = card.parentElement && card.parentElement.closest('[id^="form"]');
+  const t = (plgTitulo(card) || card).textContent.replace(/▾/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+  return plgUsuario() + "|" + (sec ? sec.id : "") + "|" + (op ? op.id : "") + "|" + (card.id || t);
+}
+function plgEstaCerrada(card) {
+  const k = plgClave(card);
+  return k in plgEstado ? !!plgEstado[k] : card.dataset.plgDefecto === "cerrado";
+}
+function plgAplicar(card, cerrada) {
+  card.classList.toggle("plg-cerrada", cerrada);
+  Array.from(card.children).forEach(ch => { if (ch !== card.__plgHeader) ch.classList.toggle("plg-oculto", cerrada); });
+  const b = card.querySelector(":scope .plg-btn");
+  b && (b.setAttribute("aria-expanded", String(!cerrada)), b.title = cerrada ? "Abrir" : "Cerrar");
+}
+function plgAlternar(card, forzar) {
+  const cerrada = forzar === undefined ? !card.classList.contains("plg-cerrada") : forzar;
+  plgAplicar(card, cerrada);
+  plgEstado[plgClave(card)] = cerrada; plgGuardar();
+  if (!cerrada) {
+    if (card.id === "cardConsolidacionInteligente") setTimeout(() => { try { renderConsolidacionInteligente(); } catch (e) {} }, 30);
+    if (card.querySelector("canvas")) setTimeout(() => { try { window.dispatchEvent(new Event("resize")); } catch (e) {} }, 60);
+  }
+}
+// Solo tarjetas de primer nivel de cada módulo (no las filas de listas que la app dibuja dentro)
+function plgEsCandidata(card) {
+  if (card.dataset.plg || card.closest(".fixed") || card.closest("details")) return false;
+  let p = card.parentElement, nivel = 0;
+  while (p && !(p.tagName === "SECTION" && /^view-/.test(p.id))) { p = p.parentElement; if (++nivel > 3) return false; }
+  if (!p || card.children.length < 2) return false;
+  const header = card.firstElementChild;
+  if (!header || header.querySelector(".flecha-plegable")) return false;
+  let h = header.matches("h2,h3") ? header : header.querySelector(":scope > h2, :scope > h3, :scope > div > h2, :scope > div > h3, :scope > button > h2, :scope > button > h3");
+  // Títulos hechos con etiqueta (paneles de apoyo). En los formularios de captura (<form>) no: ahí los campos obligatorios quedan siempre a la vista
+  if (!h && !card.closest("form") && header.classList.contains("flex")) {
+    const t = header.querySelector(":scope > label.font-extrabold, :scope > span.font-extrabold, :scope > div > label.font-extrabold");
+    if (t && /uppercase/.test(t.className)) h = t;
+  }
+  if (!h) return false;
+  card.__plgHeader = header; h.setAttribute("data-plg-titulo", "");
+  return true;
+}
+function plgPreparar(root) {
+  (root || document).querySelectorAll("section[id^='view-'] .rounded-2xl").forEach(card => {
+    if (!plgEsCandidata(card)) return;
+    card.dataset.plg = "1";
+    const header = card.__plgHeader;
+    header.classList.add("plg-header");
+    const btn = document.createElement("button");
+    btn.type = "button"; btn.className = "plg-btn"; btn.innerHTML = '<span class="plg-flecha">▾</span>';
+    btn.addEventListener("click", ev => { ev.stopPropagation(); plgAlternar(card); });
+    if (header.matches("h2,h3")) header.appendChild(btn);
+    else if (header.classList.contains("flex")) header.appendChild(btn);
+    else { const h = plgTitulo(card); h.appendChild(btn); }
+    header.addEventListener("click", ev => {
+      if (ev.target.closest("button, a, input, select, textarea, label, [onclick]") && !ev.target.closest(".plg-btn")) return;
+      plgAlternar(card);
+    });
+    plgAplicar(card, plgEstaCerrada(card));
+  });
+  // Barra "Cerrar todo / Abrir todo" en cada módulo
+  document.querySelectorAll("section[id^='view-']").forEach(sec => {
+    if (sec.querySelector(":scope > .plg-barra")) return;
+    const bar = document.createElement("div");
+    bar.className = "plg-barra";
+    bar.innerHTML = '<button type="button" data-a="cerrar">⊟ Cerrar todo</button><button type="button" data-a="abrir">⊞ Abrir todo</button>';
+    bar.addEventListener("click", ev => {
+      const a = ev.target.closest("button"); if (!a) return;
+      sec.querySelectorAll(".rounded-2xl[data-plg]").forEach(c => { if (c.offsetParent !== null || c.classList.contains("plg-cerrada")) plgAlternar(c, a.dataset.a === "cerrar"); });
+    });
+    sec.insertBefore(bar, sec.firstChild);
+  });
+}
+// Las tarjetas que la app vuelve a dibujar (FIFO, paneles) se preparan solas
+let plgPendiente = null;
+const plgObs = new MutationObserver(() => {
+  if (plgPendiente) return;
+  plgPendiente = setTimeout(() => { plgPendiente = null; try { plgPreparar(); } catch (e) {} }, 250);
+});
+document.addEventListener("DOMContentLoaded", () => {
+  setTimeout(() => {
+    try { plgPreparar(); } catch (e) { console.error(e); }
+    try { plgObs.observe(document.querySelector("main") || document.body, { childList: true, subtree: true }); } catch (e) {}
+  }, 300);
+});
+// Al iniciar sesión otro usuario en el mismo equipo, se aplican sus propias preferencias
+(function () {
+  let ultimo = "";
+  setInterval(() => {
+    const u = plgUsuario();
+    if (u === ultimo) return;
+    ultimo = u;
+    document.querySelectorAll(".rounded-2xl[data-plg]").forEach(c => plgAplicar(c, plgEstaCerrada(c)));
+  }, 2000);
+})();
+// Consolidación Inteligente: solo se calcula si su tarjeta está abierta y a la vista
+(function () {
+  const _rci = renderConsolidacionInteligente;
+  renderConsolidacionInteligente = function () {
+    const card = document.getElementById("cardConsolidacionInteligente"), f = document.getElementById("formConsolidacion");
+    if (!card || !f || f.classList.contains("hidden") || card.classList.contains("plg-cerrada")) return;
+    return _rci.apply(this, arguments);
+  };
+  const _ux = refrescarUxDatos;
+  refrescarUxDatos = function () { const r = _ux.apply(this, arguments); try { renderConsolidacionInteligente(); } catch (e) {} return r; };
+})();
+
 // Picking dentro de Movimiento: se actualiza al abrir esa operación
 (function () {
   const _tipo = setTipoMovimiento;
   setTipoMovimiento = function (C) {
     const r = _tipo.apply(this, arguments);
     try { document.getElementById("tipoMovimiento").value === "Movimiento" && renderPanelPicking(); } catch (e) {}
+    try { document.getElementById("tipoMovimiento").value === "Consolidacion" && renderConsolidacionInteligente(); } catch (e) {}
     return r;
   };
 })();
