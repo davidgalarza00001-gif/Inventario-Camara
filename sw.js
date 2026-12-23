@@ -1,7 +1,7 @@
 // Permite abrir la app sin conexión. Debe estar en la misma carpeta que index.html.
 // No guarda ni toca los datos de la base: solo la pantalla de la app y sus librerías.
-const CACHE = "inventario-6.70.26";
-const LIBS = ["libs/chart.js", "libs/chart-datalabels.js", "libs/qrcode.js", "libs/html5-qrcode.js", "libs/html2pdf.js", "manifest.webmanifest", "icono-192.png", "icono-512.png"];
+const CACHE = "inventario-6.71.26";
+const LIBS = ["libs/chart.js", "libs/chart-datalabels.js", "libs/qrcode.js", "libs/html5-qrcode.js", "manifest.webmanifest", "icono-192.png", "icono-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
