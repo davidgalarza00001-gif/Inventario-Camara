@@ -1,6 +1,6 @@
 // Permite abrir la app sin conexión. Debe estar en la misma carpeta que index.html.
 // No guarda ni toca los datos de la base: solo la pantalla de la app y sus librerías.
-const CACHE = "inventario-6.68.26";
+const CACHE = "inventario-6.70.26";
 const LIBS = ["libs/chart.js", "libs/chart-datalabels.js", "libs/qrcode.js", "libs/html5-qrcode.js", "libs/html2pdf.js", "manifest.webmanifest", "icono-192.png", "icono-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil((async () => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
     // Con señal siempre abre la última versión; si no responde en 5 s o no hay señal, abre la guardada
     e.respondWith((async () => {
       const c = await caches.open(CACHE), guardada = await c.match("./");
-      const red = fetch(r).then(x => { if (x.ok) c.put("./", x.clone()); return x; });
+      const red = fetch(r, { cache: "no-cache" }).then(x => { if (x.ok) c.put("./", x.clone()); return x; });
       if (!guardada) return red;
       const fallo = red.then(x => (x.ok ? x : guardada), () => guardada);
       return Promise.race([fallo, new Promise(s => setTimeout(() => s(guardada.clone()), 5000))]);
