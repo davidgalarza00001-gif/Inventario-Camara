@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <!--
-  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.71.26
+  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.73.27
 
   MAPA DEL ARCHIVO
     1. Estilos
@@ -14,6 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>noah · Inventario Cámara / 冷库库存 — ROSASUD SAS</title>
   <meta name="theme-color" content="#03045E" />
+  <script>try{if(localStorage.getItem("noah_tema")==="oscuro")document.documentElement.classList.add("oscuro")}catch(e){}</script>
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -170,7 +171,6 @@
       .seg2-cab { display:grid; padding:.2rem .8rem; border:0; background:none; font-size:11px; font-weight:800; color:#475569; }
     }
     .seg-filtro.activo { background:#4338ca; border-color:#4338ca; color:#fff; }
-    #navInferior #menuModulos > button#navEnVivo { background:linear-gradient(135deg,#0ea5e9,#1d4ed8) !important; }
     #navInferior #menuModulos > button.activo { outline:2px solid #fff; outline-offset:-2px; }
     #fabOperacion.en-operacion { box-shadow: 0 0 0 3px rgba(72,202,228,.45); }
     .celda-mapa { transition: transform .1s; }
@@ -200,22 +200,6 @@
     @keyframes latidoAviso { 0%,100% { transform:scale(1); } 50% { transform:scale(1.05); } }
     .ronda-card.completa { border-color:#10b981; }
     /* En vivo */
-    .ev-cab { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:12px 14px; color:#fff; background:linear-gradient(135deg,#0c4a6e,#1e40af); }
-    .ev-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
-    .ev-kpis div { background:#fff; border:1px solid #bfdbfe; border-radius:14px; padding:8px 6px; text-align:center; }
-    .ev-kpis b { display:block; font-size:18px; color:#1e3a8a; }
-    .ev-kpis span { font-size:10px; color:#475569; font-weight:700; }
-    .ev-sec { background:#fff; border:1px solid #bfdbfe; border-radius:16px; padding:10px 12px; }
-    .ev-tit { font-size:11px; font-weight:800; text-transform:uppercase; color:#1e3a8a; margin-bottom:6px; }
-    .ev-item { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid #eff6ff; font-size:12px; color:#0f172a; }
-    .ev-item:first-of-type { border-top:0; }
-    .ev-item button { flex-shrink:0; font-size:11px; font-weight:800; padding:6px 10px; border-radius:10px; background:#1d4ed8; color:#fff; }
-    .ev-sub { font-size:10.5px; color:#64748b; margin-top:1px; }
-    .ev-vacio { font-size:11.5px; color:#94a3b8; }
-    .ev-barra { height:5px; border-radius:999px; background:#dbeafe; overflow:hidden; margin-top:4px; }
-    .ev-barra > div { height:100%; background:#2563eb; }
-    .ev-chips { display:flex; flex-wrap:wrap; gap:4px; }
-    .ev-chips span { font-size:11px; font-weight:700; background:#eff6ff; color:#1e3a8a; border-radius:999px; padding:3px 9px; }
     /* Ronda de Seguridad (vista profesional, paleta azul) */
     #rondaLista { background:#eff6ff; }
     .rs-resumen { position:sticky; top:-12px; z-index:2; background:linear-gradient(135deg,#0c4a6e,#1e40af); color:#fff; border-radius:16px; padding:11px 12px; box-shadow:0 6px 18px rgba(30,64,175,.25); }
@@ -541,9 +525,9 @@ body.ventana-abierta #barraConexion{right:12px}
 .inf-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inf-dos label{font-size:12px;font-weight:700;color:#475569}.inf-dos input{display:block;width:100%;min-width:0;height:46px;margin-top:4px;border:1.5px solid #cbd5e1;border-radius:11px;padding:0 9px;background:#fff;font-size:14px;font-weight:700;color:#0f172a;-webkit-appearance:none;appearance:none}
 .inf-nota{display:flex;align-items:center;gap:6px;font-size:13px;color:#475569}.inf-grupo{margin:4px 2px -5px;font-size:14px;font-weight:800;color:#475569}
 .inf-card.inf-lista{padding:3px 14px}.inf-fila{display:flex;align-items:center;gap:10px;min-height:58px;padding:7px 0}.inf-lista>.inf-fila+.inf-fila{border-top:1px solid #edf0f5}
-.inf-fila>button:first-child:not(.inf-print){flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left}.inf-ic{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:#e8f4fb;color:#0077B6;display:flex;align-items:center;justify-content:center}
+.inf-fila>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left}.inf-ic{width:38px;height:38px;flex-shrink:0;border-radius:11px;background:#e8f4fb;color:#0077B6;display:flex;align-items:center;justify-content:center}
 .inf-tx{flex:1;min-width:0;overflow-wrap:anywhere}.inf-tx b,.inf-enc b{display:block;font-size:15px;font-weight:800}.inf-tx small,.inf-enc small,.inf-ren2 small,.inf-kpi small,.inf-pasos small{display:block;font-size:13px;color:#475569}
-.inf-print,.inf-ir{width:44px;height:44px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center}.inf-print{border:1.5px solid #bae0f2;background:#f0f9ff;color:#0077B6}.inf-ir{color:#64748b}
+.inf-ir{width:44px;height:44px;flex-shrink:0;border-radius:12px;display:flex;align-items:center;justify-content:center}.inf-ir{color:#64748b}
 .inf-per{display:flex;align-items:center;gap:10px;padding:4px 14px;font-weight:700}.inf-per svg{color:#0077B6;flex-shrink:0}.inf-per span{flex:1}.inf-per button{min-height:44px;color:#0077B6;font-weight:800}
 .inf-vacio{text-align:center;color:#475569;padding:26px 14px}.inf-vacio button{margin-top:10px}
 .inf-acc{display:flex;align-items:center;gap:6px;font-size:13px;color:#334155}.inf-acc span{flex:1}.inf-acc .v668-mini{min-height:40px;padding:5px 14px;font-size:13px}
@@ -588,6 +572,258 @@ body.ventana-abierta #barraConexion{right:12px}
 .pl-tx{text-align:left;min-width:0;font-size:14px;color:#0f172a}.pl-tx small{display:block;font-size:12px;color:#64748b}
 .pl-btn{min-height:40px;padding:0 14px;border-radius:11px;background:#0369a1;color:#fff;font-size:13px;font-weight:800}.pl-btn.on{background:#e0f2fe;color:#075985}
 .pl-cut{grid-column:2/-1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;color:#475569}.pl-cut span{white-space:nowrap}.pl-cut input{min-height:38px;padding:0 8px;border:1.5px solid #cbd5e1;border-radius:10px;background:#fff;font-size:13px;font-weight:700;color:#0f172a}.pl-cut em{font-style:normal;font-weight:700}
+/* ================= V6.72 ================= */
+#loginBtn:disabled{opacity:.5;cursor:not-allowed}
+#bienvenida{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.8);transition:opacity .5s}
+#bienvenida .bv-caja{background:#0f172a;border-radius:16px;padding:28px;width:85%;max-width:360px;font-family:sans-serif}
+#bienvenida .bv-sup{font:16px monospace;letter-spacing:.08em;color:#7DD3FC;min-height:1.3em}
+#bienvenida .bv-msg{font:15px/1.5 monospace;color:#cbd5e1;margin-top:10px;min-height:1.5em}
+#bienvenida .bv-nom{font-family:monospace;font-weight:500;color:#fff;margin-top:8px;overflow-wrap:anywhere;line-height:1.2;min-height:1.2em}
+#bienvenida p{color:#94a3b8;font-size:14px;margin-top:8px}
+#tab-registro{display:none!important}
+#tituloMenuOperaciones,#tituloMenuModulos{display:none!important}
+#saHuellaCaja.hidden{display:none}
+#saHuellaBtn{width:100%;min-height:52px;border-radius:14px;background:#4f46e5;color:#fff;font-size:15px;font-weight:800}
+#saHuellaBtn:disabled{background:#c7d2fe;color:#4338ca}
+.sa-card{border:1px solid #e2e8f0;border-radius:16px;padding:12px;background:#fff}
+.sa-card>summary{cursor:pointer;font-size:12px;font-weight:800;text-transform:uppercase;color:#334155}
+.sa-hace{font-size:12px;font-weight:800;color:#047857;overflow-wrap:anywhere}
+.sa-mov summary{cursor:pointer;font-size:11px;font-weight:800;color:#0369a1}.sa-mov li{font-size:11px;color:#475569;padding:1px 0}
+.sa-sem{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}.sa-sem b{font-size:13px}
+.sa-tabla{overflow-x:auto}.sa-tabla table{width:100%;border-collapse:collapse;font-size:12px}
+.sa-tabla th,.sa-tabla td{border:1px solid #e2e8f0;padding:5px 4px;text-align:center}.sa-tabla tbody th{text-align:left;white-space:nowrap;font-weight:800}
+.sa-tabla th small{display:block;font-size:10px;color:#64748b}.sa-tabla td button{min-width:28px;min-height:26px;font-weight:800;color:#0369a1;text-decoration:underline}
+.sa-det-tit{font-size:12px;font-weight:800;margin:8px 0 4px}.sa-det{max-height:240px;overflow:auto;border:1px solid #e2e8f0;border-radius:10px}.sa-det>div{font-size:11.5px;padding:5px 8px;border-bottom:1px solid #f1f5f9}
+.gu-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.gu-cab h3{font-size:14px;font-weight:800;color:#03045E}
+.gu-cab input{min-height:38px;border:1.5px solid #cbd5e1;border-radius:10px;padding:0 8px;background:#fff;color:#0f172a}
+.gu-fila{display:grid;grid-template-columns:minmax(70px,32%) 1fr auto;gap:8px;align-items:center;padding:4px 0;font-size:12px;font-weight:800}
+.gu-fila span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gu-fila i{height:14px;border-radius:7px;background:#e2e8f0;overflow:hidden}.gu-fila em{display:block;height:100%;background:#0077B6;border-radius:7px}
+html.oscuro .bg-\[\#eff6ff\]{background-color:#0f1729}
+html.oscuro .bg-amber-100{background-color:#2e2410}
+html.oscuro .bg-amber-50{background-color:#2e2410}
+html.oscuro .bg-amber-50\/40{background-color:#2e2410}
+html.oscuro .bg-amber-50\/50{background-color:#2e2410}
+html.oscuro .bg-amber-50\/60{background-color:#2e2410}
+html.oscuro .bg-amber-50\/90{background-color:#2e2410}
+html.oscuro .bg-blue-100{background-color:#0f2140}
+html.oscuro .bg-blue-50{background-color:#0f2140}
+html.oscuro .bg-blue-50\/40{background-color:#0f2140}
+html.oscuro .bg-blue-50\/50{background-color:#0f2140}
+html.oscuro .bg-blue-50\/80{background-color:#0f2140}
+html.oscuro .bg-emerald-100{background-color:#0c2b21}
+html.oscuro .bg-emerald-50{background-color:#0c2b21}
+html.oscuro .bg-emerald-50\/40{background-color:#0c2b21}
+html.oscuro .bg-emerald-50\/50{background-color:#0c2b21}
+html.oscuro .bg-emerald-50\/60{background-color:#0c2b21}
+html.oscuro .bg-emerald-50\/70{background-color:#0c2b21}
+html.oscuro .bg-indigo-100{background-color:#1b1c40}
+html.oscuro .bg-indigo-50{background-color:#1b1c40}
+html.oscuro .bg-indigo-50\/50{background-color:#1b1c40}
+html.oscuro .bg-indigo-50\/60{background-color:#1b1c40}
+html.oscuro .bg-indigo-50\/70{background-color:#1b1c40}
+html.oscuro .bg-indigo-50\/80{background-color:#1b1c40}
+html.oscuro .bg-orange-100{background-color:#321d0e}
+html.oscuro .bg-orange-50{background-color:#321d0e}
+html.oscuro .bg-orange-50\/50{background-color:#321d0e}
+html.oscuro .bg-purple-100{background-color:#291740}
+html.oscuro .bg-purple-50{background-color:#291740}
+html.oscuro .bg-purple-50\/60{background-color:#291740}
+html.oscuro .bg-purple-50\/80{background-color:#291740}
+html.oscuro .bg-rose-100{background-color:#33141d}
+html.oscuro .bg-rose-50{background-color:#33141d}
+html.oscuro .bg-rose-50\/40{background-color:#33141d}
+html.oscuro .bg-rose-50\/60{background-color:#33141d}
+html.oscuro .bg-rose-50\/70{background-color:#33141d}
+html.oscuro .bg-rose-50\/80{background-color:#33141d}
+html.oscuro .bg-sky-100{background-color:#0c2438}
+html.oscuro .bg-sky-50{background-color:#0c2438}
+html.oscuro .bg-sky-50\/50{background-color:#0c2438}
+html.oscuro .bg-sky-50\/95{background-color:#0c2438}
+html.oscuro .bg-slate-100{background-color:#1a2540}
+html.oscuro .bg-slate-200{background-color:#26334f}
+html.oscuro .bg-slate-50{background-color:#0f1729}
+html.oscuro .bg-teal-100{background-color:#0b2a2a}
+html.oscuro .bg-teal-100\/80{background-color:#0b2a2a}
+html.oscuro .bg-teal-50{background-color:#0b2a2a}
+html.oscuro .bg-teal-50\/40{background-color:#0b2a2a}
+html.oscuro .bg-teal-50\/50{background-color:#0b2a2a}
+html.oscuro .bg-teal-50\/60{background-color:#0b2a2a}
+html.oscuro .bg-teal-50\/70{background-color:#0b2a2a}
+html.oscuro .bg-teal-50\/80{background-color:#0b2a2a}
+html.oscuro .bg-violet-50{background-color:#241a40}
+html.oscuro .bg-white{background-color:#111a2e}
+html.oscuro .border-amber-200{border-color:#fcd34d55}
+html.oscuro .border-amber-300{border-color:#fcd34d55}
+html.oscuro .border-blue-100{border-color:#93c5fd55}
+html.oscuro .border-blue-200{border-color:#93c5fd55}
+html.oscuro .border-blue-300{border-color:#93c5fd55}
+html.oscuro .border-emerald-200{border-color:#6ee7b755}
+html.oscuro .border-emerald-300{border-color:#6ee7b755}
+html.oscuro .border-indigo-200{border-color:#a5b4fc55}
+html.oscuro .border-indigo-300{border-color:#a5b4fc55}
+html.oscuro .border-orange-300{border-color:#fdba7455}
+html.oscuro .border-purple-200{border-color:#d8b4fe55}
+html.oscuro .border-purple-300{border-color:#d8b4fe55}
+html.oscuro .border-rose-200{border-color:#fda4af55}
+html.oscuro .border-rose-300{border-color:#fda4af55}
+html.oscuro .border-sky-200{border-color:#7dd3fc55}
+html.oscuro .border-sky-200\/70{border-color:#7dd3fc55}
+html.oscuro .border-sky-300{border-color:#7dd3fc55}
+html.oscuro .border-slate-100{border-color:#2b3a5c}
+html.oscuro .border-slate-200{border-color:#2b3a5c}
+html.oscuro .border-slate-300{border-color:#2b3a5c}
+html.oscuro .border-teal-200{border-color:#5eead455}
+html.oscuro .border-teal-300{border-color:#5eead455}
+html.oscuro .divide-slate-100{border-color:#2b3a5c}
+html.oscuro .divide-slate-200{border-color:#2b3a5c}
+html.oscuro .hover\:bg-amber-100:hover{background-color:#2e2410}
+html.oscuro .hover\:bg-blue-100:hover{background-color:#0f2140}
+html.oscuro .hover\:bg-blue-50:hover{background-color:#0f2140}
+html.oscuro .hover\:bg-blue-50\/50:hover{background-color:#0f2140}
+html.oscuro .hover\:bg-indigo-100:hover{background-color:#1b1c40}
+html.oscuro .hover\:bg-indigo-50:hover{background-color:#1b1c40}
+html.oscuro .hover\:bg-rose-50:hover{background-color:#33141d}
+html.oscuro .hover\:bg-sky-50:hover{background-color:#0c2438}
+html.oscuro .hover\:bg-slate-200:hover{background-color:#26334f}
+html.oscuro .hover\:bg-slate-50:hover{background-color:#0f1729}
+html.oscuro .hover\:bg-teal-100:hover{background-color:#0b2a2a}
+html.oscuro .hover\:bg-teal-50:hover{background-color:#0b2a2a}
+html.oscuro .hover\:bg-teal-50\/50:hover{background-color:#0b2a2a}
+html.oscuro .hover\:text-rose-600:hover{color:#fda4af}
+html.oscuro .hover\:text-sky-700:hover{color:#7dd3fc}
+html.oscuro .hover\:text-slate-700:hover{color:#e6edf8}
+html.oscuro .text-amber-700{color:#fcd34d}
+html.oscuro .text-amber-800{color:#fcd34d}
+html.oscuro .text-amber-900{color:#fcd34d}
+html.oscuro .text-amber-900\/70{color:#fcd34d}
+html.oscuro .text-amber-950{color:#fcd34d}
+html.oscuro .text-blue-700{color:#93c5fd}
+html.oscuro .text-blue-800{color:#93c5fd}
+html.oscuro .text-blue-900{color:#93c5fd}
+html.oscuro .text-blue-950{color:#93c5fd}
+html.oscuro .text-emerald-600{color:#6ee7b7}
+html.oscuro .text-emerald-700{color:#6ee7b7}
+html.oscuro .text-emerald-800{color:#6ee7b7}
+html.oscuro .text-emerald-900{color:#6ee7b7}
+html.oscuro .text-emerald-900\/70{color:#6ee7b7}
+html.oscuro .text-emerald-950{color:#6ee7b7}
+html.oscuro .text-indigo-700{color:#a5b4fc}
+html.oscuro .text-indigo-800{color:#a5b4fc}
+html.oscuro .text-indigo-900{color:#a5b4fc}
+html.oscuro .text-indigo-900\/70{color:#a5b4fc}
+html.oscuro .text-indigo-950{color:#a5b4fc}
+html.oscuro .text-orange-800{color:#fdba74}
+html.oscuro .text-purple-800{color:#d8b4fe}
+html.oscuro .text-purple-900{color:#d8b4fe}
+html.oscuro .text-purple-950{color:#d8b4fe}
+html.oscuro .text-rose-600{color:#fda4af}
+html.oscuro .text-rose-700{color:#fda4af}
+html.oscuro .text-rose-800{color:#fda4af}
+html.oscuro .text-rose-900{color:#fda4af}
+html.oscuro .text-rose-950{color:#fda4af}
+html.oscuro .text-sky-600{color:#7dd3fc}
+html.oscuro .text-sky-700{color:#7dd3fc}
+html.oscuro .text-sky-800{color:#7dd3fc}
+html.oscuro .text-sky-900{color:#7dd3fc}
+html.oscuro .text-sky-900\/70{color:#7dd3fc}
+html.oscuro .text-sky-950{color:#7dd3fc}
+html.oscuro .text-slate-400{color:#8fa0bd}
+html.oscuro .text-slate-500{color:#9fb0cc}
+html.oscuro .text-slate-600{color:#b6c4dd}
+html.oscuro .text-slate-700{color:#e6edf8}
+html.oscuro .text-slate-800{color:#e6edf8}
+html.oscuro .text-slate-900{color:#e6edf8}
+html.oscuro .text-slate-950{color:#e6edf8}
+html.oscuro .text-teal-600{color:#5eead4}
+html.oscuro .text-teal-700{color:#5eead4}
+html.oscuro .text-teal-800{color:#5eead4}
+html.oscuro .text-teal-900{color:#5eead4}
+html.oscuro .text-teal-950{color:#5eead4}
+html.oscuro .text-violet-800{color:#c4b5fd}
+html.oscuro .text-violet-950{color:#c4b5fd}
+html.oscuro{color-scheme:dark}
+html.oscuro body{background:#0b1020;color:#e6edf8}
+html.oscuro input,html.oscuro select,html.oscuro textarea{background-color:#0f1729;color:#e6edf8;border-color:#334366}
+html.oscuro .inf-card,html.oscuro .op-btn,html.oscuro .sa-card,html.oscuro .v668-btn,html.oscuro .v668-mini,html.oscuro .v668-chip,html.oscuro .v668-fila,html.oscuro .v668-linea,html.oscuro .v668-lotecard,html.oscuro .v668-usr,html.oscuro .v668-lotes button,html.oscuro .inf-seg button,html.oscuro .v668-cab,html.oscuro .v668-pie,html.oscuro .btn-doc.btn-imprimir,html.oscuro .gu-cab input,html.oscuro .login-tech-card{background:#111a2e;border-color:#2b3a5c;color:#e6edf8}
+html.oscuro .v668-btn.azul,html.oscuro .v668-mini.fuerte,html.oscuro .v668-lotes button.on,html.oscuro .inf-seg button.on{background:#0369a1;border-color:#0369a1;color:#fff}
+html.oscuro .v668-btn.rojo,html.oscuro .v668-mini.rojo{color:#fda4af;border-color:#7f1d3a}
+html.oscuro #modalSuperAdmin>div>div:first-child,html.oscuro #contenidoFichaPallet>div:first-child,html.oscuro #contenidoModalContenedor>div:first-child,html.oscuro #contenidoOrden>div:first-child,html.oscuro #contenidoPicking>div:first-child,html.oscuro #contenidoBodega>div:first-child{background:#111a2e;border-color:#2b3a5c}
+html.oscuro :is(.inf-tit h2,.inf-card h3,.inf-card h4,.inf-kpi b,.inf-enc b,.gu-cab h3,.pl-tit,.pl-tx,.v668-cab h3,#opBarra h2){color:#e6edf8}
+html.oscuro :is(.inf-tx small,.inf-enc small,.inf-nota,.inf-grupo,.inf-pasos small,.v668-form label span,.v668-motivo span,.v668-camp>b,.v668-cab p,.pl-tx small){color:#9fb0cc}
+html.oscuro :is(#opBarra button,.inf-ic){background:#1a2540;border-color:#2b3a5c;color:#7dd3fc}
+html.oscuro .inf-tit>button{color:#e6edf8}
+html.oscuro .sa-tabla th,html.oscuro .sa-tabla td,html.oscuro .sa-det,html.oscuro .sa-det>div,html.oscuro .inf-ren,html.oscuro .inf-lista>.inf-fila+.inf-fila,html.oscuro .pl-fila,html.oscuro .v668-mods>div{border-color:#26334f}
+html.oscuro .v668-mods>div{color:#e6edf8}
+/* Los documentos (vista previa e impresión) siguen en blanco */
+html.oscuro #areaImpresionPDF,html.oscuro #areaImpresionPDF input{background:#fff;color:#0f172a}
+
+.trio.trio-ver{grid-template-columns:1fr}
+#cardCalor>summary{cursor:pointer;font-size:14px;font-weight:800;color:#03045E;min-height:30px}
+#calorCuerpo{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.calor-per.inf-seg.c3{grid-template-columns:repeat(5,minmax(0,1fr))}
+.calor-ley{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#64748b}.calor-ley i{width:18px;height:14px;border-radius:3px;background:#e2e8f0}
+.calor-sel{font-size:13px;padding:8px 10px;border-radius:10px;background:#eff6ff;color:#0f172a}
+.calor-tit{font-size:12px;font-weight:800;color:#334155}
+.calor-bloque{overflow-x:auto;padding-top:4px}.calor-bloque p{font-size:12px;margin-bottom:4px}
+.calor-rej{display:grid;gap:2px;min-width:100%;width:max-content}.calor-rej i{font-style:normal;font-size:9px;color:#64748b;text-align:center;align-self:center}
+.calor-rej button{height:15px;border-radius:3px;background:#e2e8f0;padding:0}.calor-rej button.sel{outline:2px solid #03045E;outline-offset:0}
+html.oscuro .calor-sel{background:#1a2540;color:#e6edf8}html.oscuro .calor-rej button{background:#26334f}html.oscuro .calor-rej button.sel{outline-color:#fff}
+html.oscuro :is(#cardCalor>summary,.calor-tit){color:#e6edf8}
+.fest-logo{width:min(94vw,400px)!important;margin-left:auto;margin-right:auto;text-align:center}
+#overlayLogin .fest-logo{width:100%!important;max-width:320px}
+.fest-logo svg{display:block;width:100%;height:auto;overflow:visible}
+#splashNoah .fest-logo{overflow:visible}
+.fest-lema{display:inline-block;margin-top:6px;padding:6px 16px;border-radius:999px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(90deg,#03045E,#0077B6 60%,#00B4D8);box-shadow:0 4px 12px rgba(0,119,182,.3);letter-spacing:.02em}
+.f-cae{animation:fCae 5s linear infinite}.f-sube{animation:fSube 5s linear infinite}
+@keyframes fCae{0%{transform:translateY(-105px);opacity:0}12%,75%{opacity:1}100%{transform:translateY(215px);opacity:0}}
+@keyframes fSube{0%{transform:translateY(215px);opacity:0}15%,70%{opacity:1}100%{transform:translateY(-100px);opacity:0}}
+.f-lluvia{pointer-events:none;opacity:.85}
+.f-gira{animation:fGira 22s linear infinite;transform-box:view-box;transform-origin:174px 110px}@keyframes fGira{to{transform:rotate(360deg)}}
+.f-late{animation:fLate 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes fLate{50%{transform:scale(1.1)}}
+.f-brilla{animation:fBrilla 1.9s ease-in-out infinite}@keyframes fBrilla{50%{opacity:.15}}
+.f-ondea{animation:fOndea 2.2s ease-in-out infinite alternate;transform-box:view-box;transform-origin:383px -54px}@keyframes fOndea{from{transform:skewY(-3deg) scaleX(.95)}to{transform:skewY(3deg) scaleX(1.03)}}
+.f-mece{animation:fMece 2.6s ease-in-out infinite alternate;transform-box:view-box;transform-origin:379px 0}@keyframes fMece{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.f-llama{animation:fLlama .55s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes fLlama{from{transform:scale(1,.92) skewX(-3deg)}to{transform:scale(.94,1.08) skewX(3deg)}}
+.f-brota{animation:fBrota 2.2s ease-out infinite}@keyframes fBrota{0%{transform:scale(.2);opacity:0}35%{opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.12);opacity:0}}
+.f-dibuja{stroke-dasharray:100;animation:fDibuja 1.2s ease-out both}@keyframes fDibuja{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+html.oscuro .fest-logo g[stroke="#03045E"]{stroke:#e6edf8}
+@media (prefers-reduced-motion:reduce){.fest-logo *{animation:none!important}}
+html.oscuro #overlayLogin{background:#0b1222!important}
+#iniHero{position:relative;overflow:hidden;border-radius:22px;padding:14px 16px 12px;color:#fff;background:linear-gradient(135deg,#03045E 0%,#023E8A 48%,#0077B6 78%,#00B4D8 100%);box-shadow:0 10px 24px -10px rgba(3,4,94,.55)}
+#iniHero .h-o{position:absolute;right:-26px;top:-30px;width:150px;height:150px;opacity:.2;filter:brightness(0) invert(1);pointer-events:none}
+#iniHero .h-o .noah-orbita{animation:fGira 18s linear infinite;transform-box:view-box;transform-origin:174px 110px}
+#iniHero .h-ola{position:absolute;left:0;right:0;bottom:0;width:100%;height:46px;opacity:.14;pointer-events:none}
+#iniHero .h-sup{font-size:12px;font-weight:700;color:#bae6fd}#iniHero .h-sup::first-letter{text-transform:uppercase}
+#iniHero .h-nom{font-size:22px;font-weight:800;line-height:1.15;margin-top:1px;position:relative}
+#iniHero .h-datos{display:flex;gap:8px;margin-top:10px;position:relative}
+#iniHero .h-dato{flex:1;min-width:0;border-radius:13px;padding:6px 9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18)}
+#iniHero .h-dato b{display:block;font-size:17px;font-weight:800;line-height:1.1}
+#iniHero .h-dato i{display:block;font-style:normal;font-size:10px;font-weight:700;color:#e0f2fe;line-height:1.2;margin-top:2px}
+.ini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#view-inicio .ini-btn{display:flex;align-items:center;justify-content:flex-start;min-width:0;border:0;text-align:left;position:relative;overflow:hidden;border-radius:19px;padding:8px 11px;gap:11px;animation:iniEntra .42s cubic-bezier(.2,.9,.3,1.15) both;animation-delay:calc(var(--i) * 34ms);transition:transform .12s}
+@keyframes iniEntra{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
+#view-inicio .ini-btn:active{transform:scale(.96)}
+#view-inicio .ini-btn span{position:relative;z-index:1}
+#view-inicio .ini-ic{width:44px;height:44px;flex-shrink:0;border-radius:13px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:25px}
+#view-inicio .ini-grid.una .ini-btn{gap:18px;padding:10px 20px}
+#view-inicio .ini-grid.una .ini-ic{width:56px;height:56px;border-radius:17px;font-size:31px}
+#view-inicio .ini-btn .ini-tx{width:auto;height:auto;background:none;box-shadow:none;border:0;display:block;flex:1;min-width:0;text-align:left;border-radius:0}
+#view-inicio .ini-btn .ini-tx b{display:block;font-size:13.5px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+#view-inicio .ini-btn .ini-tx small{display:block;font-size:10.5px;font-weight:600;line-height:1.2;margin-top:2px}
+#view-inicio .ini-grid.una .ini-tx b{font-size:18px}
+#view-inicio .ini-grid.una .ini-tx small{font-size:12.5px;margin-top:3px}
+#view-inicio .ini-btn .ini-marca{position:absolute;z-index:0;right:-8px;bottom:-12px;width:auto;height:auto;background:none;box-shadow:none;border:0;font-size:66px;line-height:1;pointer-events:none;display:block}
+#view-inicio .ini-marca svg{width:66px;height:66px}
+#view-inicio .ini-btn{background:var(--c) linear-gradient(140deg,rgba(255,255,255,.2),rgba(255,255,255,0) 42%,rgba(3,4,60,.34));box-shadow:0 8px 16px -9px var(--c)}
+#view-inicio .ini-ic{background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+#view-inicio .ini-tx b{color:#fff}
+#view-inicio .ini-tx small{color:rgba(255,255,255,.85)}
+#view-inicio .ini-marca{color:#fff;opacity:.15}
+/* Tablón alto: icono arriba y texto abajo */
+#view-inicio .ini-grid.alta:not(.una) .ini-btn{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:12px}
+#view-inicio .ini-grid.alta:not(.una) .ini-tx{flex:none;width:100%}
+#view-inicio .ini-grid.angosta .ini-btn small{display:none}
+@media (prefers-reduced-motion:reduce){#view-inicio .ini-btn,#iniHero .noah-orbita{animation:none}}
 </style>
 </head>
 <body class="text-slate-800 pb-24">
@@ -596,7 +832,7 @@ body.ventana-abierta #barraConexion{right:12px}
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.71.26</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.73.27</span> · ROSASUD S.A.S.</p>
   </div>
 
   <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-fondo">
@@ -605,30 +841,27 @@ body.ventana-abierta #barraConexion{right:12px}
         <div class="w-40" data-logo-noah="login"></div>
         <div>
           <p class="login-chip"><i class="tech-led"></i> Acceso seguro · cámara fría</p>
-          <h2 class="font-extrabold text-base text-slate-900">Control de Acceso</h2>
-          <p class="text-xs text-slate-500">Ingresa tu nombre y crea o digita tu PIN de 4 dígitos</p>
         </div>
       </div>
 
       <form onsubmit="iniciarSesionOperador(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Nombre del Operador / Liquidador *</label>
-          <input type="text" id="loginNombreInput" required oninput="forzarMayusculasAlfanumerico(this)" placeholder="EJ. JUAN PEREZ"
+          <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">Usuario *</label>
+          <input type="text" id="loginNombreInput" required oninput="forzarMayusculasAlfanumerico(this); pintarBloqueoLogin()" placeholder="EJ. JUAN PEREZ"
             class="w-full bg-slate-50 border-2 border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold uppercase outline-none" />
         </div>
         <div>
           <label class="block text-xs font-extrabold uppercase text-slate-600 mb-1">PIN Personal (4 dígitos) *</label>
           <input type="password" id="loginPinInput" required maxlength="12" autocomplete="current-password" placeholder="••••"
             class="w-full bg-slate-50 border-2 border-slate-300 focus:border-teal-600 rounded-xl px-3.5 py-2.5 text-base font-extrabold tracking-widest outline-none" />
-          <p class="text-[11px] text-slate-400 mt-1">Si es tu primer ingreso, el PIN que escribas (4 a 12 letras o números) quedará asignado a tu usuario.</p>
         </div>
         <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></p>
-        <button type="submit" class="w-full text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg login-btn-tech">
+        <button type="submit" id="loginBtn" class="w-full text-white font-extrabold py-3.5 rounded-xl text-sm shadow-lg login-btn-tech">
           Ingresar al Sistema
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.71.26</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.73.27</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -677,8 +910,8 @@ body.ventana-abierta #barraConexion{right:12px}
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.71.26</span></button>
-        <button type="button" id="btnEnVivo" onclick="abrirEnVivo()" title="En vivo: lo que hace cada usuario" class="hidden px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500/25 border border-sky-300/40 text-sky-100">📡</button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.73.27</span></button>
+        <button type="button" id="btnTema" onclick="cambiarTema()" title="Modo claro / oscuro" aria-label="Modo claro u oscuro" class="no-traducir px-1.5 py-1 rounded-lg text-[11px] bg-slate-800 border border-slate-600">🌙</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / 中文" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 中文</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
           <span>🛡️<span class="hidden sm:inline"> SuperAdmin</span></span>
@@ -691,6 +924,9 @@ body.ventana-abierta #barraConexion{right:12px}
     </div>
 
     <nav id="navSuperior" class="max-w-5xl mx-auto px-3 pb-2 hidden sm:grid grid-cols-6 gap-1.5">
+      <button onclick="irAInicio()" id="tab-inicio" class="tab-btn bg-white/10 text-sky-100 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1">
+        <span>🏠 Inicio</span>
+      </button>
       <button onclick="switchTab('registro')" id="tab-registro" class="tab-btn bg-teal-600 text-white py-2 rounded-lg text-xs sm:text-sm font-bold flex items-center justify-center gap-1 shadow">
         <span>➕ Operación</span>
       </button>
@@ -723,8 +959,12 @@ body.ventana-abierta #barraConexion{right:12px}
 
   <main class="max-w-5xl mx-auto px-3 pt-3 pb-24 sm:pb-6">
 
+    <section id="view-inicio" class="hidden space-y-3">
+      <div id="iniModulos" class="ini-grid"></div>
+    </section>
+
     <section id="view-registro" class="space-y-3">
-      <div id="opBarra"><button type="button" aria-label="Volver a las operaciones" onclick="volverOperaciones()">‹</button><h2 id="opTitulo"></h2></div>
+      <div id="opBarra"><button type="button" aria-label="Volver al inicio" onclick="irAInicio()">‹</button><h2 id="opTitulo"></h2></div>
 
       <div id="cardTipoOperacion" class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
         <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">
@@ -1615,10 +1855,6 @@ body.ventana-abierta #barraConexion{right:12px}
               ▶ INICIAR INVENTARIO
             </button>
           </div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
-            <h3 class="text-xs font-extrabold uppercase text-slate-700">🗂️ Inventarios realizados</h3>
-            <div id="invHistorial" class="space-y-2 text-xs text-slate-500"></div>
-          </div>
         </div>
 
         <div id="invEnCurso" class="hidden space-y-3">
@@ -1799,6 +2035,7 @@ body.ventana-abierta #barraConexion{right:12px}
     </section>
 
     <section id="view-graficos" class="hidden space-y-3">
+      <div id="grafUsuarios" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200"></div>
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 class="font-extrabold text-sm text-slate-800">Resumen Operativo / 统计图表</h2>
@@ -2413,32 +2650,10 @@ body.ventana-abierta #barraConexion{right:12px}
         <input type="file" id="inputFotosMasivo" accept="image/*" multiple class="hidden" onchange="procesarFotosMasivo(this)" />
       </div>
 
-      <div id="ventanaEmbDia" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-        <div id="btnVentanaEmbDia" class="w-full flex flex-wrap items-center justify-between gap-2 text-left">
-          <div class="min-w-0">
-            <h3 class="text-xs font-extrabold uppercase text-blue-950">
-              🚢 Embarques realizados · últimos 7 días (<span id="embDiaFechaLabel">Hoy</span>)
-            </h3>
-            <p class="text-[11px] text-slate-500">Contenedores cerrados por día. Envía el PL, haz la guía o abre su informe.</p>
-          </div>
-          <span class="flex items-center gap-2 shrink-0">
-            <span id="embDiaTotalBadge" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-900 text-xs font-extrabold">
-              0 contenedores
-            </span>
-          </span>
-        </div>
-        <div class="emb-dia-cuerpo">
-          <div>
-            <div id="listaEmbarquesDelDia" class="space-y-2 text-xs text-slate-500 lista-desplazable mt-2.5">
-              No hay embarques cerrados en la fecha seleccionada.
-            </div>
-          </div>
-        </div>
-      </div>
-
     </section>
 
     <section id="view-mapa" class="hidden space-y-3">
+      <details id="cardCalor" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200" ontoggle="renderCalor()"><summary>🔥 Mapa de calor de movimientos</summary><div id="calorCuerpo"></div></details>
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -2741,18 +2956,6 @@ body.ventana-abierta #barraConexion{right:12px}
     </div>
   </div>
 
-  <div id="modalEnVivo" class="fixed inset-0 bg-slate-950/85 z-50 hidden items-center justify-center p-3">
-    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="ev-cab">
-        <div><div class="font-extrabold text-sm">📡 En vivo · lo que está haciendo cada usuario</div><div class="text-[11px] opacity-80">Embarques en carga, inventarios, tránsito y movimientos</div></div>
-        <div class="flex items-center gap-1">
-          <button type="button" onclick="cargarEnVivo()" class="px-2 py-1 rounded-lg bg-white/15 text-xs font-extrabold">⟳</button>
-          <button type="button" onclick="cerrarEnVivo()" class="text-white/80 hover:text-white font-bold text-lg px-1">✕</button>
-        </div>
-      </div>
-      <div id="envivoCuerpo" class="overflow-y-auto flex-1 p-3 space-y-2.5 bg-[#eff6ff]"></div>
-    </div>
-  </div>
 
   <div id="modalVistaPdf" class="fixed inset-0 bg-slate-950/85 z-50 hidden items-center justify-center p-3">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
@@ -2790,7 +2993,11 @@ body.ventana-abierta #barraConexion{right:12px}
       </div>
 
       <div id="boxSuperAdminAuth" class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-2.5">
-        <label class="block text-xs font-extrabold uppercase text-indigo-950">Clave Maestra de Superadministrador:</label>
+        <div id="saHuellaCaja" class="hidden space-y-2">
+          <button type="button" id="saHuellaBtn" onclick="entrarConHuella()">👆 Entrar con huella</button>
+          <p id="saHuellaTxt" class="text-[11px] font-bold text-indigo-900"></p>
+        </div>
+        <label class="block text-xs font-extrabold uppercase text-indigo-950">Contraseña de Superadministrador:</label>
         <div class="flex gap-2">
           <input type="password" id="inputClaveSuperAdmin" placeholder="Ingresa la clave maestra..."
             onkeydown="if(event.key==='Enter'){ event.preventDefault(); validarSuperAdmin(); }"
@@ -2802,7 +3009,32 @@ body.ventana-abierta #barraConexion{right:12px}
       </div>
 
       <div id="panelSuperAdminContenido" class="hidden space-y-3">
-        
+        <details open id="saVivo" class="bg-white border border-slate-200 rounded-2xl p-3"><summary class="cursor-pointer text-xs font-extrabold uppercase text-slate-700">📡 Actividad en vivo, pausar la app y procesos</summary><div class="pt-2">
+        <div class="bg-emerald-50/60 border-2 border-emerald-300 rounded-2xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase text-emerald-950">📡 En línea ahora (<span id="saEnLineaCount">0</span>) y control</p>
+            <div class="flex items-center gap-1.5">
+              <span id="saEnLineaHora" class="text-[10px] font-bold text-slate-400"></span>
+              <button type="button" onclick="cargarEnLineaSA()" class="px-2 py-1 rounded-lg bg-white border border-emerald-300 text-[10px] font-extrabold text-emerald-800">🔄</button>
+            </div>
+          </div>
+          <p id="saPausaEstado" class="text-[11px] font-extrabold"></p>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="saBtnPausa" onclick="saPausa()" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-white bg-amber-600 hover:bg-amber-700">⏸️ Pausar la app para todos</button>
+            <button type="button" onclick="saExpulsarTodos()" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-white bg-rose-600 hover:bg-rose-700">🚪 Sacar a todos</button>
+          </div>
+          <p class="text-[10px] text-emerald-900/70">En línea = usó la app en los últimos 3 minutos. Lo pendiente en el celular de un usuario expulsado no se pierde: se envía cuando vuelve a ingresar.</p>
+          <div id="saEnLinea" class="space-y-1.5 max-h-96 overflow-y-auto"></div>
+          <details class="pt-1">
+            <summary class="cursor-pointer text-[11px] font-extrabold uppercase text-slate-700">⚙️ Procesos automáticos del servidor</summary>
+            <div id="saProcesos" class="space-y-1 pt-1.5"></div>
+          </details>
+        </div>
+        </div></details>
+        <details class="sa-card" id="saTransCaja"><summary>🗓️ Transacciones de la semana por usuario</summary><div id="saTrans"></div></details>
+        <details class="sa-card"><summary>👆 Huella para entrar como SuperAdministrador</summary>
+          <div class="space-y-2 pt-2"><button type="button" class="v668-btn azul" onclick="registrarHuella()">Registrar la huella en este equipo</button>
+          <p class="text-[11px] text-slate-500">La huella no sale del teléfono. Cada equipo se registra una vez.</p><div id="saHuellas" class="space-y-1.5"></div></div></details>
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-extrabold text-slate-900">🔐 Accesos de usuarios (<span id="totalUsuariosCount">0</span>)</p>
             <button type="button" onclick="syncFromSheets()" class="v668-mini">🔄 Actualizar</button></div>
@@ -2825,28 +3057,7 @@ body.ventana-abierta #barraConexion{right:12px}
           <button type="button" onclick="crearUsuarioSuperAdmin(this)" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-xl text-xs font-extrabold">Crear usuario</button>
         </div>
         </div></details>
-        <details class="bg-white border border-slate-200 rounded-2xl p-3"><summary class="cursor-pointer text-xs font-extrabold uppercase text-slate-700">👥 Usuarios en línea, pausar la app y procesos</summary><div class="pt-2">
-        <div class="bg-emerald-50/60 border-2 border-emerald-300 rounded-2xl p-3 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs font-extrabold uppercase text-emerald-950">👥 Usuarios en línea (<span id="saEnLineaCount">0</span>) y control</p>
-            <div class="flex items-center gap-1.5">
-              <span id="saEnLineaHora" class="text-[10px] font-bold text-slate-400"></span>
-              <button type="button" onclick="cargarEnLineaSA()" class="px-2 py-1 rounded-lg bg-white border border-emerald-300 text-[10px] font-extrabold text-emerald-800">🔄</button>
-            </div>
-          </div>
-          <p id="saPausaEstado" class="text-[11px] font-extrabold"></p>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" id="saBtnPausa" onclick="saPausa()" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-white bg-amber-600 hover:bg-amber-700">⏸️ Pausar la app para todos</button>
-            <button type="button" onclick="saExpulsarTodos()" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-white bg-rose-600 hover:bg-rose-700">🚪 Sacar a todos</button>
-          </div>
-          <p class="text-[10px] text-emerald-900/70">En línea = usó la app en los últimos 3 minutos. Lo pendiente en el celular de un usuario expulsado no se pierde: se envía cuando vuelve a ingresar.</p>
-          <div id="saEnLinea" class="space-y-1.5 max-h-96 overflow-y-auto"></div>
-          <details class="pt-1">
-            <summary class="cursor-pointer text-[11px] font-extrabold uppercase text-slate-700">⚙️ Procesos automáticos del servidor</summary>
-            <div id="saProcesos" class="space-y-1 pt-1.5"></div>
-          </details>
-        </div>
-        </div></details>
+
         <details class="bg-white border border-slate-200 rounded-2xl p-3"><summary class="cursor-pointer text-xs font-extrabold uppercase text-slate-700">🚚 Embarques pendientes de todos</summary><div class="pt-2">
         <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -2928,6 +3139,7 @@ body.ventana-abierta #barraConexion{right:12px}
     </div>
     <p class="menu-titulo" id="tituloMenuModulos">Módulos</p>
     <div id="menuModulos">
+      <button type="button" onclick="toggleBurbujaNav(false); irAInicio()" data-tab="inicio" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[18px] leading-none">🏠</span><span>Inicio</span></button>
       <button onclick="switchTab('graficos')" data-tab="graficos" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-chart-bar text-[22px] leading-none"></i>Gráficos</button>
       <button onclick="switchTab('embarques')" data-tab="embarques" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-ship text-[22px] leading-none"></i>Embarque</button>
       <button onclick="switchTab('mapa')" data-tab="mapa" class="nav-inf relative flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-map-2 text-[22px] leading-none"></i>Mapa</button>
@@ -2935,7 +3147,7 @@ body.ventana-abierta #barraConexion{right:12px}
       <button onclick="switchTab('seguimiento')" data-tab="seguimiento" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-chart-line text-[22px] leading-none"></i>Seguimiento</button>
       <button onclick="irAInformes()" data-tab="informes" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[18px] leading-none">📄</span><span>Informes</span></button>
       <button onclick="switchTab('correcciones')" data-tab="correcciones" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[18px] leading-none">✏️</span><span>Correcciones</span></button>
-      <button type="button" onclick="toggleBurbujaNav(); abrirEnVivo()" id="navEnVivo" class="nav-inf hidden flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[20px] leading-none">📡</span><span>En vivo</span></button>
+
     </div>
     <button type="button" id="fabOperacion" onclick="toggleAccionesRapidas()" aria-label="Nueva operación"
       class="justify-self-center w-[54px] h-[54px] -mt-5 rounded-2xl bg-teal-400 text-white shadow-lg shadow-teal-400/40 border-4 border-[#03045E] flex items-center justify-center transition-transform duration-200">
@@ -3117,6 +3329,48 @@ body.ventana-abierta #barraConexion{right:12px}
 // =====================================================================================
 // Diccionario español → chino. "#" es un número y "*" cualquier texto (un nombre, un contenedor…).
 const ZH = {
+  "buenos días": "早上好",
+  "buenas tardes": "下午好",
+  "buenas noches": "晚上好",
+  "entrada de pallets": "托盘入库",
+  "salidas y despachos": "出库与发货",
+  "cambiar de ubicación": "更换库位",
+  "unir pallets": "两盘并一盘",
+  "conteo físico": "实物盘点",
+  "planilla y carga": "装箱单与装柜",
+  "consultar stock": "查询库存",
+  "indicadores": "指标",
+  "órdenes (pi)": "订单 (PI)",
+  "pdf y excel": "PDF 与 Excel",
+  "ajustar datos": "修改数据",
+  "tus registros hoy": "您今天的记录",
+  "cajas en cámara": "冷库箱数",
+  "período elegido": "所选期间",
+  "informe de esta bodega": "本仓库报告",
+  "¡feliz fin de año!": "除夕快乐！",
+  "¡feliz año nuevo!": "新年快乐！",
+  "¡feliz día de reyes!": "三王节快乐！",
+  "¡feliz san valentín!": "情人节快乐！",
+  "¡feliz carnaval!": "狂欢节快乐！",
+  "¡feliz día de la mujer!": "妇女节快乐！",
+  "semana santa": "圣周",
+  "¡feliz día del trabajador!": "劳动节快乐！",
+  "¡feliz día de la madre!": "母亲节快乐！",
+  "# de mayo": "5月#日",
+  "batalla de pichincha": "皮钦查战役纪念日",
+  "¡feliz día del padre!": "父亲节快乐！",
+  "¡feliz inti raymi!": "太阳节快乐！",
+  "¡viva guayaquil!": "瓜亚基尔万岁！",
+  "# de agosto": "8月#日",
+  "primer grito": "独立首声纪念日",
+  "día de la bandera": "国旗日",
+  "día de la interculturalidad": "多元文化日",
+  "¡viva guayaquil libre!": "自由的瓜亚基尔万岁！",
+  "día del escudo nacional": "国徽日",
+  "difuntos": "亡灵节",
+  "¡viva cuenca!": "昆卡万岁！",
+  "¡viva quito!": "基多万岁！",
+  "¡feliz navidad!": "圣诞快乐！",
   "inventario": "盘点",
   "cámara fría": "冷库",
   "acceso seguro": "安全登录",
@@ -4778,7 +5032,7 @@ let borradoresEmbarque = JSON.parse(localStorage.getItem("emb_borradores_v1") ||
   chartCapacidadInstance = null;
 window.addEventListener("DOMContentLoaded", () => {
   pintarLogosNoah();
-  setTimeout(ocultarSplash, 2000);
+  setTimeout(ocultarSplash, festivoDe(new Date()) ? 3000 : 2000); // en fecha especial se deja ver un poco más
   setEstadoFinalEmbarque("LLENO");
   renderChipsCatalogos();
   renderSelectorBloques();
@@ -5312,6 +5566,7 @@ function verificarSesionInicial() {
     }
   }
   if (usuarioActual && usuarioActual.usuario) {
+    setTimeout(irAInicio, 0);
     aplicarModoPrueba();
     C.classList.add("hidden");
     document.getElementById("headerUsuarioActivo").textContent = usuarioActual.usuario;
@@ -5346,6 +5601,10 @@ async function iniciarSesionOperador(C) {
         u = await I.json();
       if (u.obsoleta) {
         mostrarAppObsoleta(u.message);
+        return;
+      }
+      if (u.espera) {
+        bloquearLogin(U, u.espera);
         return;
       }
       if ("error" === u.status) {
@@ -5385,12 +5644,9 @@ async function iniciarSesionOperador(C) {
   document.getElementById("overlayLogin").classList.add("hidden");
   document.getElementById("headerUsuarioActivo").textContent = U;
   aplicarPermisos();
-  const v = TABS_APP.find(tabPermitida);
-  if (v) {
-    switchTab(v);
-  }
+  irAInicio();
   aplicarModoPrueba();
-  showToast(`👋 Bienvenido, ${U}` + ("PRUEBA" === usuarioActual.modo ? " · 🧪 modo prueba" : ""));
+  mostrarBienvenida(U);
   if (scriptUrl) {
     setTimeout(() => {
       syncFromSheets(!versionServidor);
@@ -5565,11 +5821,17 @@ async function enviarHeartbeatUsuario(C) {
 function openSuperAdminModal() {
   document.getElementById("modalSuperAdmin").classList.remove("hidden");
   document.getElementById("modalSuperAdmin").classList.add("flex");
+  // Si se cerró la sesión, el panel no se queda abierto para el siguiente
+  document.getElementById("boxSuperAdminAuth").classList.toggle("hidden", !!superAdminValidado);
+  document.getElementById("panelSuperAdminContenido").classList.toggle("hidden", !superAdminValidado);
   if (superAdminValidado) {
     renderListaUsuariosSuperAdmin();
     renderPalletsTomadosSuperAdmin();
     renderEmbPendientesSuperAdmin(true);
+    renderTransacciones();
+    cargarHuellas();
   }
+  prepararHuella();
   setTimeout(cargarEnLineaSA, 300);
 }
 function closeSuperAdminModal() {
@@ -5589,57 +5851,12 @@ async function validarSuperAdmin() {
     clave: U,
     dispositivo: descripcionDispositivo(),
   });
-  if (d && d.debeCambiar) {
-    C.value = "";
-    pedirClaveNuevaSuper();
-    return;
-  }
   C.value = "";
   if (d && "ok" === d.status) {
-    superAdminValidado = true;
-    document.getElementById("saClaveAviso").textContent = d.claveDebil
-      ? "⚠️ Estás usando la clave antigua. Crea una clave nueva ahora: la antigua estaba escrita dentro de la app y otras personas podían verla."
-      : "Puedes cambiar la clave cuando quieras.";
-    document.getElementById("saCambioClave").classList.toggle("border-amber-400", !!d.claveDebil);
-    document.getElementById("saCambioClave").open = !!d.claveDebil;
-    document.getElementById("boxSuperAdminAuth").classList.add("hidden");
-    document.getElementById("panelSuperAdminContenido").classList.remove("hidden");
-    renderModulosNuevoUsuarioSA();
-    renderListaUsuariosSuperAdmin();
-    renderPalletsTomadosSuperAdmin();
-    renderEmbPendientesSuperAdmin(true);
-    aplicarPermisos();
-    cargarEnLineaSA();
-    if (scriptUrl) {
-      syncFromSheets();
-    }
+    entrarPanelSA();
   } else {
-    showToast("❌ " + ((d && d.message) || "Clave de Superadministrador incorrecta"));
+    showToast("❌ " + ((d && d.message) || "Contraseña incorrecta"));
   }
-}
-// La clave antigua estaba escrita en la app: solo sirve para crear una nueva
-async function pedirClaveNuevaSuper() {
-  const a = prompt(
-    "La clave antigua ya no abre el panel porque estaba escrita dentro de la app.\n\nEscribe una clave nueva (mínimo 8 caracteres, letras y números):",
-    "",
-  );
-  if (null === a) return;
-  if (a.length < 8) {
-    showToast("⚠️ La clave debe tener al menos 8 caracteres. Vuelve a intentarlo.");
-    return;
-  }
-  if (prompt("Escribe otra vez la clave nueva:", "") !== a) {
-    showToast("⚠️ Las dos claves no coinciden. Vuelve a intentarlo.");
-    return;
-  }
-  const d = await enviarAccionContenedor({ action: "super_cambiar_clave", nueva: a });
-  if (!d || "ok" !== d.status) {
-    showToast("❌ " + ((d && d.message) || "No se pudo cambiar la clave"));
-    return;
-  }
-  document.getElementById("inputClaveSuperAdmin").value = a;
-  showToast("✅ Clave nueva guardada. Anótala en un lugar seguro.");
-  validarSuperAdmin();
 }
 async function cambiarClaveSuper() {
   const C = document.getElementById("saClaveNueva").value,
@@ -5813,9 +6030,9 @@ const MODULOS_APP = [
       icono: "📈",
     },
     {
-      key: "envivo",
-      label: "En vivo (supervisión)",
-      icono: "📡",
+      key: "informes",
+      label: "Informes",
+      icono: "📄",
     },
     {
       key: "correcciones",
@@ -5851,8 +6068,8 @@ const MODULOS_APP = [
       btn: "btnTipoInventario",
     },
   ],
-  TABS_APP = ["registro", "graficos", "embarques", "busqueda", "mapa", "seguridad", "seguimiento", "correcciones", "informes"];
-let tabActual = "registro",
+  TABS_APP = ["inicio", "registro", "graficos", "embarques", "busqueda", "mapa", "seguridad", "seguimiento", "correcciones", "informes"];
+let tabActual = "inicio",
   modulosNuevoUsuarioSA = new Set();
 // "TODOS" = todos los módulos de trabajo. Correcciones cambia datos ya registrados: el SuperAdmin la da aparte.
 function parsearModulos(C) {
@@ -5884,7 +6101,9 @@ function operacionPermitida(C) {
   return !!U && modulosUsuarioActual().has(U.key);
 }
 function tabPermitida(C) {
-  return "registro" === C
+  return "inicio" === C
+    ? true
+    : "registro" === C
     ? OPERACIONES_APP.some((U) => operacionPermitida(U.tipo))
     : "correcciones" === C
       ? tieneCorrecciones()
@@ -5893,14 +6112,7 @@ function tabPermitida(C) {
         : modulosUsuarioActual().has(C);
 }
 function aplicarPermisos() {
-  const C = modulosUsuarioActual(),
-    U = C.has("envivo") || superAdminValidado;
-  ["btnEnVivo", "navEnVivo"].forEach((y) => {
-    const z = document.getElementById(y);
-    if (z) {
-      z.classList.toggle("hidden", !U);
-    }
-  });
+  const C = modulosUsuarioActual();
   const M = TABS_APP.filter(tabPermitida);
   TABS_APP.forEach((y) => document.getElementById("tab-" + y).classList.toggle("hidden", !M.includes(y)));
   document.getElementById("navSuperior").style.gridTemplateColumns = `repeat(${Math.max(1, M.length)}, minmax(0, 1fr))`;
@@ -6778,10 +6990,6 @@ function setTipoMovimiento(tipo, quieto) {
   if (["Egreso", "Movimiento", "Consolidacion"].includes(tipo)) actualizarInventarioPorPallet();
   if (tipo === "Consolidacion") renderConsolidacionInteligente();
 }
-function volverOperaciones() {
-  document.getElementById("view-registro").classList.remove("en-modulo");
-  window.scrollTo({ top: 0 });
-}
 let consDestinoObj = null,
   consOrigenObj = null,
   consEsMixto = false;
@@ -7152,7 +7360,7 @@ function generarPdfReporteConsolidaciones(C) {
     d = C.fechaRef,
     M = C.periodoTxt,
     T = C.turnoTxt,
-    g = obtenerSiguienteSecuencial("CONS"),
+    g = tokenDeInforme("CONS", d),
     v = U.map(
       (I, u) =>
         `
@@ -7836,7 +8044,7 @@ function prepararPreviewEgreso(C) {
     N = extraerBloqueYPercha(palletSeleccionadoObj.ubicacion || ""),
     k = calcularConversionesPeso(palletSeleccionadoObj.pesoKg, R),
     Y = palletSeleccionadoObj.stockActual - U,
-    A = verProximoSecuencial("EGR"),
+    A = codigoPrevio("EGR"),
     P = {
       id: "MOV-" + Date.now() + "-" + Math.floor(1000 * Math.random()),
       sku: "",
@@ -7888,6 +8096,7 @@ function prepararPreviewEgreso(C) {
       });
     });
   }
+  codigoDiaEgreso(); // se pide ya, para que al confirmar no haya espera
   abrirModalConfirmacion(
     "Vista Previa — Confirmar Egreso",
     `
@@ -7918,13 +8127,12 @@ function prepararPreviewEgreso(C) {
         `,
     "✅ Confirmar y Guardar Definitivo",
     async () => {
-      const Q = obtenerSiguienteSecuencial("EGR"),
+      // El formulario se vacía antes de esperar el número: así no se puede guardar dos veces lo mismo
+      ["cantidadEgresoInput", "numeroSpc", "observacionesEgreso"].forEach((i) => (document.getElementById(i).value = ""));
+      const Q = await codigoDiaEgreso(),
         O = [`SPC: ${v}${Q ? " | DOC: " + Q : ""}${I ? " | SOL: " + I : ""}`, B].filter(Boolean).join(" | ");
       y.forEach((X) => (X.observaciones = O));
       await persistirRegistros(y);
-      document.getElementById("cantidadEgresoInput").value = "";
-      document.getElementById("numeroSpc").value = "";
-      document.getElementById("observacionesEgreso").value = "";
       buscarDatosPalletGenerico("egreso");
       mostrarExito(`Egreso: ${Math.abs(R)} cj · Stock real del pallet: ${Y} cj`);
     },
@@ -8052,7 +8260,7 @@ function generarPdfReporteIngresos(C) {
     showToast(`⚠️ No hay ingresos registrados para ${M}.`);
     return;
   }
-  const g = obtenerSiguienteSecuencial("ING");
+  const g = tokenDeInforme("ING", U);
   let v = 0,
     I = 0,
     B = 0,
@@ -8258,7 +8466,7 @@ function generarReporteEgresos(C) {
           <td ${Z}>${esc(J || "-")}</td>
         </tr>`;
     }).join(""),
-    y = obtenerSiguienteSecuencial("EGR"),
+    y = tokenDeInforme("EGR", U),
     z = construirEncabezadoIsoPdf(
       "ACTA DE EGRESO DE CÁMARA FRÍA<br/><span style='font-size:11px; color:#be123c;'>COLD STORAGE DISPATCH RECORD</span>",
       "Control Interno de Retiro de Producto / Internal Product Withdrawal Control",
@@ -9930,149 +10138,16 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
-let envivoTimer = null,
-  envivoDatos = null;
+let envivoDatos = null;
 
 // =====================================================================================
-// EN VIVO
+// EMBARQUES PENDIENTES DE TODOS LOS USUARIOS
 // =====================================================================================
-function abrirEnVivo() {
-  document.getElementById("modalEnVivo").classList.remove("hidden");
-  document.getElementById("modalEnVivo").classList.add("flex");
-  renderEnVivo();
-  cargarEnVivo();
-  clearInterval(envivoTimer);
-  envivoTimer = setInterval(cargarEnVivo, 10000);
-}
-function cerrarEnVivo() {
-  document.getElementById("modalEnVivo").classList.add("hidden");
-  document.getElementById("modalEnVivo").classList.remove("flex");
-  clearInterval(envivoTimer);
-}
-async function cargarEnVivo() {
-  if (scriptUrl) {
-    try {
-      const C = await fetchConTiempo(scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "live=1");
-      envivoDatos = await C.json();
-      syncFromSheets();
-    } catch (U) {}
-    renderEnVivo();
-  } else renderEnVivo();
-}
 function hace(C) {
   const U = parseFechaRegistro(C);
   if (!U) return "-";
   const d = Math.max(0, Math.round((Date.now() - U.getTime()) / 60000));
   return d < 1 ? "ahora" : d < 60 ? `hace ${d} min` : d < 1440 ? `hace ${Math.floor(d / 60)} h ${d % 60} min` : `hace ${Math.floor(d / 1440)} d`;
-}
-function renderEnVivo() {
-  const C = document.getElementById("envivoCuerpo");
-  if (!C) return;
-  const U = envivoDatos || {
-      enCurso: [],
-      usuarios: [],
-    },
-    M = (L, R) => `<div class="ev-sec"><div class="ev-tit">${L}</div>${R}</div>`,
-    T = (L) => `<p class="ev-vacio">${L}</p>`,
-    g = (U.usuarios || [])
-      .filter((L) => {
-        const R = parseFechaRegistro(L.ultimoAcceso);
-        return R && Date.now() - R.getTime() < 900000;
-      })
-      .sort((L, R) => String(R.ultimoAcceso).localeCompare(String(L.ultimoAcceso))),
-    v = (U.enCurso || []).filter((L) => "EMBARQUE" === L.tipo),
-    I = (U.enCurso || []).filter((L) => "AUDITORIA" === L.tipo),
-    u = palletsEnPreembarque(),
-    B = contenedoresEnPlanta(),
-    V = {};
-  B.forEach((L) => {
-    const R = estiloCont(L).txt;
-    V[R] = (V[R] || 0) + 1;
-  });
-  const Z = registros
-    .slice()
-    .sort((L, R) => String(R.fechaEgreso || R.fechaIngreso || "").localeCompare(String(L.fechaEgreso || L.fechaIngreso || "")))
-    .slice(0, 15);
-  C.innerHTML = `
-        <div class="ev-kpis">
-          <div><b>${g.length}</b><span>Conectados</span></div>
-          <div><b>${v.length}</b><span>Embarques en carga</span></div>
-          <div><b>${I.length}</b><span>Inventarios abiertos</span></div>
-          <div><b>${u.reduce((L, R) => L + Number(R.stockActual || 0), 0).toLocaleString()}</b><span>Cj en preembarque</span></div>
-        </div>
-        ${M(
-          "🚚 Contenedores en carga (pendientes de continuar)",
-          v.length
-            ? v
-                .map(
-                  (L) =>
-                    `
-          <div class="ev-item">
-            <div><strong>${esc(L.resumen.contenedor || "-")}</strong> · ${L.resumen.pallets || 0} pallets · ${Number(L.resumen.cajas || 0).toLocaleString()} cj
-              <div class="ev-sub">👤 ${esc(L.usuario)} · ${L.resumen.guardado ? "guardado temporal" : "cargando"} · ${hace(L.actualizado)}${L.resumen.contrato ? " · " + esc(L.resumen.contrato) : ""}${L.resumen.destino ? " · " + esc(L.resumen.destino) : ""}</div></div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap">
-              ${L.datos ? `<button type="button" onclick="continuarEmbarqueRemoto('${esc(L.id)}')">▶ Continuar aquí</button>` : ""}
-              ${
-                superAdminValidado
-                  ? `<button type="button" style="background:#e11d48" onclick="borrarEmbarqueAdmin('${esc(L.id)}')">🗑 Borrar</button>`
-                  : ""
-              }
-            </div>
-          </div>`,
-                )
-                .join("")
-            : T("Ningún contenedor en carga."),
-        )}
-        ${M(
-          "📋 Inventarios en curso",
-          I.length
-            ? I.map((L) => {
-                const R = L.resumen.total ? Math.round((100 * L.resumen.contados) / L.resumen.total) : 0;
-                return `<div class="ev-item"><div style="flex:1"><strong>${esc(L.resumen.doc || "")}</strong> · ${esc(L.resumen.alcance || "")}
-            <div class="ev-barra"><div style="width:${R}%"></div></div>
-            <div class="ev-sub">👤 ${esc(L.usuario)} · ${L.resumen.contados}/${L.resumen.total} pallets (${R}%) · ${L.resumen.diferencias || 0} diferencias · ${hace(L.actualizado)}</div></div></div>`;
-              }).join("")
-            : T("Ningún inventario abierto."),
-        )}
-        ${M(
-          "📦 Cartones en tránsito · PREEMBARQUE",
-          u.length
-            ? u
-                .map(
-                  (L) =>
-                    `<div class="ev-item"><div><strong>${esc(L.pallet)}</strong> · ${L.stockActual} cj<div class="ev-sub">${esc(L.descripcion || "")} ${esc(L.talla || "")} · pendiente de ubicar</div></div></div>`,
-                )
-                .join("")
-            : T("Sin cartones pendientes de ubicar."),
-        )}
-        ${M(
-          "🚛 Unidades en planta",
-          B.length
-            ? `<div class="ev-chips">${Object.entries(V)
-                .map(([L, R]) => `<span>${esc(L)} <b>${R}</b></span>`)
-                .join("")}</div>`
-            : T("No hay unidades en planta."),
-        )}
-        ${M(
-          "👥 Usuarios activos (últimos 15 min)",
-          g.length
-            ? g
-                .map(
-                  (L) =>
-                    `<div class="ev-item"><div><strong>${esc(L.usuario)}</strong><div class="ev-sub">${esc(L.detalle || "Activo")} · ${hace(L.ultimoAcceso)}</div></div></div>`,
-                )
-                .join("")
-            : T(scriptUrl ? "Nadie conectado en los últimos 15 min." : "Conecta Google Sheets para ver a los demás usuarios."),
-        )}
-        ${M(
-          "🕒 Últimos movimientos",
-          Z.map((L) => {
-            const R = Number(L.cantidadIngreso || 0) > 0;
-            return `<div class="ev-item"><div><strong>${esc(L.pallet || "-")}</strong> · ${esc(String(L.motivo || (R ? "Ingreso" : "")).replace(/^Egreso - /i, ""))} · ${R ? "+" + L.cantidadIngreso : Number(L.cantidadEgreso || 0) ? L.cantidadEgreso : ""} cj
-            <div class="ev-sub">👤 ${esc(L.usuario || "-")} · ${esc(String(L.fechaEgreso || L.fechaIngreso || "").slice(0, 16))} · ${esc(L.nuevaUbicacion || L.ubicacionAnterior || "")}</div></div></div>`;
-          }).join(""),
-        )}
-        <p class="ev-sub" style="text-align:center">Actualizado ${esc(String(U.hora || obtenerFechaHoraActual()).slice(11, 19))} · se refresca cada 10 s</p>`;
 }
 async function borrarEmbarqueAdmin(C) {
   if (!superAdminValidado) {
@@ -10092,7 +10167,6 @@ Se elimina su avance y sus pallets quedan libres. No afecta el inventario.`,
   if (envivoDatos) {
     envivoDatos.enCurso = (envivoDatos.enCurso || []).filter((g) => g.id !== C);
   }
-  renderEnVivo();
   renderEmbPendientesSuperAdmin();
   const T = await enviarAccionContenedor({
     action: "emb_borrar_admin",
@@ -10213,7 +10287,6 @@ Sus pallets pasarán a tu nombre.`)
   }
   guardarBorradoresEmbarqueLocal();
   renderBorradoresEmbarque();
-  cerrarEnVivo();
   switchTab("embarques");
   tomarPalletsApp(
     (d.items || []).map((v) => v.pallet),
@@ -14855,133 +14928,6 @@ function renderEmbarquesDelDia() {
   } catch (Y) {
     console.error(Y);
   }
-  const C = fechaFiltroGlobal || obtenerFechaHoyISO(),
-    U = document.getElementById("embDiaFechaLabel"),
-    M = document.getElementById("embDiaTotalBadge"),
-    T = document.getElementById("listaEmbarquesDelDia");
-  if (!T) return;
-  const g = new Date(C + "T12:00:00"),
-    v = `${(I = new Date(g.getTime() - 518400000)).getFullYear()}-${String(I.getMonth() + 1).padStart(2, "0")}-${String(I.getDate()).padStart(2, "0")}`;
-  var I;
-  U.textContent = `${v.slice(5).split("-").reverse().join("/")} al ${C.slice(5).split("-").reverse().join("/")}`;
-  const B = registros.filter((A) => {
-      const b = normMotivo(A.motivo),
-        P = (A.fechaEgreso || "").slice(0, 10);
-      return 0 !== Number(A.cantidadEgreso || 0) && b.includes("EMBARQUE") && P >= v && P <= C;
-    }),
-    V = {};
-  B.forEach((A) => {
-    const b = extraerContenedorDeRegistro(A) || "SIN-CONTENEDOR";
-    if (!V[b]) {
-      const S = String(A.observaciones || ""),
-        Q = S.match(/SELLOS:\s*([^|]+)/i),
-        f = S.match(/TERM:\s*([^|]+)/i),
-        O = S.match(/CTRL:\s*([^|]+)/i),
-        X = S.match(/SUP:\s*([^|]+)/i),
-        H = S.match(/INSP\. CALIDAD:\s*([^|]+)/i),
-        x = S.match(/CONTRATO:\s*([^|]+)/i),
-        w = S.match(/DOC:\s*([^|]+)/i),
-        W = S.match(/DESTINO:\s*([^|]+)/i),
-        F = S.match(/EQUIPO:\s*([^|]+)/i),
-        G = contenedores.filter((K) => normCont(K.contenedor) === normCont(b)).pop();
-      V[b] = {
-        contenedor: b,
-        cliente: A.cliente || "EXPORTACIÓN",
-        fechaHora: A.fechaEgreso || C,
-        dia: (A.fechaEgreso || C).slice(0, 10),
-        sellos: Q ? Q[1].trim() : "-",
-        termografo: f ? f[1].trim() : "-",
-        controlador: O ? O[1].trim() : A.usuario || "-",
-        supervisor: X ? X[1].trim() : "-",
-        inspectorCalidad: H ? H[1].trim() : "-",
-        contrato: x ? x[1].trim() : (G && G.contrato) || "",
-        doc: w ? w[1].trim() : "",
-        destino: W ? W[1].trim() : "-",
-        equipo: F ? F[1].trim() : "-",
-        booking: (G && G.booking) || "",
-        totalCajas: 0,
-        totalLibras: 0,
-        items: [],
-      };
-    }
-    const P = Math.abs(Number(A.cantidadEgreso || 0)),
-      y = calcularConversionesPeso(A.pesoKg, P),
-      z = String(A.observaciones || "").match(/ESTIBA:\s*([^|]+)/i);
-    V[b].totalCajas += P;
-    V[b].totalLibras += y.libras;
-    V[b].items.push({
-      pallet: A.pallet,
-      descripcion: A.descripcion,
-      presentacion: A.presentacion,
-      talla: A.talla,
-      clase: A.clase || "",
-      color: A.color || "",
-      loteReal: A.loteReal || "",
-      tipoCongelacion: A.tipoCongelacion || "",
-      loteExportacion: A.loteExportacion || "SIN LOTE",
-      sinMeta: A.sinMeta || "",
-      fechaFabricacion: A.fechaFabricacion || "",
-      pesoKg: Number(A.pesoKg || 0),
-      cajasCargar: P,
-      estiba: z ? z[1].trim() : "Fila 1",
-    });
-  });
-  const Z = Object.values(V);
-  if (((M.textContent = `${Z.length} ${1 === Z.length ? "contenedor" : "contenedores"}`), !Z.length)) {
-    T.innerHTML = '<p class="text-slate-400">No hay embarques cerrados en los últimos 7 días.</p>';
-    return;
-  }
-  window._embarquesDelDiaCache = V;
-  const L = leerPLEnviados(),
-    R = (A) => {
-      const b = L[normCont(A.contenedor)];
-      return `
-        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-blue-50/50 border border-blue-200">
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="font-extrabold text-sm text-blue-950">🚢 ${A.contenedor}</span>
-              <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">${A.cliente}</span>
-              ${
-                A.contrato
-                  ? `<span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-900 font-bold text-[10px]">Contrato ${esc(A.contrato)}</span>`
-                  : ""
-              }
-              <span class="font-extrabold text-teal-800">${A.totalCajas.toLocaleString()} cajas (${A.totalLibras.toFixed(2)} lbs)</span>
-            </div>
-            <p class="text-[11px] text-slate-500 mt-0.5">Hora: ${String(A.fechaHora).slice(11, 16) || "-"} · Destino: ${esc(A.destino || "-")} · Sellos: ${esc(A.sellos)}</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" onclick="verDocumentosEmbarque('${A.contenedor + "','" + esc(A.doc || "")}')" class="px-2.5 py-1.5 bg-slate-800 text-white rounded-lg font-extrabold text-[11px]">📄 Ver informe</button>
-            <button type="button" id="btnPL_${esc(normCont(A.contenedor))}" onclick="iniciarPL('${A.contenedor}')" title="${b ? "Enviado " + esc(b) + " · toca para reenviar" : "Enviar PL al grupo"}"
-              class="px-2.5 py-1.5 ${b ? "bg-emerald-900" : "bg-emerald-600"} text-white rounded-lg font-extrabold text-[11px]">${b ? `✅ PL enviado ${esc(String(b).slice(11, 16))}` : "🚀 Iniciar PL"}</button>
-            ${(() => {
-              const P = guiaDe(A.contenedor, A.doc);
-              return `<button type="button" onclick="abrirGuiaTransporte('${esc(A.contenedor)}')" title="Guía de transporte FOR-BD-001"
-              class="px-2.5 py-1.5 ${P ? "bg-orange-800" : "bg-orange-600"} text-white rounded-lg font-extrabold text-[11px]">🚚 ${P ? esc(P.numero) : "Guía"}</button>`;
-            })()}
-          </div>
-        </div>`;
-    },
-    N = {};
-  Z.forEach((A) => (N[A.dia] = N[A.dia] || []).push(A));
-  T.innerHTML = Object.keys(N)
-    .sort()
-    .reverse()
-    .map((A) => {
-      const b = N[A].sort((y, z) => String(z.fechaHora).localeCompare(String(y.fechaHora))),
-        P = b.reduce((y, z) => y + z.totalCajas, 0);
-      return `<div class="space-y-1.5">
-          <div class="flex items-center justify-between px-1 pt-1 dia-sticky">
-            <span class="text-[11px] font-extrabold uppercase text-blue-950">${((y) =>
-              `${["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][new Date(y + "T12:00:00").getDay()]} ${y.slice(8)}/${y.slice(5, 7)}`)(
-              A,
-            )}${A === obtenerFechaHoyISO() ? " · Hoy" : ""}</span>
-            <span class="text-[11px] font-bold text-slate-500">${b.length} cont. · ${P.toLocaleString()} cj</span>
-          </div>
-          ${b.map(R).join("")}
-        </div>`;
-    })
-    .join("");
 }
 function leerPLEnviados() {
   try {
@@ -17600,7 +17546,7 @@ function restaurarUbicacionLocal(C) {
   ult.percha = b.percha;
   versionDatos++;
 }
-async function eliminarRegistro(C, correccion) {
+async function eliminarRegistro(C, correccion, motivo) {
   if (!confirm("¿Eliminar este movimiento de la lista y de Google Sheets?")) return;
   const U = registros.find((d) => d.id === C);
   registros = registros.filter((d) => d.id !== C);
@@ -17616,6 +17562,7 @@ async function eliminarRegistro(C, correccion) {
     action: "delete",
     id: C,
     correccion: !!correccion,
+    motivo: motivo || "",
     usuario: yoUsuario(),
   });
   showToast("🗑️ Registro eliminado");
@@ -22468,7 +22415,7 @@ function generarPdfBusqueda() {
     showToast("⚠️ No hay stock disponible con estos filtros para generar el PDF.");
     return;
   }
-  const M = obtenerSiguienteSecuencial("INV"),
+  const M = tokenDeInforme("INV", obtenerFechaHoyISO()),
     T = 'style="border:1px solid #cbd5e1; padding:4px 5px;"',
     g = 'style="border:1px solid #cbd5e1; padding:4px 5px; text-align:right;"',
     v = 'style="border:1px solid #075985; padding:5px;"',
@@ -22678,7 +22625,6 @@ function renderInventario() {
       renderResultadoAuditoria(invResultadoVisible);
     } else {
       renderAlcanceInventario();
-      renderHistorialAuditorias();
     }
   }
 }
@@ -23718,25 +23664,8 @@ async function finalizarAuditoria() {
     mostrarExito(`Inventario ${C.id} cerrado · Exactitud general ${C.resumen.exactitudGeneral.toFixed(1)}%`),
     scriptUrl)
   )
-    try {
-      const d = await fetchConTiempo(scriptUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8",
-          },
-          body: JSON.stringify({
-            action: "audit_save",
-            usuario: usuarioActual ? usuarioActual.usuario : "",
-            auditoria: C,
-          }),
-        }),
-        M = await d.json();
-      if ("error" === M.status) {
-        showToast("⚠️ Reporte no guardado en Sheets: " + M.message);
-      }
-    } catch (T) {
-      showToast("⚠️ Sin conexión: el reporte quedó guardado en este equipo");
-    }
+    // Va por la cola de envíos: sin señal se guarda y se manda solo (antes se perdía)
+    enviarEnSegundoPlano({ action: "audit_save", usuario: usuarioActual ? usuarioActual.usuario : "", auditoria: C });
 }
 const colorExactitud = (C) => (C >= 98 ? "#059669" : C >= 95 ? "#d97706" : "#dc2626"),
   textoExactitud = (C) => (C >= 98 ? "Excelente" : C >= 95 ? "Aceptable" : "Requiere acción");
@@ -23817,34 +23746,6 @@ function renderResultadoAuditoria(C) {
             </div>
           </div>
         </div>`;
-}
-function renderHistorialAuditorias() {
-  const C = document.getElementById("invHistorial");
-  if (C) {
-    C.innerHTML =
-      "" +
-      (historialAuditorias.length
-        ? historialAuditorias
-            .map((U) => {
-              const d = U.resumen.exactitudGeneral;
-              return `<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
-          <div><span class="font-extrabold text-slate-900">${esc(U.id)}</span> <span class="text-slate-500">· ${esc(U.alcanceTexto)}</span>
-            <p class="text-[11px] text-slate-500">${esc(U.fin)} · ${esc(U.responsable)}${U.equipo ? " · 👥 " + esc(U.equipo) : ""} · ${U.resumen.totalLineas} pallets</p></div>
-          <div class="flex items-center gap-1.5">
-            <span class="px-2 py-1 rounded-lg text-xs font-extrabold text-white" style="background:${colorExactitud(d)}">${d.toFixed(1)}%</span>
-            <button type="button" onclick="verAuditoriaHistorial('${esc(U.id)}')" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] font-extrabold">👁 Ver</button>
-          </div></div>`;
-            })
-            .join("")
-        : '<p class="text-slate-400">Aún no hay inventarios cerrados en este equipo.</p>');
-  }
-}
-function verAuditoriaHistorial(C) {
-  const U = historialAuditorias.find((d) => d.id === C);
-  if (U) {
-    invResultadoVisible = U;
-    renderInventario();
-  }
 }
 function generarPdfAuditoria(C) {
   const U = invResultadoVisible && invResultadoVisible.id === C ? invResultadoVisible : historialAuditorias.find((k) => k.id === C);
@@ -24074,7 +23975,7 @@ async function enviarAccionContenedor(C) {
     return {
       status: "local",
     };
-  if (esModoPrueba() && C && "super_login" !== C.action)
+  if (esModoPrueba() && C && !["super_login", "huella_reto", "huella_entrar", "doc_codigo"].includes(C.action))
     return {
       status: "error",
       prueba: true,
@@ -26074,16 +25975,16 @@ function construirHtmlGuiaTransporte(C, U) {
 // =====================================================================================
 // VERSIÓN DE LA APP
 // =====================================================================================
-const APP_VERSION = "6.71.26",
-  APP_FECHA_VERSION = "23/12/2026",
+const APP_VERSION = "6.73.27",
+  APP_FECHA_VERSION = "27/12/2026",
   // Solo las 6 últimas actualizaciones
   NOVEDADES_VERSION = [
+    "V6.73.27 · Pantalla principal a color, fechas especiales animadas y un solo botón de ver en cada informe",
+    "V6.72.26 · Inicio con todos los módulos, modo oscuro, huella, un número por informe y día, mapa de calor",
     "V6.71.26 · Cada operación, embarque y búsqueda en pantallas más simples; español y chino",
     "V6.70.26 · Informes en PDF y Excel, y la app más rápida",
     "V6.69.26 · Módulo Informes, tiempo de carga de cada contenedor y actualización automática",
     "V6.68.26 · Funciona sin conexión y módulo Correcciones",
-    "V6.67.26 · Ajustes de velocidad y estabilidad",
-    "V6.66.26 · Cutoff de contenedores, orden FIFO y usuarios en línea",
   ];
 function abrirInfoApp() {
   const C = calcularMapaPallets(),
@@ -26354,6 +26255,7 @@ try { enCargaServidor = JSON.parse(localStorage.getItem("en_carga_v1") || "[]");
 let v666FirmaCarga = "";
 function procesarAvisosServidor(v) {
   if (!v || typeof v !== "object") return;
+  if (v.docs && typeof v.docs === "object") guardarDocs(v.docs);
   if (Array.isArray(v.enCarga)) {
     const firma = JSON.stringify(v.enCarga);
     if (firma !== v666FirmaCarga) {
@@ -26626,14 +26528,14 @@ function renderContenedoresMes() {
 // =====================================================================================
 let saEnLineaDatos = null, saEnLineaCargando = false;
 const NOMBRE_MODULO = { registro: "Ingreso", ingreso: "Ingreso", egreso: "Egreso", movimiento: "Movimiento", consolidacion: "Consolidación", inventario: "Inventario",
-  graficos: "Gráficos", embarques: "Embarques", busqueda: "Búsqueda", mapa: "Mapa", seguridad: "Seguridad", seguimiento: "Seguimiento", envivo: "En vivo" };
+  graficos: "Gráficos", embarques: "Embarques", busqueda: "Búsqueda", mapa: "Mapa", seguridad: "Seguridad", seguimiento: "Seguimiento", informes: "Informes" };
 async function cargarEnLineaSA(silencioso) {
   if (!superAdminValidado || saEnLineaCargando) return;
   saEnLineaCargando = true;
   const box = document.getElementById("saEnLinea");
   if (box && !silencioso && !saEnLineaDatos) box.innerHTML = `<p class="text-[11px] text-slate-500">Cargando…</p>`;
   try {
-    const r = await enviarAccionContenedor({ action: "admin_online" });
+    const r = await enviarAccionContenedor({ action: "admin_actividad" });
     if (r && r.status === "ok") { saEnLineaDatos = r; renderEnLineaSA(); }
     else if (box && !silencioso) box.innerHTML = `<p class="text-[11px] font-bold text-rose-700">⚠️ ${esc((r && r.message) || "Sin respuesta del servidor")}</p>`;
   } finally { saEnLineaCargando = false; }
@@ -26661,9 +26563,10 @@ function renderEnLineaSA() {
         ${s.rol === "SUPER" ? `<span class="text-[9px] font-extrabold bg-indigo-100 text-indigo-800 rounded px-1">SUPER</span>` : ""}
         ${s.rol === "PRUEBA" ? `<span class="text-[9px] font-extrabold bg-amber-100 text-amber-800 rounded px-1">PRUEBA</span>` : ""}
         ${s.propia ? `<span class="text-[9px] font-extrabold bg-slate-100 text-slate-600 rounded px-1">ESTE EQUIPO</span>` : ""}
-        <span class="text-[10px] font-bold text-slate-500">${s.modulo ? "📍 " + esc(NOMBRE_MODULO[s.modulo] || s.modulo) + " · " : ""}${hace(s)}</span>
+        <span class="text-[10px] font-bold text-slate-500">${s.modulo && !s.actividad ? "📍 " + esc(NOMBRE_MODULO[s.modulo] || s.modulo) + " · " : ""}${hace(s)}</span>
         ${s.pallets ? `<span class="text-[10px] font-bold text-amber-700">🔒 ${s.pallets} pallet(s) tomados</span>` : ""}
       </div>
+      ${htmlActividadSA(s)}
       <p class="text-[10px] text-slate-400 truncate" title="${esc(s.dispositivo)}">📱 ${esc(s.dispositivo || "-")}</p>
       ${trabajo ? `<div class="flex flex-wrap gap-1">${trabajo}</div>` : ""}
       ${s.propia ? "" : `<div class="flex flex-wrap gap-1 pt-0.5">
@@ -26723,8 +26626,9 @@ function saProceso(id, activar) {
 }
 setInterval(() => {
   const m = document.getElementById("modalSuperAdmin");
-  if (m && !m.classList.contains("hidden") && superAdminValidado && !document.hidden) cargarEnLineaSA(true);
-}, 20000);
+  const v = document.getElementById("saVivo");
+  if (m && !m.classList.contains("hidden") && superAdminValidado && !document.hidden && (!v || v.open)) cargarEnLineaSA(true);
+}, 15000);
 // =====================================================================================
 // 7. NÚMERO DE DOCUMENTO (PDF) ÚNICO PARA TODOS LOS USUARIOS
 // =====================================================================================
@@ -27245,7 +27149,7 @@ function lineasDeCiclo(k) {
   l.forEach(r => { t.push(r); s += Number(r.cantidadIngreso || 0) - Math.abs(Number(r.cantidadEgreso || 0)); if (s <= 0) { ultimo = t; t = []; } });
   return s < 0 ? l : t.length ? t : ultimo;
 }
-const CERRADOS_CORR = ["invAjCond", "invAjMeta"];      // la app trabaja con esas opciones fijas; lo demás acepta cualquier valor
+const CERRADOS_CORR = [];      // en Correcciones cualquier campo acepta cualquier valor
 let corr = null;      // corrección abierta: { k, lote, orig }
 function abrirCorreccion(pallet, lote) {
   if (!tieneCorrecciones()) return showToast("🚫 No tienes el módulo Correcciones. Pídelo al SuperAdministrador.");
@@ -27288,7 +27192,7 @@ function abrirCorreccion(pallet, lote) {
     (mix ? `<div class="v668-lotes"><p>Pallet con varios lotes: ¿qué corriges?</p>${["", ...subs].map(s => `<button type="button" class="${s === lote ? "on" : ""}" onclick="abrirCorreccion('${esc(k)}','${esc(s)}')">${s ? esc(s) : "Todo el pallet"}</button>`).join("")}</div>` : "") +
     `<div class="v668-form">${CAMPOS_CORR.filter(([c]) => !(lote && ["pallet", "ubicacion", "stock"].includes(c))).map(([c, t]) => `<label data-l="${c}"><span>${t}</span>${ctl(c)}<em></em></label>`).join("")}</div>
     <datalist id="listaUbicCorr">${PASILLOS_LISTA.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
-    <label class="v668-motivo"><span>Motivo (opcional)</span><input type="text" id="corrMotivo" maxlength="120" placeholder="Ej. mal digitado al ingresar"></label>
+    <label class="v668-motivo"><span>Observación (obligatoria)</span><input type="text" id="corrMotivo" maxlength="120" placeholder="Ej. mal digitado al ingresar"></label>
     <div id="corrAvisos"></div>
     <div class="v668-pie"><button type="button" class="v668-btn azul" id="btnGuardarCorr" onclick="guardarCorreccion()" disabled>Sin cambios</button></div>
     <details class="v668-det"><summary>Corregir o eliminar una línea</summary><div class="space-y-1.5 pt-2">${lin.slice().reverse().map(r => htmlLineaCorr(r, k)).join("")}</div></details>
@@ -27309,9 +27213,6 @@ function cambioCorr(el) {
   if (el) {
     const c = el.dataset.c;
     if (["pallet", "loteExportacion", "loteReal", "cliente", "ubicacion"].includes(c)) el.value = el.value.trim().toUpperCase().replace(/\s+/g, " ");
-    if (c === "loteExportacion" && el.value) { const f = valoresCorr(); completarLoteExp(el, prefijoLote(f.descripcion, f.sinMeta)); }
-    if (c === "loteReal" && el.value) completarLoteReal(el);
-    if (c === "ubicacion" && el.value && !ubicacionValida(el.value)) { const s = sugerirUbicacion(el.value); s && (el.value = s); }
     if (c === "presentacion") { const pr = listaPresentaciones().find(x => presError(x.label) === presError(el.value)), pe = document.querySelector('#modalCorreccion [data-c="pesoKg"]'); pr && pr.kg > 0 && pe && (pe.value = formatearKilosNum(pr.kg)); }
     if (c === "descripcion") {
       const t = document.querySelector('#modalCorreccion [data-c="talla"]'), va = t.value;
@@ -27354,6 +27255,8 @@ async function guardarCorreccion() {
   if (esModoPrueba()) return showToast("🧪 Modo prueba: los cambios no se guardan.");
   const v = valoresCorr(), cam = cambiosCorr(v), k = corr.k, lote = corr.lote, mot = $v("corrMotivo").value.trim();
   if (!Object.keys(cam).length) return;
+  if (!observacionCorr()) return;
+  if ((cam.stock && !(Number(v.stock) >= 0)) || (cam.pesoKg && !(Number(v.pesoKg || 0) >= 0))) return showToast("⚠️ No se permiten cantidades negativas.");
   const nuevo = cam.pallet ? clavePallet(v.pallet) : k;
   if (cam.pallet && !nuevo) return showToast("⚠️ Escribe el número de pallet.");
   // Lo único que se pregunta: si otra persona lo está cargando ahora mismo
@@ -27415,16 +27318,29 @@ async function moverPorCorreccion(k, stock, ubic, mot) {
   if (dif) {
     const w = calcularConversionesPeso(p.pesoKg, Math.abs(dif)), b = extraerBloqueYPercha(donde);
     movs.push(base({ id: "AJC-" + Date.now() + "-" + Math.floor(1000 * Math.random()), ubicacionAnterior: hay ? p.ubicacion || "" : "", nuevaUbicacion: final > 0 ? donde : "", cantidadIngreso: dif > 0 ? dif : 0, fechaIngreso: dif > 0 ? ahora : "",
-      cantidadEgreso: dif < 0 ? dif : 0, fechaEgreso: dif < 0 ? ahora : "", motivo: "Ajuste inventario", observaciones: "CORRECCIÓN DE CAJAS: " + hay + " → " + final + (mot ? " · " + mot : ""), bloque: b.bloque, percha: b.percha, kilos: w.kilos, libras: w.libras, toneladas: w.toneladas }));
+      cantidadEgreso: dif < 0 ? dif : 0, fechaEgreso: dif < 0 ? ahora : "", motivo: "Ajuste inventario", cambioCorreccion: "Cajas en stock: " + hay + " → " + final, motivoCorreccion: mot, observaciones: "CORRECCIÓN DE CAJAS: " + hay + " → " + final + (mot ? " · " + mot : ""), bloque: b.bloque, percha: b.percha, kilos: w.kilos, libras: w.libras, toneladas: w.toneladas }));
   }
   if (ubic && final > 0 && !(dif && ubic === donde)) {
     const w = calcularConversionesPeso(p.pesoKg, final), b = extraerBloqueYPercha(ubic);
     (indicePallets()[k] || []).forEach(r => ["nuevaUbicacion", "ubicacionAnterior", "bloque", "percha", "stockReal", "kilos", "libras", "toneladas"].forEach(c => { r[c] = ""; }));
     versionDatos++;
-    movs.push(base({ id: "MOC-" + Date.now() + "-" + Math.floor(1000 * Math.random()), ubicacionAnterior: p.ubicacion || "", nuevaUbicacion: ubic, fechaIngreso: ahora, motivo: "Reubicacion", observaciones: "Traslado a " + ubic + " | CORRECCIÓN DE UBICACIÓN" + (mot ? ": " + mot : ""),
+    movs.push(base({ id: "MOC-" + Date.now() + "-" + Math.floor(1000 * Math.random()), ubicacionAnterior: p.ubicacion || "", nuevaUbicacion: ubic, fechaIngreso: ahora, motivo: "Reubicacion", cambioCorreccion: "Ubicación: " + (p.ubicacion || "vacío") + " → " + ubic, motivoCorreccion: mot, observaciones: "Traslado a " + ubic + " | CORRECCIÓN DE UBICACIÓN" + (mot ? ": " + mot : ""),
       bloque: b.bloque, percha: b.percha, kilos: w.kilos || "", libras: w.libras || "", toneladas: w.toneladas || "" }));
   }
   if (movs.length) await persistirRegistros(movs);
+  corrHist = null;
+}
+// Sin observación no se guarda, edita, elimina ni deshace
+function observacionCorr() {
+  const e = $v("corrMotivo"), t = e ? e.value.trim() : "";
+  if (!t) { showToast("⚠️ Escribe la observación antes de continuar."); if (e) { e.scrollIntoView({ block: "center" }); e.focus(); } }
+  return t;
+}
+function pedirObservacion(txt) {
+  const m = prompt(txt + "\n\nObservación (obligatoria):", "");
+  if (m === null) return "";
+  if (!m.trim()) showToast("⚠️ Sin observación no se guarda el cambio.");
+  return m.trim();
 }
 // ---------- Una línea ----------
 const nombreLinea = { cantidadIngreso: "Cajas que entraron", fechaIngreso: "Fecha de ingreso", cantidadEgreso: "Cajas que salieron", fechaEgreso: "Fecha de egreso", motivo: "Motivo", loteExportacion: "Lote exportación", loteReal: "Lote real", ubicacionAnterior: "Ubicación anterior", usuario: "Usuario", observaciones: "Observación" };
@@ -27453,6 +27369,7 @@ function guardarLineaCorr(btn, id, k) {
   });
   if (mal) return showToast("⚠️ " + mal);
   if (!Object.keys(c).length) return showToast("No cambiaste nada en esta línea.");
+  if (!observacionCorr()) return;
   const dif = (c.cantidadIngreso ? Number(c.cantidadIngreso.a) - Number(c.cantidadIngreso.de) : 0) - (c.cantidadEgreso ? Number(c.cantidadEgreso.a) - Number(c.cantidadEgreso.de) : 0);
   const st = Number((calcularMapaPallets()[k] || {}).stockActual || 0);
   if (dif && !confirm("El stock del pallet " + k + " pasa de " + st + " a " + (st + dif) + " cajas.\n\n¿Guardar?")) return;
@@ -27466,8 +27383,9 @@ function guardarLineaCorr(btn, id, k) {
 
 async function eliminarLineaCorr(id, k) {
   if (esModoPrueba()) return showToast("🧪 Modo prueba: los cambios no se guardan.");
+  const mot = observacionCorr(); if (!mot) return;
   const n = registros.length;
-  await eliminarRegistro(id, true);
+  await eliminarRegistro(id, true, mot);
   corrHist = null;
   if (registros.length === n) return;
   cerrarV668("modalCorreccion"); refrescarTrasDatos(); refrescarItemsEmbarque(); buscarCorreccion();
@@ -27510,10 +27428,10 @@ function renombrarLote(l) {
 function pedirMotivoLote(txt, items, buscar) {
   if (!items.length) return;
   if (esModoPrueba()) return showToast("🧪 Modo prueba: los cambios no se guardan.");
-  const m = prompt(txt + "\n\nMotivo (opcional):", "");
-  if (m === null) return;
+  const m = pedirObservacion(txt);
+  if (!m) return;
   if (buscar) $v("corrBuscar").value = buscar;
-  aplicarCorreccion(items, m.trim());
+  aplicarCorreccion(items, m);
 }
 
 // ---------- Pantalla ----------
@@ -27566,10 +27484,11 @@ async function renderHistCorr() {
     ${h.items && h.items.length ? `<button type="button" class="v668-mini" onclick="deshacerCorreccion(${i})">↩ Deshacer</button>` : ""}</div>`).join("") || '<p class="text-xs text-slate-500">Aún no hay correcciones.</p>';
 }
 function deshacerCorreccion(i) {
-  const h = corrHist[i]; if (!h || !confirm("↩ ¿Deshacer esta corrección?\n\n" + h.pallets + "\n" + h.texto)) return;
+  const h = corrHist[i]; if (!h) return;
+  const obs = pedirObservacion("↩ ¿Deshacer esta corrección?\n\n" + h.pallets + "\n" + h.texto); if (!obs) return;
   const items = h.items.map(it => { const c = {}; Object.keys(it.cambios).forEach(k => { c[k] = { de: it.cambios[k].a, a: it.cambios[k].de }; });
     return { pallet: it.cambios.pallet ? it.cambios.pallet.a : it.pallet, lote: it.lote ? (it.cambios.loteExportacion ? it.cambios.loteExportacion.a : it.lote) : "", cambios: c }; });
-  aplicarCorreccion(items, "Deshacer: " + h.motivo);
+  aplicarCorreccion(items, "Deshacer: " + obs);
   setTimeout(renderHistCorr, 2500);
 }
 
@@ -27598,7 +27517,7 @@ function htmlBodegaVirtual(modo, pals) {
 const TRAZO = { back: "M15 5l-7 7 7 7", next: "M9 5l7 7-7 7", print: "M7 9V4h10v5M7 17H4v-7h16v7h-3M7 14h10v6H7z", in: "M12 3v11M7 10l5 5 5-5M4 20h16", out: "M12 15V4M7 8l5-5 5 5M4 20h16", mov: "M4 8h14l-4-4M20 16H6l4 4",
   link: "M9 15l6-6M8 11l-2 2a4 4 0 0 0 6 6l1-1M16 13l2-2a4 4 0 0 0-6-6l-1 1", ship: "M4 15h16l-2 5H6zM6 15V9h12v6M10 9V5h4v4", box: "M4 7l8-4 8 4v10l-8 4-8-4zM4 7l8 4 8-4M12 11v10", adj: "M4 8h9M17 8h3M4 16h3M11 16h9M15 6a2 2 0 1 0 0 4a2 2 0 1 0 0-4M9 14a2 2 0 1 0 0 4a2 2 0 1 0 0-4",
   clip: "M8 5H5v16h14V5h-3M9 3h6v4H9zM9 13l2 2 4-4", shield: "M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z", truck: "M3 6h11v10H3zM14 10h4l3 3v3h-7M7 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4M17 16a2 2 0 1 0 0 4a2 2 0 1 0 0-4", clock: "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7v5l3 2",
-  doc: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6", list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01", cam: "M4 7h4l2-3h4l2 3h4v12H4zM12 10a3 3 0 1 0 0 6a3 3 0 1 0 0-6", lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3" };
+  doc: "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6", list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01", cam: "M4 7h4l2-3h4l2 3h4v12H4zM12 10a3 3 0 1 0 0 6a3 3 0 1 0 0-6", eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6", lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3" };
 const svgI = (n, s) => `<svg viewBox="0 0 24 24" width="${s || 20}" height="${s || 20}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TRAZO[n]}"/></svg>`;
 const nf = n => Number(n || 0).toLocaleString("en-US");
 
@@ -27735,9 +27654,9 @@ const INFORMES = [
   { k: "kardex", ic: "list", t: "Todo lo registrado", mods: ["busqueda", "graficos"], datos: () => deRegs(r => !!r.motivo, "fechaIngreso", r => (Number(r.cantidadIngreso) ? "+" + nf(r.cantidadIngreso) + " cj · " : Number(r.cantidadEgreso) ? "−" + nf(Math.abs(r.cantidadEgreso)) + " cj · " : "") + r.motivo), res: l => plural(l.length, "línea", "líneas") + " entre entradas, salidas y traslados",
     imprimir: l => tablaPdf({ titulo: "REGISTRO GENERAL DE CÁMARA", ingles: "GENERAL COLD STORAGE LOG", nombre: "REGISTRO_GENERAL", cols: ["Fecha", "Motivo", "Pallet", "Producto", "Presentación", "Talla", "Lote exp.", ">Entró", ">Salió", "Ubicación", "Usuario"], filas: l.map(({ obj: r, f }) => [String(f).slice(0, 16), r.motivo, r.pallet, r.descripcion, r.presentacion, r.talla, r.loteExportacion, Number(r.cantidadIngreso) ? nf(r.cantidadIngreso) : "", Number(r.cantidadEgreso) ? nf(Math.abs(r.cantidadEgreso)) : "", r.nuevaUbicacion || r.ubicacionAnterior, r.usuario]), total: ["", "", "", "", "", "", "TOTAL", nf(cajasDe(l, "cantidadIngreso")), nf(cajasDe(l, "cantidadEgreso")), "", ""] }) },
   { k: "stock", g: "Control", ic: "box", t: "Inventario actual por ubicación", mods: ["mapa", "busqueda", "inventario"], abrir: true, res: () => "Lo que hay ahora en cámara" },
-  { k: "inventarios", ic: "clip", t: "Inventarios", mods: ["inventario"], servidor: true, uno: "Imprimir inventario", res: () => "Conteos y diferencias", datos: () => pedirInforme("inventarios", x => ({ obj: x, f: x.fin, titulo: x.id + " · " + x.alcance, det: x.lineas + " pallets · exactitud " + Number(x.exactitud).toFixed(1) + " % · " + x.responsable })), imprimirUno: x => imprimirInventario(x),
+  { k: "inventarios", ic: "clip", t: "Inventarios", mods: ["inventario"], servidor: true, uno: "Ver inventario", res: () => "Conteos y diferencias", datos: () => pedirInforme("inventarios", x => ({ obj: x, f: x.fin, titulo: x.id + " · " + x.alcance, det: x.lineas + " pallets · exactitud " + Number(x.exactitud).toFixed(1) + " % · " + x.responsable })), imprimirUno: x => imprimirInventario(x),
     imprimir: l => tablaPdf({ titulo: "INVENTARIOS REALIZADOS", ingles: "STOCK COUNTS", nombre: "INVENTARIOS", cols: ["N°", "Fin", "Alcance", "Responsable", "Equipo", ">Pallets", ">Correctos", ">Cajas sistema", ">Cajas contadas", ">Diferencia", ">Exactitud"], filas: l.map(({ obj: x }) => [x.id, x.fin.slice(0, 16), x.alcance, x.responsable, x.equipo, nf(x.lineas), nf(x.correctos), nf(x.cajasSistema), nf(x.cajasContadas), nf(x.diferencia), Number(x.exactitud).toFixed(1) + " %"]) }) },
-  { k: "picking", ic: "doc", t: "Picking", mods: ["embarques", "movimiento", "consolidacion", "busqueda", "seguimiento"], uno: "Imprimir hoja de picking", datos: () => pickings.filter(p => enPeriodo(p.fecha)).map(p => ({ obj: p, f: p.fecha, titulo: p.id + (p.cliente ? " · " + p.cliente : ""), det: (p.items || []).length + " pallets · " + p.estado + (p.contenedor ? " · " + p.contenedor : "") })), imprimirUno: p => pdfPicking(p.id), res: l => plural(l.length, "pedido", "pedidos"),
+  { k: "picking", ic: "doc", t: "Picking", mods: ["embarques", "movimiento", "consolidacion", "busqueda", "seguimiento"], uno: "Ver hoja de picking", datos: () => pickings.filter(p => enPeriodo(p.fecha)).map(p => ({ obj: p, f: p.fecha, titulo: p.id + (p.cliente ? " · " + p.cliente : ""), det: (p.items || []).length + " pallets · " + p.estado + (p.contenedor ? " · " + p.contenedor : "") })), imprimirUno: p => pdfPicking(p.id), res: l => plural(l.length, "pedido", "pedidos"),
     imprimir: l => tablaPdf({ titulo: "PICKINGS", ingles: "PICKING ORDERS", nombre: "PICKINGS", cols: ["N°", "Fecha", "Cliente", "Contrato", "Contenedor", "Estado", ">Pallets", ">Cajas", "Usuario"], filas: l.map(({ obj: p }) => [p.id, String(p.fecha || "").slice(0, 16), p.cliente, p.contrato, p.contenedor, p.estado, (p.items || []).length, nf((p.items || []).reduce((a, i) => a + Number(i.cajas || 0), 0)), p.usuario]) }) },
   { k: "ordenes", ic: "clip", t: "Órdenes pendientes (PI)", mods: ["seguimiento"], sinFecha: true, uno: "Informe de la orden", datos: () => { const o = {}; ordenesPendientes().forEach(x => { const p = String(x.pi).toUpperCase(); (o[p] = o[p] || []).push(x); }); return Object.keys(o).sort(ORDEN_NUM.compare).map(p => { const r = resumenPI(o[p]); return { obj: { pi: p }, f: "", titulo: textoPIBonito(p) + (o[p][0].cliente ? " · " + o[p][0].cliente : ""), det: "producido " + r.pctProd + " % · en cámara " + r.pctCam + " %" }; }); }, imprimirUno: x => pdfPI(x.pi), res: l => plural(l.length, "orden", "órdenes") + " en este momento", imprimir: l => pdfOrdenesPendientes(new Set(l.map(x => x.obj.pi))) },
   { k: "pallet", ic: "list", t: "Historial de un pallet", mods: ["busqueda", "mapa", "ingreso", "egreso", "movimiento", "correcciones"], abrir: true, res: () => "Todo lo que pasó con ese número" },
@@ -27748,11 +27667,12 @@ const INFORMES = [
 ];
 const plural = (n, a, b) => nf(n) + " " + (n === 1 ? a : b);
 const verInforme = i => superAdminValidado || !scriptUrl || i.mods.some(m => modulosUsuarioActual().has(m));
-function tieneInformes() { return INFORMES.some(verInforme); }
+// El módulo Informes se da o se quita por usuario; dentro se ven los informes de sus módulos
+function tieneInformes() { return (superAdminValidado || !scriptUrl || modulosUsuarioActual().has("informes")) && INFORMES.some(verInforme); }
 const infDe = k => INFORMES.find(x => x.k === k);
 
 function irAInformes(k, extra) {
-  if (k && !verInforme(infDe(k))) return showToast("🚫 No tienes acceso a este informe. Pídelo al SuperAdministrador.");
+  if (!tieneInformes() || (k && !verInforme(infDe(k)))) return showToast("🚫 No tienes acceso a este informe. Pídelo al SuperAdministrador.");
   infF = infF || filtroInicial();
   infV = k ? Object.assign({ t: infDe(k).abrir ? k : "lista", k: k }, extra) : { t: "inicio" };
   infMarca = null; infDatos = null;
@@ -27760,7 +27680,7 @@ function irAInformes(k, extra) {
 }
 function infVolver() { if (infV.t === "embarque") return irAInformes("embarques"); infV = { t: "inicio" }; infDatos = null; renderInformes(true); }
 const infCab = (t, s, volver) => `<div class="inf-tit">${volver ? `<button type="button" aria-label="Volver" onclick="infVolver()">${svgI("back", 22)}</button>` : ""}<div><h2>${t}</h2><p>${s}</p></div></div>`;
-const infBotonPrint = (acc, txt) => `<button type="button" class="inf-print" aria-label="${txt}" title="${txt}" onclick="${acc}">${svgI("print")}</button>`;
+const infBotonIr = (acc, txt) => `<button type="button" class="inf-ir" aria-label="${txt}" title="${txt}" onclick="${acc}">${svgI("next")}</button>`;
 const infResumen = () => `<div class="inf-card inf-per">${svgI("clock")}<span>${esc(textoPeriodo())}</span><button type="button" onclick="infV={t:'inicio'}; renderInformes(true)">Cambiar</button></div>`;
 function ponerFiltro(c) {
   Object.assign(infF, c);
@@ -27798,7 +27718,7 @@ function htmlInfInicio() {
     let res = "";
     try { res = i.res(i.datos && !i.servidor ? i.datos() : null); } catch (e) { console.error(e); }
     h += `<div class="inf-fila"><button type="button" onclick="irAInformes('${i.k}')"><span class="inf-ic">${svgI(i.ic)}</span><span class="inf-tx"><b>${i.t}</b><small>${esc(res)}</small></span></button>
-      ${i.abrir || i.servidor ? `<button type="button" class="inf-ir" aria-label="Abrir ${i.t}" onclick="irAInformes('${i.k}')">${svgI("next")}</button>` : infBotonPrint(`imprimirInforme('${i.k}')`, "Ver " + i.t)}</div>`;
+      ${infBotonIr(`irAInformes('${i.k}')`, "Abrir " + i.t)}</div>`;
   });
   return h + (abierto ? "</div>" : "");
 }
@@ -27811,12 +27731,12 @@ function cargarListaInf() {
 let infVer = 150;
 function htmlInfLista() {
   const i = infDe(infV.k), l = infDatos;
-  let h = infCab(i.t, l ? (l.error ? "" : esc(i.servidor ? plural(l.length, "registro", "registros") : i.res(l))) : "Cargando…", true) + (i.sinFecha ? "" : infResumen());
+  let h = infCab(i.t, l ? (l.error ? "" : esc(i.servidor ? plural(l.length, "registro", "registros") : i.res(l))) : "Cargando…", true) + (i.sinFecha ? "" : i.k === "correcciones" || i.k === "inventarios" ? htmlInfAlcance() + (infTodo ? "" : infResumen()) : infResumen());
   if (!l) return h + `<div class="inf-card inf-vacio">Buscando los datos…</div>`;
   if (l.error) return h + `<div class="inf-card inf-vacio">${esc(l.error)}<br><button type="button" class="v668-mini fuerte" onclick="infDatos=null; renderInformes()">Intentar de nuevo</button></div>`;
-  if (!l.length) return h + `<div class="inf-card inf-vacio">No hay registros en este período.</div>`;
+  if (!l.length) return h + `<div class="inf-card inf-vacio">${infTodo && i.servidor && i.k !== "rondas" ? "Todavía no hay registros." : "No hay registros en este período."}</div>`;
   h += `<div class="inf-acc"><span><b id="infCuenta">${infMarca.size}</b> de ${l.length} elegidos</span><button type="button" class="v668-mini" onclick="infMarcar(true)">Todos</button><button type="button" class="v668-mini" onclick="infMarcar(false)">Ninguno</button></div>
-    <div class="inf-card inf-lista">${l.slice(0, infVer).map((x, n) => `<div class="inf-fila"><label class="inf-chk"><input type="checkbox" ${infMarca.has(n) ? "checked" : ""} onchange="infUno(${n}, this.checked)"><span class="inf-tx"><b>${esc(x.titulo)}</b><small>${x.f ? esc(fechaCorta(x.f)) + " · " : ""}${esc(x.det)}</small></span></label>${i.uno ? infBotonPrint(`infDe('${i.k}').imprimirUno(infDatos[${n}].obj)`, i.uno) : i.ver ? `<button type="button" class="inf-ir" aria-label="Ver detalle" onclick="infDe('${i.k}').ver(infDatos[${n}].obj)">${svgI("next")}</button>` : ""}</div>`).join("")}</div>`;
+    <div class="inf-card inf-lista">${l.slice(0, infVer).map((x, n) => `<div class="inf-fila"><label class="inf-chk"><input type="checkbox" ${infMarca.has(n) ? "checked" : ""} onchange="infUno(${n}, this.checked)"><span class="inf-tx"><b>${esc(x.titulo)}</b><small>${x.f ? esc(fechaCorta(x.f)) + " · " : ""}${esc(x.det)}</small></span></label>${i.uno ? infBotonIr(`infDe('${i.k}').imprimirUno(infDatos[${n}].obj)`, i.uno) : i.ver ? `<button type="button" class="inf-ir" aria-label="Ver detalle" onclick="infDe('${i.k}').ver(infDatos[${n}].obj)">${svgI("next")}</button>` : ""}</div>`).join("")}</div>`;
   if (l.length > infVer) h += `<button type="button" class="v668-btn" onclick="infVer+=300; renderInformes()">Ver más (${nf(l.length - infVer)})</button>`;
   return h + `<div class="inf-pie">${trioDoc(`imprimirInforme('${i.k}','%')`)}</div>`;
 }
@@ -27829,14 +27749,21 @@ function imprimirInforme(k, modo) {
 }
 async function pedirInforme(tipo, forma) {
   const lim = limitesPeriodo(), t = d => iso(d) + " " + v666Dos(d.getHours()) + ":" + v666Dos(d.getMinutes()) + ":00";
-  const r = await enviarAccionContenedor({ action: "informe_datos", tipo: tipo, desde: t(lim.desde), hasta: t(lim.hasta) });
+  const todo = infTodo && (tipo === "correcciones" || tipo === "inventarios");
+  const r = await enviarAccionContenedor({ action: "informe_datos", tipo: tipo, desde: t(lim.desde), hasta: t(lim.hasta), todo: todo });
   if (!r || r.status !== "ok") throw new Error((r && r.message) || "Este informe necesita conexión con la base.");
-  return r.lista.map(forma).filter(x => enPeriodo(x.f));
+  const l = r.lista.map(forma);
+  return todo ? l.sort((a, b) => String(b.f).localeCompare(String(a.f))) : l.filter(x => enPeriodo(x.f));
+}
+function tokenInforme(o) {
+  const enInf = tabActual === "informes" && infF, tipo = /^TRAZABILIDAD/i.test(o.nombre) ? "TRZ" : (enInf && TIPO_INF[infV.k]) || "REG";
+  const todo = infTodo && enInf && (infV.k === "correcciones" || infV.k === "inventarios");
+  return enInf && !o.sinPeriodo && !todo ? tokenDoc(tipo, infF.desde, infF.hasta) : tokenDoc(tipo, jornadaHoy());
 }
 function tablaPdf(o) {
   const td = (v, a, x) => `<td style="border:1px solid #cbd5e1; padding:3px 4px; font-size:8.5px;${a ? " text-align:right;" : ""}${/^(\d{4}-\d\d-\d\d( \d\d:\d\d(:\d\d)?)?|[A-Z]{2,5}\d{4,6}-\d\d)$/.test(v) ? " white-space:nowrap;" : ""}${x || ""}">${esc(v === undefined || v === null || v === "" ? "-" : v)}</td>`, der = o.cols.map(c => c[0] === ">");
-  const html = `<div style="font-family: Arial, sans-serif; color:#0f172a;">${construirEncabezadoIsoPdf(o.titulo + "<br/><span style='font-size:10.5px; color:#0077B6;'>" + o.ingles + "</span>", "Informe interno de cámara fría / Internal cold storage report", "INTERNO", obtenerFechaHoyISO())}
-    <div style="display:flex; justify-content:space-between; font-size:10px; margin:0 0 8px;"><span>${o.sinPeriodo ? "" : "Periodo / Period: <b>" + esc(textoPeriodo()) + "</b> · "}Registros: <b>${nf(o.filas.length)}</b></span><span>Emitido: <b>${obtenerFechaHoraActual()}</b> · ${esc(yoUsuario())}</span></div>
+  const html = `<div style="font-family: Arial, sans-serif; color:#0f172a;">${construirEncabezadoIsoPdf(o.titulo + "<br/><span style='font-size:10.5px; color:#0077B6;'>" + o.ingles + "</span>", "Informe interno de cámara fría / Internal cold storage report", "INTERNO", obtenerFechaHoyISO()).replace(/(<strong>Código \/ Code:<\/strong>[^<]*<\/div>)/, `$1<div><strong>N°:</strong> <b>${tokenInforme(o)}</b></div>`)}
+    <div style="display:flex; justify-content:space-between; font-size:10px; margin:0 0 8px;"><span>${o.sinPeriodo || (infTodo && tabActual === "informes" && (infV.k === "correcciones" || infV.k === "inventarios")) ? "" : "Periodo / Period: <b>" + esc(textoPeriodo()) + "</b> · "}Registros: <b>${nf(o.filas.length)}</b></span><span>Emitido: <b>${obtenerFechaHoraActual()}</b> · ${esc(yoUsuario())}</span></div>
     <table style="width:100%; border-collapse:collapse;"><thead><tr>${["#"].concat(o.cols).map(c => `<th style="border:1px solid #03045E; padding:4px; background:#03045E; color:#fff; font-size:8.5px;">${esc(c.replace(/^>/, ""))}</th>`).join("")}</tr></thead>
     <tbody>${o.filas.map((f, i) => `<tr>${td(i + 1)}${f.map((v, j) => td(v, der[j])).join("")}</tr>`).join("")}${o.total ? `<tr>${[""].concat(o.total).map((v, j) => `<td style="border:1px solid #94a3b8; padding:4px; font-size:9px; font-weight:bold; background:#e2e8f0;${der[j - 1] ? " text-align:right;" : ""}">${esc(v)}</td>`).join("")}</tr>` : ""}</tbody></table></div>`;
   abrirModalVistaPdf(o.ventana || o.titulo.charAt(0) + o.titulo.slice(1).toLowerCase(), html, o.nombre + (o.sinFechas ? "" : "_" + (infF.desde === infF.hasta ? infF.desde : infF.desde + "_A_" + infF.hasta)) + ".pdf", "landscape");
@@ -27873,12 +27800,14 @@ function htmlInfBodegas() {
     (infBod === "con" ? (con.map(b => { const s = selloVigente(b.cont), d = Object.entries(b.det).sort((x, y) => x[0].localeCompare(y[0])), c = buscarContenedorEnPlanta(b.cont) || {};
       return `<div class="inf-card"><div class="inf-enc"><div><b>${esc(b.cont)}</b><small>${esc([c.naviera, c.booking && "booking " + c.booking].filter(Boolean).join(" · ") || "Contenedor-bodega")}</small></div><span class="inf-et ${s ? "" : "am"}">${s ? "Sello " + esc(s.sello) : "Sin sello"}</span></div>
         <p class="inf-num">${plural(b.pallets, "pallet", "pallets")} · ${nf(b.cajas)} cajas</p>${d.slice(0, 12).map(x => `<div class="inf-ren"><span>${esc(x[0])}</span><b>${nf(x[1])}</b></div>`).join("")}${d.length > 12 ? `<p class="inf-nota">y ${d.length - 12} productos más en el informe</p>` : ""}
-        ${trioDoc(`conFormato('%',()=>abrirReporteBodegasExp('${esc(b.cont)}'))`)}</div>`; }).join("") || `<div class="inf-card inf-vacio">No hay bodegas con producto.</div>`) + (con.length > 1 ? `<div class="inf-card"><h4>Todas las bodegas juntas</h4>${trioDoc("conFormato('%',()=>abrirReporteBodegasExp())")}</div>` : "")
+        <div class="inf-fila"><button type="button" onclick="abrirReporteBodegasExp('${esc(b.cont)}')"><span class="inf-tx"><b>Informe de esta bodega</b></span></button>${infBotonIr(`abrirReporteBodegasExp('${esc(b.cont)}')`, "Abrir")}</div></div>`; }).join("") || `<div class="inf-card inf-vacio">No hay bodegas con producto.</div>`) + (con.length > 1 ? `<div class="inf-card"><h4>Todas las bodegas juntas</h4>${trioDoc("conFormato('%',()=>abrirReporteBodegasExp())")}</div>` : "")
       : (bodegasExp.some(b => (b.detalle || []).length) ? `<div class="inf-card"><h4>Bodegas descargadas, con el detalle de sus pallets</h4>${trioDoc("conFormato('%',()=>pdfBodegasDescargadas(''))")}</div>` : "") + Object.keys(hist).sort().map(c => `<div class="inf-card"><div class="inf-enc"><div><b>${esc(c)}</b><small>Sin pallets ahora</small></div></div>${hist[c].map(b => `<div class="inf-ren"><span>Sello ${esc(b.sello || "-")} · ${esc(b.estado || "")}</span><b>${esc(fechaCorta(b.fechaSello))}${b.fechaRotura ? " → " + esc(fechaCorta(b.fechaRotura)) : ""}</b></div>`).join("")}</div>`).join("") || `<div class="inf-card inf-vacio">No hay otras bodegas registradas.</div>`);
 }
+let infSemana = true, infPorPallet = false;
 function htmlInfSemanal() {
-  return infCab("Resumen semanal", "Embarques de domingo a sábado", true) + `<div class="inf-card"><h4>Esta semana</h4>${trioDoc("conFormato('%',()=>generarPdfResumenSemanal())")}</div>
-    <div class="inf-card"><h4>${esc(textoPeriodo())}</h4>${trioDoc("conFormato('%',resumenDelPeriodo)")}</div>
+  return infCab("Resumen semanal", "Embarques de domingo a sábado", true) + infResumen() +
+    `<div class="inf-seg c2">${[[true, "Esta semana"], [false, "Período elegido"]].map(([v, t]) => `<button type="button" aria-pressed="${infSemana === v}" class="${infSemana === v ? "on" : ""}" onclick="infSemana=${v}; renderInformes()">${t}</button>`).join("")}</div>
+    <div class="inf-pie">${trioDoc(infSemana ? "conFormato('%',()=>generarPdfResumenSemanal())" : "conFormato('%',resumenDelPeriodo)")}</div>
     <div class="inf-card inf-pila"><button type="button" class="v668-btn" onclick="enviarResumenSemanalAhora(this)">Enviar el semanal al grupo de WhatsApp</button><p class="inf-nota">El semanal también se envía solo todos los días a las 07:00.</p></div>`;
 }
 function htmlInfSugeridas() {
@@ -27895,8 +27824,9 @@ function htmlInfPallet() {
 }
 function resumenDelPeriodo() { const l = limitesPeriodo(); generarPdfResumenSemanal({ inicio: l.desde, fin: new Date(l.hasta - 1), titulo: "RESUMEN DE EMBARQUES", sub: "Periodo / Period: " + textoPeriodo(), filtro: enPeriodo }); }
 function htmlInfStock() {
-  return infCab("Inventario actual por ubicación", "Lo que hay en cámara en este momento", true) + `<div class="inf-card"><h4>Resumen por ubicación</h4>${trioDoc("conFormato('%',()=>exportarResumenUbicaciones())")}</div>
-    <div class="inf-card"><h4>Detalle por pallet</h4>${trioDoc("conFormato('%',()=>exportarDetallePallets())")}</div>
+  return infCab("Inventario actual por ubicación", "Lo que hay en cámara en este momento", true) +
+    `<div class="inf-seg c2">${[[false, "Resumen por ubicación"], [true, "Detalle por pallet"]].map(([v, t]) => `<button type="button" aria-pressed="${infPorPallet === v}" class="${infPorPallet === v ? "on" : ""}" onclick="infPorPallet=${v}; renderInformes()">${t}</button>`).join("")}</div>
+    <div class="inf-pie">${trioDoc(infPorPallet ? "conFormato('%',()=>exportarDetallePallets())" : "conFormato('%',()=>exportarResumenUbicaciones())")}</div>
     ${tabPermitida("busqueda") ? `<button type="button" class="v668-btn" onclick="switchTab('busqueda')">Filtrar desde Búsqueda</button>` : ""}`;
 }
 
@@ -27952,12 +27882,13 @@ function htmlInfEmbarque() {
   const pasos = [[c.fechaIngreso, "Ingresó a planta", [c.naviera, c.booking && "booking " + c.booking].filter(Boolean).join(" · ")], t && [t.inicio, "Primer pallet cargado", "Pallet " + t.pallet], [e.fechaHora, "Contenedor cerrado", [e.doc, nf(e.totalCajas) + " cajas"].filter(Boolean).join(" · ")],
     c.fechaSellado && [c.fechaSellado, "Sellado completo", [c.selloDefinitivo, c.usuarioSellado].filter(Boolean).join(" · ")], g && [g.fecha, "Guía de transporte " + g.numero, [g.chofer, g.placa].filter(Boolean).join(" · ")]].filter(p => p && p[0]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
   pasos.push(c.fechaSalida ? [c.fechaSalida, "Salió de planta", c.usuarioSalida || ""] : ["", "Salida de planta", "La confirma Seguridad"]);
-  const doc = (tt, s, a, ic) => `<div class="inf-fila"><span class="inf-tx"><b>${tt}</b><small>${s}</small></span><button type="button" class="inf-print" aria-label="${tt}" title="${tt}" onclick="${a}">${svgI(ic || "print")}</button></div>`;
+  const doc = (tt, s, a, ic) => `<div class="inf-fila"><button type="button" onclick="${a}"><span class="inf-tx"><b>${tt}</b><small>${s}</small></span></button><button type="button" class="inf-ir" aria-label="${tt}" title="${tt}" onclick="${a}">${svgI(ic || "next")}</button></div>`;
   return infCab(esc(e.contenedor), esc([e.cliente, e.contrato, e.destino].filter(x => x && x !== "-").join(" · ")), true) +
     `<div class="inf-card"><div class="inf-kpi"><div><b>${nf(e.totalCajas)}</b><small>cajas</small></div><div><b>${e.pallets}</b><small>pallets</small></div><div class="${tarde ? "tarde" : ""}"><b>${t ? textoMin(t.min) : "—"}</b><small>${t ? "de carga" : "sin tiempo registrado"}</small></div></div>
       ${tarde ? `<p class="inf-obs"><b>Motivo de la demora:</b> ${esc(t.obs || "sin observación")}</p>` : ""}${t ? `<p class="inf-nota">${svgI("lock", 16)} El tiempo de carga no sale en los documentos.</p>` : ""}</div>
+    <button type="button" class="v668-btn azul" id="btnPL_${esc(normCont(e.contenedor))}" onclick="enviarPLInforme()">🚀 Iniciar / enviar PL</button>
     <div class="inf-card"><h3>Documentos</h3><div class="inf-lista">${doc("Estiba detallada", "Por fila, producto y lote", "imprimirDocEmb('detalle')")}${doc("Hoja de egreso", "Consolidado por lote y talla", "imprimirDocEmb('resumen')")}${doc("Packing list", "Pallet por pallet", "imprimirDocEmb('packing')")}
-      ${doc("Guía de transporte", g ? g.numero + " · " + esc(g.chofer) : "Aún no se ha emitido", "imprimirDocEmb('guia')", g ? "print" : "next")}${doc("Trazabilidad por pallet", "De dónde salió y quién lo ingresó", "imprimirDocEmb('traza')")}${doc("Fotos de la carga", "Filas y etiquetas de lote", "verFotosEmb()", "cam")}</div>
+      ${doc("Guía de transporte", g ? g.numero + " · " + esc(g.chofer) : "Aún no se ha emitido", "imprimirDocEmb('guia')")}${doc("Trazabilidad por pallet", "De dónde salió y quién lo ingresó", "imprimirDocEmb('traza')")}${doc("Fotos de la carga", "Filas y etiquetas de lote", "verFotosEmb()", "cam")}</div>
       <h4 class="mt-3">Todos los documentos juntos</h4>${trioDoc("conFormato('%',()=>imprimirDocEmb('todos'))")}</div>
     <div class="inf-card"><h3>Trazabilidad</h3><div class="inf-pasos">${pasos.map(p => `<div class="${p[0] ? "" : "pend"}"><i></i><span><b>${esc(p[1])}</b><small>${esc(p[2] || "")}</small></span><em>${p[0] ? esc(fechaCorta(p[0])) : "Pendiente"}</em></div>`).join("")}</div></div>
     <details class="inf-card inf-det"><summary>Los ${e.pallets} pallets, uno por uno</summary><div class="inf-lista">${trazaPallets(e).map(x => `<div class="inf-fila"><span class="inf-tx"><b>${esc(x.pallet)} · ${nf(x.cajas)} cj</b><small>${esc([x.producto, x.lote, x.estiba].filter(Boolean).join(" · "))}</small><small>Salió de ${esc(x.de || "sin ubicación")}${x.ing ? " · ingresó " + esc(fechaCorta(x.ing)) + (x.usr ? " por " + esc(x.usr) : "") : ""}</small></span></div>`).join("")}</div></details>`;
@@ -28332,9 +28263,10 @@ async function entregarDoc(modo, d) {
   finally { bajando = false; document.querySelectorAll(".btn-doc").forEach(b => { b.disabled = false; }); }
 }
 const docActual = () => ({ titulo: tituloPdfActual, html: $v("areaImpresionPDF").innerHTML, nombre: nombreArchivoPdfActual, orient: orientacionPdfActual });
-const descargarArchivoPdfActual = () => entregarDoc("pdf", docActual());
-const imprimirDocumentoActual = () => entregarDoc("imprimir", docActual());
-function descargarExcelActual() { return entregarDoc("excel", docActual()); }
+// Se espera el número del documento antes de armar el archivo
+const descargarArchivoPdfActual = async () => { await docListo; return entregarDoc("pdf", docActual()); };
+const imprimirDocumentoActual = async () => { await docListo; return entregarDoc("imprimir", docActual()); };
+async function descargarExcelActual() { await docListo; return entregarDoc("excel", docActual()); }
 // Los demás botones "PDF" de la app (vista previa, WhatsApp) usan el mismo generador
 const generarPdfLimpio = (html, nombre, orient, op) => entregarDoc(op && op.imprimir ? "imprimir" : "pdf", { titulo: nombre, html: html, nombre: nombre, orient: orient || "portrait" });
 // Arma un documento sin abrir la ventana y lo entrega en el formato pedido
@@ -28344,8 +28276,8 @@ function capturarDoc(fn) {
   try { fn(); } finally { abrirModalVistaPdf = _a; }
   return d;
 }
-function conFormato(modo, fn) { const d = capturarDoc(fn); if (d) return entregarDoc(modo, d); }
-const trioDoc = acc => `<div class="trio">${[["pdf", "doc", "PDF"], ["excel", "list", "Excel"], ["imprimir", "print", "Imprimir"]].map(([m, i, t]) => `<button type="button" class="btn-doc btn-${m}" onclick="${acc.replace("%", m)}">${svgI(i, 18)}${t}</button>`).join("")}</div>`;
+function conFormato(modo, fn) { if (modo === "ver") return fn(); const d = capturarDoc(fn); if (d) return entregarDoc(modo, d); }
+const trioDoc = acc => `<div class="trio trio-ver"><button type="button" class="btn-doc btn-pdf" onclick="${acc.replace("'%'", "'ver'")}">${svgI("eye", 18)} Ver</button></div>`;
 // Los archivos CSV pasan a tener también las tres opciones
 const descargarCSV = (nombre, filas) => {
   const der = filas[0].map((c, j) => filas.slice(1, 40).some(f => typeof f[j] === "number"));
@@ -28419,6 +28351,591 @@ function accesoPropio(l) {
   if (!x || x.modulos === undefined || x.modulos === u.modulos) return;
   u.modulos = x.modulos; localStorage.setItem("inv_camara_user", JSON.stringify(u)); aplicarPermisos();
 }
+</script>
+<script>
+// =====================================================================================
+// V6.72 · INGRESO: cuenta regresiva del bloqueo y bienvenida
+// =====================================================================================
+let bloqueoReloj = null;
+const bloqueosLogin = (() => { try { return JSON.parse(localStorage.getItem("noah_bloqueos") || "{}") || {}; } catch (e) { return {}; } })();
+const relojMS = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+function bloquearLogin(usuario, seg) {
+  bloqueosLogin[usuario] = Date.now() + seg * 1000;
+  try { localStorage.setItem("noah_bloqueos", JSON.stringify(bloqueosLogin)); } catch (e) {}
+  document.getElementById("loginPinInput").value = "";
+  pintarBloqueoLogin();
+}
+function pintarBloqueoLogin() {
+  const u = document.getElementById("loginNombreInput").value.trim().toUpperCase(), M = document.getElementById("loginErrorMsg"), b = document.getElementById("loginBtn");
+  const quedan = Math.ceil(((bloqueosLogin[u] || 0) - Date.now()) / 1000);
+  clearTimeout(bloqueoReloj);
+  if (quedan > 0) {
+    b.disabled = true; b.dataset.bloqueo = "1";
+    M.textContent = "⏳ Bloqueado por intentos fallidos. Podrás intentar en " + relojMS(quedan);
+    M.classList.remove("hidden");
+    bloqueoReloj = setTimeout(pintarBloqueoLogin, 500);
+  } else if (b.dataset.bloqueo) {
+    b.disabled = false; delete b.dataset.bloqueo; M.classList.add("hidden");
+  }
+}
+function mostrarBienvenida(nombre) {
+  const v = document.createElement("div");
+  v.id = "bienvenida"; v.className = "no-traducir";
+  v.innerHTML = `<div class="bv-caja"><div class="bv-sup"></div><div class="bv-nom"></div><div class="bv-msg"></div>${esModoPrueba() ? "<p>🧪 Modo prueba: solo lectura</p>" : ""}</div>`;
+  document.body.appendChild(v);
+  const letras = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*";
+  const lineas = [[v.querySelector(".bv-sup"), saludoHora()], [v.querySelector(".bv-nom"), nombre], [v.querySelector(".bv-msg"), "un gusto tenerte de nuevo aquí"]];
+  // La letra del nombre se achica según su largo para que siempre entre
+  const ancho = Math.min(360, window.innerWidth * 0.85) - 56;
+  lineas[1][0].style.fontSize = Math.max(17, Math.min(36, Math.floor(ancho / (0.62 * Math.max(1, nombre.length))))) + "px";
+  const inicio = Date.now(), DURA = 1700;
+  // Las tres líneas se descifran a la vez
+  const paso = () => {
+    const a = Math.min(1, (Date.now() - inicio) / DURA);
+    lineas.forEach(([el, txt]) => { const n = Math.floor(a * txt.length); el.textContent = [...txt].map((c, i) => (i < n || c === " " ? c : letras[Math.floor(Math.random() * letras.length)])).join(""); });
+    if (a >= 1) clearInterval(t);
+  };
+  const t = setInterval(paso, 40); paso();
+  const quitar = () => { clearInterval(t); v.style.opacity = "0"; setTimeout(() => v.remove(), 500); };
+  v.onclick = quitar;
+  setTimeout(quitar, 4200);
+}
+
+// =====================================================================================
+// V6.72 · MODO CLARO / OSCURO (se recuerda en este equipo; los documentos siguen en blanco)
+// =====================================================================================
+function pintarBotonTema() {
+  const osc = document.documentElement.classList.contains("oscuro"), b = document.getElementById("btnTema");
+  if (b) b.textContent = osc ? "☀️" : "🌙";
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = osc ? "#0b1020" : "#03045E";
+}
+function cambiarTema() {
+  const osc = document.documentElement.classList.toggle("oscuro");
+  try { localStorage.setItem("noah_tema", osc ? "oscuro" : "claro"); } catch (e) {}
+  pintarBotonTema();
+  if (tabActual === "graficos") renderGraficos();
+}
+
+// =====================================================================================
+// V6.72 · LOGO FESTIVO: el día anterior y el mismo día de cada fecha
+// =====================================================================================
+function domingoPascua(a) {
+  const g = a % 19, c = Math.floor(a / 100), h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30,
+    i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11)), j = (a + Math.floor(a / 4) + i + 2 - c + Math.floor(c / 4)) % 7, l = i - j,
+    mes = 3 + Math.floor((l + 40) / 44);
+  return new Date(a, mes - 1, l + 28 - 31 * Math.floor(mes / 4), 12);
+}
+const diaMasFest = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12);
+const domingoNumero = (a, mes, n) => { const d = new Date(a, mes - 1, 1, 12); return diaMasFest(d, ((7 - d.getDay()) % 7) + 7 * (n - 1)); };
+function festivoDe(fecha) {
+  const a = fecha.getFullYear(), hoy = new Date(a, fecha.getMonth(), fecha.getDate(), 12), md = (hoy.getMonth() + 1) * 100 + hoy.getDate();
+  const entre = (x, y) => hoy >= x && hoy <= y, fijo = (m1, d1, m2, d2) => md >= m1 * 100 + d1 && md <= (m2 || m1) * 100 + (d2 || d1);
+  const pascua = domingoPascua(a), madre = domingoNumero(a, 5, 2), padre = domingoNumero(a, 6, 3);
+  const lista = [
+    [fijo(12, 30, 12, 31), "finanio", "Fin de Año"], [fijo(1, 1), "anionuevo", "Año Nuevo"], [fijo(1, 5, 1, 6), "reyes", "Reyes Magos"],
+    [fijo(2, 13, 2, 14), "valentin", "San Valentín"], [entre(diaMasFest(pascua, -49), diaMasFest(pascua, -47)), "carnaval", "Carnaval"],
+    [fijo(3, 7, 3, 8), "mujer", "Día de la Mujer"], [entre(diaMasFest(pascua, -3), diaMasFest(pascua, -2)), "semanasanta", "Semana Santa"],
+    [fijo(4, 30) || fijo(5, 1), "trabajo", "Día del Trabajo"], [entre(diaMasFest(madre, -1), madre), "madre", "Día de la Madre"],
+    [fijo(5, 23, 5, 24), "pichincha", "Batalla de Pichincha"], [entre(diaMasFest(padre, -1), padre), "padre", "Día del Padre"],
+    [fijo(6, 20, 6, 21), "inti", "Inti Raymi"], [fijo(7, 24, 7, 25), "guayaquil", "Fundación de Guayaquil"], [fijo(8, 9, 8, 10), "grito", "Primer Grito de Independencia"],
+    [fijo(9, 25, 9, 26), "bandera", "Día de la Bandera"], [fijo(10, 8, 10, 9), "guayaquil", "Independencia de Guayaquil"], [fijo(10, 11, 10, 12), "intercultural", "Día de la Interculturalidad"],
+    [fijo(10, 30, 10, 31), "escudo", "Día del Escudo"], [fijo(11, 1, 11, 2), "difuntos", "Difuntos e Independencia de Cuenca"], [fijo(11, 3), "cuenca", "Independencia de Cuenca"],
+    [fijo(12, 5, 12, 6), "quito", "Fundación de Quito"], [fijo(12, 24, 12, 25), "navidad", "Navidad"]];
+  const f = lista.find(x => x[0]);
+  return f ? { id: f[1], nombre: f[2] } : null;
+}
+// Las escenas se dibujan sobre la misma geometría del logo: la "o" es el centro y el palo de la "h" sirve de asta, tallo o vela
+const festSvg = (() => {
+  const AZ = "#03045E", ORO = "#F2B705", BL = "#ffffff";
+  const P = (d, f, s, w, x) => `<path d="${d}" fill="${f || "none"}"${s ? ` stroke="${s}" stroke-width="${w || 3}" stroke-linecap="round" stroke-linejoin="round"` : ""} ${x || ""}/>`;
+  const C = (x, y, r, f, ex) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${ex || ""}/>`;
+  const G = (t, s) => `<g ${t}>${s}</g>`;
+  const corazon = (x, y, k, f) => G(`transform="translate(${x} ${y}) scale(${k})"`, P("M0 10C-14 0 -16-9-10-13C-5-16-1-13 0-9C1-13 5-16 10-13C16-9 14 0 0 10z", f));
+  const estrella = (x, y, r, f) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r * .44 : r; d += (i ? "L" : "M") + (x + q * Math.cos(a)).toFixed(1) + " " + (y + q * Math.sin(a)).toFixed(1); } return P(d + "z", f); };
+  const flor = (x, y, r, f, c) => [0, 60, 120, 180, 240, 300].map(a => C(x + r * Math.cos(a * Math.PI / 180), y + r * Math.sin(a * Math.PI / 180), r * .78, f)).join("") + C(x, y, r * .62, c || ORO);
+  // Partículas que caen o suben, repartidas desde el primer instante
+  const lluvia = (n, forma, sube) => Array.from({ length: n }, (_, i) => {
+    const x = -20 + (i * 137) % 510, dur = 4.2 + (i % 5) * .7;
+    return G(`transform="translate(${x} 0)"`, G(`class="${sube ? "f-sube" : "f-cae"}" style="animation-duration:${dur}s;animation-delay:-${((i * 1.37) % dur).toFixed(2)}s"`, forma(i)));
+  }).join("");
+  const de = l => i => l[i % l.length];
+  const confeti = cols => lluvia(30, i => `<rect x="-3" y="-5" width="6" height="11" rx="2" fill="${de(cols)(i)}" transform="rotate(${(i * 47) % 180})"/>`);
+  const puntos = (cols, n) => lluvia(n || 24, i => C(0, 0, 2.2 + (i % 3), de(cols)(i), 'opacity=".9"'));
+  const brillos = cols => [[-4, -40], [96, -78], [210, -52], [312, -86], [486, -30], [470, 150], [-12, 130], [238, 18]].map((p, i) =>
+    G(`class="f-brilla" style="animation-delay:-${i * .35}s"`, P(`M${p[0]} ${p[1] - 11}q2 9 11 11q-9 2-11 11q-2-9-11-11q9-2 11-11z`, de(cols)(i)))).join("");
+  const orbita = (inner, rapido) => G(`class="f-gira"${rapido ? ` style="animation-duration:${rapido}s"` : ""}`, inner);
+  const enOrbita = (n, r, forma) => Array.from({ length: n }, (_, i) => { const a = i * 360 / n; return G(`transform="rotate(${a} 174 110) translate(174 ${110 - r})"`, forma(i)); }).join("");
+  const centro = s => C(174, 110, 25, BL) + G('class="f-late"', s);
+  const cinta = cols => cols.map((c, i) => P(`M2 ${176 + i * 6}Q232 ${196 + i * 6} 464 ${176 + i * 6}`, "", c, 6, 'class="f-dibuja" pathLength="100"')).join("");
+  const nieve = () => ["M13 79Q20 55 50 54Q80 55 87 79", "M261 86Q270 62 298 61Q326 62 335 86", "M385 79Q392 55 422 54Q452 55 459 79"].map(d => P(d, "", "#bfdbfe", 12) + P(d, "", BL, 8)).join("") + C(20, 84, 4, BL) + C(330, 90, 4.5, BL) + C(450, 86, 4, BL) + C(379, 4, 5, BL);
+  // Banderas sobre el palo de la "h"
+  const onda = (y, h) => `M383 ${y}c24-11 48 11 96 0v${h}c-48 11-72-11-96 0z`;
+  const bandera = (tipo, uid) => {
+    let t = "";
+    if (tipo === "ec") t = P(onda(-84, 30), "#FFDD00") + P(onda(-54, 15), "#0033A0") + P(onda(-39, 15), "#EF3340") + `<ellipse cx="431" cy="-54" rx="9" ry="12" fill="#7dd3fc" stroke="${ORO}" stroke-width="3"/>`;
+    else if (tipo === "gye") t = [0, 1, 2, 3, 4].map(i => P(onda(-84 + i * 12, 12), i % 2 ? BL : "#4FB3E8")).join("") + [412, 431, 450].map((x, i) => estrella(x, -53 - (i === 1 ? 1 : 0), 6, BL)).join("") + P(onda(-84, 60), "", "#4FB3E8", 1.5);
+    else if (tipo === "cue") t = P(onda(-84, 30), "#D7141A") + P(onda(-54, 30), "#FFD100");
+    else if (tipo === "uio") t = `<clipPath id="${uid}"><path d="${onda(-84, 60)}"/></clipPath>` + G(`clip-path="url(#${uid})"`, `<rect x="383" y="-100" width="28" height="100" fill="#001489"/><rect x="411" y="-100" width="40" height="100" fill="#DA291C"/><rect x="451" y="-100" width="30" height="100" fill="#001489"/>`) + P("M420-65h22v12q-2 10-11 14q-9-4-11-14z", ORO, BL, 2);
+    else t = ["#e11d48", "#f97316", "#facc15", "#ffffff", "#16a34a", "#2563eb", "#7c3aed"].map((c, i) => P(onda(-84 + i * 8.6, 8.8), c)).join("");
+    return P("M379 8V-90", "", AZ, 7) + C(379, -94, 7, ORO) + G('class="f-ondea"', t);
+  };
+  const llama = (x, y, k) => G(`transform="translate(${x} ${y}) scale(${k})"`, C(0, -8, 24, "#fde68a", 'opacity=".35" class="f-brilla"') + G('class="f-llama"', P("M0-34C14-18 16-6 10 3C6 9-6 9-10 3C-16-6-12-18 0-34z", "#f97316") + P("M0-18C7-9 7-2 4 2C2 5-2 5-4 2C-7-2-6-9 0-18z", "#fde047")));
+  const tallo = (col, florCol) => P("M379 10C379-16 372-28 379-46", "", "#15803d", 6) + P("M378-8q-26 0-30-22q24-2 30 22zM380-20q22-2 30-22q-24-2-30 22z", "#22c55e") + G('class="f-mece"', flor(379, -60, 15, florCol) + C(379, -60, 6, col));
+  const globo = (x, y, x0, f) => G('class="f-mece"', P(`M379 0Q${x0} ${(y + 20) / 2} ${x} ${y + 14}`, "", "#94a3b8", 2) + corazon(x, y, 2, f) + C(x - 9, y - 12, 3.5, BL, 'opacity=".7"'));
+  const fuegos = (x, y, r, col, ret) => G(`class="f-brota" style="animation-delay:-${ret}s;transform-origin:${x}px ${y}px"`, Array.from({ length: 14 }, (_, i) => { const a = i * Math.PI / 7, c = Math.cos(a), s = Math.sin(a); return P(`M${(x + c * r * .42).toFixed(1)} ${(y + s * r * .42).toFixed(1)}L${(x + c * r).toFixed(1)} ${(y + s * r).toFixed(1)}`, "", col, 4) + C((x + c * (r + 8)).toFixed(1), (y + s * (r + 8)).toFixed(1), 2.6, col); }).join(""));
+  const gorroFiesta = (a, b) => P("M357 2L381-62L403 2z", a) + P("M365-20l25-6M360-7l38-9", "", b, 6) + C(381, -64, 8, b) + P("M355 3q24 8 50 0", "", b, 7);
+  const corona = () => P("M20 50L14 12L35 30L50 4L65 30L86 12L80 50z", "#facc15", "#a16207", 3) + P("M20 56H80", "", "#a16207", 7) + C(34, 41, 4.5, "#dc2626") + C(50, 39, 5.5, "#2563eb") + C(66, 41, 4.5, "#16a34a") + [[14, 10], [50, 2], [86, 10]].map(p => C(p[0], p[1], 4.5, "#fde047")).join("");
+
+  const escenas = {
+    navidad: () => ({ atras: orbita(enOrbita(22, 57, i => `<ellipse rx="13" ry="6" fill="${i % 2 ? "#15803d" : "#166534"}" transform="rotate(${i % 2 ? 24 : -24})"/>`) + enOrbita(7, 57, () => C(0, 0, 5, "#dc2626") + C(-1.5, -1.5, 1.4, "#fecaca")), 60),
+      frente: nieve() + P("M4 176Q232 210 462 176", "", "#166534", 4) + Array.from({ length: 13 }, (_, i) => { const t = i / 12, x = 4 + 458 * t, y = 176 + 68 * t * (1 - t) + 9; return G(`class="f-brilla" style="animation-delay:-${(i % 4) * .45}s"`, C(x.toFixed(1), y.toFixed(1), 7, de(["#dc2626", "#f2b705", "#0096C7", "#16a34a"])(i)) + `<rect x="${(x - 3.5).toFixed(1)}" y="${(y - 11).toFixed(1)}" width="7" height="6" rx="2" fill="#14532d"/>`); }).join("") + G('transform="translate(379 0) scale(1.22) translate(-379 0) rotate(9 379 0)"', P("M357-2C362-42 398-62 420-30L408-22C398-38 392-26 399-2z", "#C8102E") + `<rect x="352" y="-10" width="52" height="16" rx="8" fill="${BL}" stroke="#cbd5e1" stroke-width="2"/>` + C(418, -24, 11, BL, 'stroke="#cbd5e1" stroke-width="2"')) + centro(P("M174 93v34M159 101.500l30 17M159 118.500l30-17M167 95l7 6l7-6M167 125l7-6l7 6", "", "#38bdf8", 3)),
+      lluvia: puntos(["#bae6fd", "#93c5fd", "#e0f2fe"], 30) }),
+    anionuevo: () => ({ atras: fuegos(40, -40, 34, ORO, 0) + fuegos(246, -62, 28, "#db2777", .7) + fuegos(462, -28, 30, "#0096C7", 1.3), frente: gorroFiesta("#7c3aed", ORO) + centro(estrella(174, 110, 24, ORO)), lluvia: confeti([ORO, "#db2777", "#0096C7", "#7c3aed"]) }),
+    finanio: () => ({ atras: fuegos(50, -46, 30, ORO, .3) + fuegos(452, -34, 34, "#f59e0b", 1.1) + brillos([ORO, "#fbbf24"]),
+      frente: gorroFiesta(AZ, ORO) + C(174, 110, 29, "#fffbeb", `stroke="${ORO}" stroke-width="4"`) + Array.from({ length: 12 }, (_, i) => G(`transform="rotate(${i * 30} 174 110)"`, P("M174 85v4", "", AZ, 2.5))).join("") + P("M174 110V88", "", AZ, 3.5) + P("M174 110l-8-17", "", AZ, 5) + C(174, 110, 4, "#dc2626"), lluvia: puntos([ORO, "#fde68a", "#f59e0b"]) }),
+    reyes: () => ({ atras: P("M206-84Q310-106 366-56", "", "#fde68a", 9) + P("M236-60Q318-82 362-52", "", ORO, 4) + brillos([ORO, "#fbbf24", "#93c5fd"]), frente: G('class="f-late"', estrella(379, -44, 34, ORO) + estrella(379, -44, 17, "#fef3c7")) + corona() + centro(estrella(174, 110, 22, "#f59e0b")), lluvia: puntos([ORO, "#fde68a"], 18) }),
+    valentin: () => ({ atras: orbita(enOrbita(6, 58, i => corazon(0, 0, .7, i % 2 ? "#fb7185" : "#e11d48"))), frente: globo(340, -62, 340, "#e11d48") + globo(420, -70, 430, "#fb7185") + centro(corazon(174, 112, 1.75, "#e11d48")), lluvia: lluvia(18, i => corazon(0, 0, .45 + (i % 3) * .2, i % 2 ? "#fda4af" : "#fb7185"), true) }),
+    carnaval: () => ({ atras: orbita(enOrbita(12, 58, i => C(0, 0, 7, de(["#e11d48", "#f59e0b", "#16a34a", "#2563eb", "#7c3aed", "#0ea5e9"])(i))), 10) + P("M379 0q-30-18-10-34t-6-34M379 0q34-10 24-34t22-26M379 0q10-30 50-28t38-30", "", "#db2777", 4) + P("M379 0q-44-4-50-32t-36-26M379 0q52 6 82-24", "", "#16a34a", 4),
+      frente: G('transform="rotate(-7 50 48)"', P("M6 40q22-20 44 0q22-20 44 0q-3 26-24 24q-13-1-20-14q-7 13-20 14Q9 66 6 40z", "#7c3aed", ORO, 3) + C(29, 43, 7, BL) + C(71, 43, 7, BL)) + centro(estrella(174, 110, 22, "#db2777")), lluvia: confeti(["#e11d48", "#f59e0b", "#16a34a", "#2563eb", "#7c3aed"]) }),
+    mujer: () => ({ atras: orbita(enOrbita(8, 58, i => flor(0, 0, 5, i % 2 ? "#c4b5fd" : "#a855f7", "#fde047"))), frente: tallo("#7c3aed", "#a855f7") + centro(flor(174, 110, 10, "#c084fc")), lluvia: lluvia(20, i => `<ellipse rx="7" ry="4" fill="${i % 2 ? "#d8b4fe" : "#a855f7"}" opacity=".8" transform="rotate(${i * 37})"/>`) }),
+    madre: () => ({ atras: orbita(enOrbita(8, 58, i => flor(0, 0, 5, i % 2 ? "#fda4af" : "#f43f5e", "#fde047"))), frente: tallo("#be123c", "#f43f5e") + flor(20, 56, 8, "#fda4af") + flor(52, 46, 10, "#fb7185") + flor(84, 56, 8, "#fda4af") + centro(corazon(174, 112, 1.7, "#f43f5e")), lluvia: lluvia(20, i => `<ellipse rx="7" ry="4.5" fill="${i % 2 ? "#fecdd3" : "#fb7185"}" transform="rotate(${i * 41})"/>`) }),
+    semanasanta: () => ({ atras: G('class="f-gira" style="animation-duration:70s"', Array.from({ length: 18 }, (_, i) => G(`transform="rotate(${i * 20} 174 110)"`, P("M174 56V30", "", "#fde68a", 6))).join("")),
+      frente: P("M379 4Q380-40 350-80", "", "#15803d", 6) + [0, 1, 2, 3, 4, 5].map(i => { const y = -8 - i * 12, x = 378 - i * i * .8; return P(`M${x} ${y}q-30-2-40-22q28-2 40 22zM${x} ${y}q30-8 34-32q-28 4-34 32z`, i % 2 ? "#22c55e" : "#16a34a"); }).join("") + centro(P("M174 92v36M162 103h24", "", "#7c3aed", 6)) + cinta(["#7c3aed"]), lluvia: puntos(["#ddd6fe", "#fde68a"], 14) }),
+    trabajo: () => ({ atras: orbita(C(174, 110, 55, "none", 'stroke="#f59e0b" stroke-width="9"') + enOrbita(14, 63, () => '<rect x="-7" y="-6" width="14" height="12" rx="3" fill="#f59e0b"/>'), 18),
+      frente: P("M13 54Q13 14 50 14Q87 14 87 54z", "#facc15", "#b45309", 3) + P("M50 16v34M34 20q-8 12-8 32M66 20q8 12 8 32", "", "#b45309", 3) + '<rect x="3" y="50" width="94" height="11" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>' + centro(G('transform="rotate(45 174 110)"', '<rect x="170" y="104" width="8" height="30" rx="4" fill="#475569"/>' + P("M174 108c-11 0-16-13-9-21v10l9 5l9-5v-10c7 8 2 21-9 21z", "#475569"))), lluvia: puntos(["#fde68a", "#fbbf24"], 16) }),
+    padre: () => ({ atras: orbita(enOrbita(10, 58, i => estrella(0, 0, 7, i % 2 ? "#60a5fa" : "#1d4ed8"))), frente: G('transform="rotate(-8 50 40)"', `<ellipse cx="50" cy="52" rx="54" ry="10" fill="#334155"/>` + P("M20 50Q20 12 34 14Q50 22 66 14Q80 12 80 50z", "#475569") + P("M21 42Q50 50 79 42", "", ORO, 7)) + centro(P("M174 112c-4-9-15-9-18-1c-2 5-8 5-9 1c0 12 12 15 19 11c4-2 6-4 8-7c2 3 4 5 8 7c7 4 19 1 19-11c-1 4-7 4-9-1c-3-8-14-8-18 1z", AZ)) + cinta(["#1d4ed8", "#60a5fa"]), lluvia: puntos(["#bfdbfe", "#93c5fd"], 16) }),
+    inti: () => ({ atras: orbita(Array.from({ length: 24 }, (_, i) => G(`transform="rotate(${i * 15} 174 110)"`, P(i % 2 ? "M174 57V44" : "M168 58L174 28L180 58z", i % 2 ? "" : "#f59e0b", i % 2 ? "#dc2626" : "", 5))).join(""), 40),
+      frente: centro(C(174, 110, 21, "#fbbf24") + C(174, 110, 13, "#f59e0b") + C(174, 110, 5, "#dc2626")) + P("M0 176l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l24-12", "", "#dc2626", 5) + P("M0 190l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l20-12l20 12l24-12", "", "#f59e0b", 5), lluvia: puntos([ORO, "#f97316", "#fde047"]) }),
+    guayaquil: u => ({ atras: brillos(["#4FB3E8", ORO]), frente: bandera("gye", u) + centro(estrella(174, 110, 23, "#4FB3E8")) + cinta(["#4FB3E8", "#bae6fd"]), lluvia: confeti(["#4FB3E8", "#bae6fd", "#7dd3fc"]) }),
+    pichincha: u => ({ atras: P("M-26 170L58 66L96 104L196 2L286 108L330 74L446 170z", "#0f766e", "", 0, 'opacity=".13"') + P("M170 29L196 2L222 33L208 27L196 40L184 27z", "#bae6fd"), frente: bandera("ec", u) + centro(estrella(174, 110, 23, ORO)) + cinta(["#FFDD00", "#0033A0", "#EF3340"]), lluvia: confeti(["#FFDD00", "#0033A0", "#EF3340"]) }),
+    grito: () => ({ atras: fuegos(48, -40, 28, "#FFDD00", .2) + fuegos(250, -58, 24, "#0033A0", 1) + fuegos(462, -30, 28, "#EF3340", 1.6), frente: P("M379 8V-16", "", "#92400e", 10) + P("M364-22h30l-6 14h-18z", ORO, "#a16207", 3) + llama(379, -26, 1.5) + centro(estrella(174, 110, 23, "#EF3340")) + cinta(["#FFDD00", "#0033A0", "#EF3340"]), lluvia: confeti(["#FFDD00", "#0033A0", "#EF3340"]) }),
+    bandera: u => ({ atras: orbita(enOrbita(18, 58, i => C(0, 0, 6, de(["#FFDD00", "#FFDD00", "#0033A0", "#EF3340"])(i))), 26), frente: bandera("ec", u) + centro(estrella(174, 110, 23, "#0033A0")) + cinta(["#FFDD00", "#FFDD00", "#0033A0", "#EF3340"]), lluvia: puntos(["#FFDD00", "#0033A0", "#EF3340"]) }),
+    escudo: u => ({ atras: orbita(enOrbita(22, 57, i => `<ellipse rx="10" ry="4.5" fill="${i % 2 ? "#65a30d" : "#3f6212"}" transform="rotate(${i % 2 ? 24 : -24})"/>`), 60), frente: bandera("ec", u) + C(174, 110, 29, BL) + `<ellipse cx="174" cy="110" rx="21" ry="27" fill="#7dd3fc" stroke="${ORO}" stroke-width="5"/>` + C(174, 98, 7, "#facc15") + P("M157 122l13-16l8 9l6-7l8 14q-17 13-35 0z", "#15803d") + P("M165 100l4 4M183 100l-4 4", "", ORO, 2) + cinta(["#FFDD00", "#0033A0", "#EF3340"]), lluvia: puntos(["#FFDD00", "#0033A0", "#EF3340"], 18) }),
+    intercultural: u => ({ atras: orbita(enOrbita(14, 58, i => P("M0-9L9 0L0 9L-9 0z", de(["#e11d48", "#f97316", "#facc15", "#16a34a", "#2563eb", "#7c3aed", "#0ea5e9"])(i))), 24), frente: bandera("multi", u) + centro([0, 1, 2, 3].map(i => G(`transform="rotate(${i * 90} 174 110)"`, C(174, 96, 7, de(["#e11d48", "#f59e0b", "#16a34a", "#2563eb"])(i)) + P("M166 108q8-12 16 0z", de(["#e11d48", "#f59e0b", "#16a34a", "#2563eb"])(i)))).join("")) + cinta(["#e11d48", "#facc15", "#16a34a", "#2563eb"]), lluvia: confeti(["#e11d48", "#f97316", "#facc15", "#16a34a", "#2563eb", "#7c3aed"]) }),
+    difuntos: () => ({ atras: orbita(enOrbita(9, 58, i => flor(0, 0, 5.5, i % 2 ? "#f97316" : "#9333ea", "#fde047")), 45), frente: '<rect x="370" y="-14" width="18" height="24" rx="4" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>' + llama(379, -18, 1.35) + flor(20, 168, 9, "#f97316") + flor(232, 176, 11, "#9333ea") + flor(440, 170, 9, "#f97316") + centro(flor(174, 110, 10, "#9333ea")) + cinta(["#D7141A", "#FFD100"]), lluvia: lluvia(18, i => `<ellipse rx="7" ry="4" fill="${i % 2 ? "#fdba74" : "#c084fc"}" transform="rotate(${i * 37})"/>`) }),
+    cuenca: u => ({ atras: brillos(["#D7141A", "#FFD100"]), frente: bandera("cue", u) + centro(flor(174, 110, 10, "#D7141A", "#FFD100")) + cinta(["#D7141A", "#FFD100"]), lluvia: confeti(["#D7141A", "#FFD100"]) }),
+    quito: u => ({ atras: fuegos(48, -38, 28, "#DA291C", .2) + fuegos(250, -56, 24, "#001489", 1.1), frente: bandera("uio", u) + centro(estrella(174, 110, 23, "#DA291C")) + cinta(["#001489", "#DA291C", "#001489"]), lluvia: confeti(["#001489", "#DA291C", ORO]) })
+  };
+  return id => {
+    const e = (escenas[id] || escenas.navidad)("f" + Math.random().toString(36).slice(2, 8));
+    return svgNoah().replace('viewBox="-4 -4 480 168"', 'viewBox="-34 -110 540 322"').replace('<g fill="none"', () => e.atras + '<g fill="none"').replace("</svg>", () => e.frente + G('class="f-lluvia"', e.lluvia) + "</svg>");
+  };
+})();
+const FEST_LEMA = { "Fin de Año": "¡Feliz Fin de Año!", "Año Nuevo": "¡Feliz Año Nuevo!", "Reyes Magos": "¡Feliz Día de Reyes!", "San Valentín": "¡Feliz San Valentín!", "Carnaval": "¡Feliz Carnaval!", "Día de la Mujer": "¡Feliz Día de la Mujer!", "Día del Trabajo": "¡Feliz Día del Trabajador!", "Día de la Madre": "¡Feliz Día de la Madre!", "Batalla de Pichincha": "24 de Mayo · Batalla de Pichincha", "Día del Padre": "¡Feliz Día del Padre!", "Inti Raymi": "¡Feliz Inti Raymi!", "Fundación de Guayaquil": "¡Viva Guayaquil!", "Primer Grito de Independencia": "10 de Agosto · Primer Grito", "Independencia de Guayaquil": "¡Viva Guayaquil libre!", "Día del Escudo": "Día del Escudo Nacional", "Difuntos e Independencia de Cuenca": "Difuntos · ¡Viva Cuenca!", "Independencia de Cuenca": "¡Viva Cuenca!", "Fundación de Quito": "¡Viva Quito!", "Navidad": "¡Feliz Navidad!" };
+// Solo en la pantalla de arranque y en la de usuario y contraseña
+function pintarFestivo() {
+  const f = festivoDe(new Date());
+  document.querySelectorAll("#splashNoah [data-logo-noah], #overlayLogin [data-logo-noah]").forEach(caja => {
+    if (!f) { if (caja.classList.contains("fest-logo")) { caja.classList.remove("fest-logo"); caja.innerHTML = svgNoah(); } return; }
+    caja.classList.add("fest-logo");
+    caja.innerHTML = festSvg(f.id) + `<span class="fest-lema">${FEST_LEMA[f.nombre] || f.nombre}</span>`;
+  });
+}
+
+
+const INICIO_MODULOS = [
+  ["op", "Ingreso", "Ingreso", "ti-download", "#0d9488"], ["op", "Egreso", "Egreso", "ti-upload", "#e11d48"],
+  ["op", "Movimiento", "Movimientos", "ti-arrows-exchange", "#4f46e5"], ["op", "Consolidacion", "Consolidar", "ti-link", "#9333ea"],
+  ["op", "Inventario", "Inventario", "ti-clipboard-check", "#115e59"], ["tab", "embarques", "Embarque", "ti-ship", "#0369a1"],
+  ["tab", "busqueda", "Búsqueda", "ti-search", "#0f766e"], ["tab", "mapa", "Mapa", "ti-map-2", "#0e7490"],
+  ["tab", "graficos", "Gráficos", "ti-chart-bar", "#b45309"], ["tab", "seguridad", "Seguridad", "ti-truck", "#475569"],
+  ["tab", "seguimiento", "Seguimiento", "ti-chart-line", "#7c3aed"], ["tab", "informes", "Informes", "", "#1d4ed8"],
+  ["tab", "correcciones", "Correcciones", "", "#c2410c"]];
+const INI_DESC = { Ingreso: "Entrada de pallets", Egreso: "Salidas y despachos", Movimiento: "Cambiar de ubicación", Consolidacion: "Unir pallets", Inventario: "Conteo físico", embarques: "Planilla y carga", busqueda: "Consultar stock", mapa: "Cámara fría", graficos: "Indicadores", seguridad: "Contenedores", seguimiento: "Órdenes (PI)", informes: "PDF y Excel", correcciones: "Ajustar datos" };
+const saludoHora = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "Buenos días" : h >= 12 && h < 19 ? "Buenas tardes" : "Buenas noches"; };
+let iniCache = { v: "", d: null };
+// Cifras calculadas en el propio teléfono: no piden nada al servidor
+function cifrasInicio() {
+  const u = String((usuarioActual && usuarioActual.usuario) || "").toUpperCase(), hoy = jornadaHoy(), v = versionDatos + "|" + registros.length + "|" + u + "|" + hoy;
+  if (iniCache.v === v) return iniCache.d;
+  let mios = 0;
+  registros.forEach(r => { if (String(r.usuario || "").trim().toUpperCase() === u && jornadaDeRegistro(r) === hoy) mios++; });
+  // Las existencias salen del mismo cálculo que usa el resto de la app (ya viene guardado en memoria)
+  const vivos = Object.values(calcularMapaPallets()).filter(p => p.stockActual > 0);
+  iniCache = { v, d: { mios, cajas: vivos.reduce((a, p) => a + Number(p.stockActual || 0), 0), pallets: vivos.length } };
+  return iniCache.d;
+}
+function pintarHero() {
+  const sec = document.getElementById("view-inicio"); if (!sec) return;
+  let h = document.getElementById("iniHero");
+  if (!h) { h = document.createElement("div"); h.id = "iniHero"; sec.insertBefore(h, sec.firstChild); }
+  const saludo = saludoHora(), fecha = new Date().toLocaleDateString(idiomaApp === "zh" ? "zh-CN" : "es-EC", { weekday: "long", day: "numeric", month: "long" }).replace(",", "");
+  const d = cifrasInicio(), n = x => Math.round(x).toLocaleString("es-EC"), verStock = ["busqueda", "mapa", "graficos"].some(tabPermitida);
+  const datos = [[n(d.mios), "tus registros hoy"]].concat(verStock ? [[n(d.cajas), "cajas en cámara"], [n(d.pallets), "pallets"]] : []);
+  const html = `<div class="h-o">${svgNoah({ soloO: true })}</div>
+    <svg class="h-ola" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28Q50 6 100 26T200 24T300 22T400 18V46H0z" fill="#fff"/></svg>
+    <div class="h-sup">${fecha}</div>
+    <div class="h-nom"><span>${saludo}</span>, <span class="no-traducir">${String((usuarioActual && usuarioActual.usuario) || "").replace(/[<&>]/g, "")}</span></div>
+    <div class="h-datos">${datos.map(([v, t]) => `<div class="h-dato"><b>${v}</b><i>${t}</i></div>`).join("")}</div>`;
+  const firma = saludo + fecha + JSON.stringify(datos) + (usuarioActual && usuarioActual.usuario);
+  if (h.dataset.f !== firma) { h.innerHTML = html; h.dataset.f = firma; }
+}
+function renderInicio() {
+  const box = document.getElementById("iniModulos"); if (!box) return;
+  pintarHero();
+  const h = INICIO_MODULOS.filter(m => (m[0] === "op" ? operacionPermitida(m[1]) : tabPermitida(m[1]))).map((m, i) => {
+    const ic = s => m[3] ? `<i class="ti ${m[3]}"></i>` : svgI(m[1] === "informes" ? "doc" : "adj", s);
+    return `<button type="button" class="ini-btn" data-mod="${m[1]}" style="--c:${m[4]};--i:${i}" onclick="${m[0] === "op" ? `accionRapida('${m[1]}')` : m[1] === "informes" ? "irAInformes()" : `switchTab('${m[1]}')`}"><span class="ini-marca" aria-hidden="true">${ic(66)}</span><span class="ini-ic">${ic(28)}</span><span class="ini-tx"><b>${m[2]}</b><small>${INI_DESC[m[1]] || ""}</small></span></button>`;
+  }).join("");
+  if (box.dataset.h !== h) { box.innerHTML = h; box.dataset.h = h; }
+  ajustarInicio();
+}
+// El saludo y las cifras se refrescan solos mientras la pantalla principal está a la vista
+setInterval(() => { const s = document.getElementById("view-inicio"); if (!document.hidden && usuarioActual && s && s.offsetParent) pintarHero(); }, 3000);
+// Los tablones llenan la pantalla: pocos módulos, una columna grande; muchos, dos (o más en pantallas anchas)
+function ajustarInicio() {
+  const box = document.getElementById("iniModulos"); if (!box || !box.offsetParent) return;
+  const n = box.children.length; if (!n) return;
+  const ancho = window.innerWidth >= 640, col = n <= (ancho ? 4 : 7) ? 1 : ancho ? (n > 9 ? 4 : 3) : 2, filas = Math.ceil(n / col);
+  const libre = window.innerHeight - (box.getBoundingClientRect().top + window.scrollY) - (ancho ? 24 : 92);
+  const alto = Math.max(64, Math.min(col === 1 ? 172 : 124, Math.floor((libre - 10 * (filas - 1)) / filas)));
+  box.classList.toggle("una", col === 1);
+  box.classList.toggle("alta", alto >= 104);
+  box.classList.toggle("angosta", col > 1 && alto < 66);
+  box.style.gridTemplateColumns = `repeat(${col}, minmax(0, 1fr))`;
+  box.style.gridAutoRows = alto + "px";
+  [...box.children].forEach(b => { b.style.gridColumn = ""; });
+  if (n % col) box.lastElementChild.style.gridColumn = "span " + (col - (n % col) + 1);
+}
+window.addEventListener("resize", () => ajustarInicio());
+function irAInicio() {
+  const r = document.getElementById("view-registro"); if (r) r.classList.remove("en-modulo");
+  switchTab("inicio");
+  renderInicio(); pintarFestivo();
+}
+(function () {
+  const _p = aplicarPermisos;
+  aplicarPermisos = function () { const x = _p.apply(this, arguments); renderInicio(); return x; };
+})();
+
+// =====================================================================================
+// V6.72 · HUELLA DEL SUPERADMINISTRADOR (primero la huella; la contraseña queda como respaldo)
+// =====================================================================================
+const hayHuella = () => !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+const aB64 = b => btoa(String.fromCharCode.apply(null, new Uint8Array(b)));
+const aB64u = b => aB64(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const deB64u = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+const llaveHuellaLocal = () => "noah_huella_" + (usuarioActual ? usuarioActual.usuario : "");
+const huellaLocal = () => { try { return localStorage.getItem(llaveHuellaLocal()) || ""; } catch (e) { return ""; } };
+let retoHuella = null, retoPidiendo = null;
+// El reto se pide al abrir la ventana: así el lector de huella aparece apenas se toca el botón
+function pedirReto(forzar) {
+  if (!forzar && retoHuella && Date.now() - retoHuella.t < 240000) return Promise.resolve(retoHuella);
+  if (retoPidiendo) return retoPidiendo;
+  return (retoPidiendo = enviarAccionContenedor({ action: "huella_reto" }).then(r => { retoHuella = r && r.status === "ok" ? Object.assign({ t: Date.now() }, r) : null; return retoHuella; }).finally(() => { retoPidiendo = null; }));
+}
+function prepararHuella() {
+  const caja = document.getElementById("saHuellaCaja"); if (!caja || superAdminValidado) return;
+  const puede = hayHuella() && scriptUrl && usuarioActual;
+  caja.classList.toggle("hidden", !puede);
+  if (!puede) return;
+  const mia = huellaLocal();
+  document.getElementById("saHuellaTxt").textContent = mia ? "Toca el botón y pon tu dedo (o rostro / PIN del teléfono)." : "Este equipo aún no tiene huella: entra una vez con la contraseña y regístrala.";
+  document.getElementById("saHuellaBtn").disabled = !mia;
+  if (mia) pedirReto(true).then(r => { if (r && !superAdminValidado && navigator.userActivation && navigator.userActivation.isActive) entrarConHuella(true); });
+}
+async function entrarConHuella(auto) {
+  const msg = document.getElementById("saHuellaTxt"), id = huellaLocal();
+  try {
+    const r = await pedirReto();
+    if (!r) throw new Error("Sin conexión con el servidor");
+    const c = await navigator.credentials.get({ publicKey: { challenge: new TextEncoder().encode(r.reto), userVerification: "required", timeout: 60000, allowCredentials: [{ type: "public-key", id: deB64u(id) }] } });
+    retoHuella = null;
+    const d = await enviarAccionContenedor({ action: "huella_entrar", id: aB64u(c.rawId), clientDataJSON: aB64(c.response.clientDataJSON), authenticatorData: aB64(c.response.authenticatorData), firma: aB64(c.response.signature), dispositivo: descripcionDispositivo() });
+    if (d && d.status === "ok") return entrarPanelSA();
+    msg.textContent = "❌ " + ((d && d.message) || "No se pudo verificar. Usa la contraseña.");
+    pedirReto(true);
+  } catch (e) {
+    if (!auto) msg.textContent = e && e.name === "NotAllowedError" ? "Huella cancelada. Toca otra vez o usa la contraseña." : "❌ No se pudo leer la huella. Usa la contraseña.";
+  }
+}
+async function registrarHuella() {
+  if (!hayHuella()) return showToast("⚠️ Este equipo o navegador no permite huella.");
+  const r = await pedirReto(true);
+  if (!r) return showToast("⚠️ Sin conexión con el servidor.");
+  try {
+    const u = usuarioActual.usuario;
+    const c = await navigator.credentials.create({ publicKey: { challenge: new TextEncoder().encode(r.reto), rp: { name: "noah · Inventario de cámara" },
+      user: { id: new TextEncoder().encode(u).slice(0, 64), name: u, displayName: u }, pubKeyCredParams: [{ type: "public-key", alg: -7 }],
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" }, timeout: 60000, attestation: "none",
+      excludeCredentials: (r.ids || []).map(i => ({ type: "public-key", id: deB64u(i) })) } });
+    retoHuella = null;
+    const llave = c.response.getPublicKey && c.response.getPublicKey();
+    if (!llave) return showToast("⚠️ Este navegador no permite registrar la huella. Actualízalo o usa Chrome.");
+    const d = await enviarAccionContenedor({ action: "huella_registrar", id: aB64u(c.rawId), llavePublica: aB64(llave), clientDataJSON: aB64(c.response.clientDataJSON), nombre: descripcionDispositivo() });
+    if (!d || d.status !== "ok") return showToast("❌ " + ((d && d.message) || "No se pudo registrar"));
+    try { localStorage.setItem(llaveHuellaLocal(), aB64u(c.rawId)); } catch (e) {}
+    showToast("✅ Huella registrada en este equipo");
+    cargarHuellas();
+  } catch (e) {
+    showToast(e && e.name === "InvalidStateError" ? "ℹ️ Este equipo ya estaba registrado." : "⚠️ No se registró la huella.");
+  }
+}
+async function cargarHuellas() {
+  const box = document.getElementById("saHuellas"); if (!box || !superAdminValidado || !scriptUrl) return;
+  const r = await enviarAccionContenedor({ action: "huella_listar" });
+  if (!r || r.status !== "ok") return;
+  if (huellaLocal() && !r.lista.some(h => h.id === huellaLocal())) { try { localStorage.removeItem(llaveHuellaLocal()); } catch (e) {} }
+  box.innerHTML = r.lista.length ? r.lista.map(h => `<div class="v668-fila"><span class="flex-1">👆 <b>${esc(h.usuario)}</b> · ${esc(h.nombre)}<br><small>${esc(h.fecha)}${h.id === huellaLocal() ? " · este equipo" : ""}</small></span><button type="button" class="v668-mini rojo" onclick="borrarHuella('${esc(h.id)}')">Quitar</button></div>`).join("") : `<p class="text-[11px] text-slate-500">Aún no hay equipos con huella.</p>`;
+}
+async function borrarHuella(id) {
+  if (!confirm("¿Quitar la huella de ese equipo? Tendrá que entrar con la contraseña.")) return;
+  const r = await enviarAccionContenedor({ action: "huella_borrar", id: id });
+  if (r && r.status === "ok") { if (id === huellaLocal()) { try { localStorage.removeItem(llaveHuellaLocal()); } catch (e) {} } cargarHuellas(); }
+}
+function entrarPanelSA() {
+  superAdminValidado = true;
+  document.getElementById("inputClaveSuperAdmin").value = "";
+  document.getElementById("boxSuperAdminAuth").classList.add("hidden");
+  document.getElementById("panelSuperAdminContenido").classList.remove("hidden");
+  renderModulosNuevoUsuarioSA();
+  renderListaUsuariosSuperAdmin();
+  renderPalletsTomadosSuperAdmin();
+  renderEmbPendientesSuperAdmin(true);
+  aplicarPermisos();
+  cargarEnLineaSA();
+  renderTransacciones();
+  cargarHuellas();
+  if (hayHuella() && !huellaLocal()) pedirReto(true);
+  if (scriptUrl) syncFromSheets();
+}
+
+// =====================================================================================
+// V6.72 · LO QUE ESTÁ HACIENDO CADA EQUIPO (viaja con las consultas normales: no suma ninguna)
+// =====================================================================================
+const PALLET_DE_OP = { Ingreso: "pallet", Egreso: "buscarPalletEgreso", Movimiento: "buscarPalletMov", Consolidacion: "consPalletOrigen", Inventario: "invPallet" };
+function actividadActual() {
+  try {
+    if (tabActual === "registro") {
+      if (!document.getElementById("view-registro").classList.contains("en-modulo")) return "";
+      const t = document.getElementById("tipoMovimiento").value, el = document.getElementById(PALLET_DE_OP[t]), p = el && el.value.trim().toUpperCase();
+      return (t === "Consolidacion" ? "Consolidar" : t) + (p ? " · pallet " + p : "");
+    }
+    if (tabActual === "embarques") { const c = document.getElementById("embContenedor").value.trim().toUpperCase(); return "Embarque" + (c ? " · " + c : "") + (itemsEmbarqueActual.length ? " · " + itemsEmbarqueActual.length + " pallets" : ""); }
+    return "";
+  } catch (e) { return ""; }
+}
+(function () {
+  const _u = urlConVersion;
+  urlConVersion = function (url) { const a = actividadActual(); return _u(url) + (a ? "&a=" + encodeURIComponent(a) : ""); };
+})();
+function htmlActividadSA(s) {
+  const mov = (s.ultimos || []).map(m => `<li><b>${esc(String(m.f).slice(5, 16))}</b> ${esc(m.m)} · pallet ${esc(m.p)}${m.c ? " · " + (m.c > 0 ? "+" : "−") + nf(Math.abs(m.c)) + " cj" : ""}</li>`).join("");
+  return (s.actividad ? `<p class="sa-hace">▶ ${esc(s.actividad)}</p>` : "") + (mov ? `<details class="sa-mov"><summary>Últimos movimientos</summary><ul>${mov}</ul></details>` : "");
+}
+
+// =====================================================================================
+// V6.72 · TRANSACCIONES: cada línea guardada cuenta una (jornada de 07:30 a 07:30)
+// =====================================================================================
+function jornadaDeRegistro(r) {
+  const d = parseFechaRegistro(r.fechaEgreso || r.fechaIngreso); if (!d) return "";
+  return iso(new Date(d.getTime() - 450 * 60000));
+}
+let transSemana = 0, transSel = null;
+function semanaDe(desplazar) {
+  const h = new Date(Date.now() - 450 * 60000), dom = new Date(h.getFullYear(), h.getMonth(), h.getDate() - h.getDay() + 7 * desplazar, 12);
+  return [0, 1, 2, 3, 4, 5, 6].map(i => iso(new Date(dom.getFullYear(), dom.getMonth(), dom.getDate() + i, 12)));
+}
+function transaccionesPorUsuario(dias) {
+  const o = {}, set = new Set(dias);
+  registros.forEach(r => {
+    const d = jornadaDeRegistro(r); if (!set.has(d)) return;
+    const u = String(r.usuario || "SIN USUARIO").trim().toUpperCase() || "SIN USUARIO";
+    ((o[u] = o[u] || {})[d] = o[u][d] || []).push(r);
+  });
+  return o;
+}
+function renderTransacciones() {
+  const box = document.getElementById("saTrans"); if (!box || !superAdminValidado) return;
+  const dias = semanaDe(transSemana), o = transaccionesPorUsuario(dias), dm = d => d.slice(8) + "/" + d.slice(5, 7);
+  const filas = Object.entries(o).map(([u, x]) => [u, dias.map(d => (x[d] || []).length)]).map(([u, n]) => [u, n, n.reduce((a, b) => a + b, 0)]).sort((a, b) => b[2] - a[2]);
+  let det = "";
+  if (transSel && o[transSel.u]) {
+    const l = transSel.d ? o[transSel.u][transSel.d] || [] : dias.flatMap(d => o[transSel.u][d] || []);
+    det = `<p class="sa-det-tit">${esc(transSel.u)} · ${transSel.d ? dm(transSel.d) : "toda la semana"} · ${l.length} transacciones</p><div class="sa-det">${l.slice().sort((a, b) => String(b.fechaEgreso || b.fechaIngreso).localeCompare(String(a.fechaEgreso || a.fechaIngreso))).slice(0, 300).map(r => `<div><b>${esc(String(r.fechaEgreso || r.fechaIngreso).slice(5, 16))}</b> ${esc(r.motivo || "-")} · pallet ${esc(r.pallet || "-")} · ${Number(r.cantidadIngreso) ? "+" + nf(r.cantidadIngreso) : Number(r.cantidadEgreso) ? "−" + nf(Math.abs(r.cantidadEgreso)) : "0"} cj</div>`).join("")}</div>`;
+  }
+  const btn = (u, d, t) => `<button type="button" onclick="transSel={u:'${esc(u).replace(/'/g, "\\'")}',d:'${d}'}; renderTransacciones()">${t}</button>`;
+  box.innerHTML = `<div class="sa-sem"><button type="button" class="v668-mini" onclick="transSemana--; transSel=null; renderTransacciones()">‹ Semana anterior</button><b>${dm(dias[0])} – ${dm(dias[6])}</b><button type="button" class="v668-mini" ${transSemana >= 0 ? "disabled" : ""} onclick="transSemana++; transSel=null; renderTransacciones()">Siguiente ›</button></div>
+    ${filas.length ? `<div class="sa-tabla"><table><thead><tr><th>Usuario</th>${["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"].map((n, i) => `<th>${n}<small>${dias[i].slice(8)}</small></th>`).join("")}<th>Total</th></tr></thead><tbody>${filas.map(([u, n, t]) => `<tr><th>${esc(u)}</th>${n.map((v, i) => `<td>${v ? btn(u, dias[i], v) : "·"}</td>`).join("")}<td><b>${btn(u, "", t)}</b></td></tr>`).join("")}</tbody></table></div>` : `<p class="text-[11px] text-slate-500">Sin transacciones esa semana.</p>`}${det}`;
+}
+let grafDia = "";
+function renderUsuariosDelDia() {
+  const box = document.getElementById("grafUsuarios"); if (!box) return;
+  const hoy = iso(new Date(Date.now() - 450 * 60000)), dia = grafDia || hoy, o = transaccionesPorUsuario([dia]);
+  const l = Object.entries(o).map(([u, x]) => [u, x[dia].length]).sort((a, b) => b[1] - a[1]), max = l.length ? l[0][1] : 1;
+  box.innerHTML = `<div class="gu-cab"><h3>👥 Usuarios con más transacciones</h3><input type="date" value="${dia}" max="${hoy}" aria-label="Día" onchange="grafDia=this.value; renderUsuariosDelDia()"></div>
+    ${l.length ? l.map(([u, n]) => `<div class="gu-fila"><span>${esc(u)}</span><i><em style="width:${Math.max(3, (n / max) * 100)}%"></em></i><b>${nf(n)}</b></div>`).join("") : `<p class="text-xs text-slate-500">No hay transacciones ese día.</p>`}
+    <p class="text-[11px] text-slate-500 mt-1">Cada línea guardada cuenta como una. El día va de 07:30 a 07:30.</p>`;
+}
+(function () {
+  const _g = renderGraficos;
+  renderGraficos = function () { renderUsuariosDelDia(); return _g.apply(this, arguments); };
+})();
+pintarBotonTema();
+document.addEventListener("DOMContentLoaded", () => setTimeout(() => { pintarFestivo(); pintarBloqueoLogin(); }, 50));
+
+
+// =====================================================================================
+// V6.72 · UN NÚMERO POR TIPO DE DOCUMENTO Y DÍA (lo da el servidor: igual para todos y al reimprimir)
+// =====================================================================================
+const docsDia = (() => { try { return JSON.parse(localStorage.getItem("noah_docs_v1") || "{}") || {}; } catch (e) { return {}; } })();
+function guardarDocs(o) {
+  let cambio = false;
+  Object.keys(o || {}).forEach(k => { if (docsDia[k] !== o[k]) { docsDia[k] = o[k]; cambio = true; } });
+  if (!cambio) return;
+  const ks = Object.keys(docsDia); if (ks.length > 600) ks.slice(0, ks.length - 600).forEach(k => delete docsDia[k]);
+  try { localStorage.setItem("noah_docs_v1", JSON.stringify(docsDia)); } catch (e) {}
+}
+const tokenDoc = (tipo, desde, hasta) => `§${tipo}|${desde}|${hasta || desde}§`;
+const RE_TOKEN = /§([A-Z]+\|\d{4}-\d\d-\d\d\|\d{4}-\d\d-\d\d)§/g;
+const SIN_NUMERO = "PENDIENTE";
+const codigosPidiendo = {};
+function pedirCodigo(clave) {
+  if (docsDia[clave]) return Promise.resolve(docsDia[clave]);
+  return codigosPidiendo[clave] || (codigosPidiendo[clave] = pedirCodigoServidor(clave).finally(() => { delete codigosPidiendo[clave]; }));
+}
+async function pedirCodigoServidor(clave) {
+  if (!scriptUrl) return "";
+  const [tipo, desde, hasta] = clave.split("|");
+  const local = Number(localStorage.getItem("seq_doc_" + tipo + "_" + desde.slice(0, 4)) || 0);
+  for (let i = 0; i < 2; i++) {
+    const r = await Promise.race([enviarAccionContenedor({ action: "doc_codigo", tipo, desde, hasta, local }), new Promise(ok => setTimeout(() => ok(null), 9000))]);
+    if (r && r.status === "ok" && r.codigo) { guardarDocs({ [clave]: r.codigo }); return r.codigo; }
+    if (!r || !r.ocupado) break;
+    await new Promise(ok => setTimeout(ok, 1200));
+  }
+  return "";
+}
+// Qué tipo de número lleva cada documento que no lo pone por sí mismo
+function claveDeDocumento(nombre, titulo) {
+  if (/^(EMB|RES|PACKING|GUIA|PICKING|ETIQUETA|EMBARQUE)[_-]/i.test(nombre) || /INVENTARIO_AUDITORIA/i.test(nombre)) return "";
+  const t = [[/^BODEGAS/i, "BOD"], [/^PROPUESTA/i, "PLAN"], [/^ORDENES/i, "ORD"], [/^RESUMEN_EMBARQUES/i, "SEM"], [/^TRAZABILIDAD/i, "TRZ"], [/^CONSOLIDACION_INTELIGENTE/i, "CSUG"]].find(x => x[0].test(nombre));
+  const tipo = t ? t[1] : /orden|pedido|\bPI\b/i.test(titulo || "") ? "ORD" : "";
+  if (!tipo) return "";
+  const hoy = jornadaHoy(), enInf = tabActual === "informes" && infF;
+  return tipo + "|" + (enInf ? infF.desde : hoy) + "|" + (enInf ? infF.hasta : hoy);
+}
+const jornadaHoy = () => iso(new Date(Date.now() - 450 * 60000));
+let docListo = Promise.resolve();
+(function () {
+  const _abrir = abrirModalVistaPdf;
+  abrirModalVistaPdf = function (titulo, html, nombre, orient) {
+    titulo = String(titulo); html = String(html); nombre = String(nombre);
+    if (!RE_TOKEN.test(html + titulo + nombre)) {
+      const k = claveDeDocumento(nombre, titulo);
+      if (k) html = html.replace(/(<strong>Código \/ Code:<\/strong>[^<]*<\/div>)/, `$1<div><strong>N°:</strong> <b>§${k}§</b></div>`);
+    }
+    RE_TOKEN.lastIndex = 0;
+    const faltan = new Set();
+    const pon = (t, marca) => t.replace(RE_TOKEN, (m, k) => { if (docsDia[k]) return docsDia[k]; faltan.add(k); return marca ? `<span data-doc="${k}">…</span>` : "…"; });
+    const titulo0 = titulo, nombre0 = nombre;
+    _abrir.call(this, pon(titulo), pon(html, true), pon(nombre), orient);
+    docListo = !faltan.size ? Promise.resolve() : Promise.all([...faltan].map(pedirCodigo)).then(() => {
+      const fin = t => t.replace(RE_TOKEN, (m, k) => docsDia[k] || SIN_NUMERO);
+      document.querySelectorAll("#areaImpresionPDF [data-doc]").forEach(e => { e.textContent = docsDia[e.dataset.doc] || SIN_NUMERO; });
+      tituloPdfActual = fin(titulo0); nombreArchivoPdfActual = fin(nombre0);
+      document.getElementById("tituloModalPdf").textContent = tituloPdfActual;
+      if ([...faltan].some(k => !docsDia[k])) showToast("📶 Sin conexión: el número saldrá al volver a abrir el documento con señal.");
+    });
+  };
+})();
+// El número que irá en la observación de un egreso es el del día (el mismo de su acta)
+async function codigoDiaEgreso() {
+  const h = obtenerFechaHoyISO();
+  return (await Promise.race([pedirCodigo(`EGR|${h}|${h}`), new Promise(ok => setTimeout(() => ok(""), 5000))])) || "";
+}
+function codigoPrevio(tipo) { const h = obtenerFechaHoyISO(); return docsDia[`${tipo}|${h}|${h}`] || "se asigna al guardar"; }
+function tokenDeInforme(tipo, fecha) {
+  return tabActual === "informes" && infF ? tokenDoc(tipo, infF.desde, infF.hasta) : tokenDoc(tipo, fecha);
+}
+const TIPO_INF = { embarques: "SAL", bodegas: "BOD", guias: "GUIA", salidos: "CNT", semanal: "SEM", ingresos: "ING", egresos: "EGR", movimientos: "MOV", consolidaciones: "CONS", sugeridas: "CSUG", ajustes: "AJU", correcciones: "COR", kardex: "REG", stock: "STK", inventarios: "RINV", picking: "PIK", ordenes: "ORD", pallet: "TRZ", contenedores: "CNT", rondas: "RON" };
+
+// =====================================================================================
+// V6.72 · INFORMES: primero se ven en la app; desde ahí PDF, Excel o imprimir
+// =====================================================================================
+let infTodo = true;      // correcciones e inventarios: por defecto todos, no solo los de hoy
+function htmlInfAlcance() {
+  return `<div class="inf-seg c2">${[[true, "Todos"], [false, "Solo el período"]].map(([v, t]) => `<button type="button" aria-pressed="${infTodo === v}" class="${infTodo === v ? "on" : ""}" onclick="infTodo=${v}; infDatos=null; renderInformes()">${t}</button>`).join("")}</div>`;
+}
+function enviarPLInforme() {
+  const e = embInf(); if (!e) return;
+  (window._embarquesDelDiaCache = window._embarquesDelDiaCache || {})[e.contenedor] = e;
+  iniciarPL(e.contenedor);
+}
+
+// =====================================================================================
+// V6.72 · MAPA DE CALOR: dónde se mueve más y menos la cámara
+// =====================================================================================
+let calorDias = 30, calorSel = "";
+function movimientosPorPosicion(desde) {
+  const porPallet = {}, pos = {}, otras = {};
+  regsInf().forEach(r => { const k = clavePallet(r.pallet); if (k && r.motivo) (porPallet[k] = porPallet[k] || []).push(r); });
+  const limpia = u => { u = String(u || "").trim(); return u ? normUbic(u) : ""; };
+  const suma = (u, tipo, fecha) => {
+    if (!u || (desde && fecha < desde)) return;
+    const d = REGEX_POSICION_RACK.test(u) ? pos : otras, x = (d[u] = d[u] || { total: 0, ingreso: 0, egreso: 0, traslado: 0 });
+    x[tipo]++; x.total++;
+  };
+  Object.values(porPallet).forEach(l => {
+    const fechaDe = r => String((Number(r.cantidadEgreso) ? r.fechaEgreso : r.fechaIngreso) || r.fechaEgreso || r.fechaIngreso || "");
+    l.sort((a, b) => fechaDe(a).localeCompare(fechaDe(b)));
+    let actual = "";
+    l.forEach((r, i) => {
+      const ruta = rutaDeObs(r).map(limpia).filter(Boolean), m = normMotivo(r.motivo), f = fechaDe(r).slice(0, 10);
+      if (m.includes("AJUSTE")) return;
+      if (m.includes("REUBIC") || m.includes("TRASLAD")) {
+        const destino = limpia(r.nuevaUbicacion) || limpia(ubicDeTraslado(r)) || ruta[ruta.length - 1] || "",
+          origen = limpia(r.ubicacionAnterior) || (ruta.length > 1 ? ruta[ruta.length - 2] : "") || actual;
+        if (origen && origen !== destino) suma(origen, "traslado", f);
+        suma(destino, "traslado", f);
+        actual = destino || actual;
+      } else if (Number(r.cantidadIngreso) > 0) {
+        let u = limpia(r.nuevaUbicacion);
+        // Si el pallet se movió después, la base deja la línea sin ubicación: se toma del recorrido
+        if (!u) for (let j = i + 1; j < l.length && !u; j++) { const x = rutaDeObs(l[j]).map(limpia).filter(Boolean); u = x[0] || limpia(l[j].ubicacionAnterior); }
+        suma(u, "ingreso", f);
+        actual = u || actual;
+      } else if (Number(r.cantidadEgreso)) {
+        suma(limpia(r.nuevaUbicacion) || limpia(r.ubicacionAnterior) || actual, "egreso", f);
+      }
+    });
+  });
+  return { pos, otras };
+}
+const CALOR_COLORES = ["#fef3c7", "#fcd34d", "#f59e0b", "#ea580c", "#b91c1c"];
+function renderCalor() {
+  const box = document.getElementById("calorCuerpo"), caja = document.getElementById("cardCalor");
+  if (!box || !caja || !caja.open) return;
+  const desde = calorDias ? iso(new Date(Date.now() - (calorDias - 1) * 86400000)) : "";
+  const { pos, otras } = movimientosPorPosicion(desde);
+  const todas = BLOQUES_RACK.flatMap(codigosBloque), valores = todas.map(u => (pos[u] ? pos[u].total : 0)).filter(Boolean).sort((a, b) => a - b);
+  const cortes = [0.2, 0.4, 0.6, 0.8].map(q => valores[Math.floor(q * (valores.length - 1))] || 0);
+  const color = n => (n ? CALOR_COLORES[cortes.filter(c => n > c).length] : "");
+  const celda = u => { const n = pos[u] ? pos[u].total : 0; return `<button type="button" data-u="${u}" class="${u === calorSel ? "sel" : ""}" style="${n ? "background:" + color(n) : ""}" title="${u}: ${n}" aria-label="${u}: ${n} movimientos"></button>`; };
+  const bloque = b => {
+    const s = b === "S", largo = s ? 43 : 19, lados = s ? ["A"] : ["A", "B"];
+    const filas = [3, 2, 1].flatMap(n => lados.map(l => `<i>${n}${l}</i>` + Array.from({ length: largo }, (x, i) => celda(`${b}${i + 1}-${n}${l}`)).join("")));
+    const tot = codigosBloque(b).reduce((a, u) => a + (pos[u] ? pos[u].total : 0), 0);
+    return `<div class="calor-bloque"><p><b>Bloque ${b}</b> · ${nf(tot)} movimientos</p><div class="calor-rej" style="grid-template-columns:22px repeat(${largo},minmax(${s ? 9 : 13}px,1fr))">${filas.join("")}<i></i>${Array.from({ length: largo }, (x, i) => `<i>${i + 1}</i>`).join("")}</div></div>`;
+  };
+  const orden = todas.map(u => [u, pos[u] ? pos[u].total : 0]).sort((a, b) => b[1] - a[1]);
+  const lista = l => l.map(([u, n]) => `<button type="button" class="v668-chip" data-u="${u}">${u} · ${n}</button>`).join(" ") || "—";
+  const sel = calorSel && (pos[calorSel] || otras[calorSel] || { total: 0, ingreso: 0, egreso: 0, traslado: 0 });
+  const libres = orden.filter(x => !x[1]).length, usadas = orden.filter(x => x[1]);
+  box.innerHTML = `<div class="inf-seg c3 calor-per">${[[7, "7 días"], [30, "30 días"], [90, "90 días"], [365, "1 año"], [0, "Todo"]].map(([d, t]) => `<button type="button" class="${calorDias === d ? "on" : ""}" onclick="calorDias=${d}; renderCalor()">${t}</button>`).join("")}</div>
+    <div class="calor-ley"><span>Sin movimiento</span><i></i>${CALOR_COLORES.map(c => `<i style="background:${c}"></i>`).join("")}<span>Más movimiento</span></div>
+    ${sel ? `<p class="calor-sel"><b>${esc(calorSel)}</b>: ${sel.total} movimientos · ${sel.ingreso} ingresos · ${sel.egreso} egresos · ${sel.traslado} traslados</p>` : `<p class="text-[11px] text-slate-500">Toca una posición para ver su detalle.</p>`}
+    <p class="calor-tit">🔥 Las más usadas</p><div class="flex flex-wrap gap-1">${lista(usadas.slice(0, 10))}</div>
+    <p class="calor-tit">❄️ Las menos usadas (con algún movimiento)</p><div class="flex flex-wrap gap-1">${lista(usadas.slice(10).slice(-10).reverse())}</div>
+    <p class="text-[11px] text-slate-500">${nf(libres)} de ${nf(todas.length)} posiciones no tuvieron ningún movimiento en el período.</p>
+    ${BLOQUES_RACK.map(bloque).join("")}
+    ${Object.keys(otras).length ? `<p class="calor-tit">Fuera de las perchas</p><div class="flex flex-wrap gap-1">${lista(Object.entries(otras).map(([u, x]) => [u, x.total]).sort((a, b) => b[1] - a[1]).slice(0, 20))}</div>` : ""}`;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#calorCuerpo [data-u]");
+  if (!b) return;
+  calorSel = b.dataset.u; const y = window.scrollY; renderCalor(); window.scrollTo({ top: y });
+});
 </script>
 </body>
 </html>
