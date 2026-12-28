@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <!--
-  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.73.27
+  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.74.28
 
   MAPA DEL ARCHIVO
     1. Estilos
@@ -583,12 +583,15 @@ body.ventana-abierta #barraConexion{right:12px}
 #tab-registro{display:none!important}
 #tituloMenuOperaciones,#tituloMenuModulos{display:none!important}
 #saHuellaCaja.hidden{display:none}
+.srv-aviso{border:2px solid #f59e0b;background:#fef3c7;color:#78350f;border-radius:14px;padding:11px 12px;font-size:13px;font-weight:800}
+.srv-aviso small{display:block;font-size:12px;font-weight:600;margin-top:3px}
+.sa-entrega{border:1px solid;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:800}
+.sa-entrega.ok{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}.sa-entrega.espera{background:#fffbeb;border-color:#fcd34d;color:#92400e}.sa-entrega.mal{background:#fff1f2;border-color:#fda4af;color:#9f1239}
+.sa-huella-nueva{border:2px solid #6366f1;background:#eef2ff;color:#1e1b4b;border-radius:16px;padding:12px;font-size:13px;font-weight:800}
 #saHuellaBtn{width:100%;min-height:52px;border-radius:14px;background:#4f46e5;color:#fff;font-size:15px;font-weight:800}
 #saHuellaBtn:disabled{background:#c7d2fe;color:#4338ca}
 .sa-card{border:1px solid #e2e8f0;border-radius:16px;padding:12px;background:#fff}
 .sa-card>summary{cursor:pointer;font-size:12px;font-weight:800;text-transform:uppercase;color:#334155}
-.sa-hace{font-size:12px;font-weight:800;color:#047857;overflow-wrap:anywhere}
-.sa-mov summary{cursor:pointer;font-size:11px;font-weight:800;color:#0369a1}.sa-mov li{font-size:11px;color:#475569;padding:1px 0}
 .sa-sem{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0}.sa-sem b{font-size:13px}
 .sa-tabla{overflow-x:auto}.sa-tabla table{width:100%;border-collapse:collapse;font-size:12px}
 .sa-tabla th,.sa-tabla td{border:1px solid #e2e8f0;padding:5px 4px;text-align:center}.sa-tabla tbody th{text-align:left;white-space:nowrap;font-weight:800}
@@ -832,7 +835,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.73.27</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.74.28</span> · ROSASUD S.A.S.</p>
   </div>
 
   <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-fondo">
@@ -861,7 +864,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.73.27</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.74.28</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -910,7 +913,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.73.27</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.74.28</span></button>
         <button type="button" id="btnTema" onclick="cambiarTema()" title="Modo claro / oscuro" aria-label="Modo claro u oscuro" class="no-traducir px-1.5 py-1 rounded-lg text-[11px] bg-slate-800 border border-slate-600">🌙</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / 中文" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 中文</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -960,6 +963,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
   <main class="max-w-5xl mx-auto px-3 pt-3 pb-24 sm:pb-6">
 
     <section id="view-inicio" class="hidden space-y-3">
+      <div class="srv-aviso hidden">⚠️ Falta actualizar el Apps Script publicado.<small>Algunas funciones no van a responder. Avisa al administrador.</small></div>
       <div id="iniModulos" class="ini-grid"></div>
     </section>
 
@@ -3009,28 +3013,8 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div id="panelSuperAdminContenido" class="hidden space-y-3">
-        <details open id="saVivo" class="bg-white border border-slate-200 rounded-2xl p-3"><summary class="cursor-pointer text-xs font-extrabold uppercase text-slate-700">📡 Actividad en vivo, pausar la app y procesos</summary><div class="pt-2">
-        <div class="bg-emerald-50/60 border-2 border-emerald-300 rounded-2xl p-3 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <p class="text-xs font-extrabold uppercase text-emerald-950">📡 En línea ahora (<span id="saEnLineaCount">0</span>) y control</p>
-            <div class="flex items-center gap-1.5">
-              <span id="saEnLineaHora" class="text-[10px] font-bold text-slate-400"></span>
-              <button type="button" onclick="cargarEnLineaSA()" class="px-2 py-1 rounded-lg bg-white border border-emerald-300 text-[10px] font-extrabold text-emerald-800">🔄</button>
-            </div>
-          </div>
-          <p id="saPausaEstado" class="text-[11px] font-extrabold"></p>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" id="saBtnPausa" onclick="saPausa()" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-white bg-amber-600 hover:bg-amber-700">⏸️ Pausar la app para todos</button>
-            <button type="button" onclick="saExpulsarTodos()" class="flex-1 py-2 rounded-xl text-xs font-extrabold text-white bg-rose-600 hover:bg-rose-700">🚪 Sacar a todos</button>
-          </div>
-          <p class="text-[10px] text-emerald-900/70">En línea = usó la app en los últimos 3 minutos. Lo pendiente en el celular de un usuario expulsado no se pierde: se envía cuando vuelve a ingresar.</p>
-          <div id="saEnLinea" class="space-y-1.5 max-h-96 overflow-y-auto"></div>
-          <details class="pt-1">
-            <summary class="cursor-pointer text-[11px] font-extrabold uppercase text-slate-700">⚙️ Procesos automáticos del servidor</summary>
-            <div id="saProcesos" class="space-y-1 pt-1.5"></div>
-          </details>
-        </div>
-        </div></details>
+        <div class="srv-aviso hidden">⚠️ Falta actualizar el Apps Script publicado.<small>Implementar → Administrar implementaciones → ✏️ → Versión: Nueva versión → Implementar.</small></div>
+        <div id="saActivarHuella" class="sa-huella-nueva hidden">👆 Este equipo aún no tiene tu huella<button type="button" class="v668-btn azul" style="margin-top:8px" onclick="registrarHuella()">Activar huella ahora</button></div>
         <details class="sa-card" id="saTransCaja"><summary>🗓️ Transacciones de la semana por usuario</summary><div id="saTrans"></div></details>
         <details class="sa-card"><summary>👆 Huella para entrar como SuperAdministrador</summary>
           <div class="space-y-2 pt-2"><button type="button" class="v668-btn azul" onclick="registrarHuella()">Registrar la huella en este equipo</button>
@@ -3038,7 +3022,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2"><p class="text-sm font-extrabold text-slate-900">🔐 Accesos de usuarios (<span id="totalUsuariosCount">0</span>)</p>
             <button type="button" onclick="syncFromSheets()" class="v668-mini">🔄 Actualizar</button></div>
-          <p class="text-[12px] text-slate-500">El interruptor da o quita la entrada a la app. Toca el nombre para elegir sus módulos. El cambio llega a su equipo en menos de 30 segundos.</p>
+          <p class="text-[12px] text-slate-500">El interruptor da o quita la entrada a la app. Toca el nombre para elegir sus módulos. El cambio llega a su equipo en pocos segundos.</p>
           <input type="text" class="v668-inp uppercase" placeholder="BUSCAR USUARIO" aria-label="Buscar usuario" oninput="saBuscar=this.value.trim().toUpperCase(); renderListaUsuariosSuperAdmin()" />
           <div id="saFiltros" class="flex flex-wrap gap-1.5"></div>
           <div id="contenedorListaUsuarios" class="space-y-1.5">Cargando usuarios...</div>
@@ -3108,6 +3092,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         <label class="block text-xs font-bold text-slate-600">1. Pega tu URL de Google Apps Script (terminada en /exec):</label>
         <input type="url" id="inputScriptUrl" placeholder="https://script.google.com/macros/s/.../exec"
           class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-xs font-mono outline-none focus:border-teal-600" />
+        <p id="cfgServidor" class="text-xs font-bold text-slate-600"></p>
         <button onclick="guardarUrlScript()" class="w-full bg-teal-600 text-white font-bold py-2.5 rounded-xl text-xs">
           Guardar y Sincronizar Ahora
         </button>
@@ -3336,6 +3321,8 @@ const ZH = {
   "salidas y despachos": "出库与发货",
   "cambiar de ubicación": "更换库位",
   "unir pallets": "两盘并一盘",
+  "Activar huella ahora": "立即启用指纹",
+  "⏳ Guardando…": "⏳ 正在保存…",
   "conteo físico": "实物盘点",
   "planilla y carga": "装箱单与装柜",
   "consultar stock": "查询库存",
@@ -5077,27 +5064,26 @@ window.addEventListener("DOMContentLoaded", () => {
         baseLista = true;
         syncFromSheets(!versionServidor);
       });
-    const U = () =>
-      setTimeout(
-        async () => {
-          try {
-            if (baseLista) {
-              await syncFromSheets();
-            }
-          } finally {
-            U();
-          }
-        },
-        15000 + 10000 * Math.random(),
-      );
-    U();
-    document.addEventListener("visibilitychange", () => {
-      if (!(document.hidden || !baseLista)) {
-        syncFromSheets();
-      }
-    });
+    iniciarSincronizacion(() => baseLista);
   }
 });
+// V6.74 · Ritmo de consulta: cada ~6 s mientras se usa, ~30 s si está quieta, al instante al volver; si falla, se espacia
+let ultimoToque = Date.now(), ultimaSync = 0, fallosSync = 0, relojSync = null, ultimaCompleta = Date.now() - Math.random() * 600000;
+function iniciarSincronizacion(lista) {
+  const quieta = () => Date.now() - ultimoToque > 120000;
+  const espera = () => fallosSync ? Math.min(60000, 8000 * 2 ** (fallosSync - 1)) + 4000 * Math.random() : quieta() ? 27000 + 6000 * Math.random() : 5500 + 1000 * Math.random();
+  const programar = () => {
+    clearTimeout(relojSync);
+    relojSync = setTimeout(async () => { try { if (lista()) await syncFromSheets(); } finally { programar(); } }, espera());
+  };
+  const yaMismo = () => { if (!document.hidden && lista() && Date.now() - ultimaSync > 2000) syncFromSheets().finally(programar); };
+  const toque = () => { const estaba = quieta(); ultimoToque = Date.now(); if (estaba) yaMismo(); };
+  const volver = () => { ultimoToque = Date.now(); yaMismo(); };
+  ["pointerdown", "keydown"].forEach(e => document.addEventListener(e, toque, { capture: true, passive: true }));
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) volver(); });
+  ["focus", "pageshow"].forEach(e => window.addEventListener(e, volver));
+  programar();
+}
 const MARCA = {
     c950: "#020338",
     c900: "#03045E",
@@ -5832,7 +5818,6 @@ function openSuperAdminModal() {
     cargarHuellas();
   }
   prepararHuella();
-  setTimeout(cargarEnLineaSA, 300);
 }
 function closeSuperAdminModal() {
   document.getElementById("modalSuperAdmin").classList.add("hidden");
@@ -6152,7 +6137,7 @@ function aplicarPermisos() {
   document.getElementById("tituloMenuModulos").classList.toggle("hidden", !Z.length);
   document.getElementById("menuModulos").classList.toggle("hidden", !Z.length);
   const A = document.getElementById("overlaySinModulos"),
-    P = !!usuarioActual && !M.length;
+    P = !!usuarioActual && !M.some((y) => y !== "inicio");  // "inicio" no cuenta: sin módulos se muestra la espera
   A.classList.toggle("hidden", !P);
   A.classList.toggle("flex", P);
   document.getElementById("sinModulosUsuario").textContent = usuarioActual ? usuarioActual.usuario : "";
@@ -6165,17 +6150,40 @@ function aplicarPermisos() {
     }
   }
 }
+// V6.74 · Cada asignación muestra: guardando → guardada en la base → recibida por el equipo del usuario
+const saEstado = {};
+const mismosModulos = (a, b) => [...parsearModulos(a)].sort().join() === [...parsearModulos(b)].sort().join();
+const nombreModulo = k => (MODULOS_APP.find(x => x.key === k) || { label: k }).label;
 async function enviarModulosUsuario(C, U) {
-  return accionUsuarioSA({ action: "set_modules", targetUser: C, modulos: U });
+  const est = (saEstado[C] = { paso: "guardando", m: U, t: Date.now() });
+  listaUsuariosRemota.forEach(u => { if (u.usuario === C) delete u.entrega; }); // la confirmación anterior ya no vale
+  renderListaUsuariosSuperAdmin();
+  const ok = await accionUsuarioSA({ action: "set_modules", targetUser: C, modulos: U }, r => {
+    if (r.modulos === undefined || mismosModulos(r.modulos, U)) return true;
+    const guardados = new Set(parsearModulos(r.modulos)), faltan = [...parsearModulos(U)].filter(m => !guardados.has(m)).map(nombreModulo);
+    showToast("❌ El servidor no guardó " + (faltan.join(", ") || "el cambio") + ". Falta actualizar el Apps Script.");
+    return false;
+  });
+  if (saEstado[C] === est) { est.paso = ok ? "guardado" : "error"; est.t = Date.now(); }
+  if (ok) setTimeout(syncFromSheets, 400);
+  return ok;
+}
+function htmlEntrega(u) {
+  const est = saEstado[u.usuario], e = u.entrega && mismosModulos(u.entrega.m, u.modulos) ? u.entrega : null, hm = t => new Date(t).toTimeString().slice(0, 5);
+  if (est && est.paso === "guardando") return `<p class="sa-entrega espera">⏳ Guardando…</p>`;
+  if (est && est.paso === "error") return `<p class="sa-entrega mal">❌ No se guardó. Sigue con los módulos anteriores.</p>`;
+  if (e && e.r) return `<p class="sa-entrega ok">✓ Guardado en la base · ${hm(e.p)}<br>📲 Ya lo recibió en su equipo · ${hm(e.r)}</p>`;
+  if (e) return `<p class="sa-entrega espera">✓ Guardado en la base · ${hm(e.p)}<br>⏳ Le llega al abrir la app</p>`;
+  return est ? `<p class="sa-entrega ok">✓ Guardado en la base · ${hm(est.t)}</p>` : "";
 }
 // Todas las acciones sobre usuarios esperan la respuesta del servidor: antes algunas decían "listo" aunque fallaran
-async function accionUsuarioSA(p) {
+async function accionUsuarioSA(p, revisar) {
   if (!scriptUrl) {
     showToast("⚠️ Conecta Google Sheets primero.");
     return false;
   }
   const r = await enviarAccionContenedor(p);
-  if (r && "ok" === r.status) return true;
+  if (r && "ok" === r.status) return revisar ? revisar(r) : true;
   if (r && /Solo el SuperAdministrador/.test(r.message || "")) {
     superAdminValidado = false;
     document.getElementById("boxSuperAdminAuth").classList.remove("hidden");
@@ -6192,6 +6200,7 @@ async function refrescarUsuariosSA() {
 async function toggleModuloUsuario(C, U) {
   const d = listaUsuariosRemota[C];
   if (!d) return;
+  delete saEstado[d.usuario];
   const M = new Set(parsearModulos(d.modulos));
   if (M.has(U)) {
     M.delete(U);
@@ -6216,6 +6225,7 @@ async function toggleModuloUsuario(C, U) {
 async function setTodosModulosUsuario(C, U) {
   const d = listaUsuariosRemota[C];
   if (!d) return;
+  delete saEstado[d.usuario];
   const M = d.modulos;
   d.modulos = U ? serializarModulos(new Set(parsearModulos("TODOS").concat(parsearModulos(d.modulos)))) : "NINGUNO";
   renderListaUsuariosSuperAdmin();
@@ -23997,6 +24007,7 @@ async function enviarAccionContenedor(C) {
       }),
     });
     const r = await U.json();
+    if (r && /^Acción desconocida/.test(r.message || "")) r.message = "Falta actualizar el Apps Script publicado (Implementar → Nueva versión).";
     if (encolar && r && (r.ocupado || r.reintentar)) return encolarAccion(C);
     return r;
   } catch (d) {
@@ -25483,6 +25494,7 @@ function enviarRondaWhatsapp() {
 }
 function openConfigModal() {
   document.getElementById("inputScriptUrl").value = scriptUrl;
+  document.getElementById("cfgServidor").textContent = !scriptUrl ? "Sin conexión configurada." : !servidorVersion ? "Versión publicada: aún sin respuesta del servidor." : servidorAntiguo() ? "⚠️ Versión publicada: antigua. Publica la versión nueva." : "✅ Versión publicada: V" + servidorVersion;
   actualizarLinkCompartir();
   document.getElementById("modalConfig").classList.remove("hidden");
   document.getElementById("modalConfig").classList.add("flex");
@@ -25582,6 +25594,17 @@ function accesoRetirado() {
   usuarioActual.modulos = "NINGUNO";
   localStorage.setItem("inv_camara_user", JSON.stringify(usuarioActual));
   aplicarPermisos();
+  setTimeout(syncFromSheets, 500);
+}
+// V6.74 · La base publicada dice su versión: si es anterior a la que necesita la app, se avisa
+const SERVIDOR_REQUERIDO = "6.74.28";
+let servidorVersion = "";
+const servidorAntiguo = () => !!servidorVersion && (servidorVersion === "antiguo" || verNum(servidorVersion) < verNum(SERVIDOR_REQUERIDO));
+function revisarServidor(g) {
+  if (!g || g.status !== "ok") return;
+  servidorVersion = String(g.servidor || "antiguo");
+  const ocultar = !servidorAntiguo();
+  document.querySelectorAll(".srv-aviso").forEach(b => { if (b.classList.contains("hidden") !== ocultar) { b.classList.toggle("hidden", ocultar); ajustarInicio(); } });
 }
 async function syncFromSheets(C) {
   if (scriptUrl) {
@@ -25592,7 +25615,7 @@ async function syncFromSheets(C) {
         contadorSync++;
         const U = [];
         // d=1: el servidor manda solo las filas que cambiaron. Cada ~30 min se compara con la base completa.
-        if (versionServidor && true !== C && contadorSync % 90 != 0) {
+        if (versionServidor && true !== C && Date.now() - ultimaCompleta < 1800000) {
           U.push("v=" + encodeURIComponent(versionServidor));
           if (SOPORTA_GZIP) {
             U.push("d=1");
@@ -25601,6 +25624,7 @@ async function syncFromSheets(C) {
         if (superAdminValidado) {
           U.push("u=1");
         }
+        if (usuarioActual && undefined !== usuarioActual.modulos) U.push("mo=" + encodeURIComponent(usuarioActual.modulos));
         if (SOPORTA_GZIP) {
           U.push("z=1");
         }
@@ -25608,9 +25632,13 @@ async function syncFromSheets(C) {
           U.push("f=1");
         }
         const d = U.length ? scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + U.join("&") : scriptUrl,
-          M = await fetchConTiempo(d, {}, 60000),
+          completa = !U.some(q => q.startsWith("v=")),
+          M = await fetchConTiempo(d, {}, completa ? 60000 : 30000),
           T = await M.text();
         let g = JSON.parse(T);
+        revisarServidor(g);
+        fallosSync = "ok" === g.status || g.sinPermiso ? 0 : fallosSync + 1;
+        if (completa && "ok" === g.status) ultimaCompleta = Date.now();
         if ((g && Array.isArray(g.tomados) && aplicarTomadosServidor(g.tomados), g && Array.isArray(g.embBorrados)))
           try {
             aplicarEmbBorrados(g.embBorrados);
@@ -25695,6 +25723,7 @@ async function syncFromSheets(C) {
                 usuarioActual.modulos = Z.modulos;
                 localStorage.setItem("inv_camara_user", JSON.stringify(usuarioActual));
                 aplicarPermisos();
+                setTimeout(syncFromSheets, 500);
               }
               if (Z && "BLOQUEADO" === Z.estado) {
                 mostrarPantallaBloqueo();
@@ -25711,9 +25740,11 @@ async function syncFromSheets(C) {
         }
       } catch (L) {
         console.warn("Error sincronizando:", L);
+        fallosSync++;
         setSyncEstado("error", "📴 Sin conexión");
       } finally {
         syncEnCurso = false;
+        ultimaSync = Date.now();
       }
     }
   } else setSyncEstado("local", "Modo local");
@@ -25975,16 +26006,16 @@ function construirHtmlGuiaTransporte(C, U) {
 // =====================================================================================
 // VERSIÓN DE LA APP
 // =====================================================================================
-const APP_VERSION = "6.73.27",
-  APP_FECHA_VERSION = "27/12/2026",
+const APP_VERSION = "6.74.28",
+  APP_FECHA_VERSION = "28/12/2026",
   // Solo las 6 últimas actualizaciones
   NOVEDADES_VERSION = [
+    "V6.74.28 · Sincronización en segundos, aviso de cada módulo asignado y huella más fácil de activar",
     "V6.73.27 · Pantalla principal a color, fechas especiales animadas y un solo botón de ver en cada informe",
     "V6.72.26 · Inicio con todos los módulos, modo oscuro, huella, un número por informe y día, mapa de calor",
     "V6.71.26 · Cada operación, embarque y búsqueda en pantallas más simples; español y chino",
     "V6.70.26 · Informes en PDF y Excel, y la app más rápida",
     "V6.69.26 · Módulo Informes, tiempo de carga de cada contenedor y actualización automática",
-    "V6.68.26 · Funciona sin conexión y módulo Correcciones",
   ];
 function abrirInfoApp() {
   const C = calcularMapaPallets(),
@@ -26524,112 +26555,6 @@ function renderContenedoresMes() {
 }
 
 // =====================================================================================
-// 5. SUPERADMIN · USUARIOS EN LÍNEA Y CONTROL DE PROCESOS
-// =====================================================================================
-let saEnLineaDatos = null, saEnLineaCargando = false;
-const NOMBRE_MODULO = { registro: "Ingreso", ingreso: "Ingreso", egreso: "Egreso", movimiento: "Movimiento", consolidacion: "Consolidación", inventario: "Inventario",
-  graficos: "Gráficos", embarques: "Embarques", busqueda: "Búsqueda", mapa: "Mapa", seguridad: "Seguridad", seguimiento: "Seguimiento", informes: "Informes" };
-async function cargarEnLineaSA(silencioso) {
-  if (!superAdminValidado || saEnLineaCargando) return;
-  saEnLineaCargando = true;
-  const box = document.getElementById("saEnLinea");
-  if (box && !silencioso && !saEnLineaDatos) box.innerHTML = `<p class="text-[11px] text-slate-500">Cargando…</p>`;
-  try {
-    const r = await enviarAccionContenedor({ action: "admin_actividad" });
-    if (r && r.status === "ok") { saEnLineaDatos = r; renderEnLineaSA(); }
-    else if (box && !silencioso) box.innerHTML = `<p class="text-[11px] font-bold text-rose-700">⚠️ ${esc((r && r.message) || "Sin respuesta del servidor")}</p>`;
-  } finally { saEnLineaCargando = false; }
-}
-function renderEnLineaSA() {
-  const d = saEnLineaDatos, box = document.getElementById("saEnLinea");
-  if (!d || !box) return;
-  const enLinea = d.sesiones.filter(s => s.enLinea);
-  document.getElementById("saEnLineaCount").textContent = enLinea.length;
-  const p = d.pausa;
-  document.getElementById("saPausaEstado").innerHTML = p
-    ? `<span class="text-rose-700">⏸️ APP EN PAUSA desde ${esc(String(p.desde || "").slice(11, 16))} por ${esc(p.por || "-")}</span>`
-    : `<span class="text-emerald-700">▶️ App funcionando</span>`;
-  document.getElementById("saBtnPausa").textContent = p ? "▶️ Reanudar la app" : "⏸️ Pausar la app para todos";
-  document.getElementById("saBtnPausa").className = "flex-1 py-2 rounded-xl text-xs font-extrabold text-white " + (p ? "bg-emerald-600 hover:bg-emerald-700" : "bg-amber-600 hover:bg-amber-700");
-  const hace = s => s.segundos === null ? "sin actividad reciente" : s.segundos < 60 ? "hace " + s.segundos + " s" : s.segundos < 3600 ? "hace " + Math.round(s.segundos / 60) + " min" : "hace " + (s.segundos / 3600).toFixed(1) + " h";
-  box.innerHTML = d.sesiones.length ? d.sesiones.map(s => {
-    const u = esc(s.usuario), sid = esc(s.sid);
-    const trabajo = (s.trabajo || []).map(t => `<span class="inline-flex items-center gap-1 bg-sky-50 border border-sky-200 rounded-lg px-1.5 py-0.5 text-[10px] font-bold text-sky-900">
-        ${esc(t.tipo || "")} ${esc(t.id)} <button type="button" title="Cancelar este trabajo" onclick="saCancelarTrabajo('${u}','${esc(t.id)}')" class="text-rose-600 font-extrabold">✕</button></span>`).join(" ");
-    return `<div class="bg-white border ${s.enLinea ? "border-emerald-300" : "border-slate-200"} rounded-xl p-2 space-y-1">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="w-2.5 h-2.5 rounded-full ${s.enLinea ? "bg-emerald-500" : "bg-slate-300"}"></span>
-        <span class="text-xs font-extrabold text-slate-900">${u}</span>
-        ${s.rol === "SUPER" ? `<span class="text-[9px] font-extrabold bg-indigo-100 text-indigo-800 rounded px-1">SUPER</span>` : ""}
-        ${s.rol === "PRUEBA" ? `<span class="text-[9px] font-extrabold bg-amber-100 text-amber-800 rounded px-1">PRUEBA</span>` : ""}
-        ${s.propia ? `<span class="text-[9px] font-extrabold bg-slate-100 text-slate-600 rounded px-1">ESTE EQUIPO</span>` : ""}
-        <span class="text-[10px] font-bold text-slate-500">${s.modulo && !s.actividad ? "📍 " + esc(NOMBRE_MODULO[s.modulo] || s.modulo) + " · " : ""}${hace(s)}</span>
-        ${s.pallets ? `<span class="text-[10px] font-bold text-amber-700">🔒 ${s.pallets} pallet(s) tomados</span>` : ""}
-      </div>
-      ${htmlActividadSA(s)}
-      <p class="text-[10px] text-slate-400 truncate" title="${esc(s.dispositivo)}">📱 ${esc(s.dispositivo || "-")}</p>
-      ${trabajo ? `<div class="flex flex-wrap gap-1">${trabajo}</div>` : ""}
-      ${s.propia ? "" : `<div class="flex flex-wrap gap-1 pt-0.5">
-        <button type="button" onclick="saExpulsar('${sid}','',0)" class="px-2 py-1 rounded-lg bg-slate-800 text-white text-[10px] font-extrabold">🚪 Sacar este equipo</button>
-        <button type="button" onclick="saExpulsar('','${u}',0)" class="px-2 py-1 rounded-lg bg-slate-600 text-white text-[10px] font-extrabold">🚪 Sacar al usuario (todos sus equipos)</button>
-        <button type="button" onclick="saExpulsarConTiempo('${u}')" class="px-2 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold">⛔ Sacar y no dejar entrar…</button>
-        ${(s.trabajo || []).length || s.pallets ? `<button type="button" onclick="saCancelarTrabajo('${u}','')" class="px-2 py-1 rounded-lg bg-amber-600 text-white text-[10px] font-extrabold">🛑 Detener todo su trabajo en curso</button>` : ""}
-      </div>`}
-    </div>`;
-  }).join("") : `<p class="text-[11px] text-slate-400">No hay sesiones abiertas.</p>`;
-  document.getElementById("saProcesos").innerHTML = (d.procesos || []).map(pr => `<label class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2 py-1.5">
-      <span class="text-[11px] font-bold text-slate-700">${esc(pr.nombre)}</span>
-      <button type="button" onclick="saProceso('${esc(pr.id)}', ${!pr.activo})" class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${pr.activo ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">${pr.activo ? "● Activo · detener" : "○ Detenido · activar"}</button></label>`).join("");
-  document.getElementById("saEnLineaHora").textContent = "Actualizado " + String(d.hora || "").slice(11, 19);
-}
-async function saAccion(payload, ok) {
-  const r = await enviarAccionContenedor(payload);
-  if (r && r.status === "ok") { ok && showToast(ok(r)); if (Array.isArray(r.tomados)) try { aplicarTomadosServidor(r.tomados); } catch (e) {} await cargarEnLineaSA(true); return r; }
-  showToast("❌ " + ((r && r.message) || "No se pudo completar")); return null;
-}
-function saExpulsar(sid, usuario, minutos) {
-  const quien = usuario || "este equipo";
-  const motivo = prompt("¿Sacar a " + quien + " de la app?\n\nMotivo (opcional, lo verá en su pantalla):", "");
-  if (motivo === null) return;
-  saAccion({ action: "admin_expulsar", sid: sid, targetUser: usuario, minutos: minutos || 0, motivo: motivo }, r => "🚪 Sesiones cerradas: " + r.expulsadas);
-}
-function saExpulsarConTiempo(usuario) {
-  const t = prompt("¿Cuántos minutos NO podrá volver a ingresar " + usuario + "? (1 a 360)\nEscribe BLOQUEAR para bloquearlo hasta que lo desbloquees.", "30");
-  if (t === null) return;
-  const bloquear = /^bloq/i.test(t.trim());
-  const min = bloquear ? 0 : Math.max(1, Math.min(360, parseInt(t, 10) || 30));
-  const motivo = prompt("Motivo (opcional, lo verá en su pantalla):", "") || "";
-  saAccion({ action: "admin_expulsar", targetUser: usuario, minutos: min, bloquear: bloquear, motivo: motivo },
-    r => "⛔ " + usuario + (bloquear ? " bloqueado" : " fuera por " + min + " min") + " · " + r.expulsadas + " sesión(es)");
-}
-function saExpulsarTodos() {
-  if (!confirm("¿Sacar a TODOS los usuarios de la app (menos tus equipos)?\n\nLo que tengan pendiente queda guardado en su celular y se envía cuando vuelvan a ingresar.")) return;
-  const t = prompt("¿Minutos sin poder volver a entrar? (0 = pueden volver de inmediato)", "0");
-  if (t === null) return;
-  saAccion({ action: "admin_expulsar_todos", minutos: Math.max(0, Math.min(360, parseInt(t, 10) || 0)) }, r => "🚪 Sesiones cerradas: " + r.expulsadas);
-}
-function saCancelarTrabajo(usuario, id) {
-  if (!confirm(id ? "¿Cancelar " + id + " de " + usuario + "?\n\nSe borra de su app y sus pallets quedan libres." :
-    "¿Detener TODO el trabajo en curso de " + usuario + "?\n\nSus embarques guardados/en carga e inventarios abiertos se borran y sus pallets quedan libres.")) return;
-  saAccion({ action: "admin_cancelar_trabajo", targetUser: usuario, id: id || "" }, r => "🛑 " + r.borrados + " trabajo(s) cancelados · " + r.soltados + " pallet(s) liberados");
-}
-function saPausa() {
-  const p = saEnLineaDatos && saEnLineaDatos.pausa;
-  if (p) return saAccion({ action: "admin_pausa", activar: false }, () => "▶️ App reanudada para todos");
-  const msg = prompt("Mensaje que verán todos los usuarios mientras la app está en pausa:", "Pausa por mantenimiento. Lo pendiente queda guardado en tu celular y se envía al reanudar.");
-  if (msg === null) return;
-  saAccion({ action: "admin_pausa", activar: true, mensaje: msg }, () => "⏸️ App en pausa para todos (menos el SuperAdmin)");
-}
-function saProceso(id, activar) {
-  if (!activar && !confirm("¿Detener este proceso automático?")) return;
-  saAccion({ action: "admin_proceso", id: id, activar: activar }, () => activar ? "✅ Proceso activado" : "🛑 Proceso detenido");
-}
-setInterval(() => {
-  const m = document.getElementById("modalSuperAdmin");
-  const v = document.getElementById("saVivo");
-  if (m && !m.classList.contains("hidden") && superAdminValidado && !document.hidden && (!v || v.open)) cargarEnLineaSA(true);
-}, 15000);
-// =====================================================================================
 // 7. NÚMERO DE DOCUMENTO (PDF) ÚNICO PARA TODOS LOS USUARIOS
 // =====================================================================================
 // Antes cada celular tenía su propio contador. Ahora el servidor entrega el número en el momento de generar el
@@ -26993,7 +26918,9 @@ function renderListaUsuariosSuperAdmin() {
   const lista = (saFiltro === "pend" ? pend : saFiltro === "bloq" ? bloq : listaUsuariosRemota)
     .filter(u => !saBuscar || u.usuario.includes(saBuscar))
     .slice().sort((a, b) => (mods(a).length ? 1 : 0) - (mods(b).length ? 1 : 0) || a.usuario.localeCompare(b.usuario));
-  box.innerHTML = lista.map(u => {
+  // Una respuesta que venía en camino no debe devolver los interruptores al estado anterior
+  lista.forEach(u => { const e = saEstado[u.usuario]; if (e && (e.paso === "guardando" || (e.paso === "guardado" && Date.now() - e.t < 8000))) u.modulos = e.m; });
+  const html = lista.map(u => {
     const i = listaUsuariosRemota.indexOf(u), on = activo(u), m = new Set(mods(u)), nom = esc(u.usuario).replace(/'/g, "\\'"), ab = saAbiertos.has(u.usuario);
     const normales = MODULOS_APP.filter(x => !x.especial), tiene = normales.filter(x => m.has(x.key)).length;
     const res = !on ? "Sin acceso a la app" : tiene === normales.length ? "Todos los módulos" : m.size ? normales.filter(x => m.has(x.key)).map(x => x.label.split(" ")[0]).join(", ") : "Espera que le des módulos";
@@ -27009,6 +26936,7 @@ function renderListaUsuariosSuperAdmin() {
       ${ab ? `<div class="pt-2 mt-2 border-t border-slate-200 space-y-2">
         <div class="flex gap-1.5"><button type="button" class="v668-mini fuerte" onclick="setTodosModulosUsuario(${i}, true)">Dar todos</button>
           <button type="button" class="v668-mini" onclick="setTodosModulosUsuario(${i}, false)">Quitar todos</button></div>
+        ${htmlEntrega(u)}
         <div class="v668-mods">${MODULOS_APP.map(x => `<div class="${x.especial ? "esp" : ""}"><span>${x.icono} ${esc(x.label)}${x.especial ? "<small>Cambia datos ya registrados</small>" : ""}</span>${sw(m.has(x.key), `toggleModuloUsuario(${i}, '${x.key}')`, x.label)}</div>`).join("")}</div>
         <p class="text-[11px] text-slate-500">Último acceso: <b>${esc(u.ultimoAcceso || "nunca")}</b> · ${u.tienePin ? "con PIN" : "sin PIN"}<br>${esc(u.ultimoMovimiento || "")}</p>
         <div class="flex flex-wrap gap-1.5">
@@ -27018,6 +26946,7 @@ function renderListaUsuariosSuperAdmin() {
           <button type="button" class="v668-mini rojo" data-usuario="${esc(u.usuario)}" onclick="eliminarUsuarioSuperAdmin(this)">🗑️ Borrar usuario</button></div></div>` : ""}
     </div>`;
   }).join("") || `<p class="text-slate-400 p-3 text-center">${listaUsuariosRemota.length ? "Nadie en este filtro." : "Cargando usuarios…"}</p>`;
+  if (box.dataset.h !== html) { box.innerHTML = html; box.dataset.h = html; }
 }
 function saAlternar(u) { saAbiertos.has(u) ? saAbiertos.delete(u) : saAbiertos.add(u); renderListaUsuariosSuperAdmin(); }
 
@@ -28350,6 +28279,7 @@ function accesoPropio(l) {
   const u = usuarioActual, x = u && !superAdminValidado && Array.isArray(l) && l.find(z => z.usuario === u.usuario);
   if (!x || x.modulos === undefined || x.modulos === u.modulos) return;
   u.modulos = x.modulos; localStorage.setItem("inv_camara_user", JSON.stringify(u)); aplicarPermisos();
+  setTimeout(syncFromSheets, 500); // confirma al SuperAdmin que ya llegó
 }
 </script>
 <script>
@@ -28617,12 +28547,26 @@ const aB64u = b => aB64(b).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/
 const deB64u = t => Uint8Array.from(atob(t.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
 const llaveHuellaLocal = () => "noah_huella_" + (usuarioActual ? usuarioActual.usuario : "");
 const huellaLocal = () => { try { return localStorage.getItem(llaveHuellaLocal()) || ""; } catch (e) { return ""; } };
-let retoHuella = null, retoPidiendo = null;
+let retoHuella = null, retoPidiendo = null, retoError = "";
 // El reto se pide al abrir la ventana: así el lector de huella aparece apenas se toca el botón
 function pedirReto(forzar) {
-  if (!forzar && retoHuella && Date.now() - retoHuella.t < 240000) return Promise.resolve(retoHuella);
+  const tok = usuarioActual && usuarioActual.token;
+  if (!forzar && retoHuella && retoHuella.tok === tok && Date.now() - retoHuella.t < 240000) return Promise.resolve(retoHuella);
   if (retoPidiendo) return retoPidiendo;
-  return (retoPidiendo = enviarAccionContenedor({ action: "huella_reto" }).then(r => { retoHuella = r && r.status === "ok" ? Object.assign({ t: Date.now() }, r) : null; return retoHuella; }).finally(() => { retoPidiendo = null; }));
+  return (retoPidiendo = enviarAccionContenedor({ action: "huella_reto" }).then(r => {
+    const ok = r && r.status === "ok";
+    retoError = ok ? "" : (r && r.message) || "Sin conexión con el servidor.";
+    retoHuella = ok ? Object.assign({ t: Date.now(), tok: tok }, r) : null;
+    return retoHuella;
+  }).finally(() => { retoPidiendo = null; }));
+}
+const errorHuella = e => ({ NotAllowedError: "Huella cancelada o se acabó el tiempo. Toca otra vez.", InvalidStateError: "Este equipo ya estaba registrado.",
+  NotSupportedError: "Este equipo no permite este tipo de huella.", SecurityError: "Abre la app desde su dirección https oficial." })[e && e.name] || "No se pudo leer la huella (" + ((e && (e.name || e.message)) || "error") + ").";
+function pintarActivarHuella() {
+  const b = document.getElementById("saActivarHuella"); if (!b) return;
+  const ver = hayHuella() && !!scriptUrl && superAdminValidado && !huellaLocal();
+  b.classList.toggle("hidden", !ver);
+  if (ver) pedirReto(true);
 }
 function prepararHuella() {
   const caja = document.getElementById("saHuellaCaja"); if (!caja || superAdminValidado) return;
@@ -28630,7 +28574,7 @@ function prepararHuella() {
   caja.classList.toggle("hidden", !puede);
   if (!puede) return;
   const mia = huellaLocal();
-  document.getElementById("saHuellaTxt").textContent = mia ? "Toca el botón y pon tu dedo (o rostro / PIN del teléfono)." : "Este equipo aún no tiene huella: entra una vez con la contraseña y regístrala.";
+  document.getElementById("saHuellaTxt").textContent = mia ? "Toca el botón y pon tu dedo (o rostro / PIN del teléfono)." : "Este equipo aún no tiene tu huella: entra con la contraseña y toca «Activar huella ahora».";
   document.getElementById("saHuellaBtn").disabled = !mia;
   if (mia) pedirReto(true).then(r => { if (r && !superAdminValidado && navigator.userActivation && navigator.userActivation.isActive) entrarConHuella(true); });
 }
@@ -28638,7 +28582,7 @@ async function entrarConHuella(auto) {
   const msg = document.getElementById("saHuellaTxt"), id = huellaLocal();
   try {
     const r = await pedirReto();
-    if (!r) throw new Error("Sin conexión con el servidor");
+    if (!r) return void (msg.textContent = "❌ " + retoError);
     const c = await navigator.credentials.get({ publicKey: { challenge: new TextEncoder().encode(r.reto), userVerification: "required", timeout: 60000, allowCredentials: [{ type: "public-key", id: deB64u(id) }] } });
     retoHuella = null;
     const d = await enviarAccionContenedor({ action: "huella_entrar", id: aB64u(c.rawId), clientDataJSON: aB64(c.response.clientDataJSON), authenticatorData: aB64(c.response.authenticatorData), firma: aB64(c.response.signature), dispositivo: descripcionDispositivo() });
@@ -28646,19 +28590,18 @@ async function entrarConHuella(auto) {
     msg.textContent = "❌ " + ((d && d.message) || "No se pudo verificar. Usa la contraseña.");
     pedirReto(true);
   } catch (e) {
-    if (!auto) msg.textContent = e && e.name === "NotAllowedError" ? "Huella cancelada. Toca otra vez o usa la contraseña." : "❌ No se pudo leer la huella. Usa la contraseña.";
+    if (!auto) msg.textContent = "❌ " + errorHuella(e) + " También puedes usar la contraseña.";
   }
 }
 async function registrarHuella() {
   if (!hayHuella()) return showToast("⚠️ Este equipo o navegador no permite huella.");
-  const r = await pedirReto(true);
-  if (!r) return showToast("⚠️ Sin conexión con el servidor.");
+  const r = await pedirReto();
+  if (!r) return showToast("⚠️ " + retoError);
   try {
     const u = usuarioActual.usuario;
     const c = await navigator.credentials.create({ publicKey: { challenge: new TextEncoder().encode(r.reto), rp: { name: "noah · Inventario de cámara" },
       user: { id: new TextEncoder().encode(u).slice(0, 64), name: u, displayName: u }, pubKeyCredParams: [{ type: "public-key", alg: -7 }],
-      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" }, timeout: 60000, attestation: "none",
-      excludeCredentials: (r.ids || []).map(i => ({ type: "public-key", id: deB64u(i) })) } });
+      authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required", residentKey: "preferred" }, timeout: 60000, attestation: "none" } });
     retoHuella = null;
     const llave = c.response.getPublicKey && c.response.getPublicKey();
     if (!llave) return showToast("⚠️ Este navegador no permite registrar la huella. Actualízalo o usa Chrome.");
@@ -28666,9 +28609,10 @@ async function registrarHuella() {
     if (!d || d.status !== "ok") return showToast("❌ " + ((d && d.message) || "No se pudo registrar"));
     try { localStorage.setItem(llaveHuellaLocal(), aB64u(c.rawId)); } catch (e) {}
     showToast("✅ Huella registrada en este equipo");
+    pintarActivarHuella();
     cargarHuellas();
   } catch (e) {
-    showToast(e && e.name === "InvalidStateError" ? "ℹ️ Este equipo ya estaba registrado." : "⚠️ No se registró la huella.");
+    showToast("⚠️ " + errorHuella(e));
   }
 }
 async function cargarHuellas() {
@@ -28693,35 +28637,10 @@ function entrarPanelSA() {
   renderPalletsTomadosSuperAdmin();
   renderEmbPendientesSuperAdmin(true);
   aplicarPermisos();
-  cargarEnLineaSA();
   renderTransacciones();
   cargarHuellas();
-  if (hayHuella() && !huellaLocal()) pedirReto(true);
+  pintarActivarHuella();
   if (scriptUrl) syncFromSheets();
-}
-
-// =====================================================================================
-// V6.72 · LO QUE ESTÁ HACIENDO CADA EQUIPO (viaja con las consultas normales: no suma ninguna)
-// =====================================================================================
-const PALLET_DE_OP = { Ingreso: "pallet", Egreso: "buscarPalletEgreso", Movimiento: "buscarPalletMov", Consolidacion: "consPalletOrigen", Inventario: "invPallet" };
-function actividadActual() {
-  try {
-    if (tabActual === "registro") {
-      if (!document.getElementById("view-registro").classList.contains("en-modulo")) return "";
-      const t = document.getElementById("tipoMovimiento").value, el = document.getElementById(PALLET_DE_OP[t]), p = el && el.value.trim().toUpperCase();
-      return (t === "Consolidacion" ? "Consolidar" : t) + (p ? " · pallet " + p : "");
-    }
-    if (tabActual === "embarques") { const c = document.getElementById("embContenedor").value.trim().toUpperCase(); return "Embarque" + (c ? " · " + c : "") + (itemsEmbarqueActual.length ? " · " + itemsEmbarqueActual.length + " pallets" : ""); }
-    return "";
-  } catch (e) { return ""; }
-}
-(function () {
-  const _u = urlConVersion;
-  urlConVersion = function (url) { const a = actividadActual(); return _u(url) + (a ? "&a=" + encodeURIComponent(a) : ""); };
-})();
-function htmlActividadSA(s) {
-  const mov = (s.ultimos || []).map(m => `<li><b>${esc(String(m.f).slice(5, 16))}</b> ${esc(m.m)} · pallet ${esc(m.p)}${m.c ? " · " + (m.c > 0 ? "+" : "−") + nf(Math.abs(m.c)) + " cj" : ""}</li>`).join("");
-  return (s.actividad ? `<p class="sa-hace">▶ ${esc(s.actividad)}</p>` : "") + (mov ? `<details class="sa-mov"><summary>Últimos movimientos</summary><ul>${mov}</ul></details>` : "");
 }
 
 // =====================================================================================
