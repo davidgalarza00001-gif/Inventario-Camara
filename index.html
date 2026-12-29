@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <!--
-  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.78.29
+  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.79.29
 
   MAPA DEL ARCHIVO
     1. Estilos
@@ -836,7 +836,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.78.29</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.79.29</span> · ROSASUD S.A.S.</p>
   </div>
 
   <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-fondo">
@@ -865,7 +865,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.78.29</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.79.29</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -914,7 +914,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.78.29</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.79.29</span></button>
         <button type="button" id="btnTema" onclick="cambiarTema()" title="Modo claro / oscuro" aria-label="Modo claro u oscuro" class="no-traducir px-1.5 py-1 rounded-lg text-[11px] bg-slate-800 border border-slate-600">🌙</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / 中文" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 中文</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -2416,7 +2416,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
           <div>
             <label class="block text-[11px] font-extrabold uppercase text-blue-900 mb-1">Número de Contenedor *</label>
-            <input type="text" id="embContenedor" list="listaContenedoresVacios" oninput="forzarMayusculasAlfanumerico(this); actualizarInfoContenedorEmbarque()" placeholder="ELIGE UN CONTENEDOR VACÍO"
+            <input type="text" id="embContenedor" list="listaContenedoresVacios" oninput="forzarMayusculasAlfanumerico(this); actualizarInfoContenedorEmbarque()" onchange="cambiarContenedorEmbarque(this.value)" placeholder="ELIGE UN CONTENEDOR VACÍO"
               class="w-full bg-blue-50/50 border-2 border-blue-500/40 focus:border-blue-600 rounded-xl px-3 py-2 text-sm font-extrabold uppercase outline-none" />
             <datalist id="listaContenedoresVacios"></datalist>
             <p id="embInfoContenedor" class="text-[10px] font-bold text-slate-500 mt-1"></p>
@@ -7205,10 +7205,10 @@ function recalcularResumenConsolidacion() {
     M.textContent = `⚠️ Ingresa entre 1 y ${consOrigenObj.stockActual} cartones.`;
     M.className = "text-[11px] font-extrabold text-rose-600 mt-1";
   } else if (0 === U) {
-    M.textContent = "Saldo Origen: 0 cartones ➔ Stock real 0 · Ubicación: BAJA / AGOTADO (condición queda SOBRANTE)";
+    M.textContent = "Saldo Origen: 0 cartones ➔ Stock real 0 · Ubicación: BAJA / AGOTADO";
     M.className = "text-[11px] font-extrabold text-purple-800 mt-1";
   } else {
-    M.textContent = `Saldo Origen: ${U} cartones ➔ Regresa a ${consOrigenObj.ubicacion || "su posición original"} (SOBRANTE)`;
+    M.textContent = `Saldo Origen: ${U} cartones ➔ Regresa a ${consOrigenObj.ubicacion || "su posición original"} (sigue ${normalizarCondicion(consOrigenObj.condicion)})`;
     M.className = "text-[11px] font-extrabold text-amber-800 mt-1";
   }
   document.getElementById("consResumenFinalDestino").textContent =
@@ -7237,8 +7237,9 @@ function prepararPreviewConsolidacion() {
     showToast("⚠️ Marca la confirmación de pallet mixto para continuar.");
     return;
   }
+  // Sacar cartones no cambia la condición: SOBRANTE es solo para cajas que pesan menos que su presentación
   const g = consOrigenObj.stockActual - C,
-    v = "SOBRANTE",
+    v = normalizarCondicion(consOrigenObj.condicion),
     I = consDestinoObj.stockActual + C,
     u = T ? "COMPLETO" : consDestinoObj.condicion;
   if ("BLOQUEADO" === u) {
@@ -9260,43 +9261,179 @@ function renderTablaEmbarque() {
   renderFotosEmbarque();
   pintarAlertasEmbarque();
 }
+// =====================================================================================
+// CADA CONTENEDOR CON SU PROPIA PLANILLA
+// =====================================================================================
+let embDueno = "",        // contenedor al que pertenece lo que está escrito en la planilla
+  embCerrandoHasta = 0;   // mientras se cierra un embarque no se cambia de contenedor
+const CAMPOS_PLANILLA = ["embContrato", "embCliente", "embDestino", "embEquipo", "embTermografo", "embSellos", "embSelloNaviera", "embOtrosSellos", "embControlador", "embSupervisor", "embInspectorCalidad", "embPI", "embPIObs"];
+const numeroProvisional = () => "BORRADOR-" + new Date().toTimeString().slice(0, 5);
+function hayDatosEnPlanilla() {
+  return (
+    itemsEmbarqueActual.length > 0 ||
+    contarFotosEmbarque(fotosEmbarqueActual) > 0 ||
+    CAMPOS_PLANILLA.some((id) => String((document.getElementById(id) || {}).value || "").trim())
+  );
+}
+// Todo lo que pertenece a un embarque, tal como está en pantalla
+function datosPlanillaEmbarque(contenedor) {
+  const v = (id) => String((document.getElementById(id) || {}).value || "").trim().toUpperCase();
+  return {
+    guardadoEn: obtenerFechaHoraActual(),
+    tiempo: embTiempo,
+    demora: embDemora,
+    contenedor: contenedor,
+    contrato: v("embContrato"),
+    cliente: v("embCliente"),
+    destino: v("embDestino"),
+    equipo: v("embEquipo"),
+    termografo: v("embTermografo"),
+    sellos: v("embSellos"),
+    controlador: v("embControlador"),
+    supervisor: v("embSupervisor"),
+    inspectorCalidad: v("embInspectorCalidad"),
+    pi: (document.getElementById("embPI") || {}).value || "",
+    piObs: v("embPIObs"),
+    estadoFinal: document.getElementById("embEstadoFinal").value,
+    items: JSON.parse(JSON.stringify(itemsEmbarqueActual)),
+    fotos: JSON.parse(JSON.stringify(fotosEmbarqueActual)),
+  };
+}
+function guardarEnPendientes(numero) {
+  const k = normCont(numero),
+    i = borradoresEmbarque.findIndex((B) => normCont(B.contenedor) === k),
+    u = { id: -1 !== i ? borradoresEmbarque[i].id : "DRAFT-" + Date.now(), ...datosPlanillaEmbarque(numero) };
+  if (-1 !== i) borradoresEmbarque[i] = u;
+  else borradoresEmbarque.unshift(u);
+  guardarBorradoresEmbarqueLocal();
+  return u;
+}
+function embarqueCerrandose() {
+  if (Date.now() >= embCerrandoHasta) return false;
+  showToast("⏳ Espera un momento: se está cerrando el embarque.");
+  return true;
+}
+// Guarda lo que hay en pantalla bajo SU contenedor y deja la planilla en blanco
+function apartarEmbarqueEnPantalla() {
+  if (!hayDatosEnPlanilla()) {
+    limpiarFormularioEmbarque();
+    return;
+  }
+  const num = embDueno || document.getElementById("embContenedor").value.trim().toUpperCase() || numeroProvisional(),
+    u = guardarEnPendientes(num);
+  limpiarFormularioEmbarque();
+  if (u.items.length) {
+    marcarContenedorEnCarga(num, true);
+    publicarEmbarqueEnVivo(u);
+  }
+}
+function ponerPIEmbarque(pi, obs) {
+  const s = document.getElementById("embPI"),
+    o = document.getElementById("embPIObs");
+  if (o) o.value = obs || "";
+  if (!s) return;
+  llenarSelectPIEmbarque();
+  s.value = pi && [...s.options].some((x) => x.value === pi) ? pi : "";
+}
+function numeroEnPantalla(num) {
+  document.getElementById("embContenedor").value = num;
+  embDueno = num;
+  actualizarInfoContenedorEmbarque();
+  renderBorradoresEmbarque();
+}
+// Mismo embarque con el número corregido: los datos se mudan, no se duplican
+function renombrarEmbarque(num) {
+  const k = normCont(embDueno);
+  borradoresEmbarque = borradoresEmbarque.filter((B) => normCont(B.contenedor) !== k);
+  guardarBorradoresEmbarqueLocal();
+  if (envivoDatos && Array.isArray(envivoDatos.enCurso)) {
+    envivoDatos.enCurso = envivoDatos.enCurso.filter((d) => d.id !== "EMB-" + k);
+  }
+  enviarEnSegundoPlano({ action: "live_delete", id: "EMB-" + k });
+  numeroEnPantalla(num);
+  if (itemsEmbarqueActual.length) {
+    tomarPalletsApp(itemsEmbarqueActual.map((x) => x.pallet), num);
+    marcarContenedorEnCarga(num);
+    publicarEmbarqueEnVivo();
+  }
+}
+function preguntarCambioContenedor(num) {
+  const m = ventanaV668("modalCambioCont", 80),
+    viejo = embDueno;
+  m.cuerpo.innerHTML =
+    cabV668("¿Es otro embarque?", `En pantalla está el contenedor <b>${esc(viejo)}</b> y elegiste <b>${esc(num)}</b>.`, "cerrarV668('modalCambioCont')") +
+    `<div class="space-y-2">
+       <button type="button" class="v668-btn azul w-full" id="ccNuevo">Sí, abrir ${esc(num)} en blanco (${esc(viejo)} queda guardado)</button>
+       <button type="button" class="v668-btn w-full" id="ccMismo">No, es el mismo: solo cambiar el número a ${esc(num)}</button>
+     </div>`;
+  document.getElementById("ccNuevo").onclick = () => {
+    cerrarV668("modalCambioCont");
+    apartarEmbarqueEnPantalla();
+    numeroEnPantalla(num);
+    showToast(`💾 ${viejo} quedó guardado. Ahora cargas ${num}.`);
+  };
+  document.getElementById("ccMismo").onclick = () => {
+    cerrarV668("modalCambioCont");
+    renombrarEmbarque(num);
+  };
+  m.abrir();
+}
+// Único camino para cambiar el número del contenedor: cada uno conserva lo suyo
+function cambiarContenedorEmbarque(nuevo, sinPreguntar) {
+  const campo = document.getElementById("embContenedor"),
+    num = String(nuevo || "").trim().toUpperCase(),
+    k = normCont(num),
+    k0 = normCont(embDueno);
+  campo.value = num;
+  if (!k || k === k0) {
+    if (k) embDueno = num;
+    actualizarInfoContenedorEmbarque();
+    return;
+  }
+  if (embarqueCerrandose()) {
+    campo.value = embDueno;
+    actualizarInfoContenedorEmbarque();
+    return;
+  }
+  const guardado = borradoresEmbarque.find((B) => normCont(B.contenedor) === k),
+    hay = hayDatosEnPlanilla();
+  if (guardado) {
+    if (hay) {
+      campo.value = embDueno;
+      apartarEmbarqueEnPantalla();
+    }
+    aplicarBorradorEmbarque(guardado);
+    showToast(`▶ Embarque ${num}: se cargó lo que tenías guardado.`);
+    return;
+  }
+  if (!hay || !k0) {
+    // Planilla vacía, o datos que todavía no tenían contenedor: el número es para ellos
+    numeroEnPantalla(num);
+    if (itemsEmbarqueActual.length) publicarEmbarqueEnVivo();
+    return;
+  }
+  if (k0.startsWith("BORRADOR")) {
+    renombrarEmbarque(num);
+    return;
+  }
+  if (sinPreguntar) {
+    campo.value = embDueno;
+    apartarEmbarqueEnPantalla();
+    numeroEnPantalla(num);
+    return;
+  }
+  campo.value = embDueno; // hasta que se responda, todo sigue siendo del anterior
+  actualizarInfoContenedorEmbarque();
+  preguntarCambioContenedor(num);
+}
 function guardarBorradorEmbarque() {
-  const C = document.getElementById("embContenedor").value.trim().toUpperCase() || "BORRADOR-" + new Date().toTimeString().slice(0, 5),
-    U = document.getElementById("embCliente").value.trim().toUpperCase(),
-    d = document.getElementById("embTermografo").value.trim().toUpperCase(),
-    M = document.getElementById("embSellos").value.trim().toUpperCase(),
-    T = document.getElementById("embControlador").value.trim().toUpperCase(),
-    g = document.getElementById("embSupervisor").value.trim().toUpperCase(),
-    v = document.getElementById("embInspectorCalidad").value.trim().toUpperCase();
-  if (!itemsEmbarqueActual.length && !document.getElementById("embContenedor").value.trim()) {
+  const campo = document.getElementById("embContenedor").value.trim().toUpperCase();
+  if (!itemsEmbarqueActual.length && !campo) {
     showToast("⚠️ Agrega al menos el número de contenedor o un pallet para guardar temporalmente.");
     return;
   }
-  const I = borradoresEmbarque.findIndex((B) => B.contenedor === C),
-    u = {
-      id: -1 !== I ? borradoresEmbarque[I].id : "DRAFT-" + Date.now(),
-      guardadoEn: obtenerFechaHoraActual(),
-      tiempo: embTiempo,
-      contenedor: C,
-      contrato: document.getElementById("embContrato").value.trim().toUpperCase(),
-      cliente: U,
-      destino: document.getElementById("embDestino").value.trim().toUpperCase(),
-      equipo: document.getElementById("embEquipo").value.trim().toUpperCase(),
-      termografo: d,
-      sellos: M,
-      controlador: T,
-      supervisor: g,
-      inspectorCalidad: v,
-      estadoFinal: document.getElementById("embEstadoFinal").value,
-      items: JSON.parse(JSON.stringify(itemsEmbarqueActual)),
-      fotos: JSON.parse(JSON.stringify(fotosEmbarqueActual)),
-    };
-  if (-1 !== I) {
-    borradoresEmbarque[I] = u;
-  } else {
-    borradoresEmbarque.unshift(u);
-  }
-  guardarBorradoresEmbarqueLocal();
+  const C = campo || embDueno || numeroProvisional(),
+    u = guardarEnPendientes(C);
   limpiarFormularioEmbarque();
   renderBorradoresEmbarque();
   showToast(`💾 Embarque "${C}" guardado temporalmente.`);
@@ -9361,6 +9498,17 @@ function limpiarFormularioEmbarque() {
     filas: {},
     lotes: {},
   };
+  embDueno = "";
+  embTiempo = null;
+  embDemora = null;
+  embLoteSel = "";
+  embLotePallet = "";
+  embAlertaAceptada = "";
+  pintarLotesEmb(null);
+  ["filas", "lotes"].forEach((t) => {
+    fotosStaging[t] = null;
+    renderStagingFotos(t);
+  });
   if (document.getElementById("embPI")) {
     document.getElementById("embPI").value = "";
   }
@@ -9570,9 +9718,11 @@ function renderBorradoresEmbarque() {
               <span class="ml-1 text-slate-500">· ${(g.items || []).length} registros (${I.toLocaleString()} cj) · Guardado: ${esc(g.guardadoEn || "")}</span>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="retomarBorradorEmbarque(${v})" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg font-extrabold text-[11px]">
-                ▶ Continuar
-              </button>
+              ${
+                embDueno && normCont(g.contenedor) === normCont(embDueno)
+                  ? '<span class="px-3 py-1.5 bg-emerald-100 text-emerald-900 rounded-lg font-extrabold text-[11px]">📝 En pantalla</span>'
+                  : `<button type="button" onclick="retomarBorradorEmbarque(${v})" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-lg font-extrabold text-[11px]">▶ Continuar</button>`
+              }
             </div>
           </div>
         `;
@@ -9614,9 +9764,20 @@ function renderBorradoresEmbarque() {
 function retomarBorradorEmbarque(C) {
   const U = borradoresEmbarque[C];
   if (!U) return;
+  if (embDueno && normCont(U.contenedor) === normCont(embDueno) && hayDatosEnPlanilla()) {
+    showToast(`El embarque ${U.contenedor} ya está en pantalla.`);
+    return;
+  }
+  if (embarqueCerrandose()) return;
+  apartarEmbarqueEnPantalla();
+  aplicarBorradorEmbarque(U);
+  showToast(`▶ Embarque ${U.contenedor} cargado para continuar.`);
+}
+function aplicarBorradorEmbarque(U) {
+  limpiarFormularioEmbarque(); // nada del anterior
   // Guardados de versiones anteriores no tienen hora de inicio: se usa la hora en que se guardaron
   embTiempo = U.tiempo || ((U.items || []).length ? { inicio: U.guardadoEn || obtenerFechaHoraActual(), pallet: U.items[0].pallet, cont: normCont(U.contenedor) } : null);
-  embDemora = null;
+  embDemora = U.demora || null;
   autoEmbFirma = ""; // la copia de recuperación se vuelve a escribir
   document.getElementById("embContenedor").value = U.contenedor || "";
   document.getElementById("embContrato").value = U.contrato || "";
@@ -9650,9 +9811,11 @@ function retomarBorradorEmbarque(C) {
         lotes: {},
       };
   setEstadoFinalEmbarque(U.estadoFinal || "LLENO");
+  ponerPIEmbarque(U.pi, U.piObs);
+  embDueno = U.contenedor || "";
   actualizarInfoContenedorEmbarque();
   renderTablaEmbarque();
-  showToast(`▶ Embarque ${U.contenedor} cargado para continuar.`);
+  renderBorradoresEmbarque();
 }
 function prepararPreviewEmbarque() {
   if (
@@ -9957,6 +10120,7 @@ function prepararPreviewEmbarque() {
         return;
       }
       const tiempoCierre = datosTiempoCierre(C, W, w);
+      embCerrandoHasta = Date.now() + 20000;
       quitarBorradorCerrado(C, w);
       await persistirRegistros(m0);
       await registrarCargaContenedor(C, {
@@ -10000,12 +10164,8 @@ function prepararPreviewEmbarque() {
         items: JSON.parse(JSON.stringify(itemsEmbarqueActual)),
         fotos: JSON.parse(JSON.stringify(fotosEmbarqueActual)),
       };
-      itemsEmbarqueActual = [];
-      fotosEmbarqueActual = {
-        filas: {},
-        lotes: {},
-      };
-      renderTablaEmbarque();
+      limpiarFormularioEmbarque();
+      embCerrandoHasta = 0;
       soltarPalletsSinUso(ultimoEmbarqueCerrado.items.map((m3) => m3.pallet));
       actualizarPreviewSecuencialEmbarque();
       renderEmbarquesDelDia();
@@ -10211,6 +10371,8 @@ function publicarEmbarqueEnVivo(C) {
       controlador: document.getElementById("embControlador").value.trim().toUpperCase(),
       supervisor: document.getElementById("embSupervisor").value.trim().toUpperCase(),
       inspectorCalidad: document.getElementById("embInspectorCalidad").value.trim().toUpperCase(),
+      pi: (document.getElementById("embPI") || {}).value || "",
+      piObs: ((document.getElementById("embPIObs") || {}).value || "").trim().toUpperCase(),
       estadoFinal: document.getElementById("embEstadoFinal").value || "LLENO",
       guardadoEn: obtenerFechaHoraActual(),
       tiempo: embTiempo,
@@ -10308,7 +10470,6 @@ function unirFotosEmbarque(C, U) {
 }
 document.addEventListener("DOMContentLoaded", () => {
   [
-    "embContenedor",
     "embContrato",
     "embCliente",
     "embDestino",
@@ -10449,18 +10610,16 @@ function aplicarEmbBorrados(C) {
 function continuarEmbarqueRemoto(C) {
   const U = ((envivoDatos || {}).enCurso || []).find((g) => g.id === C);
   if (!U || !U.datos) return;
-  if (itemsEmbarqueActual.length && normCont(document.getElementById("embContenedor").value) !== normCont(U.datos.contenedor)) {
-    if (!confirm("Tienes otro embarque abierto sin guardar. ¿Guardarlo como pendiente y continuar este?")) return;
-    try {
-      guardarBorradorEmbarque();
-    } catch (g) {}
-  }
   if (
     U.usuario !== yoUsuario() &&
     !confirm(`¿Continuar el embarque ${U.datos.contenedor} que empezó ${U.usuario}?
 Sus pallets pasarán a tu nombre.`)
   )
     return;
+  if (embarqueCerrandose()) return;
+  // Lo que estaba en pantalla queda guardado; si es el mismo contenedor, manda lo que llega
+  if (normCont(embDueno) === normCont(U.datos.contenedor)) limpiarFormularioEmbarque();
+  else apartarEmbarqueEnPantalla();
   const d = {
       ...U.datos,
       id: "DRAFT-" + Date.now(),
@@ -11966,7 +12125,7 @@ function filasParaPicking(codigo) {
         cajas: f.cajas,
         destino: "",
         destUbic: f.ubicacion && "S/U" !== f.ubicacion ? f.ubicacion : "",
-        destCond: "SOBRANTE",
+        destCond: normalizarCondicion((calcularMapaPallets()[k] || {}).condicion),
         pi: pi ? pi.id : "",
       };
     }),
@@ -12168,7 +12327,7 @@ function renderEditorPicking() {
                 ? `<label class="block"><span class="block text-[10px] font-extrabold uppercase text-amber-900 mb-0.5">Ubicación del pallet nuevo *</span>
               <input type="text" value="${esc(f.destUbic)}" list="dlUbicPicking" placeholder="EJ. PASILLO A" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onchange="pickEdit.filas[${i}].destUbic=this.value.trim(); renderEditorPicking()" class="${cls}" /></label>
             <label class="block"><span class="block text-[10px] font-extrabold uppercase text-amber-900 mb-0.5">Condición del pallet nuevo</span>
-              <select onchange="pickEdit.filas[${i}].destCond=this.value" class="${cls}"><option ${"SOBRANTE" === f.destCond ? "selected" : ""}>SOBRANTE</option><option ${"COMPLETO" === f.destCond ? "selected" : ""}>COMPLETO</option></select></label>`
+              <select onchange="pickEdit.filas[${i}].destCond=this.value" class="${cls}">${[...new Set(["COMPLETO", "SOBRANTE", f.destCond || "COMPLETO"])].map((c) => `<option ${c === f.destCond ? "selected" : ""}>${c}</option>`).join("")}</select></label>`
                 : ""
             }
           </div>
@@ -13128,6 +13287,10 @@ function cargarPickingEnEmbarque(C) {
     showToast(avisoPalletTomado(v[0].k, palletTomadoPorOtro(v[0].k)));
     return;
   }
+  if (U.contenedor && normCont(U.contenedor) !== normCont(embDueno)) {
+    if (embarqueCerrandose()) return;
+    cambiarContenedorEmbarque(U.contenedor, true);
+  }
   const I = new Set(itemsEmbarqueActual.map((N) => clavePallet(N.pallet)));
   if (
     itemsEmbarqueActual.length &&
@@ -13140,7 +13303,6 @@ function cargarPickingEnEmbarque(C) {
       k.value = p;
     }
   };
-  B("embContenedor", U.contenedor);
   B("embContrato", U.contrato);
   B("embCliente", U.cliente);
   B("embDestino", U.destino);
@@ -15566,6 +15728,8 @@ function tomarFotoEmbarque(C, U) {
   destinoFotoEmbarque = {
     tipo: C,
     clave: U,
+    cont: document.getElementById("embContenedor").value,
+    contrato: document.getElementById("embContrato").value.trim().toUpperCase(),
   };
   const d = document.getElementById("inputFotoEmbarque");
   d.value = "";
@@ -15617,8 +15781,8 @@ async function procesarFotoElegida(C) {
     d = destinoFotoEmbarque;
   if (U && d)
     try {
-      const M = normCont(document.getElementById("embContenedor").value),
-        T = document.getElementById("embContrato").value.trim().toUpperCase(),
+      const M = normCont(d.cont),
+        T = d.contrato,
         g = {
           tipo: "filas" === d.tipo ? "EMBARQUE_FILA" : "EMBARQUE_ETIQUETA",
           contenedor: M,
@@ -15628,7 +15792,9 @@ async function procesarFotoElegida(C) {
           lote: "lotes" === d.tipo ? d.clave : "",
         },
         { foto: v, grande: I } = await crearFoto(U, g);
-      (fotosEmbarqueActual[d.tipo][d.clave] = fotosEmbarqueActual[d.tipo][d.clave] || []).push(v);
+      const destino = fotosDeContenedor(M);
+      (destino[d.tipo][d.clave] = destino[d.tipo][d.clave] || []).push(v);
+      if (destino !== fotosEmbarqueActual) guardarBorradoresEmbarqueLocal();
       renderFotosEmbarque();
       sonidoFeedback("ok");
       showToast(`📸 Foto guardada · ${"filas" === d.tipo ? d.clave : "Etiqueta lote " + d.clave}`);
@@ -15637,6 +15803,14 @@ async function procesarFotoElegida(C) {
       console.error(u);
       showToast("❌ No se pudo procesar la foto. Intenta de nuevo.");
     }
+}
+// Fotos del contenedor indicado: el de la pantalla o, si ya se cambió, su pendiente
+function fotosDeContenedor(cont) {
+  const k = normCont(cont);
+  if (k === normCont(document.getElementById("embContenedor").value)) return fotosEmbarqueActual;
+  const b = borradoresEmbarque.find((x) => normCont(x.contenedor) === k);
+  if (!b) return { filas: {}, lotes: {} };
+  return (b.fotos = b.fotos || { filas: {}, lotes: {} });
 }
 const fotosStaging = {
   filas: null,
@@ -15746,7 +15920,8 @@ async function confirmarStagingFotos(C) {
       fecha: obtenerFechaHoraActual(),
       usuario: usuarioActual ? usuarioActual.usuario : "",
     };
-    (fotosEmbarqueActual[C][g.clave] = fotosEmbarqueActual[C][g.clave] || []).push(v);
+    const destino = fotosDeContenedor(d);
+    (destino[C][g.clave] = destino[C][g.clave] || []).push(v);
     const I = {
       tipo: "filas" === C ? "EMBARQUE_FILA" : "EMBARQUE_ETIQUETA",
       contenedor: d,
@@ -24645,8 +24820,7 @@ function setEstadoFinalEmbarque(C) {
   });
 }
 function seleccionarContenedorEmbarque(C) {
-  document.getElementById("embContenedor").value = C;
-  actualizarInfoContenedorEmbarque();
+  cambiarContenedorEmbarque(C, true);
   sonidoFeedback("ok");
 }
 function actualizarInfoContenedorEmbarque() {
@@ -25772,7 +25946,7 @@ function accesoRetirado() {
   setTimeout(syncFromSheets, 500);
 }
 // V6.74 · La base publicada dice su versión: si es anterior a la que necesita la app, se avisa
-const SERVIDOR_REQUERIDO = "6.77.29";
+const SERVIDOR_REQUERIDO = "6.79.29";
 let servidorVersion = "";
 const servidorAntiguo = () => !!servidorVersion && (servidorVersion === "antiguo" || verNum(servidorVersion) < verNum(SERVIDOR_REQUERIDO));
 function revisarServidor(g) {
@@ -26181,16 +26355,16 @@ function construirHtmlGuiaTransporte(C, U) {
 // =====================================================================================
 // VERSIÓN DE LA APP
 // =====================================================================================
-const APP_VERSION = "6.78.29",
+const APP_VERSION = "6.79.29",
   APP_FECHA_VERSION = "29/12/2026",
   // Solo las 6 últimas actualizaciones
   NOVEDADES_VERSION = [
+    "V6.79.29 · Cada contenedor guarda su propio embarque, y consolidar ya no cambia la condición a SOBRANTE",
     "V6.78.29 · Informe para chinos igual que Informes, con los mismos turnos y documentos en chino",
     "V6.76.29 · Embarque por fila, informe para chinos, lotes obligatorios, imprimir un egreso y más seguridad",
     "V6.74.28 · Sincronización en segundos, aviso de cada módulo asignado y huella más fácil de activar",
     "V6.73.27 · Pantalla principal a color, fechas especiales animadas y un solo botón de ver en cada informe",
     "V6.72.26 · Inicio con todos los módulos, modo oscuro, huella, un número por informe y día, mapa de calor",
-    "V6.71.26 · Cada operación, embarque y búsqueda en pantallas más simples; español y chino",
   ];
 function abrirInfoApp() {
   const C = calcularMapaPallets(),
@@ -26929,10 +27103,11 @@ let autoEmbFirma = "", autoEmbListo = false;
 setInterval(() => {
   if (!autoEmbListo) return;
   try {
-    const d = { items: itemsEmbarqueActual, fotos: fotosEmbarqueActual, campos: {}, tiempo: embTiempo, usuario: plgUsuario(), t: Date.now() };
+    const d = { items: itemsEmbarqueActual, fotos: fotosEmbarqueActual, campos: {}, tiempo: embTiempo, usuario: plgUsuario(), t: Date.now(),
+      pi: ($v("embPI") || {}).value || "", piObs: ($v("embPIObs") || {}).value || "", estadoFinal: ($v("embEstadoFinal") || {}).value || "LLENO" };
     CAMPOS_EMB.forEach(k => { d.campos[k] = ($v(k) || {}).value || ""; });
     if (!d.items.length) { if (autoEmbFirma) { autoEmbFirma = ""; localStorage.removeItem("emb_auto_v1"); } return; }
-    const f = JSON.stringify([d.items, d.campos, d.fotos]);
+    const f = JSON.stringify([d.items, d.campos, d.fotos, d.pi, d.piObs, d.estadoFinal]);
     if (f !== autoEmbFirma) { autoEmbFirma = f; localStorage.setItem("emb_auto_v1", JSON.stringify(d)); }
   } catch (e) {}
 }, 3000);
@@ -26945,10 +27120,22 @@ function recuperarEmbarqueAuto() {
   const mapa = calcularMapaPallets();
   const items = d.items.filter(i => (mapa[clavePallet(i.pallet)] || {}).stockActual > 0 && !palletTomadoPorOtro(i.pallet));
   if (!items.length || borradoresEmbarque.some(b => normCont(b.contenedor) === normCont(d.campos.embContenedor) && (parseFechaRegistro(b.guardadoEn) || 0) > d.t)) return void localStorage.removeItem("emb_auto_v1");
-  CAMPOS_EMB.forEach(k => { const e = $v(k); e && !e.value && (e.value = d.campos[k] || ""); });
-  embTiempo = d.tiempo || { inicio: String(fechaTextoV668(d.t)), pallet: items[0].pallet, cont: normCont(d.campos.embContenedor) };
-  itemsEmbarqueActual = items; fotosEmbarqueActual = d.fotos || { filas: {}, lotes: {} };
-  renderTablaEmbarque(); actualizarInfoContenedorEmbarque();
+  const c = d.campos, U = {
+    id: "DRAFT-" + d.t, guardadoEn: String(fechaTextoV668(d.t)), tiempo: d.tiempo || { inicio: String(fechaTextoV668(d.t)), pallet: items[0].pallet, cont: normCont(c.embContenedor) },
+    contenedor: c.embContenedor || "", contrato: c.embContrato, cliente: c.embCliente, destino: c.embDestino, equipo: c.embEquipo, termografo: c.embTermografo,
+    sellos: c.embSellos, controlador: c.embControlador, supervisor: c.embSupervisor, inspectorCalidad: c.embInspectorCalidad,
+    pi: d.pi, piObs: d.piObs, estadoFinal: d.estadoFinal, items: items, fotos: d.fotos || { filas: {}, lotes: {} },
+  };
+  const enPantalla = normCont($v("embContenedor").value);
+  if (hayDatosEnPlanilla() || (enPantalla && enPantalla !== normCont(U.contenedor))) {
+    // Ya se está trabajando en otro: lo recuperado queda como pendiente, sin mezclarse
+    U.contenedor = U.contenedor || numeroProvisional();
+    if (!borradoresEmbarque.some(b => normCont(b.contenedor) === normCont(U.contenedor))) {
+      borradoresEmbarque.unshift(U); guardarBorradoresEmbarqueLocal(); renderBorradoresEmbarque();
+    }
+    return;
+  }
+  aplicarBorradorEmbarque(U);
   showToast("🚢 Se recuperó el embarque que estabas armando (" + items.length + " línea/s)");
 }
 window.addEventListener("load", () => setTimeout(recuperarEmbarqueAuto, 3500));
