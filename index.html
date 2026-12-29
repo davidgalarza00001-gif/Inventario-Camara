@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <!--
-  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.74.28
+  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.76.29
 
   MAPA DEL ARCHIVO
     1. Estilos
@@ -548,6 +548,7 @@ body.ventana-abierta #barraConexion{right:12px}
 .reloj-carga{padding:14px;border-radius:16px;border:1.5px solid #bae0f2;background:#eaf6fd;color:#075985}.reloj-carga div{display:flex;align-items:center;gap:10px}.reloj-carga b{flex:1;font-size:14px;font-weight:800}.reloj-carga strong{font-size:24px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
 .reloj-carga i{display:block;height:7px;margin-top:10px;border-radius:99px;background:#fff;overflow:hidden}.reloj-carga em{display:block;height:100%;background:currentColor}.reloj-carga p{margin-top:8px;font-size:13px;color:#0f172a}
 .reloj-carga.cerca{background:#fffbeb;border-color:#fcd34d;color:#92400e}.reloj-carga.tarde{background:#fff4ed;border-color:#fdba74;color:#9a3412}
+#navInferior #menuModulos>button[data-tab="chinos"]{background:linear-gradient(135deg,#b91c1c,#7f1d1d)!important}
 #navInferior #menuModulos>button[data-tab="informes"]{background:linear-gradient(135deg,#0077B6,#03045E)!important}
 #avisoVersion{position:fixed;left:50%;transform:translateX(-50%);top:calc(var(--alto-cab) + 8px);z-index:45;min-height:44px;padding:0 18px;border-radius:99px;background:#03045E;color:#fff;font-size:13px;font-weight:800;box-shadow:0 10px 26px rgba(3,4,94,.35);white-space:nowrap}
 /* Espera: el cubo que se arma */
@@ -835,7 +836,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.74.28</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.76.29</span> · ROSASUD S.A.S.</p>
   </div>
 
   <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-fondo">
@@ -864,7 +865,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.74.28</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.76.29</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -913,7 +914,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.74.28</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.76.29</span></button>
         <button type="button" id="btnTema" onclick="cambiarTema()" title="Modo claro / oscuro" aria-label="Modo claro u oscuro" class="no-traducir px-1.5 py-1 rounded-lg text-[11px] bg-slate-800 border border-slate-600">🌙</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / 中文" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 中文</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -956,6 +957,9 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </button>
       <button onclick="irAInformes()" id="tab-informes" class="tab-btn bg-white/10 text-sky-100 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1">
         <span>📄 Informes</span>
+      </button>
+      <button onclick="switchTab('chinos')" id="tab-chinos" class="tab-btn bg-white/10 text-sky-100 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1">
+        <span class="no-traducir">🇨🇳 中文报告</span>
       </button>
     </nav>
   </header>
@@ -1252,13 +1256,13 @@ html.oscuro #overlayLogin{background:#0b1222!important}
           </label>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">Lote Real / 实际生产加工批次</label>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Lote Real * / 实际生产加工批次</label>
               <input type="text" id="loteReal" inputmode="tel" autocomplete="off" oninput="soloNumerosGuion(this)" onblur="completarLoteReal(this)" placeholder="EJ. 00001-26"
                 class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 rounded-xl px-3 py-2 text-sm font-bold uppercase outline-none" />
             </div>
             <div>
               <label class="block text-[11px] font-bold text-slate-500 mb-1">
-                Lote Exportación / 发货批次
+                Lote Exportación * / 发货批次
                 <span id="badgePrefijoLote" class="ml-1 text-[10px] font-extrabold text-teal-700"></span>
               </label>
               <input type="text" id="loteExportacion" inputmode="text" autocomplete="off" oninput="normalizarLoteExportacion(this); validarLoteExportacionEnVivo()" onblur="completarLoteExp(this, prefijoLoteIngreso()); validarLoteExportacionEnVivo()" placeholder="EJ. HO00001-26"
@@ -1803,6 +1807,22 @@ html.oscuro #overlayLogin{background:#0b1222!important}
               <p class="text-[10px] text-slate-500 mt-1.5">🚢 Los egresos por embarque se registran en el módulo <strong>Embarque</strong> (con el contenedor en planta).</p>
             </div>
 
+            <div id="egrFaltanLotes" class="hidden bg-amber-50 border-2 border-amber-300 rounded-xl p-2.5 space-y-2">
+              <p class="text-xs font-extrabold text-amber-900">⚠️ Este pallet no tiene registrado el lote. Complétalo para poder egresar.</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div id="egrCajaLoteReal">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Lote Real *</label>
+                  <input type="text" id="egrFaltaLoteReal" autocomplete="off" inputmode="tel" oninput="soloNumerosGuion(this)" onblur="completarLoteReal(this)" placeholder="EJ. 00001-26"
+                    class="w-full bg-white border border-amber-400 rounded-xl px-3 py-2 text-sm font-bold uppercase outline-none" />
+                </div>
+                <div id="egrCajaLoteExp">
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Lote Exportación *</label>
+                  <input type="text" id="egrFaltaLoteExp" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onblur="completarLoteExp(this, prefijoEgreso())"
+                    class="w-full bg-white border border-amber-400 rounded-xl px-3 py-2 text-sm font-bold uppercase outline-none" />
+                </div>
+              </div>
+            </div>
+
             <div id="cajaSpc" class="pt-2 border-t border-slate-100 space-y-2.5">
               <div>
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1.5">
@@ -1813,8 +1833,8 @@ html.oscuro #overlayLogin{background:#0b1222!important}
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Solicitado por (Calidad / Producción / Otro)</label>
-                  <input type="text" id="solicitanteEgresoSpc" oninput="forzarMayusculasAlfanumerico(this)" placeholder="NOMBRE DEL SOLICITANTE"
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">Solicitado por * (nombre y apellido)</label>
+                  <input type="text" id="solicitanteEgresoSpc" oninput="forzarMayusculasAlfanumerico(this)" placeholder="NOMBRE Y APELLIDO DEL SOLICITANTE"
                     class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold uppercase outline-none" />
                 </div>
                 
@@ -1822,7 +1842,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
             </div>
 
             <div class="pt-1">
-              <label class="block text-[11px] font-bold text-slate-500 mb-1">Observaciones adicionales / 备注 (Texto libre)</label>
+              <label class="block text-[11px] font-bold text-slate-500 mb-1">Observaciones * / 备注</label>
               <input type="text" id="observacionesEgreso" placeholder="Sello, chofer, notas adicionales..."
                 class="w-full bg-slate-50 border border-slate-300 focus:border-rose-600 rounded-xl px-3 py-2 text-sm outline-none" />
             </div>
@@ -2810,6 +2830,8 @@ html.oscuro #overlayLogin{background:#0b1222!important}
 
     <section id="view-informes" class="hidden"><div id="infCuerpo"></div></section>
 
+    <section id="view-chinos" class="hidden"><div id="chinosCuerpo"></div></section>
+
     <section id="view-correcciones" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5" data-plg-fijo>
         <div><h2 class="font-extrabold text-sm sm:text-base text-slate-900">✏️ Correcciones</h2>
@@ -3131,6 +3153,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       <button onclick="switchTab('seguridad')" data-tab="seguridad" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-truck text-[22px] leading-none"></i>Seguridad</button>
       <button onclick="switchTab('seguimiento')" data-tab="seguimiento" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><i class="ti ti-chart-line text-[22px] leading-none"></i>Seguimiento</button>
       <button onclick="irAInformes()" data-tab="informes" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[18px] leading-none">📄</span><span>Informes</span></button>
+      <button onclick="switchTab('chinos')" data-tab="chinos" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[18px] leading-none">🇨🇳</span><span class="no-traducir">中文报告</span></button>
       <button onclick="switchTab('correcciones')" data-tab="correcciones" class="nav-inf flex flex-col items-center gap-0.5 text-[10px] font-extrabold"><span class="text-[18px] leading-none">✏️</span><span>Correcciones</span></button>
 
     </div>
@@ -5027,7 +5050,7 @@ window.addEventListener("DOMContentLoaded", () => {
   setHoy("fechaFabricacion");
   actualizarRelojesEnVivo();
   setInterval(actualizarRelojesEnVivo, 1000);
-  const C = new URLSearchParams(window.location.search).get("api");
+  const C = enlaceApiSeguro();
   if (
     (C && localStorage.setItem("sheets_api_url_v2", C),
     (scriptUrl = localStorage.getItem("sheets_api_url_v2") || ""),
@@ -5494,13 +5517,34 @@ function renderOpcionesFilaEstiba() {
     C.innerHTML = FILAS_ESTIBA.map((U) => `<option value="${U}">${U}</option>`).join("");
   }
 }
-function formatearKilosStr(C) {
+// Peso por caja: dos decimales. La excepción son las cajas de 24 lb: 10.886 kg
+const KG_CAJA_24LB = 10.886;
+function pesoCaja(C) {
   const U = Number(C || 0);
-  return Math.abs(Math.abs(U) - 10.886) < 0.0005 ? U.toFixed(3) : U.toFixed(2);
+  if (!U) return 0;
+  return Math.abs(Math.abs(U) - 10.888) < 0.0031 ? Math.sign(U) * KG_CAJA_24LB : Math.round(U * 100) / 100;
+}
+// Dos decimales; tres solo cuando existe el tercero (cajas de 24 lb)
+function formatearKilosStr(C) {
+  const U = Math.round(Number(C || 0) * 1000);
+  return (U / 1000).toFixed(U % 10 ? 3 : 2);
 }
 function formatearKilosNum(C) {
-  const U = Number(C || 0);
-  return Math.abs(Math.abs(U) - 10.886) < 0.0005 ? Number(U.toFixed(3)) : Number(U.toFixed(2));
+  return Math.round(Number(C || 0) * 1000) / 1000;
+}
+// Una línea por pallet + lote + fila. El acta, el consolidado, el detalle, el packing list, la base y el resumen
+// semanal suman estas mismas líneas (ya redondeadas), así todos los totales cuadran entre sí.
+function lineasEmbarque(C) {
+  const U = new Map();
+  (C || []).forEach((it) => {
+    const k = [clavePallet(it.pallet), it.estiba, it.loteExportacion, it.loteReal, it.descripcion, it.presentacion, it.talla, it.clase, it.color, it.sinMeta]
+      .map((x) => String(x || "").trim().toUpperCase())
+      .join("|");
+    const d = U.get(k);
+    if (d) d.cajasCargar += Number(it.cajasCargar || 0);
+    else U.set(k, Object.assign({}, it, { cajasCargar: Number(it.cajasCargar || 0) }));
+  });
+  return [...U.values()].map((x) => Object.assign(x, calcularConversionesPeso(x.pesoKg, x.cajasCargar)));
 }
 function actualizarPreviewSecuencialEmbarque() {
   const C = document.getElementById("badgeSecuencialEmbarquePreview");
@@ -5509,7 +5553,7 @@ function actualizarPreviewSecuencialEmbarque() {
   }
 }
 function calcularConversionesPeso(C, U) {
-  const d = Number(C || 0),
+  const d = pesoCaja(C),
     M = Number(U || 0);
   if (!d || !M)
     return {
@@ -6020,6 +6064,11 @@ const MODULOS_APP = [
       icono: "📄",
     },
     {
+      key: "chinos",
+      label: "Informe para chinos",
+      icono: "🇨🇳",
+    },
+    {
       key: "correcciones",
       label: "Correcciones",
       icono: "✏️",
@@ -6053,7 +6102,7 @@ const MODULOS_APP = [
       btn: "btnTipoInventario",
     },
   ],
-  TABS_APP = ["inicio", "registro", "graficos", "embarques", "busqueda", "mapa", "seguridad", "seguimiento", "correcciones", "informes"];
+  TABS_APP = ["inicio", "registro", "graficos", "embarques", "busqueda", "mapa", "seguridad", "seguimiento", "correcciones", "informes", "chinos"];
 let tabActual = "inicio",
   modulosNuevoUsuarioSA = new Set();
 // "TODOS" = todos los módulos de trabajo. Correcciones cambia datos ya registrados: el SuperAdmin la da aparte.
@@ -6094,7 +6143,9 @@ function tabPermitida(C) {
       ? tieneCorrecciones()
       : "informes" === C
         ? tieneInformes()
-        : modulosUsuarioActual().has(C);
+        : "chinos" === C
+          ? modulosUsuarioActual().has("chinos") || modulosUsuarioActual().has("informes")
+          : modulosUsuarioActual().has(C);
 }
 function aplicarPermisos() {
   const C = modulosUsuarioActual();
@@ -6425,7 +6476,7 @@ function fijarNuevaUbicacion(C, U) {
 }
 function forzarMayusculasAlfanumerico(C) {
   const U = C.selectionStart,
-    d = C.value.toUpperCase().replace(/[^A-ZÑ0-9\s.,:/-]/g, "");
+    d = C.value.toUpperCase().replace(/[^A-ZÑÁÉÍÓÚÜ0-9\s.,:/-]/g, "");
   if (C.value !== d) {
     C.value = d;
     if (null !== U) {
@@ -6581,7 +6632,7 @@ function pesoDePresentacion(p) {
   if (!m) return 0;
   const n = Number(m[1]) * Number(m[2].replace(",", ".")),
     kg = /^K/.test(m[3]) ? n : /^L/.test(m[3]) ? n * 0.45359237 : n / 1000;
-  return Math.round(kg * 1000) / 1000;
+  return pesoCaja(kg);
 }
 let pesosManuales = (() => {
   try {
@@ -6859,7 +6910,9 @@ function buscarDatosPalletGenerico(C) {
     }
     if (!U) {
       document.getElementById("cantidadEgresoInput").max = v.stockActual;
+      ["egrFaltaLoteReal", "egrFaltaLoteExp"].forEach((i) => (document.getElementById(i).value = ""));
       prepararLotesEgreso(v);
+      actualizarFaltantesEgreso();
       actualizarVistaPreviaSaldo();
     }
   }
@@ -6893,6 +6946,65 @@ function prepararLotesEgreso(C) {
     d.classList.remove("hidden");
   }
 }
+function prefijoEgreso() {
+  const p = palletSeleccionadoObj;
+  return p ? prefijoLote(p.descripcion, p.sinMeta) : "";
+}
+// Muestra solo los lotes que le faltan al pallet (o al lote que se está sacando)
+function actualizarFaltantesEgreso() {
+  const caja = document.getElementById("egrFaltanLotes"), p = palletSeleccionadoObj;
+  if (!caja) return;
+  let real = false, exp = false;
+  if (p) {
+    const l = lotesActivosPallet(p);
+    real = !String(p.loteReal || "").trim();
+    if (l.length >= 2) exp = "__TODOS__" === egrLoteSel ? l.some((x) => "SIN LOTE" === x.lote) : "SIN LOTE" === egrLoteSel;
+    else exp = !(l[0] && "SIN LOTE" !== l[0].lote) && !String(p.loteExportacion || "").trim();
+  }
+  caja.classList.toggle("hidden", !real && !exp);
+  document.getElementById("egrCajaLoteReal").classList.toggle("hidden", !real);
+  document.getElementById("egrCajaLoteExp").classList.toggle("hidden", !exp);
+}
+const dosNombres = (t) => String(t || "").split(/\s+/).filter((w) => (w.match(/[A-ZÑÁÉÍÓÚÜ]/gi) || []).length >= 2).length >= 2;
+// Embarque: antes de cerrar se completan los lotes que no tenga algún pallet de la carga
+function pedirLotesFaltantes(items, continuar) {
+  const faltan = items.filter((i) => String(i.descripcion || "").toUpperCase() !== "MUESTRAS" && (!String(i.loteReal || "").trim() || !String(i.loteExportacion || "").trim()));
+  if (!faltan.length) return false;
+  document.getElementById("modalLotesFaltantes")?.remove();
+  const campo = (n, tipo, valor, rotulo) => `<label class="block text-[11px] font-bold text-slate-600">${rotulo}<input data-n="${n}" data-tipo="${tipo}" value="${esc(valor || "")}" autocomplete="off" class="mt-1 w-full border border-amber-400 rounded-lg px-2 py-1.5 text-sm font-bold uppercase" /></label>`;
+  const m = document.createElement("div");
+  m.id = "modalLotesFaltantes";
+  m.className = "fixed inset-0 z-[9999] bg-slate-900/70 flex items-center justify-center p-3";
+  m.innerHTML = `<div class="bg-white rounded-2xl p-4 w-full max-w-lg max-h-[85vh] overflow-y-auto space-y-3" role="dialog" aria-modal="true">
+    <h3 class="font-extrabold text-amber-900">Completa los lotes para cerrar el embarque</h3>
+    ${faltan.map((i, n) => `<div class="border border-slate-200 rounded-xl p-2.5 space-y-2"><b class="text-sm">Pallet ${esc(i.pallet)} · ${esc([i.descripcion, i.talla, i.estiba].filter(Boolean).join(" · "))}</b>
+      <div class="grid grid-cols-2 gap-2">${campo(n, "real", i.loteReal, "Lote real *")}${campo(n, "exp", i.loteExportacion, "Lote exportación *")}</div></div>`).join("")}
+    <p class="hidden text-xs font-bold text-rose-700" data-error></p>
+    <div class="flex gap-2 justify-end"><button type="button" data-no class="px-4 py-2 rounded-xl border border-slate-300 font-bold text-sm">Cancelar</button><button type="button" data-si class="px-4 py-2 rounded-xl bg-teal-700 text-white font-extrabold text-sm">Guardar y seguir</button></div></div>`;
+  document.body.appendChild(m);
+  m.querySelector("[data-no]").onclick = () => m.remove();
+  m.querySelector("[data-si]").onclick = () => {
+    const valores = faltan.map(() => ({}));
+    m.querySelectorAll("input[data-n]").forEach((x) => (valores[x.dataset.n][x.dataset.tipo] = x.value.trim().toUpperCase()));
+    let error = "";
+    faltan.forEach((i, n) => {
+      const v = valores[n], pref = prefijoLote(i.descripcion, i.sinMeta);
+      if (!v.real || !v.exp) error = error || `Pallet ${i.pallet}: faltan lotes.`;
+      else if (!i.loteReal && !loteRealValido(v.real)) error = error || `Pallet ${i.pallet}: lote real no válido (00001-${anioLote()}).`;
+      else if (!i.loteExportacion && pref && !loteExpValido(v.exp, pref)) error = error || `Pallet ${i.pallet}: ${msgFormatoLote(pref)}.`;
+    });
+    if (error) {
+      const e = m.querySelector("[data-error]");
+      e.textContent = "⚠️ " + error;
+      e.classList.remove("hidden");
+      return;
+    }
+    faltan.forEach((i, n) => Object.assign(i, { loteReal: valores[n].real, loteExportacion: valores[n].exp }));
+    m.remove();
+    continuar();
+  };
+  return true;
+}
 function cajasLoteEgreso() {
   const C = palletSeleccionadoObj;
   if (!C) return 0;
@@ -6909,6 +7021,7 @@ function elegirLoteEgreso(C) {
   if ("__TODOS__" === C || Number(U.value) > d) {
     U.value = d;
   }
+  actualizarFaltantesEgreso();
   actualizarVistaPreviaSaldo();
 }
 function egresarTodoElPallet() {
@@ -7534,6 +7647,10 @@ function prepararPreviewIngreso(C) {
     });
     return;
   }
+  if (!Q || !Y) {
+    marcarPendientes([!Q && document.getElementById("loteReal"), !Y && document.getElementById("loteExportacion")], "El lote real y el lote de exportación son obligatorios");
+    return;
+  }
   if (Y && prefijoLoteIngreso() && !loteExpValido(Y, prefijoLoteIngreso())) {
     showToast(`❌ Lote de exportación inválido. Formato: ${msgFormatoLote(prefijoLoteIngreso())}`);
     validarLoteExportacionEnVivo();
@@ -8007,8 +8124,8 @@ function prepararPreviewEgreso(C) {
     M = obtenerFechaHoraActual(),
     T = document.getElementById("motivoEgresoSeleccionado").value,
     v = document.getElementById("numeroSpc").value.trim().toUpperCase(),
-    I = document.getElementById("solicitanteEgresoSpc").value.trim().toUpperCase(),
-    B = document.getElementById("observacionesEgreso").value.trim();
+    I = document.getElementById("solicitanteEgresoSpc").value.trim().toUpperCase().replace(/\|/g, "/"),
+    B = document.getElementById("observacionesEgreso").value.trim().replace(/\|/g, "/");
   if (U <= 0 || U > palletSeleccionadoObj.stockActual) {
     showToast(`⚠️ Cantidad inválida. Stock disponible: ${palletSeleccionadoObj.stockActual} cajas.`);
     return;
@@ -8050,6 +8167,32 @@ function prepararPreviewEgreso(C) {
     marcarPendientes([document.getElementById("numeroSpc")], "Ingresa el Número de SPC / Orden de Retiro");
     return;
   }
+  if (!dosNombres(I)) {
+    marcarPendientes([document.getElementById("solicitanteEgresoSpc")], "Escribe nombre y apellido de quien solicita");
+    return;
+  }
+  if (B.length < 3) {
+    marcarPendientes([document.getElementById("observacionesEgreso")], "La observación es obligatoria");
+    return;
+  }
+  // Ambos lotes son obligatorios: los que falten en el pallet se escriben aquí
+  actualizarFaltantesEgreso();
+  const faltaCampo = (caja, id) => !document.getElementById(caja).classList.contains("hidden") && !document.getElementById("egrFaltanLotes").classList.contains("hidden") ? document.getElementById(id).value.trim().toUpperCase() : null;
+  const nReal = faltaCampo("egrCajaLoteReal", "egrFaltaLoteReal"), nExp = faltaCampo("egrCajaLoteExp", "egrFaltaLoteExp");
+  if ("" === nReal || "" === nExp) {
+    marcarPendientes([document.getElementById("" === nReal ? "egrFaltaLoteReal" : "egrFaltaLoteExp")], "Completa el lote que le falta al pallet");
+    return;
+  }
+  if (nReal && !loteRealValido(nReal)) {
+    showToast(`❌ Lote real inválido. Formato: 5 números + guion + año (ej. 00001-${anioLote()})`);
+    return;
+  }
+  if (nExp && prefijoEgreso() && !loteExpValido(nExp, prefijoEgreso())) {
+    showToast(`❌ Lote de exportación inválido. Formato: ${msgFormatoLote(prefijoEgreso())}`);
+    return;
+  }
+  const loteExpFinal = L || nExp || "",
+    loteRealFinal = nReal || palletSeleccionadoObj.loteReal || "";
   const R = -U,
     N = extraerBloqueYPercha(palletSeleccionadoObj.ubicacion || ""),
     k = calcularConversionesPeso(palletSeleccionadoObj.pesoKg, R),
@@ -8076,8 +8219,8 @@ function prepararPreviewEgreso(C) {
       motivo: `Egreso - ${T}`,
       observaciones: "",
       sinMeta: palletSeleccionadoObj.sinMeta,
-      loteReal: palletSeleccionadoObj.loteReal || "",
-      loteExportacion: L,
+      loteReal: loteRealFinal,
+      loteExportacion: loteExpFinal,
       color: palletSeleccionadoObj.color,
       fechaFabricacion: palletSeleccionadoObj.fechaFabricacion || "",
       usuario: usuarioActual ? usuarioActual.usuario : "",
@@ -8096,7 +8239,7 @@ function prepararPreviewEgreso(C) {
       const X = calcularConversionesPeso(palletSeleccionadoObj.pesoKg, -Q.cajas);
       return Object.assign({}, P, {
         id: P.id + "-L" + (O + 1),
-        loteExportacion: "SIN LOTE" === Q.lote ? "" : Q.lote,
+        loteExportacion: "SIN LOTE" === Q.lote ? nExp || "" : Q.lote,
         cantidadEgreso: -Q.cajas,
         stockReal: S,
         nuevaUbicacion: S > 0 ? P.ubicacionAnterior : "",
@@ -8123,8 +8266,9 @@ function prepararPreviewEgreso(C) {
               <div><span class="text-slate-400 block">Producto:</span><strong>${palletSeleccionadoObj.descripcion}</strong></div>
               <div><span class="text-slate-400 block">Presentación:</span><strong>${palletSeleccionadoObj.presentacion}</strong></div>
               <div><span class="text-slate-400 block">Talla:</span><strong>${palletSeleccionadoObj.talla}</strong></div>
-              <div><span class="text-slate-400 block">Lote exportación:</span><strong>${Z && "__TODOS__" === egrLoteSel ? V.map((Q) => esc(Q.lote) + " (" + Q.cajas + ")").join(" + ") : esc(L || "-")}</strong></div>
-              <div><span class="text-slate-400 block">Lote real:</span><strong>${esc(palletSeleccionadoObj.loteReal || "-")}</strong></div>
+              <div><span class="text-slate-400 block">Lote exportación:</span><strong>${Z && "__TODOS__" === egrLoteSel ? V.map((Q) => esc(Q.lote) + " (" + Q.cajas + ")").join(" + ") : esc(loteExpFinal || "-")}</strong></div>
+              <div><span class="text-slate-400 block">Lote real:</span><strong>${esc(loteRealFinal || "-")}</strong></div>
+              <div><span class="text-slate-400 block">Observación:</span><strong>${esc(B)}</strong></div>
               <div><span class="text-slate-400 block">Referencia:</span><strong>SPC: ${v}</strong></div>
               <div><span class="text-slate-400 block">Solicitante:</span><strong>${I || "-"}</strong></div>
               <div><span class="text-slate-400 block">Documento N°:</span><strong>${A || "N/A"}</strong></div>
@@ -8138,7 +8282,7 @@ function prepararPreviewEgreso(C) {
     "✅ Confirmar y Guardar Definitivo",
     async () => {
       // El formulario se vacía antes de esperar el número: así no se puede guardar dos veces lo mismo
-      ["cantidadEgresoInput", "numeroSpc", "observacionesEgreso"].forEach((i) => (document.getElementById(i).value = ""));
+      ["cantidadEgresoInput", "numeroSpc", "solicitanteEgresoSpc", "observacionesEgreso", "egrFaltaLoteReal", "egrFaltaLoteExp"].forEach((i) => (document.getElementById(i).value = ""));
       const Q = await codigoDiaEgreso(),
         O = [`SPC: ${v}${Q ? " | DOC: " + Q : ""}${I ? " | SOL: " + I : ""}`, B].filter(Boolean).join(" | ");
       y.forEach((X) => (X.observaciones = O));
@@ -8224,6 +8368,7 @@ const COLUMNAS_MOV_PDF = {
     "#",
     "Tipo de congelación<br/>Freezing type",
     "Pallet",
+    "Fecha y hora ingreso<br/>Received",
     "Producto<br/>Product",
     "Presentación<br/>Packing",
     "Talla<br/>Size",
@@ -8233,7 +8378,7 @@ const COLUMNAS_MOV_PDF = {
     "Metabisulfito<br/>Metabisulfite",
     "Lote real<br/>Real lot",
     "Lote exportación<br/>Export lot",
-    "Ubicación<br/>Location",
+    "Ubicación de ingreso<br/>Receiving location",
     "Observación<br/>Remarks",
     "Usuario<br/>User",
     "Cajas<br/>Boxes",
@@ -8245,6 +8390,8 @@ const COLUMNAS_MOV_PDF = {
     "#",
     "N° SPC<br/>SPC No.",
     "Pallet",
+    "Fecha y hora ingreso<br/>Received",
+    "Ubicación de ingreso<br/>Receiving location",
     "Producto<br/>Product",
     "Presentación<br/>Packing",
     "Talla<br/>Size",
@@ -8262,6 +8409,51 @@ const COLUMNAS_MOV_PDF = {
     "Observación<br/>Remarks",
   ],
 };
+// Cuándo ingresó el pallet y en qué ubicación se dejó. Al moverlo, la fila del ingreso perdía la ubicación:
+// se toma del recorrido o de la ubicación anterior del primer movimiento posterior.
+function datosIngreso() {
+  const porPallet = {}, fecha = (r) => String((Number(r.cantidadIngreso) > 0 ? r.fechaIngreso : r.fechaEgreso || r.fechaIngreso) || "");
+  regsInf().forEach((r) => {
+    const k = clavePallet(r.pallet);
+    if (k) (porPallet[k] = porPallet[k] || []).push(r);
+  });
+  Object.values(porPallet).forEach((l) => l.sort((a, b) => fecha(a).localeCompare(fecha(b))));
+  const ubicDe = (l, i) => {
+    const r = l[i];
+    const propia = r.nuevaUbicacion || r.ubicacionAnterior;
+    if (propia) return propia;
+    for (let j = i + 1; j < l.length; j++) {
+      const x = l[j], rec = String(x.observaciones || "").match(/RECORRIDO: ([^|]+)/);
+      if (rec && !rec[1].trim().startsWith("…")) return rec[1].split(">")[0].trim();
+      if (x.ubicacionAnterior) return x.ubicacionAnterior;
+      if (x.nuevaUbicacion && !esReub(x)) return x.nuevaUbicacion;
+    }
+    return "";
+  };
+  return (reg) => {
+    const l = porPallet[clavePallet(reg.pallet)] || [];
+    let i = l.indexOf(reg);
+    if (i < 0) i = l.findIndex((x) => x.id === reg.id);
+    if (!esIngresoModulo(reg)) {
+      // Egreso: el primer ingreso del ciclo en que estaba el pallet (hasta agotarse no cambia de ciclo)
+      const hasta = i < 0 ? l.length : i;
+      let primero = -1, saldo = 0;
+      for (let j = 0; j < hasta; j++) {
+        if (normMotivo(l[j].motivo).includes("CONSOLIDACION")) continue;
+        const e = Number(l[j].cantidadIngreso || 0);
+        if (primero < 0 && esIngresoModulo(l[j])) primero = j;
+        saldo += e - Math.abs(Number(l[j].cantidadEgreso || 0));
+        if (saldo <= 0 && primero >= 0) { primero = -1; saldo = 0; }
+      }
+      i = primero;
+    }
+    return i < 0 || !l[i] ? { fecha: "", ubicacion: "" } : { fecha: String(l[i].fechaIngreso || ""), ubicacion: ubicDe(l, i) };
+  };
+}
+const fechaHoraCorta = (f) => {
+  const s = String(f || "");
+  return s.length >= 10 ? `${s.slice(8, 10)}/${s.slice(5, 7)}/${s.slice(2, 4)}${s.length >= 16 ? " " + s.slice(11, 16) : ""}` : s || "-";
+};
 function generarPdfReporteIngresos(C) {
   const U = C ? C.fechaRef : fechaFiltroGlobal || obtenerFechaHoyISO(),
     M = C ? C.periodoTxt : U,
@@ -8270,7 +8462,7 @@ function generarPdfReporteIngresos(C) {
     showToast(`⚠️ No hay ingresos registrados para ${M}.`);
     return;
   }
-  const g = tokenDeInforme("ING", U);
+  const g = tokenDeInforme("ING", U), ingresoDe = datosIngreso();
   let v = 0,
     I = 0,
     B = 0,
@@ -8312,7 +8504,7 @@ function generarPdfReporteIngresos(C) {
           ),
         td = (v) => '<td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">' + v + "</td>";
       return (
-        '<tr style="background:#e0f2fe; font-weight:bold;"><td colspan="15" style="border:1px solid #cbd5e1; padding:4px; text-align:right;">Subtotal ' +
+        '<tr style="background:#e0f2fe; font-weight:bold;"><td colspan="16" style="border:1px solid #cbd5e1; padding:4px; text-align:right;">Subtotal ' +
         esc(tipo) +
         ":</td>" +
         td(x.c.toLocaleString()) +
@@ -8338,6 +8530,7 @@ function generarPdfReporteIngresos(C) {
             <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${Y + 1}</td>
             <td ${Z}>${"<strong>" + esc(k.tipoCongelacion || "-") + "</strong>"}</td>
             <td style="border:1px solid #cbd5e1; padding:4px; font-weight:bold;">${esc(k.pallet || "-")}</td>
+            <td style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;">${esc(fechaHoraCorta(k.fechaIngreso))}</td>
             <td ${Z}>${esc(k.descripcion || "-")}</td>
             <td ${Z}>${esc(k.presentacion || "-")}</td>
             <td ${Z}>${esc(k.talla || "-")}</td>
@@ -8347,7 +8540,7 @@ function generarPdfReporteIngresos(C) {
             <td ${Z}>${esc(textoMeta(k.sinMeta))}</td>
             <td style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;">${esc(k.loteReal || "-")}</td>
             <td style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;">${esc(k.loteExportacion || "-")}</td>
-            <td ${Z}>${esc(k.nuevaUbicacion || k.ubicacionAnterior || "-")}</td>
+            <td ${Z}>${esc(ingresoDe(k).ubicacion || "-")}</td>
             <td ${y}>${
               P
                 ? "🚫 " +
@@ -8392,7 +8585,7 @@ function generarPdfReporteIngresos(C) {
             </thead>
             <tbody>${R}
               <tr style="background:#e2e8f0; font-weight:bold;">
-                <td colspan="15" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
+                <td colspan="16" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${v.toLocaleString()}</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${formatearKilosStr(I)}</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${B.toFixed(2)}</td>
@@ -8431,6 +8624,7 @@ function generarReporteEgresos(C) {
         .join(" | "),
     Z = 'style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top;"',
     L = 'style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right; vertical-align:top;"';
+  const ingresoDe = datosIngreso();
   let R = 0,
     N = 0,
     k = 0,
@@ -8459,6 +8653,8 @@ function generarReporteEgresos(C) {
           <td ${Z}>${H + 1}</td>
           <td ${Z}>${esc(I(X.observaciones, "SPC") || "-")}</td>
           <td ${Z}><strong>${esc(X.pallet || "-")}</strong></td>
+          <td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top; white-space:nowrap;">${esc(fechaHoraCorta(ingresoDe(X).fecha))}</td>
+          <td ${Z}>${esc(ingresoDe(X).ubicacion || "-")}</td>
           <td ${Z}>${esc(X.descripcion || "-")}</td>
           <td ${Z}>${esc(X.presentacion || "-")}</td>
           <td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top; white-space:nowrap;">${esc(X.talla || "-")}</td>
@@ -8504,7 +8700,7 @@ function generarReporteEgresos(C) {
         <table style="width:100%; border-collapse:collapse; font-size:7.6px;">
           <thead><tr>${S}</tr></thead>
           <tbody>${P}
-          <tr style="background:#ffe4e6; font-weight:bold;"><td colspan="11" style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;">TOTAL EGRESADO / TOTAL DISPATCHED:</td>
+          <tr style="background:#ffe4e6; font-weight:bold;"><td colspan="13" style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;">TOTAL EGRESADO / TOTAL DISPATCHED:</td>
             <td ${L}>${R.toLocaleString()}</td><td ${L}>${formatearKilosStr(N)}</td><td ${L}>${k.toFixed(2)}</td><td ${L}>${Y.toFixed(3)}</td><td colspan="3" ${Z}></td></tr></tbody>
         </table>
         <table class="no-cortar" style="border-collapse:collapse; font-size:8.5px; margin-top:10px; min-width:40%; page-break-inside:avoid;">
@@ -9479,6 +9675,7 @@ function prepararPreviewEmbarque() {
     ))
   )
     return;
+  if (pedirLotesFaltantes(itemsEmbarqueActual, prepararPreviewEmbarque)) return;
   const C = document.getElementById("embContenedor").value.trim().toUpperCase(),
     U = document.getElementById("embCliente").value.trim().toUpperCase(),
     M = document.getElementById("embTermografo").value.trim().toUpperCase(),
@@ -9662,34 +9859,19 @@ function prepararPreviewEmbarque() {
         F = obtenerSiguienteSecuencial("RES"),
         G = calcularMapaPallets(),
         K = {},
-        J = [],
+        J = lineasEmbarque(itemsEmbarqueActual).sort(
+          (a, b) => obtenerNumeroFila(a.estiba) - obtenerNumeroFila(b.estiba) || String(a.pallet).localeCompare(String(b.pallet)),
+        ),
         q = {};
-      itemsEmbarqueActual.forEach((m2) => {
-        const m3 = clavePallet(m2.pallet);
-        if (undefined === q[m3]) {
-          q[m3] = J.length;
-          J.push({
-            ...m2,
-            lotes: [m2.loteExportacion || ""],
-            estibas: [m2.estiba || ""],
-          });
-          return;
-        }
-        const m4 = J[q[m3]];
-        m4.cajasCargar += m2.cajasCargar;
-        if (!m4.lotes.includes(m2.loteExportacion || "")) {
-          m4.lotes.push(m2.loteExportacion || "");
-        }
-        if (!m4.estibas.includes(m2.estiba || "")) {
-          m4.estibas.push(m2.estiba || "");
-        }
-      });
+      // Total que sale de cada pallet (puede ir repartido en varias filas o lotes)
       J.forEach((m2) => {
-        m2.loteExportacion = m2.lotes.filter(Boolean).join(" / ") || "SIN LOTE";
-        m2.estiba = m2.estibas.filter(Boolean).join(" / ");
+        const m3 = clavePallet(m2.pallet);
+        q[m3] = q[m3] || { pallet: m2.pallet, cajasCargar: 0 };
+        q[m3].cajasCargar += m2.cajasCargar;
+        m2.loteExportacion = m2.loteExportacion || "SIN LOTE";
       });
       // Si los pallets ya no tienen esas cajas, este embarque ya se descontó: no se vuelve a descontar
-      const faltan = J.filter((m2) => {
+      const faltan = Object.values(q).filter((m2) => {
         const p = G[clavePallet(m2.pallet)];
         return !p || Number(p.stockActual || 0) < m2.cajasCargar;
       });
@@ -9726,13 +9908,13 @@ function prepararPreviewEmbarque() {
           m7 = extraerBloqueYPercha(m2.ubicacionActual || ""),
           m8 = calcularConversionesPeso(m2.pesoKg, m4),
           m9 =
-            `CONTENEDOR: ${C} | CONTRATO: ${Z} | DESTINO: ${L} | EQUIPO: ${R} | DOC: ${W} | ESTIBA: ${m2.estiba.toUpperCase()} | SELLOS: ${T} | TERM: ${M} | CTRL: ${I} | SUP: ${B} | INSP. CALIDAD: ${V}` +
+            `CONTENEDOR: ${C} | CONTRATO: ${Z} | DESTINO: ${L} | EQUIPO: ${R} | DOC: ${W} | ESTIBA: ${String(m2.estiba || "").toUpperCase()} | SELLOS: ${T} | TERM: ${M} | CTRL: ${I} | SUP: ${B} | INSP. CALIDAD: ${V}` +
             (k ? ` | PI: ${k.pi}` + (Y ? ` | OBS PI: ${Y}` : "") : "");
         return {
           id: `MOV-${Date.now()}-${m3}`,
           sku: "",
           ubicacionAnterior: m2.ubicacionActual || "",
-          nuevaUbicacion: m6 > 0 ? "PREEMBARQUE" : "",
+          nuevaUbicacion: (G[m5] ? G[m5].stockActual : 0) - q[m5].cajasCargar > 0 ? "PREEMBARQUE" : "",
           descripcion: m2.descripcion,
           pallet: m2.pallet,
           pesoKg: m2.pesoKg || "",
@@ -9779,8 +9961,8 @@ function prepararPreviewEmbarque() {
       await persistirRegistros(m0);
       await registrarCargaContenedor(C, {
         estado: P,
-        cajas: S,
-        libras: Number(Q.toFixed(2)),
+        cajas: J.reduce((a, x) => a + x.cajasCargar, 0),
+        libras: Number(J.reduce((a, x) => a + x.libras, 0).toFixed(2)),
         pallets: new Set(itemsEmbarqueActual.map((m2) => clavePallet(m2.pallet))).size,
         docEmbarque: W,
         cliente: U || "",
@@ -14780,7 +14962,7 @@ function generarPdfResumenSemanal(per) {
         return W ? W[1].trim() : "";
       },
       S = Math.abs(Number(b.cantidadEgreso)),
-      Q = [clavePallet(b.pallet), z("DOC"), String(b.loteExportacion || "").toUpperCase(), S].join("|");
+      Q = [clavePallet(b.pallet), z("DOC"), String(b.loteExportacion || "").toUpperCase(), S, z("ESTIBA").toUpperCase()].join("|");
     if (U.has(Q)) return;
     U.add(Q);
     const f = normCont(z("CONTENEDOR") || extraerContenedorDeRegistro(b) || ""),
@@ -14880,7 +15062,7 @@ function generarPdfResumenSemanal(per) {
             A("Cantidad<br/>Cartons"),
             A("Kilos<br/>Kg"),
             A("Libras<br/>Lbs"),
-            A("Metabisulfito<br/>Metabisulfite"),
+            A("Tratamiento<br/>Treatment"),
             A("Clase<br/>Grade"),
             A("Color"),
             A("Observación<br/>Remarks"),
@@ -15004,7 +15186,7 @@ function construirEncabezadoIsoPdf(C, U, d = "FOR-BD-007", M = "20/03/2026") {
 }
 function consolidarEstibaPorFila(C) {
   const U = {};
-  C.forEach((d) => {
+  lineasEmbarque(C).forEach((d) => {
     const M = d.estiba || "SIN FILA",
       T = (U[M] = U[M] || {
         fila: M,
@@ -15015,7 +15197,7 @@ function consolidarEstibaPorFila(C) {
       }),
       g = String(d.loteExportacion || "SIN LOTE").toUpperCase(),
       v = textoMeta(d.sinMeta),
-      I = [g, d.descripcion, d.presentacion, d.talla, d.clase, v].map((V) => String(V || "").toUpperCase()).join("|"),
+      I = [g, d.descripcion, d.presentacion, d.talla, d.clase, d.color, v].map((V) => String(V || "").toUpperCase()).join("|"),
       u = (T.grupos[I] = T.grupos[I] || {
         lote: g,
         producto: d.descripcion,
@@ -15023,15 +15205,12 @@ function consolidarEstibaPorFila(C) {
         talla: d.talla,
         clase: d.clase || "-",
         meta: v,
-        colores: new Set(),
+        color: d.color || "-",
         cajas: 0,
         kilos: 0,
         libras: 0,
       }),
-      B = calcularConversionesPeso(d.pesoKg, d.cajasCargar);
-    if (d.color) {
-      u.colores.add(d.color);
-    }
+      B = d;
     u.cajas += d.cajasCargar;
     u.kilos += B.kilos;
     u.libras += B.libras;
@@ -15044,7 +15223,8 @@ function consolidarEstibaPorFila(C) {
     .map((d) => ({
       ...d,
       grupos: Object.values(d.grupos).sort(
-        (M, T) => M.lote.localeCompare(T.lote) || ordenTalla(M.talla) - ordenTalla(T.talla) || String(M.producto).localeCompare(String(T.producto)),
+        (M, T) =>
+          M.lote.localeCompare(T.lote) || ordenTalla(M.talla) - ordenTalla(T.talla) || String(M.producto).localeCompare(String(T.producto)) || String(M.color).localeCompare(String(T.color)),
       ),
     }));
 }
@@ -15082,7 +15262,7 @@ function generarPdfEmbarqueDetallado() {
             <td ${T}>${esc(V.presentacion)}</td>
             <td style="border:1px solid #cbd5e1; padding:5px; font-weight:bold;">${esc(V.talla)}</td>
             <td style="border:1px solid #cbd5e1; padding:5px; text-align:center; font-weight:bold;">${esc(V.clase)}</td>
-            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${esc([...V.colores].join(" / ") || "-")}</td>
+            <td style="border:1px solid #cbd5e1; padding:5px; text-align:center;">${esc(V.color)}</td>
             <td style="border:1px solid #cbd5e1; padding:5px;">${esc(V.meta)}</td>
             <td style="border:1px solid #cbd5e1; padding:5px; font-weight:bold;">${esc(V.lote)}</td>
             <td ${g}><strong>${V.cajas.toLocaleString()}</strong></td>
@@ -15136,8 +15316,8 @@ function generarPdfEmbarqueDetallado() {
                 <th style="border:1px solid #0f172a; padding:5px;">Talla<br/>Size</th>
                 <th style="border:1px solid #0f172a; padding:5px;">Clase<br/>Grade</th>
                 <th style="border:1px solid #0f172a; padding:5px;">Color<br/>Color</th>
-                <th style="border:1px solid #0f172a; padding:5px;">Metabisulfito<br/>Metabisulfite</th>
-                <th style="border:1px solid #0f172a; padding:5px;">Lote Exp.<br/>Export Lot</th>
+                <th style="border:1px solid #0f172a; padding:5px;">Tratamiento<br/>Treatment</th>
+                <th style="border:1px solid #0f172a; padding:5px;">Lote Exportación<br/>Export Lot</th>
                 <th style="border:1px solid #0f172a; padding:5px; text-align:right;">Cajas<br/>Boxes</th>
                 <th style="border:1px solid #0f172a; padding:5px; text-align:right;">Kilos<br/>Kg</th>
                 <th style="border:1px solid #0f172a; padding:5px; text-align:right;">Libras<br/>Lbs</th>
@@ -15176,133 +15356,116 @@ function generarPdfEmbarqueResumen() {
     showToast("⚠️ Agrega pallets al contenedor o cierra un embarque primero.");
     return;
   }
-  const U = {};
-  let M = 0,
-    T = 0,
-    g = 0;
-  C.items.forEach((Y) => {
-    const A = obtenerClaveCompuesta4Campos(Y) + "|" + textoMeta(Y.sinMeta),
-      b = calcularConversionesPeso(Y.pesoKg, Y.cajasCargar);
-    if (!U[A]) {
-      U[A] = {
-        producto: Y.descripcion,
-        presentacion: Y.presentacion,
-        talla: Y.talla,
-        meta: textoMeta(Y.sinMeta),
-        lote: Y.loteExportacion || "SIN LOTE",
-        palletsSet: new Set(),
-        cajas: 0,
-        kilos: 0,
-        libras: 0,
-      };
-    }
-    U[A].palletsSet.add(Y.pallet);
-    U[A].cajas += Y.cajasCargar;
-    U[A].kilos += b.kilos;
-    U[A].libras += b.libras;
-    M += Y.cajasCargar;
-    T += b.kilos;
-    g += b.libras;
+  const lineas = lineasEmbarque(C.items),
+    mayus = (v) => String(v || "").trim().toUpperCase(),
+    sumar = (mapa, clave, base, x) => {
+      let g = mapa.get(clave);
+      if (!g) mapa.set(clave, (g = Object.assign({ cajas: 0, kilos: 0, libras: 0 }, base)));
+      g.cajas += x.cajasCargar;
+      g.kilos += x.kilos;
+      g.libras += x.libras;
+    },
+    porLote = new Map(),
+    porPallet = new Map(),
+    porTalla = new Map(),
+    porFila = new Map(),
+    total = new Map();
+  lineas.forEach((x) => {
+    const base = {
+      producto: x.descripcion || "-",
+      presentacion: x.presentacion || "-",
+      talla: x.talla || "-",
+      clase: x.clase || "-",
+      color: x.color || "-",
+      meta: textoMeta(x.sinMeta),
+      lote: x.loteExportacion || "SIN LOTE",
+      real: x.loteReal || "-",
+      pallet: x.pallet,
+      fila: x.estiba || "-",
+    };
+    const comunes = [base.producto, base.presentacion, base.talla, base.meta, base.clase, base.color];
+    sumar(porLote, comunes.concat(base.lote).map(mayus).join("|"), base, x);
+    sumar(porPallet, comunes.concat(base.fila, base.pallet, base.real).map(mayus).join("|"), base, x);
+    sumar(porTalla, mayus(base.talla), {}, x);
+    sumar(porFila, mayus(base.fila), {}, x);
+    sumar(total, "T", {}, x);
   });
-  const v = Object.values(U).sort(
-      (Y, A) =>
-        ordenTalla(Y.talla) - ordenTalla(A.talla) || String(Y.talla).localeCompare(String(A.talla)) || String(Y.lote).localeCompare(String(A.lote)),
+  const T = total.get("T"),
+    nPallets = new Set(lineas.map((x) => clavePallet(x.pallet))).size,
+    td = (v, extra) => `<td style="border:1px solid #cbd5e1; padding:4px; ${extra || ""}">${esc(v)}</td>`,
+    num = (v, negrita) => `<td style="border:1px solid #cbd5e1; padding:4px; text-align:right;${negrita ? " font-weight:bold;" : ""}">${v}</td>`,
+    sub = (v) => `<td style="border:1px solid #94a3b8; padding:5px; text-align:right; font-weight:bold;">${v}</td>`,
+    th = (t, color, der) => `<th style="border:1px solid ${color}; padding:5px;${der ? " text-align:right;" : ""}">${t}</th>`,
+    // Consolidado: el orden de columnas pedido termina en Total Cajas, Libras, Kilos
+    consolidado = [...porLote.values()].sort(
+      (a, b) =>
+        ordenTalla(a.talla) - ordenTalla(b.talla) ||
+        String(a.talla).localeCompare(String(b.talla)) ||
+        String(a.lote).localeCompare(String(b.lote)) ||
+        String(a.producto).localeCompare(String(b.producto)) ||
+        String(a.color).localeCompare(String(b.color)),
     ),
-    I = {};
-  v.forEach((Y) => {
-    const A = (I[Y.talla] = I[Y.talla] || {
-      n: 0,
-      cajas: 0,
-      kilos: 0,
-      libras: 0,
-    });
-    A.n++;
-    A.cajas += Y.cajas;
-    A.kilos += Y.kilos;
-    A.libras += Y.libras;
-  });
-  const B = 'style="border:1px solid #94a3b8; padding:5px; text-align:right; font-weight:bold;"',
-    V = v
-      .map((Y, A) => {
-        const b = !v[A + 1] || v[A + 1].talla !== Y.talla,
-          P = I[Y.talla];
-        return `
-        <tr>
-          <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${'<span style="white-space:nowrap">' + (A + 1) + "</span>"}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:bold;">${Y.producto}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px;">${Y.presentacion}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:bold;">${'<span style="white-space:nowrap">' + Y.talla + "</span>"}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; font-weight:bold;">${'<span style="white-space:nowrap">' + Y.lote + "</span>"}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px;">${esc(Y.meta)}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; text-align:center;">${Y.palletsSet.size}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; text-align:right; font-weight:bold;">${Y.cajas.toLocaleString()}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${formatearKilosStr(Y.kilos)}</td>
-          <td style="border:1px solid #cbd5e1; padding:6px; text-align:right;">${Y.libras.toFixed(2)}</td>
-        </tr>${
-          b
-            ? `
-        <tr style="background:#e0f2fe;"><td colspan="7" ${B}>Subtotal talla / Size subtotal ${'<span style="white-space:nowrap">' + esc(Y.talla) + "</span>"}</td>
-          <td ${B}>${P.cajas.toLocaleString()}</td><td ${B}>${formatearKilosStr(P.kilos)}</td><td ${B}>${P.libras.toFixed(2)}</td></tr>`
-            : ""
-        }`;
+    filasConsolidado = consolidado
+      .map((g, i) => {
+        const fin = !consolidado[i + 1] || mayus(consolidado[i + 1].talla) !== mayus(g.talla),
+          s = porTalla.get(mayus(g.talla));
+        return (
+          "<tr>" +
+          td(g.producto, "font-weight:bold;") + td(g.presentacion) + td(g.talla, "font-weight:bold; white-space:nowrap;") +
+          td(g.lote, "font-weight:bold; white-space:nowrap;") + td(g.meta) + td(g.clase, "text-align:center;") + td(g.color, "text-align:center;") +
+          num(g.cajas.toLocaleString(), true) + num(g.libras.toFixed(2)) + num(formatearKilosStr(g.kilos)) +
+          "</tr>" +
+          (fin
+            ? `<tr style="background:#e0f2fe;"><td colspan="7" style="border:1px solid #94a3b8; padding:5px; text-align:right; font-weight:bold;">Subtotal talla / Size subtotal ${esc(g.talla)}</td>` +
+              sub(s.cajas.toLocaleString()) + sub(s.libras.toFixed(2)) + sub(formatearKilosStr(s.kilos)) + "</tr>"
+            : "")
+        );
       })
       .join(""),
-    Z = 'style="border:1px solid #cbd5e1; padding:4px;"',
-    L = 'style="border:1px solid #cbd5e1; padding:4px; text-align:right;"',
-    R = 'style="border:1px solid #334155; padding:4px;"',
-    N = `
-          <table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:16px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">DETALLE DE PALLETS DEL EMBARQUE / PALLETS USED IN THIS SHIPMENT</caption>
+    detalle = [...porPallet.values()].sort(
+      (a, b) => obtenerNumeroFila(a.fila) - obtenerNumeroFila(b.fila) || String(a.pallet).localeCompare(String(b.pallet), undefined, { numeric: true }),
+    ),
+    filasDetalle = detalle
+      .map((g, i) => {
+        const fin = !detalle[i + 1] || mayus(detalle[i + 1].fila) !== mayus(g.fila),
+          s = porFila.get(mayus(g.fila));
+        return (
+          "<tr>" +
+          td(g.pallet, "font-weight:bold; white-space:nowrap;") + td(g.fila, "white-space:nowrap;") + td(g.producto) + td(g.presentacion) +
+          td(g.talla, "white-space:nowrap;") + td(g.clase, "text-align:center;") + td(g.color, "text-align:center;") + td(g.meta) + td(g.real, "white-space:nowrap;") +
+          num(g.cajas.toLocaleString(), true) + num(formatearKilosStr(g.kilos)) + num(g.libras.toFixed(2)) +
+          "</tr>" +
+          (fin
+            ? `<tr style="background:#e2e8f0;"><td colspan="9" style="border:1px solid #94a3b8; padding:5px; text-align:right; font-weight:bold;">SUBTOTAL ${esc(mayus(g.fila))} / ROW SUBTOTAL</td>` +
+              sub(s.cajas.toLocaleString()) + sub(formatearKilosStr(s.kilos)) + sub(s.libras.toFixed(2)) + "</tr>"
+            : "")
+        );
+      })
+      .join(""),
+    tablaDetalle = `
+          <table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:16px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">DETALLE POR PALLET / DETAIL BY PALLET (${nPallets} pallets)</caption>
             <thead><tr style="background:#334155; color:#fff;">
-              <th ${R}>#</th><th ${R}>Pallet</th><th ${R}>Fila<br/>Row</th><th ${R}>Descripción<br/>Product</th><th ${R}>Presentación<br/>Packing</th>
-              <th ${R}>Talla<br/>Size</th><th ${R}>Clase<br/>Grade</th><th ${R}>Color</th><th ${R}>Metabisulfito<br/>Metabisulfite</th><th ${R}>Lote real<br/>Real lot</th><th ${R}>Lote Exp.<br/>Export lot</th>
-              <th ${R}>Cajas<br/>Boxes</th><th ${R}>Kilos</th><th ${R}>Libras<br/>Lbs</th>
+              ${["Número<br/>Pallet", "Fila<br/>Row", "Producto<br/>Product", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color", "Tratamiento<br/>Treatment", "Lote real<br/>Real lot"].map((t) => th(t, "#334155")).join("")}
+              ${["Cajas<br/>Boxes", "Kilos<br/>Kg", "Libras<br/>Lbs"].map((t) => th(t, "#334155", true)).join("")}
             </tr></thead>
-            <tbody>${[...C.items]
-              .sort(
-                (Y, A) =>
-                  obtenerNumeroFila(Y.estiba) - obtenerNumeroFila(A.estiba) ||
-                  ordenTalla(Y.talla) - ordenTalla(A.talla) ||
-                  String(Y.pallet).localeCompare(String(A.pallet)),
-              )
-              .map((Y, A) => {
-                const b = calcularConversionesPeso(Y.pesoKg, Y.cajasCargar);
-                return `<tr>
-          <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${'<span style="white-space:nowrap">' + (A + 1) + "</span>"}</td>
-          <td style="border:1px solid #cbd5e1; padding:4px; font-weight:bold;">${'<span style="white-space:nowrap">' + esc(Y.pallet) + "</span>"}</td>
-          <td ${Z}>${esc(Y.estiba || "-")}</td>
-          <td ${Z}>${esc(Y.descripcion)}</td>
-          <td ${Z}>${esc(Y.presentacion)}</td>
-          <td ${Z}>${'<span style="white-space:nowrap">' + esc(Y.talla) + "</span>"}</td>
-          <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(Y.clase || "-")}</td>
-          <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(Y.color || "-")}</td>
-          <td ${Z}>${esc(textoMeta(Y.sinMeta))}</td>
-          <td ${Z}>${'<span style="white-space:nowrap">' + esc(Y.loteReal || "-") + "</span>"}</td>
-          <td ${Z}>${'<span style="white-space:nowrap">' + esc(Y.loteExportacion || "-") + "</span>"}</td>
-          <td ${L}><strong>${Number(Y.cajasCargar).toLocaleString()}</strong></td>
-          <td ${L}>${formatearKilosStr(b.kilos)}</td>
-          <td ${L}>${b.libras.toFixed(2)}</td>
-        </tr>`;
-              })
-              .join("")}</tbody>
-            <tfoot><tr style="background:#e2e8f0; font-weight:bold;">
-              <td colspan="11" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL (${new Set(C.items.map((Y) => clavePallet(Y.pallet))).size} pallets):</td>
-              <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${M.toLocaleString()}</td>
-              <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${formatearKilosStr(T)}</td>
-              <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${g.toFixed(2)}</td>
+            <tbody>${filasDetalle}</tbody>
+            <tfoot><tr style="background:#cbd5e1; font-weight:bold;">
+              <td colspan="9" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL</td>
+              ${sub(T.cajas.toLocaleString()) + sub(formatearKilosStr(T.kilos)) + sub(T.libras.toFixed(2))}
             </tr></tfoot>
           </table>`,
     k = `
         <div style="font-family: Arial, sans-serif; color: #0f172a;">
           ${construirEncabezadoIsoPdf(
             "RESUMEN CONSOLIDADO DE EMBARQUE<br/><span style='font-size:11px; color:#0077B6;'>SHIPPING CONSOLIDATED PACKING SUMMARY</span>",
-            "Consolidado por Lote y Talla + Detalle de Pallets / Summary by Lot & Size + Pallet Detail",
+            "Consolidado por Lote y Talla + Detalle por Pallet / Summary by Lot & Size + Pallet Detail",
             "FOR-BD-007",
             "20/03/2026",
           )}
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:4px 2px; border-bottom:1px solid #cbd5e1;">
-            <div style="font-size:12px; font-weight:bold; color:#0077B6;">N° ${C.secuencialResumen}</div>
-            <div style="font-size:10px;">Fecha/Hora · Date/Time: <strong>${C.fechaHora}</strong></div>
+            <div style="font-size:12px; font-weight:bold; color:#0077B6;">N° ${esc(C.secuencialResumen)}</div>
+            <div style="font-size:10px;">Fecha/Hora · Date/Time: <strong>${esc(C.fechaHora)}</strong></div>
           </div>
 
           <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:10px;">
@@ -15311,55 +15474,43 @@ function generarPdfEmbarqueResumen() {
               <td style="border:1px solid #cbd5e1; padding:6px; background:#eef2ff;"><strong>Booking:</strong> ${esc(C.booking || "-")}</td>
             </tr>
             <tr>
-              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><strong>Contenedor / Container:</strong> ${C.contenedor}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><strong>Contenedor / Container:</strong> ${esc(C.contenedor)}</td>
               <td style="border:1px solid #cbd5e1; padding:6px; background:#f8fafc;"><strong>Cliente / Customer:</strong> ${esc(C.cliente)}<br/><strong>Destino / Destination port:</strong> ${esc(C.destino || "-")}</td>
             </tr>
             <tr>
               <td style="border:1px solid #cbd5e1; padding:6px;">${htmlSellosPdf(C.sellos)}</td>
-              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Termógrafo / Data Logger:</strong> ${C.termografo}</td>
+              <td style="border:1px solid #cbd5e1; padding:6px;"><strong>Termógrafo / Data Logger:</strong> ${esc(C.termografo)}</td>
             </tr>
             <tr>
               <td colspan="2" style="border:1px solid #cbd5e1; padding:6px;"><strong>Equipo de trabajo / Work team:</strong> ${esc(C.equipo || "-")}</td>
             </tr>
           </table>
 
-          <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:16px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">CONSOLIDADO POR LOTE Y TALLA / SUMMARY BY LOT & SIZE</caption>
+          <table style="width:100%; border-collapse:collapse; font-size:9px; margin-bottom:16px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">CONSOLIDADO POR LOTE Y TALLA / SUMMARY BY LOT & SIZE</caption>
             <thead>
               <tr style="background:#0077B6; color:#ffffff;">
-                <th style="border:1px solid #0077B6; padding:6px;">#</th>
-                <th style="border:1px solid #0077B6; padding:6px;">Descripción producto<br/>Product description</th>
-                <th style="border:1px solid #0077B6; padding:6px;">Presentación<br/>Packing</th>
-                <th style="border:1px solid #0077B6; padding:6px;">Talla<br/>Size</th>
-                <th style="border:1px solid #0077B6; padding:6px;">Lote Exp.<br/>Export Lot</th>
-                <th style="border:1px solid #0077B6; padding:6px;">Metabisulfito<br/>Metabisulfite</th>
-                <th style="border:1px solid #0077B6; padding:6px;">Pallets<br/>Pallets</th>
-                <th style="border:1px solid #0077B6; padding:6px; text-align:right;">Total Cajas<br/>Total Boxes</th>
-                <th style="border:1px solid #0077B6; padding:6px; text-align:right;">Total Kilos<br/>Total Kg</th>
-                <th style="border:1px solid #0077B6; padding:6px; text-align:right;">Total Libras<br/>Total Lbs</th>
+                ${["Producto<br/>Product", "Presentación<br/>Packing", "Talla<br/>Size", "Lote Exportación<br/>Export Lot", "Tratamiento<br/>Treatment", "Clase<br/>Grade", "Color"].map((t) => th(t, "#0077B6")).join("")}
+                ${["Total Cajas<br/>Total Boxes", "Libras<br/>Lbs", "Kilos<br/>Kg"].map((t) => th(t, "#0077B6", true)).join("")}
               </tr>
             </thead>
-            <tbody>${V}</tbody>
+            <tbody>${filasConsolidado}</tbody>
             <tfoot>
               <tr style="background:#e2e8f0; font-weight:bold;">
-                <td colspan="7" style="border:1px solid #94a3b8; padding:6px; text-align:right;">TOTAL GENERAL / GRAND TOTAL:</td>
-                <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${M.toLocaleString()}</td>
-                <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${formatearKilosStr(T)}</td>
-                <td style="border:1px solid #94a3b8; padding:6px; text-align:right;">${g.toFixed(2)}</td>
+                <td colspan="7" style="border:1px solid #94a3b8; padding:6px; text-align:right;">TOTAL EMBARCADO / TOTAL SHIPPED:</td>
+                ${sub(T.cajas.toLocaleString()) + sub(T.libras.toFixed(2)) + sub(formatearKilosStr(T.kilos))}
               </tr>
             </tfoot>
           </table>
-
-          ${N}
-
-          <div style="display:flex; justify-content:space-between; margin-top:38px; font-size:9.5px; text-align:center; gap:8px;">
+          ${tablaDetalle}
+          <div style="display:flex; justify-content:space-between; margin-top:34px; font-size:9.5px; text-align:center; gap:8px;">
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;">
-              <strong>${C.controlador}</strong><br/>Controlador de Embarque<br/>Shipping Controller
+              <strong>${esc(C.controlador)}</strong><br/>Controlador de Embarque<br/>Shipping Controller
             </div>
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;">
-              <strong>${C.inspectorCalidad}</strong><br/>Inspector de Calidad<br/>Quality Inspector
+              <strong>${esc(C.inspectorCalidad)}</strong><br/>Inspector de Calidad<br/>Quality Inspector
             </div>
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;">
-              <strong>${C.supervisor}</strong><br/>Supervisor de Almacén<br/>Warehouse Supervisor
+              <strong>${esc(C.supervisor)}</strong><br/>Supervisor de Almacén<br/>Warehouse Supervisor
             </div>
           </div>
         </div>
@@ -15960,7 +16111,7 @@ function generarPdfPackingList() {
     return;
   }
   const U = (k, Y) => `<td style="border:1px solid #cbd5e1; padding:4px; ${Y || ""}">${k}</td>`,
-    M = [...C.items].sort((k, Y) => obtenerNumeroFila(k.estiba) - obtenerNumeroFila(Y.estiba) || String(k.pallet).localeCompare(String(Y.pallet)));
+    M = lineasEmbarque(C.items).sort((k, Y) => obtenerNumeroFila(k.estiba) - obtenerNumeroFila(Y.estiba) || String(k.pallet).localeCompare(String(Y.pallet)));
   let T = 0,
     g = 0,
     v = 0;
@@ -17202,7 +17353,7 @@ function normalizarLoteExportacion(C) {
   if (U) {
     const M = (d.startsWith(U) ? d.slice(U.length) : d).replace(/[^0-9-]/g, "");
     d = U + M;
-  } else d = d.replace(/[^A-ZÑ0-9\s.,:/-]/g, "");
+  } else d = d.replace(/[^A-ZÑÁÉÍÓÚÜ0-9\s.,:/-]/g, "");
   if (C.value !== d) {
     C.value = d;
   }
@@ -17627,6 +17778,9 @@ function switchTab(C) {
   if ("informes" === C) {
     renderInformes(true);
   }
+  if ("chinos" === C) {
+    renderChinos();
+  }
   document.querySelectorAll("#navInferior .nav-inf").forEach((d) => d.classList.toggle("activo", d.dataset.tab === C));
   document.getElementById("fabOperacion").classList.toggle("en-operacion", "registro" === C || "busqueda" === C);
   window.scrollTo({
@@ -17643,8 +17797,17 @@ function switchTab(C) {
   }
 }
 function extraerContenedorDeRegistro(C) {
-  const U = String(C.observaciones || "").match(/CONTENEDOR:\s*([A-Z0-9-]+)/i);
-  return U ? U[1].toUpperCase() : "";
+  const obs = String(C.observaciones || "");
+  const U = obs.match(/CONTENEDOR:\s*([A-Z0-9-]+)/i);
+  if (U) return U[1].toUpperCase();
+  if (!normMotivo(C.motivo).includes("EMBARQUE")) return "";
+  // Embarques antiguos: la observación trae solo el número (completo o sus 7 dígitos)
+  const d = obs.split("|")[0].trim().toUpperCase().match(/^([A-Z]{4}[\s-]?\d{6}[\s-]?\d|\d{7})$/);
+  if (!d) return "";
+  const num = d[1].replace(/[\s-]/g, "");
+  if (num.length !== 7) return num;
+  const iguales = [...new Set(contenedores.map(c => normCont(c.contenedor)).filter(c => c.endsWith(num)))];
+  return iguales.length === 1 ? iguales[0] : num;
 }
 function renderTendenciaKpis(C, U) {
   const d = document.getElementById("kpiIngresosTend"),
@@ -24062,7 +24225,7 @@ function corregirCargaContenedoresDesdeBase() {
     if (!v || !I) return;
     const u = I[1].trim().toUpperCase(),
       B = Math.abs(Number(T.cantidadEgreso)),
-      V = [clavePallet(T.pallet), u, String(T.loteExportacion || "").toUpperCase(), B].join("|");
+      V = [clavePallet(T.pallet), u, String(T.loteExportacion || "").toUpperCase(), B, ((g.match(/ESTIBA:\s*([^|]+)/i) || [])[1] || "").trim().toUpperCase()].join("|");
     if (d.has(V) || (T.id && d.has("ID:" + T.id))) return;
     d.add(V);
     if (T.id) {
@@ -25503,6 +25666,18 @@ function closeConfigModal() {
   document.getElementById("modalConfig").classList.add("hidden");
   document.getElementById("modalConfig").classList.remove("flex");
 }
+// El enlace para compartir trae ?api=…: solo se acepta una dirección de Apps Script y siempre preguntando,
+// para que un enlace malicioso no pueda llevarse el usuario y el PIN a otro servidor
+function enlaceApiSeguro() {
+  const url = new URL(window.location.href), C = url.searchParams.get("api");
+  if (!C) return null;
+  url.searchParams.delete("api");
+  try { history.replaceState(null, "", url.pathname + url.search + url.hash); } catch (e) {}
+  const actual = localStorage.getItem("sheets_api_url_v2") || "";
+  if (C === actual || C.indexOf("https://script.google.com/") !== 0) return null;
+  return confirm(actual ? "⚠️ Este enlace quiere CAMBIAR la base de datos a la que se conecta la app.\n\nAcepta solo si te lo envió tu administrador."
+    : "¿Conectar esta app con la base de datos del enlace?\n\nAcepta solo si te lo envió tu administrador.") ? C : null;
+}
 function guardarUrlScript() {
   const C = document.getElementById("inputScriptUrl").value.trim();
   if (C.startsWith("https://script.google.com/")) {
@@ -25597,7 +25772,7 @@ function accesoRetirado() {
   setTimeout(syncFromSheets, 500);
 }
 // V6.74 · La base publicada dice su versión: si es anterior a la que necesita la app, se avisa
-const SERVIDOR_REQUERIDO = "6.74.28";
+const SERVIDOR_REQUERIDO = "6.76.29";
 let servidorVersion = "";
 const servidorAntiguo = () => !!servidorVersion && (servidorVersion === "antiguo" || verNum(servidorVersion) < verNum(SERVIDOR_REQUERIDO));
 function revisarServidor(g) {
@@ -26006,15 +26181,15 @@ function construirHtmlGuiaTransporte(C, U) {
 // =====================================================================================
 // VERSIÓN DE LA APP
 // =====================================================================================
-const APP_VERSION = "6.74.28",
-  APP_FECHA_VERSION = "28/12/2026",
+const APP_VERSION = "6.76.29",
+  APP_FECHA_VERSION = "29/12/2026",
   // Solo las 6 últimas actualizaciones
   NOVEDADES_VERSION = [
+    "V6.76.29 · Embarque por fila, informe para chinos, lotes obligatorios, imprimir un egreso y más seguridad",
     "V6.74.28 · Sincronización en segundos, aviso de cada módulo asignado y huella más fácil de activar",
     "V6.73.27 · Pantalla principal a color, fechas especiales animadas y un solo botón de ver en cada informe",
     "V6.72.26 · Inicio con todos los módulos, modo oscuro, huella, un número por informe y día, mapa de calor",
     "V6.71.26 · Cada operación, embarque y búsqueda en pantallas más simples; español y chino",
-    "V6.70.26 · Informes en PDF y Excel, y la app más rápida",
     "V6.69.26 · Módulo Informes, tiempo de carga de cada contenedor y actualización automática",
   ];
 function abrirInfoApp() {
@@ -26139,7 +26314,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".app-version-num").forEach((C) => (C.textContent = APP_VERSION));
 });
 const OBLIGATORIOS_EXTRA = {
-  formEgreso: ["numeroSpc"],
+  formIngreso: ["loteReal", "loteExportacion"],
+  formEgreso: ["egrFaltaLoteReal", "egrFaltaLoteExp", "numeroSpc", "solicitanteEgresoSpc", "observacionesEgreso"],
   formSegIngreso: ["segNaviera"],
 };
 function nombreCampo(C) {
@@ -27562,6 +27738,182 @@ const esAjusteR = r => normMotivo(r.motivo).includes("AJUSTE") || /^\s*AJUSTE IN
 const deRegs = (cond, fecha, det) => regsInf().filter(r => cond(r) && enPeriodo(r[fecha] || r.fechaIngreso || r.fechaEgreso)).map(r => ({ obj: r, f: r[fecha] || r.fechaIngreso || r.fechaEgreso, titulo: tituloPal(r), det: det(r) }));
 const cajasDe = (l, k) => l.reduce((a, x) => a + Math.abs(Number(x.obj[k] || 0)), 0);
 const datosActa = l => ({ lista: l.map(x => x.obj), fechaRef: infF.desde, periodoTxt: textoPeriodo(), turnoTxt: TURNOS_INF[infF.turno][0], sufijo: infF.turno });
+// =====================================================================================
+// INFORME PARA CHINOS · 中文报告 (todo en chino, pensado para quien no lee español)
+// =====================================================================================
+const ZH_PRODUCTO = { HLSO: "去头带壳虾", HOSO: "带头带壳虾", PYD: "去肠虾仁", PUD: "虾仁", EZPEEL: "开背易剥虾", "CAMARON TIGRE": "虎虾", "CAMARON MARIPOSA": "蝴蝶虾",
+  "PASTA DE CAMARON": "虾滑", "EMPANADILLA DE CAMARON": "虾饺", "ROLLO PIEL DE HUEVO": "蛋皮卷", "ROLLO DE SOJA": "豆皮卷", "ROLLO PIEL DE PESCADO": "鱼皮卷" };
+const ZH_TRATAMIENTO = { "CON META": "焦亚硫酸钠处理", "SIN META": "未加焦亚硫酸钠", CRUSTASEAL: "Crustaseal保鲜剂", "PESCA VIVA": "活捕(无化学添加)" };
+const ZH_CONGELACION = { IQF: "单冻(IQF)", SALMUERA: "盐水冻结", TUNEL: "隧道冷冻", BLOQUE: "块冻" };
+const ZH_CONDICION = { COMPLETO: "整托", SOBRANTE: "尾货", BLOQUEADO: "扣留", IMPORTACION: "进口", MUESTRAS: "样品" };
+const ZH_MOTIVO = { EMBARQUE: "装柜出运", "REETIQUETEO/REEMPAQUE": "换标换包装", REETIQUETEO: "换标", "POR REEMPACAR": "待换包装", REPROCESO: "返工",
+  MUESTRAS: "取样", "OTRO EGRESO": "其他出库", "AJUSTE INVENTARIO": "库存调整", PRODUCCION: "生产领用" };
+const zhClave = (v) => quitarTildes(String(v || "")).trim().toUpperCase();
+const zhDe = (tabla, v) => tabla[zhClave(v)] || String(v || "-");
+const zhProducto = (v) => { const k = zhClave(v), z = ZH_PRODUCTO[k]; return z ? `${z}<br/><span style="color:#64748b;">${esc(k)}</span>` : esc(v || "-"); };
+const zhPresentacion = (v) => {
+  const m = String(v || "").toUpperCase().replace(/\s+/g, "").match(/^(\d+)X(\d+(?:[.,]\d+)?)(KGS?|LBS?)$/);
+  return m ? `${m[1]}×${m[2].replace(",", ".")}${m[3].startsWith("K") ? "公斤" : "磅"}` : String(v || "-");
+};
+const zhUbicacion = (v) => String(v || "-").replace(/^BODEGA EXP /i, "出口仓 ").replace(/^PASILLO /i, "通道 ").replace(/^PREEMBARQUE$/i, "待装区")
+  .replace(/^CABECERA$/i, "库头").replace(/^PERCHA DE MUESTRA$/i, "样品架").replace(/^UBICACION TEMPORAL$/i, "临时库位").replace(/^BAJA \/ AGOTADO$/i, "已出清");
+const zhClaseTxt = (v) => (v ? v + "级" : "-");
+const zhMotivo = (v) => { const k = zhClave(v).replace(/^EGRESO\s*-\s*/, ""); return ZH_MOTIVO[k] || (k ? k : "出库"); };
+const zhEntero = (n) => Number(n || 0).toLocaleString("en-US");
+const zhPeso = (w) => [formatearKilosStr(w.kilos), Number(w.libras || 0).toFixed(2)];
+
+let chDesde = "", chHasta = "";
+const chEnRango = (f) => { const d = String(f || "").slice(0, 10); return d >= chDesde && d <= chHasta; };
+
+// Tabla en chino: columnas [título, derecha]; filas ya escapadas
+function zhTabla(cols, filas, total) {
+  const td = (v, der, extra) => `<td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top;${der ? " text-align:right; white-space:nowrap;" : ""}${extra || ""}">${v}</td>`;
+  return `<table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:12px;">
+    <thead><tr style="background:#0077B6; color:#fff;">${cols.map((c) => `<th style="border:1px solid #0077B6; padding:4px;">${c[0]}</th>`).join("")}</tr></thead>
+    <tbody>${filas.map((f) => `<tr>${f.map((v, i) => td(v, cols[i][1])).join("")}</tr>`).join("")}
+    ${total ? `<tr style="background:#e2e8f0; font-weight:bold;">${total.map((v, i) => td(v, cols[i][1])).join("")}</tr>` : ""}</tbody></table>`;
+}
+// Fila de total: "合计" en la primera celda y las sumas en las columnas indicadas
+const zhTotal = (n, sumas, rotulo) => { const f = Array(n).fill(""); f[0] = rotulo || "合计"; Object.entries(sumas).forEach(([i, v]) => (f[i] = v)); return f; };
+
+function zhDocumento(titulo, cuerpo, archivo, conPeriodo) {
+  const h = `<div class="no-traducir" lang="zh-CN" style="font-family: Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; color:#0f172a;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #0077B6; padding-bottom:6px; margin-bottom:10px;">
+      <div><div style="font-size:16px; font-weight:900; color:#0077B6;">ROSASUD S.A.S.</div><div style="font-size:15px; font-weight:900;">${titulo}</div></div>
+      <div style="font-size:9.5px; text-align:right;">${conPeriodo === false ? "" : `统计期间: <b>${chDesde} 至 ${chHasta}</b><br/>`}打印时间: <b>${obtenerFechaHoraActual().slice(0, 16)}</b></div>
+    </div>${cuerpo}${firmasPdf(["制表人", "仓库主管", "审核人"])}</div>`;
+  abrirModalVistaPdf(titulo, h, archivo + "_" + obtenerFechaHoyISO() + ".pdf", "landscape");
+}
+const zhVacio = () => showToast("⚠️ 所选期间没有记录 · No hay registros en ese período.");
+
+const zhColsProducto = [["品名"], ["包装"], ["规格"], ["等级"], ["颜色"], ["添加剂处理"]];
+const zhCeldasProducto = (x) => [zhProducto(x.descripcion), esc(zhPresentacion(x.presentacion)), esc(x.talla || "-"), esc(zhClaseTxt(x.clase)), esc(x.color || "-"), esc(zhDe(ZH_TRATAMIENTO, x.sinMeta))];
+const zhKeyProducto = (x) => [x.descripcion, x.presentacion, x.talla, x.clase, x.color, zhClave(x.sinMeta)].map((v) => String(v || "").toUpperCase());
+
+function zhEmbarque() {
+  const l = agruparEmbarques().filter((e) => chEnRango(e.fechaHora)).reverse();
+  if (!l.length) return zhVacio();
+  let tc = 0, tk = 0, tl = 0;
+  const cols = zhColsProducto.concat([["出口批次"], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
+  const cuerpo = l.map((e) => {
+    const g = {};
+    let c = 0, k = 0, lb = 0;
+    lineasEmbarque(e.items).forEach((x) => {
+      const key = zhKeyProducto(x).concat(x.loteExportacion || "").join("|");
+      const y = (g[key] = g[key] || { x: x, c: 0, k: 0, l: 0 });
+      y.c += Number(x.cajasCargar); y.k += x.kilos; y.l += x.libras;
+      c += Number(x.cajasCargar); k += x.kilos; lb += x.libras;
+    });
+    tc += c; tk += k; tl += lb;
+    const dato = (t, v) => (v && v !== "-" ? `${t}: <b>${esc(v)}</b>&nbsp;&nbsp; ` : "");
+    return `<div style="font-size:10px; background:#e0f2fe; padding:5px 6px; margin-top:6px;">${dato("集装箱号", e.contenedor === "SIN CONTENEDOR" ? "未登记" : e.contenedor)}${dato("合同号", e.contrato)}${dato("订舱号", e.booking)}${dato("目的港", e.destino)}${dato("客户", e.cliente === "EXPORTACIÓN" ? "" : e.cliente)}${dato("装运单号", e.doc)}${dato("装柜时间", String(e.fechaHora).slice(0, 16))}</div>` +
+      zhTabla(cols, Object.values(g).map((y) => zhCeldasProducto(y.x).concat([esc(y.x.loteExportacion || "-"), zhEntero(y.c)], zhPeso({ kilos: y.k, libras: y.l }))),
+        zhTotal(cols.length, { 7: zhEntero(c), 8: formatearKilosStr(k), 9: lb.toFixed(2) }, "小计"));
+  }).join("");
+  const resumen = `<div style="font-size:11px; font-weight:bold; margin-top:6px;">总计: ${l.length} 个货柜 · ${zhEntero(tc)} 箱 · ${formatearKilosStr(tk)} 公斤 · ${tl.toFixed(2)} 磅</div>`;
+  zhDocumento("装运报告", cuerpo + resumen, "ZH_装运报告");
+}
+function zhBodegas() {
+  const g = {};
+  Object.values(calcularMapaPallets()).forEach((p) => {
+    if (!(p.stockActual > 0) || !esUbicBodegaExp(p.ubicacion)) return;
+    const cont = contDeBodegaExp(p.ubicacion);
+    (p.subLotes.length ? p.subLotes : [{ lote: p.loteExportacion, cajas: p.stockActual }]).forEach((s) => {
+      const lote = s.lote === "SIN LOTE" ? "" : s.lote || "", key = [cont].concat(zhKeyProducto(p), lote).join("|");
+      const y = (g[key] = g[key] || { cont: cont, x: p, lote: lote, pallets: new Set(), c: 0, k: 0, l: 0 }), w = calcularConversionesPeso(p.pesoKg, s.cajas);
+      y.pallets.add(p.pallet); y.c += s.cajas; y.k += w.kilos; y.l += w.libras;
+    });
+  });
+  const l = Object.values(g).sort((a, b) => a.cont.localeCompare(b.cont));
+  if (!l.length) return showToast("⚠️ 出口仓内没有库存 · No hay producto en bodegas de exportación.");
+  const cols = [["出口仓(货柜号)"]].concat(zhColsProducto, [["出口批次"], ["托盘数", 1], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
+  const t = l.reduce((a, y) => ({ c: a.c + y.c, kilos: a.kilos + y.k, libras: a.libras + y.l }), { c: 0, kilos: 0, libras: 0 });
+  zhDocumento("出口仓库存", zhTabla(cols, l.map((y) => [esc(y.cont)].concat(zhCeldasProducto(y.x), [esc(y.lote || "-"), y.pallets.size, zhEntero(y.c)], zhPeso({ kilos: y.k, libras: y.l }))),
+    zhTotal(cols.length, { 9: zhEntero(t.c), 10: formatearKilosStr(t.kilos), 11: t.libras.toFixed(2) })), "ZH_出口仓库存", false);
+}
+function zhSalidos() {
+  const l = contenedores.filter((c) => c.fechaSalida && chEnRango(c.fechaSalida)).sort((a, b) => String(a.fechaSalida).localeCompare(String(b.fechaSalida)));
+  if (!l.length) return zhVacio();
+  const cols = [["集装箱号"], ["订舱号"], ["船公司"], ["合同号"], ["客户"], ["装运单号"], ["进厂时间"], ["离厂时间"], ["在厂天数", 1], ["装箱数", 1], ["装货磅数", 1]];
+  const cajas = l.reduce((a, c) => a + Number(c.cajas || 0), 0), libras = l.reduce((a, c) => a + Number(c.libras || 0), 0);
+  zhDocumento("已离厂货柜", zhTabla(cols, l.map((c) => [`<b>${esc(c.contenedor)}</b>`, esc(c.booking || "-"), esc(c.naviera || "-"), esc(c.contrato || "-"), esc(c.cliente || "-"), esc(c.docEmbarque || "-"),
+    esc(String(c.fechaIngreso || "-").slice(0, 16)), esc(String(c.fechaSalida).slice(0, 16)), msADias(tiemposContenedor(c).total).toFixed(1), zhEntero(c.cajas), Number(c.libras || 0).toFixed(2)]),
+    zhTotal(cols.length, { 9: zhEntero(cajas), 10: libras.toFixed(2) })) + `<div style="font-size:11px; font-weight:bold;">货柜总数: ${l.length}</div>`, "ZH_已离厂货柜");
+}
+function zhIngresos() {
+  const l = regsInf().filter((r) => esIngresoModulo(r) && chEnRango(r.fechaIngreso)).sort((a, b) => String(a.fechaIngreso).localeCompare(String(b.fechaIngreso)));
+  if (!l.length) return zhVacio();
+  const ingresoDe = datosIngreso(), t = { c: 0, k: 0, l: 0 };
+  const cols = [["入库时间"], ["托盘号"]].concat(zhColsProducto, [["冷冻方式"], ["状态"], ["生产批次"], ["出口批次"], ["入库库位"], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
+  const filas = l.map((r) => {
+    const n = Number(r.cantidadIngreso), w = calcularConversionesPeso(r.pesoKg, n);
+    t.c += n; t.k += w.kilos; t.l += w.libras;
+    return [esc(String(r.fechaIngreso).slice(0, 16)), `<b>${esc(r.pallet)}</b>`].concat(zhCeldasProducto(r), [esc(zhDe(ZH_CONGELACION, r.tipoCongelacion)), esc(zhDe(ZH_CONDICION, r.condicion)),
+      esc(r.loteReal || "-"), esc(r.loteExportacion || "-"), esc(zhUbicacion(ingresoDe(r).ubicacion)), zhEntero(n)], zhPeso(w));
+  });
+  zhDocumento("入库记录", zhTabla(cols, filas, zhTotal(cols.length, { 13: zhEntero(t.c), 14: formatearKilosStr(t.k), 15: t.l.toFixed(2) })), "ZH_入库记录");
+}
+function zhEgresos() {
+  const l = regsInf().filter((r) => esEgresoModulo(r) && chEnRango(r.fechaEgreso)).sort((a, b) => String(a.fechaEgreso).localeCompare(String(b.fechaEgreso)));
+  if (!l.length) return zhVacio();
+  const ingresoDe = datosIngreso(), t = { c: 0, k: 0, l: 0 };
+  const cols = [["出库时间"], ["托盘号"]].concat(zhColsProducto, [["生产批次"], ["出口批次"], ["出库原因"], ["入库时间"], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
+  const filas = l.map((r) => {
+    const n = Math.abs(Number(r.cantidadEgreso)), w = calcularConversionesPeso(r.pesoKg, n), ing = ingresoDe(r);
+    t.c += n; t.k += w.kilos; t.l += w.libras;
+    return [esc(String(r.fechaEgreso).slice(0, 16)), `<b>${esc(r.pallet)}</b>`].concat(zhCeldasProducto(r), [esc(r.loteReal || "-"), esc(r.loteExportacion || "-"), esc(zhMotivo(r.motivo)),
+      esc(String(ing.fecha || "-").slice(0, 16)), zhEntero(n)], zhPeso(w));
+  });
+  zhDocumento("出库记录", zhTabla(cols, filas, zhTotal(cols.length, { 12: zhEntero(t.c), 13: formatearKilosStr(t.k), 14: t.l.toFixed(2) })), "ZH_出库记录");
+}
+function zhConsolidaciones() {
+  const l = obtenerLogsConsolidaciones().filter((x) => chEnRango(x.fechaHora)).sort((a, b) => String(a.fechaHora).localeCompare(String(b.fechaHora)));
+  if (!l.length) return zhVacio();
+  const cols = [["合并时间"], ["转出托盘"], ["转出批次"], ["转入托盘"], ["品名"], ["包装"], ["规格"], ["合并箱数", 1], ["合并后箱数", 1], ["操作员"]];
+  let total = 0;
+  const filas = l.map((x) => {
+    const o = x.origen || {}, d = x.destino || {}, n = Number(o.restados || d.sumados || 0);
+    total += n;
+    return [esc(String(x.fechaHora).slice(0, 16)), `<b>${esc(o.pallet || "-")}</b>`, esc(o.lote || "-"), `<b>${esc(d.pallet || "-")}</b>`, zhProducto(x.producto), esc(zhPresentacion(x.presentacion)), esc(x.talla || "-"), zhEntero(n), zhEntero(d.saldoFinal), esc(x.responsable || "-")];
+  });
+  zhDocumento("拼托记录", zhTabla(cols, filas, zhTotal(cols.length, { 7: zhEntero(total) })), "ZH_拼托记录");
+}
+const INFORMES_CHINOS = [
+  ["装运报告", "Embarque", "各货柜装运明细", zhEmbarque], ["出口仓库存", "Bodega de exportación", "出口仓现有库存", zhBodegas],
+  ["已离厂货柜", "Contenedores que ya salieron", "进出厂时间与装货量", zhSalidos], ["入库记录", "Ingresos", "托盘入库时间与库位", zhIngresos],
+  ["出库记录", "Egresos", "出库原因与批次", zhEgresos], ["拼托记录", "Consolidaciones", "托盘合并记录", zhConsolidaciones]];
+function renderChinos() {
+  const c = document.getElementById("chinosCuerpo");
+  if (!c) return;
+  if (!chHasta) { chHasta = obtenerFechaHoyISO(); chDesde = diaMas(chHasta, -6); }
+  const fecha = (id, rotulo, v) => `<label class="text-[11px] font-extrabold text-slate-600">${rotulo}<input type="date" id="${id}" value="${v}" onchange="chPeriodo()" class="mt-1 w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold" /></label>`;
+  c.innerHTML = `<div class="no-traducir space-y-3" lang="zh-CN">
+    <div class="inf-card"><h3>中文报告 <small class="text-slate-500">· Informe para chinos</small></h3>
+      <div class="grid grid-cols-2 gap-2.5">${fecha("chDesde", "开始日期 · Desde", chDesde)}${fecha("chHasta", "结束日期 · Hasta", chHasta)}</div></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${INFORMES_CHINOS.map((x, i) => `<button type="button" class="inf-card" onclick="chAbrir(${i})"><b class="block text-base" style="color:#03045E">${x[0]}</b><small class="block text-slate-500">${x[2]}</small><small class="block text-slate-400">${x[1]}</small></button>`).join("")}</div></div>`;
+}
+function chPeriodo() {
+  chDesde = document.getElementById("chDesde").value || chDesde;
+  chHasta = document.getElementById("chHasta").value || chHasta;
+  if (chDesde > chHasta) { [chDesde, chHasta] = [chHasta, chDesde]; renderChinos(); }
+}
+async function chAbrir(i) {
+  chPeriodo();
+  // Si el período llega a meses archivados, primero se traen
+  if (archivoHasta && scriptUrl && chDesde <= archivoHasta && !histo.tramos.some((t) => t[0] <= chDesde && t[1] >= (chHasta < archivoHasta ? chHasta : archivoHasta))) {
+    showToast("⏳ 正在读取历史记录 · Leyendo lo archivado…");
+    await traerHistorico([chDesde, chHasta < archivoHasta ? chHasta : archivoHasta]);
+  }
+  INFORMES_CHINOS[i][3]();
+}
+
+const spcDe = r => ((String(r.observaciones || "").match(/(?:^|\|)\s*SPC:\s*([^|]+)/) || [])[1] || "").trim();
+// Un egreso puntual = las líneas del mismo día con el mismo SPC y documento (un egreso puede tener varios lotes o pallets)
+function imprimirEgresoPuntual(r) {
+  const dia = String(r.fechaEgreso || "").slice(0, 10), spc = spcDe(r), doc = x => ((String(x.observaciones || "").match(/DOC:\s*([^|]+)/) || [])[1] || "").trim();
+  const lista = spc ? regsInf().filter(x => esEgresoModulo(x) && String(x.fechaEgreso || "").slice(0, 10) === dia && spcDe(x) === spc && doc(x) === doc(r)) : [r];
+  generarReporteEgresos({ lista: lista, fechaRef: dia, periodoTxt: dia + (spc ? " · SPC " + spc : " · Pallet " + r.pallet), sufijo: (spc || String(r.pallet)).replace(/[^A-Za-z0-9-]+/g, "_") });
+}
 const INFORMES = [
   { k: "embarques", g: "Embarques y bodegas", ic: "ship", t: "Embarques", mods: ["embarques"], abrir: true, res: () => { const l = agruparEmbarques().filter(e => enPeriodo(e.fechaHora)); return plural(l.length, "contenedor", "contenedores") + " · " + nf(l.reduce((a, e) => a + e.totalCajas, 0)) + " cajas"; } },
   { k: "bodegas", ic: "box", t: "Bodegas de exportación", mods: ["movimiento", "mapa", "busqueda", "embarques", "seguridad"], abrir: true, res: () => { const b = bodegasConProducto(); return plural(b.length, "bodega", "bodegas") + " con producto · " + nf(b.reduce((a, x) => a + x.cajas, 0)) + " cajas"; } },
@@ -27570,8 +27922,8 @@ const INFORMES = [
   { k: "salidos", ic: "truck", t: "Contenedores que ya salieron", mods: ["seguridad", "embarques"], ver: c => abrirModalContenedor(c.id), datos: () => contenedores.filter(c => c.fechaSalida && enPeriodo(c.fechaSalida)).sort((a, b) => String(b.fechaSalida).localeCompare(String(a.fechaSalida))).map(c => ({ obj: c, f: c.fechaSalida, titulo: c.contenedor + (c.naviera ? " · " + c.naviera : ""), det: "Booking " + (c.booking || "-") + " · " + msADias(tiemposContenedor(c).total).toFixed(1) + " días en planta" })), res: l => plural(l.length, "salida", "salidas"),
     imprimir: l => tablaPdf({ titulo: "CONTENEDORES QUE YA SALIERON", ingles: "CONTAINERS DISPATCHED", nombre: "CONTENEDORES_SALIDOS", cols: ["Contenedor", "Booking", "Naviera", "Contrato", "Cliente", "Cutoff", "Ingresó", "Salió", ">Días planta", ">Días vacío", ">Días lleno", "Estado final", ">Pallets", ">Cajas", "Sello"], filas: l.map(({ obj: c }) => { const t = tiemposContenedor(c), f = s => String(s || "").slice(0, 16); return [c.contenedor, c.booking, c.naviera, c.contrato, c.cliente, f(c.cutoff), f(c.fechaIngreso), f(c.fechaSalida), msADias(t.total).toFixed(1), msADias(t.vacio).toFixed(1), msADias(t.lleno).toFixed(1), estiloCont(c).txt, c.pallets || "", nf(c.cajas), c.selloDefinitivo]; }), total: ["", "", "", "", "", "", "", "", "", "", "", "TOTAL", nf(l.reduce((a, x) => a + Number(x.obj.pallets || 0), 0)), nf(l.reduce((a, x) => a + Number(x.obj.cajas || 0), 0)), ""] }) },
   { k: "semanal", ic: "doc", t: "Resumen semanal", mods: ["embarques"], abrir: true, res: () => "Embarques de domingo a sábado" },
-  { k: "ingresos", g: "Movimientos de cámara", ic: "in", t: "Ingresos", mods: ["ingreso"], datos: () => deRegs(esIngresoModulo, "fechaIngreso", r => "+" + nf(r.cantidadIngreso) + " cj · " + normalizarCondicion(r.condicion)), imprimir: l => generarPdfReporteIngresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadIngreso")) + " cajas" },
-  { k: "egresos", ic: "out", t: "Egresos", mods: ["egreso"], datos: () => deRegs(esEgresoModulo, "fechaEgreso", r => "−" + nf(Math.abs(r.cantidadEgreso)) + " cj · " + String(r.motivo || "").replace(/^Egreso - /i, "")), imprimir: l => generarReporteEgresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadEgreso")) + " cajas" },
+  { k: "ingresos", g: "Movimientos de cámara", ic: "in", t: "Ingresos", mods: ["ingreso"], datos: () => { const d = datosIngreso(); return deRegs(esIngresoModulo, "fechaIngreso", r => "+" + nf(r.cantidadIngreso) + " cj · " + normalizarCondicion(r.condicion) + " · ubic. " + (d(r).ubicacion || "-")); }, imprimir: l => generarPdfReporteIngresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadIngreso")) + " cajas" },
+  { k: "egresos", ic: "out", t: "Egresos", mods: ["egreso"], uno: "Imprimir este egreso", imprimirUno: r => imprimirEgresoPuntual(r), datos: () => { const d = datosIngreso(); return deRegs(esEgresoModulo, "fechaEgreso", r => { const x = d(r); return "−" + nf(Math.abs(r.cantidadEgreso)) + " cj · " + String(r.motivo || "").replace(/^Egreso - /i, "") + (spcDe(r) ? " · SPC " + spcDe(r) : "") + (x.fecha ? " · ingresó " + fechaHoraCorta(x.fecha) : "") + (x.ubicacion ? " en " + x.ubicacion : ""); }); }, imprimir: l => generarReporteEgresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadEgreso")) + " cajas" },
   { k: "movimientos", ic: "mov", t: "Movimientos", mods: ["movimiento", "mapa"], datos: () => deRegs(esReub, "fechaIngreso", r => (r.ubicacionAnterior || "sin ubicación") + " → " + (r.nuevaUbicacion || "-")), res: l => plural(l.length, "cambio", "cambios") + " de ubicación",
     imprimir: l => tablaPdf({ titulo: "MOVIMIENTOS DE UBICACIÓN EN CÁMARA", ingles: "COLD STORAGE LOCATION MOVES", nombre: "MOVIMIENTOS", cols: ["Fecha", "Pallet", "Producto", "Presentación", "Talla", "Lote exp.", ">Cajas", "Ubicación anterior", "Ubicación nueva", "Usuario"], filas: l.map(({ obj: r }) => [String(r.fechaIngreso || r.fechaEgreso).slice(0, 16), r.pallet, r.descripcion, r.presentacion, r.talla, r.loteExportacion, r.stockReal === "" ? "" : nf(r.stockReal), r.ubicacionAnterior || "-", r.nuevaUbicacion || "-", r.usuario]) }) },
   { k: "consolidaciones", ic: "link", t: "Consolidaciones", mods: ["consolidacion"], datos: () => obtenerLogsConsolidaciones().filter(x => enPeriodo(x.fechaHora)).map(x => ({ obj: x, f: x.fechaHora, titulo: x.origen.pallet + " → " + x.destino.pallet + " · " + (x.producto || "") + " " + (x.talla || ""), det: x.destino.sumados + " cj · queda en " + x.destino.saldoFinal + " cj (" + x.destino.estadoNuevo + ")" })), imprimir: l => generarPdfReporteConsolidaciones(datosActa(l)), res: l => plural(l.length, "consolidación", "consolidaciones") },
@@ -27595,8 +27947,8 @@ const INFORMES = [
     imprimir: l => tablaPdf({ titulo: "RONDAS DE SEGURIDAD", ingles: "SECURITY ROUNDS", nombre: "RONDAS", cols: ["Fecha", "Turno", "Contenedor", "Booking", "Contrato", "Estado", "Estatus", ">°C", ">Días en planta", "Usuario"], filas: l.map(({ obj: x }) => [x.fecha.slice(0, 16), x.turno, x.cont, x.booking, x.contrato, x.estado, x.estatus, x.temp, x.dias, x.usuario]) }) }
 ];
 const plural = (n, a, b) => nf(n) + " " + (n === 1 ? a : b);
-const verInforme = i => superAdminValidado || !scriptUrl || i.mods.some(m => modulosUsuarioActual().has(m));
-// El módulo Informes se da o se quita por usuario; dentro se ven los informes de sus módulos
+const verInforme = i => { if (superAdminValidado || !scriptUrl) return true; const m = modulosUsuarioActual(); return m.has("informes") || i.mods.some(x => m.has(x)); };
+// El módulo Informes se da o se quita por usuario; quien lo tiene ve todos los informes, aunque sea su único módulo
 function tieneInformes() { return (superAdminValidado || !scriptUrl || modulosUsuarioActual().has("informes")) && INFORMES.some(verInforme); }
 const infDe = k => INFORMES.find(x => x.k === k);
 
@@ -28470,7 +28822,8 @@ const INICIO_MODULOS = [
   ["tab", "busqueda", "Búsqueda", "ti-search", "#0f766e"], ["tab", "mapa", "Mapa", "ti-map-2", "#0e7490"],
   ["tab", "graficos", "Gráficos", "ti-chart-bar", "#b45309"], ["tab", "seguridad", "Seguridad", "ti-truck", "#475569"],
   ["tab", "seguimiento", "Seguimiento", "ti-chart-line", "#7c3aed"], ["tab", "informes", "Informes", "", "#1d4ed8"],
-  ["tab", "correcciones", "Correcciones", "", "#c2410c"]];
+  ["tab", "correcciones", "Correcciones", "", "#c2410c"],
+  ["tab", "chinos", "中文报告", "", "#b91c1c"]];
 const INI_DESC = { Ingreso: "Entrada de pallets", Egreso: "Salidas y despachos", Movimiento: "Cambiar de ubicación", Consolidacion: "Unir pallets", Inventario: "Conteo físico", embarques: "Planilla y carga", busqueda: "Consultar stock", mapa: "Cámara fría", graficos: "Indicadores", seguridad: "Contenedores", seguimiento: "Órdenes (PI)", informes: "PDF y Excel", correcciones: "Ajustar datos" };
 const saludoHora = () => { const h = new Date().getHours(); return h >= 5 && h < 12 ? "Buenos días" : h >= 12 && h < 19 ? "Buenas tardes" : "Buenas noches"; };
 let iniCache = { v: "", d: null };
