@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <!--
-  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.76.29
+  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.78.29
 
   MAPA DEL ARCHIVO
     1. Estilos
@@ -515,7 +515,7 @@ body.ventana-abierta #barraConexion{right:12px}
 #navInferior #menuModulos>button{opacity:1!important}
 #tab-correcciones{position:relative;white-space:nowrap}#tab-correcciones .contador-errores{position:absolute;top:-5px;right:-3px}
 /* V6.69.26 · Informes, reloj de carga y cubo */
-#infCuerpo{display:flex;flex-direction:column;gap:12px;font-size:14px;color:#0f172a}
+#infCuerpo{display:flex;flex-direction:column;gap:12px;font-size:14px;color:#0f172a}.zh-es{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;opacity:.65}.inf-tx .zh-es,.inf-pasos .zh-es{margin-left:0}#infCuerpo .inf-seg .zh-es,.inf-dos .zh-es{display:block;margin:0}
 .inf-tit{display:flex;align-items:center;gap:4px}.inf-tit h2{font-size:21px;line-height:1.2;font-weight:800;color:#03045E;overflow-wrap:anywhere}.inf-tit p{font-size:13px;color:#475569;margin-top:2px}
 .inf-tit>button{width:44px;height:44px;margin-left:-10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#03045E}
 .inf-card{display:block;width:100%;background:#fff;border:1px solid #dde3ec;border-radius:16px;padding:14px;text-align:left}.inf-card h3{font-size:15px;font-weight:800;color:#03045E;margin-bottom:8px}
@@ -836,7 +836,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.76.29</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.78.29</span> · ROSASUD S.A.S.</p>
   </div>
 
   <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-fondo">
@@ -865,7 +865,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.76.29</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.78.29</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -914,7 +914,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.76.29</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.78.29</span></button>
         <button type="button" id="btnTema" onclick="cambiarTema()" title="Modo claro / oscuro" aria-label="Modo claro u oscuro" class="no-traducir px-1.5 py-1 rounded-lg text-[11px] bg-slate-800 border border-slate-600">🌙</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / 中文" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 中文</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -2830,7 +2830,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
 
     <section id="view-informes" class="hidden"><div id="infCuerpo"></div></section>
 
-    <section id="view-chinos" class="hidden"><div id="chinosCuerpo"></div></section>
+    <section id="view-chinos" class="hidden"></section>
 
     <section id="view-correcciones" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5" data-plg-fijo>
@@ -16275,6 +16275,8 @@ function abrirModalVistaPdf(C, U, d, M = "portrait") {
   const T = document.getElementById("areaImpresionPDF");
   T.innerHTML = U;
   completarEncabezadosBilingues(T);
+  if (zhModo()) zhDocumento(T);
+  zhBotonesVista(zhModo());
   const g = document.querySelector("#modalVistaPdf > div");
   if (g) {
     g.style.maxWidth = "landscape" === M ? "1120px" : "";
@@ -16331,7 +16333,7 @@ function construirDocImpresion(C, U, d, M) {
   return `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(String(d || "Documento").replace(/\.pdf$/i, ""))}</title>
         <style>${estilosDeLaApp()}</style>
         <style>@page { ${reglaPagina(T).replace(/;$/, "")};
-            @bottom-right { content: "Página / Page " counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
+            @bottom-right { content: "${zhModo() ? "页 " : "Página / Page "}" counter(page) "/" counter(pages); font: 8px Arial, sans-serif; color: #64748b; } } ${CSS_DOCUMENTO}
           html, body { margin: 0 !important; padding: 0 !important; width: 100% !important; overflow: visible !important; }
           #docAjustado { width: ${g}px; max-width: 100%; box-sizing: border-box; overflow: visible; }
           @media screen { body { background: #e2e8f0 !important; padding: 12px !important; } #docAjustado { background: #fff; padding: 0; margin: 0 auto; box-shadow: 0 4px 18px rgba(0,0,0,.15); }
@@ -17775,11 +17777,9 @@ function switchTab(C) {
   if ("correcciones" === C) {
     renderCorrecciones();
   }
-  if ("informes" === C) {
+  if ("informes" === C || "chinos" === C) {
+    infCambiarModo("chinos" === C);
     renderInformes(true);
-  }
-  if ("chinos" === C) {
-    renderChinos();
   }
   document.querySelectorAll("#navInferior .nav-inf").forEach((d) => d.classList.toggle("activo", d.dataset.tab === C));
   document.getElementById("fabOperacion").classList.toggle("en-operacion", "registro" === C || "busqueda" === C);
@@ -25772,7 +25772,7 @@ function accesoRetirado() {
   setTimeout(syncFromSheets, 500);
 }
 // V6.74 · La base publicada dice su versión: si es anterior a la que necesita la app, se avisa
-const SERVIDOR_REQUERIDO = "6.76.29";
+const SERVIDOR_REQUERIDO = "6.77.29";
 let servidorVersion = "";
 const servidorAntiguo = () => !!servidorVersion && (servidorVersion === "antiguo" || verNum(servidorVersion) < verNum(SERVIDOR_REQUERIDO));
 function revisarServidor(g) {
@@ -26181,16 +26181,16 @@ function construirHtmlGuiaTransporte(C, U) {
 // =====================================================================================
 // VERSIÓN DE LA APP
 // =====================================================================================
-const APP_VERSION = "6.76.29",
+const APP_VERSION = "6.78.29",
   APP_FECHA_VERSION = "29/12/2026",
   // Solo las 6 últimas actualizaciones
   NOVEDADES_VERSION = [
+    "V6.78.29 · Informe para chinos igual que Informes, con los mismos turnos y documentos en chino",
     "V6.76.29 · Embarque por fila, informe para chinos, lotes obligatorios, imprimir un egreso y más seguridad",
     "V6.74.28 · Sincronización en segundos, aviso de cada módulo asignado y huella más fácil de activar",
     "V6.73.27 · Pantalla principal a color, fechas especiales animadas y un solo botón de ver en cada informe",
     "V6.72.26 · Inicio con todos los módulos, modo oscuro, huella, un número por informe y día, mapa de calor",
     "V6.71.26 · Cada operación, embarque y búsqueda en pantallas más simples; español y chino",
-    "V6.69.26 · Módulo Informes, tiempo de carga de cada contenedor y actualización automática",
   ];
 function abrirInfoApp() {
   const C = calcularMapaPallets(),
@@ -27739,8 +27739,28 @@ const deRegs = (cond, fecha, det) => regsInf().filter(r => cond(r) && enPeriodo(
 const cajasDe = (l, k) => l.reduce((a, x) => a + Math.abs(Number(x.obj[k] || 0)), 0);
 const datosActa = l => ({ lista: l.map(x => x.obj), fechaRef: infF.desde, periodoTxt: textoPeriodo(), turnoTxt: TURNOS_INF[infF.turno][0], sufijo: infF.turno });
 // =====================================================================================
-// INFORME PARA CHINOS · 中文报告 (todo en chino, pensado para quien no lee español)
+// INFORME PARA CHINOS · 中文报告
+// Es el mismo módulo Informes: mismos filtros, listas y documentos, así las cifras no pueden ser distintas.
+// Los turnos también son los mismos; solo cambian los informes que se muestran y el idioma.
 // =====================================================================================
+const INF_ZH = ["embarques", "bodegas", "salidos", "semanal", "ingresos", "egresos", "consolidaciones"];
+function zhModo() { return tabActual === "chinos"; }
+function enInformes() { return tabActual === "informes" || tabActual === "chinos"; }
+
+// Cada módulo guarda su período y la pantalla donde se quedó; el contenedor de la pantalla es el mismo
+let infEnChino = false, infOtro = null;
+function infCambiarModo(chino) {
+  if (chino === infEnChino) return;
+  const box = $v("infCuerpo"), previo = infOtro;
+  infOtro = { F: infF, V: infV };
+  infF = previo ? previo.F : null;
+  infV = previo ? previo.V : { t: "inicio" };
+  infMarca = null; infDatos = null; infQ = ""; infEnChino = chino;
+  $v(chino ? "view-chinos" : "view-informes").appendChild(box);
+  box.classList.toggle("no-traducir", chino);
+  box.lang = chino ? "zh-CN" : "es";
+}
+
 const ZH_PRODUCTO = { HLSO: "去头带壳虾", HOSO: "带头带壳虾", PYD: "去肠虾仁", PUD: "虾仁", EZPEEL: "开背易剥虾", "CAMARON TIGRE": "虎虾", "CAMARON MARIPOSA": "蝴蝶虾",
   "PASTA DE CAMARON": "虾滑", "EMPANADILLA DE CAMARON": "虾饺", "ROLLO PIEL DE HUEVO": "蛋皮卷", "ROLLO DE SOJA": "豆皮卷", "ROLLO PIEL DE PESCADO": "鱼皮卷" };
 const ZH_TRATAMIENTO = { "CON META": "焦亚硫酸钠处理", "SIN META": "未加焦亚硫酸钠", CRUSTASEAL: "Crustaseal保鲜剂", "PESCA VIVA": "活捕(无化学添加)" };
@@ -27748,163 +27768,156 @@ const ZH_CONGELACION = { IQF: "单冻(IQF)", SALMUERA: "盐水冻结", TUNEL: "�
 const ZH_CONDICION = { COMPLETO: "整托", SOBRANTE: "尾货", BLOQUEADO: "扣留", IMPORTACION: "进口", MUESTRAS: "样品" };
 const ZH_MOTIVO = { EMBARQUE: "装柜出运", "REETIQUETEO/REEMPAQUE": "换标换包装", REETIQUETEO: "换标", "POR REEMPACAR": "待换包装", REPROCESO: "返工",
   MUESTRAS: "取样", "OTRO EGRESO": "其他出库", "AJUSTE INVENTARIO": "库存调整", PRODUCCION: "生产领用" };
-const zhClave = (v) => quitarTildes(String(v || "")).trim().toUpperCase();
-const zhDe = (tabla, v) => tabla[zhClave(v)] || String(v || "-");
-const zhProducto = (v) => { const k = zhClave(v), z = ZH_PRODUCTO[k]; return z ? `${z}<br/><span style="color:#64748b;">${esc(k)}</span>` : esc(v || "-"); };
-const zhPresentacion = (v) => {
-  const m = String(v || "").toUpperCase().replace(/\s+/g, "").match(/^(\d+)X(\d+(?:[.,]\d+)?)(KGS?|LBS?)$/);
-  return m ? `${m[1]}×${m[2].replace(",", ".")}${m[3].startsWith("K") ? "公斤" : "磅"}` : String(v || "-");
-};
-const zhUbicacion = (v) => String(v || "-").replace(/^BODEGA EXP /i, "出口仓 ").replace(/^PASILLO /i, "通道 ").replace(/^PREEMBARQUE$/i, "待装区")
-  .replace(/^CABECERA$/i, "库头").replace(/^PERCHA DE MUESTRA$/i, "样品架").replace(/^UBICACION TEMPORAL$/i, "临时库位").replace(/^BAJA \/ AGOTADO$/i, "已出清");
-const zhClaseTxt = (v) => (v ? v + "级" : "-");
-const zhMotivo = (v) => { const k = zhClave(v).replace(/^EGRESO\s*-\s*/, ""); return ZH_MOTIVO[k] || (k ? k : "出库"); };
-const zhEntero = (n) => Number(n || 0).toLocaleString("en-US");
-const zhPeso = (w) => [formatearKilosStr(w.kilos), Number(w.libras || 0).toFixed(2)];
-
-let chDesde = "", chHasta = "";
-const chEnRango = (f) => { const d = String(f || "").slice(0, 10); return d >= chDesde && d <= chHasta; };
-
-// Tabla en chino: columnas [título, derecha]; filas ya escapadas
-function zhTabla(cols, filas, total) {
-  const td = (v, der, extra) => `<td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top;${der ? " text-align:right; white-space:nowrap;" : ""}${extra || ""}">${v}</td>`;
-  return `<table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:12px;">
-    <thead><tr style="background:#0077B6; color:#fff;">${cols.map((c) => `<th style="border:1px solid #0077B6; padding:4px;">${c[0]}</th>`).join("")}</tr></thead>
-    <tbody>${filas.map((f) => `<tr>${f.map((v, i) => td(v, cols[i][1])).join("")}</tr>`).join("")}
-    ${total ? `<tr style="background:#e2e8f0; font-weight:bold;">${total.map((v, i) => td(v, cols[i][1])).join("")}</tr>` : ""}</tbody></table>`;
-}
-// Fila de total: "合计" en la primera celda y las sumas en las columnas indicadas
-const zhTotal = (n, sumas, rotulo) => { const f = Array(n).fill(""); f[0] = rotulo || "合计"; Object.entries(sumas).forEach(([i, v]) => (f[i] = v)); return f; };
-
-function zhDocumento(titulo, cuerpo, archivo, conPeriodo) {
-  const h = `<div class="no-traducir" lang="zh-CN" style="font-family: Arial, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif; color:#0f172a;">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #0077B6; padding-bottom:6px; margin-bottom:10px;">
-      <div><div style="font-size:16px; font-weight:900; color:#0077B6;">ROSASUD S.A.S.</div><div style="font-size:15px; font-weight:900;">${titulo}</div></div>
-      <div style="font-size:9.5px; text-align:right;">${conPeriodo === false ? "" : `统计期间: <b>${chDesde} 至 ${chHasta}</b><br/>`}打印时间: <b>${obtenerFechaHoraActual().slice(0, 16)}</b></div>
-    </div>${cuerpo}${firmasPdf(["制表人", "仓库主管", "审核人"])}</div>`;
-  abrirModalVistaPdf(titulo, h, archivo + "_" + obtenerFechaHoyISO() + ".pdf", "landscape");
-}
-const zhVacio = () => showToast("⚠️ 所选期间没有记录 · No hay registros en ese período.");
-
-const zhColsProducto = [["品名"], ["包装"], ["规格"], ["等级"], ["颜色"], ["添加剂处理"]];
-const zhCeldasProducto = (x) => [zhProducto(x.descripcion), esc(zhPresentacion(x.presentacion)), esc(x.talla || "-"), esc(zhClaseTxt(x.clase)), esc(x.color || "-"), esc(zhDe(ZH_TRATAMIENTO, x.sinMeta))];
-const zhKeyProducto = (x) => [x.descripcion, x.presentacion, x.talla, x.clase, x.color, zhClave(x.sinMeta)].map((v) => String(v || "").toUpperCase());
-
-function zhEmbarque() {
-  const l = agruparEmbarques().filter((e) => chEnRango(e.fechaHora)).reverse();
-  if (!l.length) return zhVacio();
-  let tc = 0, tk = 0, tl = 0;
-  const cols = zhColsProducto.concat([["出口批次"], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
-  const cuerpo = l.map((e) => {
-    const g = {};
-    let c = 0, k = 0, lb = 0;
-    lineasEmbarque(e.items).forEach((x) => {
-      const key = zhKeyProducto(x).concat(x.loteExportacion || "").join("|");
-      const y = (g[key] = g[key] || { x: x, c: 0, k: 0, l: 0 });
-      y.c += Number(x.cajasCargar); y.k += x.kilos; y.l += x.libras;
-      c += Number(x.cajasCargar); k += x.kilos; lb += x.libras;
-    });
-    tc += c; tk += k; tl += lb;
-    const dato = (t, v) => (v && v !== "-" ? `${t}: <b>${esc(v)}</b>&nbsp;&nbsp; ` : "");
-    return `<div style="font-size:10px; background:#e0f2fe; padding:5px 6px; margin-top:6px;">${dato("集装箱号", e.contenedor === "SIN CONTENEDOR" ? "未登记" : e.contenedor)}${dato("合同号", e.contrato)}${dato("订舱号", e.booking)}${dato("目的港", e.destino)}${dato("客户", e.cliente === "EXPORTACIÓN" ? "" : e.cliente)}${dato("装运单号", e.doc)}${dato("装柜时间", String(e.fechaHora).slice(0, 16))}</div>` +
-      zhTabla(cols, Object.values(g).map((y) => zhCeldasProducto(y.x).concat([esc(y.x.loteExportacion || "-"), zhEntero(y.c)], zhPeso({ kilos: y.k, libras: y.l }))),
-        zhTotal(cols.length, { 7: zhEntero(c), 8: formatearKilosStr(k), 9: lb.toFixed(2) }, "小计"));
-  }).join("");
-  const resumen = `<div style="font-size:11px; font-weight:bold; margin-top:6px;">总计: ${l.length} 个货柜 · ${zhEntero(tc)} 箱 · ${formatearKilosStr(tk)} 公斤 · ${tl.toFixed(2)} 磅</div>`;
-  zhDocumento("装运报告", cuerpo + resumen, "ZH_装运报告");
-}
-function zhBodegas() {
-  const g = {};
-  Object.values(calcularMapaPallets()).forEach((p) => {
-    if (!(p.stockActual > 0) || !esUbicBodegaExp(p.ubicacion)) return;
-    const cont = contDeBodegaExp(p.ubicacion);
-    (p.subLotes.length ? p.subLotes : [{ lote: p.loteExportacion, cajas: p.stockActual }]).forEach((s) => {
-      const lote = s.lote === "SIN LOTE" ? "" : s.lote || "", key = [cont].concat(zhKeyProducto(p), lote).join("|");
-      const y = (g[key] = g[key] || { cont: cont, x: p, lote: lote, pallets: new Set(), c: 0, k: 0, l: 0 }), w = calcularConversionesPeso(p.pesoKg, s.cajas);
-      y.pallets.add(p.pallet); y.c += s.cajas; y.k += w.kilos; y.l += w.libras;
-    });
-  });
-  const l = Object.values(g).sort((a, b) => a.cont.localeCompare(b.cont));
-  if (!l.length) return showToast("⚠️ 出口仓内没有库存 · No hay producto en bodegas de exportación.");
-  const cols = [["出口仓(货柜号)"]].concat(zhColsProducto, [["出口批次"], ["托盘数", 1], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
-  const t = l.reduce((a, y) => ({ c: a.c + y.c, kilos: a.kilos + y.k, libras: a.libras + y.l }), { c: 0, kilos: 0, libras: 0 });
-  zhDocumento("出口仓库存", zhTabla(cols, l.map((y) => [esc(y.cont)].concat(zhCeldasProducto(y.x), [esc(y.lote || "-"), y.pallets.size, zhEntero(y.c)], zhPeso({ kilos: y.k, libras: y.l }))),
-    zhTotal(cols.length, { 9: zhEntero(t.c), 10: formatearKilosStr(t.kilos), 11: t.libras.toFixed(2) })), "ZH_出口仓库存", false);
-}
-function zhSalidos() {
-  const l = contenedores.filter((c) => c.fechaSalida && chEnRango(c.fechaSalida)).sort((a, b) => String(a.fechaSalida).localeCompare(String(b.fechaSalida)));
-  if (!l.length) return zhVacio();
-  const cols = [["集装箱号"], ["订舱号"], ["船公司"], ["合同号"], ["客户"], ["装运单号"], ["进厂时间"], ["离厂时间"], ["在厂天数", 1], ["装箱数", 1], ["装货磅数", 1]];
-  const cajas = l.reduce((a, c) => a + Number(c.cajas || 0), 0), libras = l.reduce((a, c) => a + Number(c.libras || 0), 0);
-  zhDocumento("已离厂货柜", zhTabla(cols, l.map((c) => [`<b>${esc(c.contenedor)}</b>`, esc(c.booking || "-"), esc(c.naviera || "-"), esc(c.contrato || "-"), esc(c.cliente || "-"), esc(c.docEmbarque || "-"),
-    esc(String(c.fechaIngreso || "-").slice(0, 16)), esc(String(c.fechaSalida).slice(0, 16)), msADias(tiemposContenedor(c).total).toFixed(1), zhEntero(c.cajas), Number(c.libras || 0).toFixed(2)]),
-    zhTotal(cols.length, { 9: zhEntero(cajas), 10: libras.toFixed(2) })) + `<div style="font-size:11px; font-weight:bold;">货柜总数: ${l.length}</div>`, "ZH_已离厂货柜");
-}
-function zhIngresos() {
-  const l = regsInf().filter((r) => esIngresoModulo(r) && chEnRango(r.fechaIngreso)).sort((a, b) => String(a.fechaIngreso).localeCompare(String(b.fechaIngreso)));
-  if (!l.length) return zhVacio();
-  const ingresoDe = datosIngreso(), t = { c: 0, k: 0, l: 0 };
-  const cols = [["入库时间"], ["托盘号"]].concat(zhColsProducto, [["冷冻方式"], ["状态"], ["生产批次"], ["出口批次"], ["入库库位"], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
-  const filas = l.map((r) => {
-    const n = Number(r.cantidadIngreso), w = calcularConversionesPeso(r.pesoKg, n);
-    t.c += n; t.k += w.kilos; t.l += w.libras;
-    return [esc(String(r.fechaIngreso).slice(0, 16)), `<b>${esc(r.pallet)}</b>`].concat(zhCeldasProducto(r), [esc(zhDe(ZH_CONGELACION, r.tipoCongelacion)), esc(zhDe(ZH_CONDICION, r.condicion)),
-      esc(r.loteReal || "-"), esc(r.loteExportacion || "-"), esc(zhUbicacion(ingresoDe(r).ubicacion)), zhEntero(n)], zhPeso(w));
-  });
-  zhDocumento("入库记录", zhTabla(cols, filas, zhTotal(cols.length, { 13: zhEntero(t.c), 14: formatearKilosStr(t.k), 15: t.l.toFixed(2) })), "ZH_入库记录");
-}
-function zhEgresos() {
-  const l = regsInf().filter((r) => esEgresoModulo(r) && chEnRango(r.fechaEgreso)).sort((a, b) => String(a.fechaEgreso).localeCompare(String(b.fechaEgreso)));
-  if (!l.length) return zhVacio();
-  const ingresoDe = datosIngreso(), t = { c: 0, k: 0, l: 0 };
-  const cols = [["出库时间"], ["托盘号"]].concat(zhColsProducto, [["生产批次"], ["出口批次"], ["出库原因"], ["入库时间"], ["箱数", 1], ["净重(公斤)", 1], ["净重(磅)", 1]]);
-  const filas = l.map((r) => {
-    const n = Math.abs(Number(r.cantidadEgreso)), w = calcularConversionesPeso(r.pesoKg, n), ing = ingresoDe(r);
-    t.c += n; t.k += w.kilos; t.l += w.libras;
-    return [esc(String(r.fechaEgreso).slice(0, 16)), `<b>${esc(r.pallet)}</b>`].concat(zhCeldasProducto(r), [esc(r.loteReal || "-"), esc(r.loteExportacion || "-"), esc(zhMotivo(r.motivo)),
-      esc(String(ing.fecha || "-").slice(0, 16)), zhEntero(n)], zhPeso(w));
-  });
-  zhDocumento("出库记录", zhTabla(cols, filas, zhTotal(cols.length, { 12: zhEntero(t.c), 13: formatearKilosStr(t.k), 14: t.l.toFixed(2) })), "ZH_出库记录");
-}
-function zhConsolidaciones() {
-  const l = obtenerLogsConsolidaciones().filter((x) => chEnRango(x.fechaHora)).sort((a, b) => String(a.fechaHora).localeCompare(String(b.fechaHora)));
-  if (!l.length) return zhVacio();
-  const cols = [["合并时间"], ["转出托盘"], ["转出批次"], ["转入托盘"], ["品名"], ["包装"], ["规格"], ["合并箱数", 1], ["合并后箱数", 1], ["操作员"]];
-  let total = 0;
-  const filas = l.map((x) => {
-    const o = x.origen || {}, d = x.destino || {}, n = Number(o.restados || d.sumados || 0);
-    total += n;
-    return [esc(String(x.fechaHora).slice(0, 16)), `<b>${esc(o.pallet || "-")}</b>`, esc(o.lote || "-"), `<b>${esc(d.pallet || "-")}</b>`, zhProducto(x.producto), esc(zhPresentacion(x.presentacion)), esc(x.talla || "-"), zhEntero(n), zhEntero(d.saldoFinal), esc(x.responsable || "-")];
-  });
-  zhDocumento("拼托记录", zhTabla(cols, filas, zhTotal(cols.length, { 7: zhEntero(total) })), "ZH_拼托记录");
-}
-const INFORMES_CHINOS = [
-  ["装运报告", "Embarque", "各货柜装运明细", zhEmbarque], ["出口仓库存", "Bodega de exportación", "出口仓现有库存", zhBodegas],
-  ["已离厂货柜", "Contenedores que ya salieron", "进出厂时间与装货量", zhSalidos], ["入库记录", "Ingresos", "托盘入库时间与库位", zhIngresos],
-  ["出库记录", "Egresos", "出库原因与批次", zhEgresos], ["拼托记录", "Consolidaciones", "托盘合并记录", zhConsolidaciones]];
-function renderChinos() {
-  const c = document.getElementById("chinosCuerpo");
-  if (!c) return;
-  if (!chHasta) { chHasta = obtenerFechaHoyISO(); chDesde = diaMas(chHasta, -6); }
-  const fecha = (id, rotulo, v) => `<label class="text-[11px] font-extrabold text-slate-600">${rotulo}<input type="date" id="${id}" value="${v}" onchange="chPeriodo()" class="mt-1 w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold" /></label>`;
-  c.innerHTML = `<div class="no-traducir space-y-3" lang="zh-CN">
-    <div class="inf-card"><h3>中文报告 <small class="text-slate-500">· Informe para chinos</small></h3>
-      <div class="grid grid-cols-2 gap-2.5">${fecha("chDesde", "开始日期 · Desde", chDesde)}${fecha("chHasta", "结束日期 · Hasta", chHasta)}</div></div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${INFORMES_CHINOS.map((x, i) => `<button type="button" class="inf-card" onclick="chAbrir(${i})"><b class="block text-base" style="color:#03045E">${x[0]}</b><small class="block text-slate-500">${x[2]}</small><small class="block text-slate-400">${x[1]}</small></button>`).join("")}</div></div>`;
-}
-function chPeriodo() {
-  chDesde = document.getElementById("chDesde").value || chDesde;
-  chHasta = document.getElementById("chHasta").value || chHasta;
-  if (chDesde > chHasta) { [chDesde, chHasta] = [chHasta, chDesde]; renderChinos(); }
-}
-async function chAbrir(i) {
-  chPeriodo();
-  // Si el período llega a meses archivados, primero se traen
-  if (archivoHasta && scriptUrl && chDesde <= archivoHasta && !histo.tramos.some((t) => t[0] <= chDesde && t[1] >= (chHasta < archivoHasta ? chHasta : archivoHasta))) {
-    showToast("⏳ 正在读取历史记录 · Leyendo lo archivado…");
-    await traerHistorico([chDesde, chHasta < archivoHasta ? chHasta : archivoHasta]);
+const ZH_TXT = new Map(Object.entries(Object.assign({}, ZH_CONGELACION, ZH_CONDICION, ZH_MOTIVO, /*@DICCIONARIO@*/{"Producto": "品名", "Product": "品名", "Descripción": "品名", "Tipo de producto": "品名", "Product type": "品名", "Presentación": "包装", "Packing": "包装", "Talla": "规格", "Size": "规格", "Clase": "等级", "Grade": "等级", "Color": "颜色", "Tratamiento": "添加剂处理", "Treatment": "添加剂处理", "Lote Exportación": "出口批次", "Export Lot": "出口批次", "Lote exp.": "出口批次", "Lotes exp.": "出口批次", "Export lots": "出口批次", "Lote real": "实际批次", "Real lot": "实际批次", "Prod. lot": "生产批次", "Production lot": "生产批次", "Lote": "批次", "Lot": "批次", "Lotes": "批次", "Cajas": "箱数", "Boxes": "箱数", "Cantidad": "箱数", "Cartons": "箱数", "Total Cajas": "箱数", "Total Boxes": "箱数", "Cantidad (cajas)": "箱数", "Quantity (boxes)": "箱数", "Kilos": "公斤", "Kg": "公斤", "Libras": "磅", "Lbs": "磅", "Kg neto": "净重(公斤)", "Net kg": "净重(公斤)", "Lb neto": "净重(磅)", "Net lb": "净重(磅)", "Toneladas": "吨", "Tons": "吨", "Pallet": "托盘号", "Número": "托盘号", "Pallets": "托盘数", "Fila": "排", "Row": "排", "Congelación": "速冻方式", "Freezing": "速冻方式", "Tipo de congelación": "速冻方式", "Freezing type": "速冻方式", "Metabisulfito": "焦亚硫酸钠", "Metabisulfite": "焦亚硫酸钠", "Condición": "状态", "Status": "状态", "Estado": "状态", "Estatus": "状态", "Observación": "备注", "Remarks": "备注", "Observaciones": "备注", "Observaciones / Remarks": "备注", "Usuario": "用户", "User": "用户", "F. fabricación": "生产日期", "Motivo": "原因", "Reason": "原因", "Líneas": "明细行数", "Lines": "明细行数", "Fecha y hora ingreso": "入库时间", "Received": "入库时间", "Ubicación de ingreso": "入库库位", "Receiving location": "入库库位", "Ubicación actual": "当前库位", "Current location": "当前库位", "Descargado": "卸柜时间", "Unloaded": "卸柜时间", "Fecha": "日期", "Date": "日期", "Fecha/Hora": "日期时间", "Date/Time": "日期时间", "Fecha y hora": "日期时间", "Emisión": "发货日期", "Issued": "发货日期", "Emitido": "打印时间", "Emitido / Issued": "打印时间", "Periodo": "统计期间", "Period": "统计期间", "Periodo / Period": "统计期间", "Turno": "班次", "Registros": "记录数", "Contrato": "合同号", "Contract": "合同号", "Contrato / Contract": "合同号", "Booking": "订舱号", "Contenedor": "货柜号", "Container": "货柜号", "Contenedor / Container": "货柜号", "Contenedores": "货柜数", "Cliente": "客户", "Customer": "客户", "Buyer": "客户", "Cliente / Customer": "客户", "Cliente / Buyer": "客户", "Destino": "目的港", "Destino / Destination port": "目的港", "Puerto": "目的港", "Port": "目的港", "Naviera": "船公司", "Shipping line": "船公司", "Naviera / Shipping line": "船公司", "Sello naviera": "船公司封条", "Shipping line seal": "船公司封条", "Sello naviera / Shipping line seal": "船公司封条", "Otros sellos": "其他封条", "Other seals": "其他封条", "Otros sellos / Other seals": "其他封条", "Termógrafo / Data Logger": "温度记录仪", "Equipo de trabajo / Work team": "装柜团队", "Controlador de Embarque": "装柜控制员", "Shipping Controller": "装柜控制员", "Inspector de Calidad": "质检员", "Quality Inspector": "质检员", "Supervisor de Almacén": "仓库主管", "Warehouse Supervisor": "仓库主管", "Supervisor de Cámara y Embarque": "冷库与装运主管", "Cold Storage & Shipping Supervisor": "冷库与装运主管", "Jefe de Cámara Fría / Almacenamiento": "冷库经理", "Cold Storage Manager": "冷库经理", "Recibe Cámara Fría": "冷库收货", "Received by Cold Storage": "冷库收货", "Entrega Producción": "生产部交货", "Delivered by Production": "生产部交货", "Entrega Cámara Fría": "冷库发货", "Cold Storage Delivery": "冷库发货", "Recibe Producción / Calidad": "生产/质检签收", "Received by Production / Quality": "生产/质检签收", "Control de Calidad / Liquidador": "质检/清点人", "Quality Control / Settler": "质检/清点人", "Firma y Sello": "签名盖章", "Signature & Stamp": "签名盖章", "Aprobado por": "批准人", "Approved by": "批准人", "Solicitado por": "申请人", "Requested by": "申请人", "Despachado por": "发货人", "Dispatched by": "发货人", "Responsable / Liquidador": "负责人", "Nombre": "姓名", "TOTAL": "合计", "TOTAL / TOTAL": "合计", "TOTAL GENERAL": "总合计", "Código": "编号", "Code": "编号", "Código / Code": "编号", "Versión": "版本", "Version": "版本", "Versión / Version": "版本", "Fecha / Date": "日期", "Página": "页码", "Page": "页码", "Página / Page": "页码", "N°": "单号", "No.": "单号", "SPC No.": "领料单号", "ACTA DE EMBARQUE Y PLANO DE ESTIBA": "装柜记录与积载图", "SHIPPING RECORD & CONTAINER STOWAGE PLAN": "装柜记录与积载图", "Control de Carga en Contenedor Refrigerado / Refrigerated Container Loading Control": "冷藏集装箱装货控制", "RESUMEN CONSOLIDADO DE EMBARQUE": "装运汇总单", "SHIPPING CONSOLIDATED PACKING SUMMARY": "装运汇总单", "Consolidado por Lote y Talla + Detalle por Pallet / Summary by Lot & Size + Pallet Detail": "按批次和规格汇总 + 托盘明细", "CONSOLIDADO POR LOTE Y TALLA / SUMMARY BY LOT & SIZE": "按批次和规格汇总", "PACKING LIST": "装箱单", "LISTA DE EMPAQUE DEL CONTENEDOR": "装箱单", "Detalle de carga por pallet, lote y talla / Detailed packing by pallet, lot and size": "按托盘、批次和规格的装货明细", "RESUMEN / SUMMARY": "汇总", "GUÍA DE TRANSPORTE": "运输单", "TRANSPORT GUIDE · CONTAINER DISPATCH NOTE": "运输单", "TRANSPORT GUIDE": "运输单", "CONTAINER DISPATCH NOTE": "运输单", "Despacho de contenedor refrigerado desde planta hacia puerto / Refrigerated container dispatch from plant to port": "冷藏货柜由工厂发往港口", "EXPORTACIONES": "出口部", "BODEGA / CÁMARA FRÍA": "冷库", "SEGURIDAD FÍSICA": "保安部", "TRANSPORTISTA": "承运人", "TRANSPORTISTA / CARRIER": "承运人", "1. DATOS DEL CONTENEDOR / CONTAINER DATA": "1. 货柜资料", "2. PUERTO DE ENTREGA / DELIVERY PORT": "2. 交货港口", "3. DATOS DEL TRANSPORTISTA / CARRIER DATA": "3. 承运人资料", "4. DETALLE GENERAL DE LA CARGA / CARGO SUMMARY": "4. 货物汇总", "Doc. embarque / Shipping doc.": "装运单号", "Carga · Sellado / Loaded · Sealed": "装货 · 封柜时间", "Nombre del chofer / Driver name": "司机姓名", "Cédula o RUC / ID": "身份证/税号", "C.I. / RUC": "身份证/税号", "Placa / Plate": "车牌号", "Placa": "车牌号", "Empresa de transporte / Carrier company": "运输公司", "Hora de salida de planta / Departure time": "出厂时间", "TOTAL DESPACHADO / TOTAL DISPATCHED": "发货总计", "DESPACHADO POR / DISPATCHED BY": "发货人", "Recibí conforme el contenedor sellado.": "本人确认收到已封签的货柜。", "SHIPMENT TRACEABILITY": "装运追溯", "Informe interno de cámara fría / Internal cold storage report": "冷库内部报告", "入库 a cámara": "入库时间", "Lo ingresó": "入库人", "Salió de": "来自库位", "DETALLE DE BODEGAS DE EXPORTACIÓN": "出口仓库存明细", "EXPORT WAREHOUSE CONTENTS BY CONTAINER": "出口仓库存明细", "Bodegas de exportación": "出口仓", "BODEGA": "出口仓", "Pallets asignados a cada contenedor-bodega / Pallets assigned to each container warehouse": "各出口仓内的托盘", "CONTENEDOR-BODEGA": "货柜仓", "SIN SELLO VIGENTE": "当前无封条", "Lote exp. (cajas)": "出口批次（箱数）", "Movido a bodega": "移入出口仓时间", "Bodegas descargadas": "已卸空出口仓", "BODEGAS DE EXPORTACIÓN DESCARGADAS": "已卸空出口仓", "UNLOADED EXPORT CONTAINERS": "已卸空出口仓", "Sello, descarga y destino de cada pallet / Seal, unloading and destination of each pallet": "每个托盘的封条、卸货和去向", "DESCARGA PARCIAL": "部分卸货", "DESCARGADA": "已卸完", "Sello puesto": "上封时间", "Sello roto": "拆封时间", "Descarga": "卸货", "Clase / Color": "等级/颜色", "Resumen semanal de embarques": "装运周汇总", "WEEKLY SHIPMENT SUMMARY": "装运周汇总", "Resumen de embarques": "装运汇总", "SHIPMENT SUMMARY": "装运汇总", "Semana de corte domingo 00:01 a sábado 23:59 / Weekly cut-off Sunday 00:01 to Saturday 23:59": "结算周期：周日 00:01 至周六 23:59", "Semana": "周次", "Week": "周次", "Semana / Week": "周次", "TOTAL SEMANA / WEEK TOTAL": "本周合计", "Sin embarques en esta semana / No shipments this week": "本周没有装运", "Acta de Ingreso": "入库单", "ACTA DE INGRESO A CÁMARA FRÍA": "入库单", "COLD STORAGE ENTRY RECORD": "入库单", "Control de Recepción y Almacenamiento / Cold Storage Reception Control": "冷库收货与存储控制", "TOTAL INGRESADO / TOTAL RECEIVED": "入库总计", "Acta de Egreso de Cámara Fría": "出库单", "COLD STORAGE DISPATCH RECORD": "出库单", "Control Interno de Retiro de Producto / Internal Product Withdrawal Control": "产品出库内部控制", "TOTAL EGRESADO / TOTAL DISPATCHED": "出库总计", "Acta Consolidaciones": "拼托记录", "ACTA DE CONSOLIDACIÓN DE PALLETS EN CÁMARA FRÍA": "拼托记录", "COLD STORAGE PALLET CONSOLIDATION RECORD": "拼托记录", "Control de Re-estiba, Trazabilidad de Lotes y Saldos / Re-stacking & Lot Traceability Control": "拼托、批次追溯与结存控制", "# / Hora": "序号 / 时间", "# / Time": "序号 / 时间", "Producto / Presentación / Talla": "品名 / 包装 / 规格", "Product / Packing / Size": "品名 / 包装 / 规格", "Pallet Origen (Donante)": "来源托盘（转出）", "ID · Lote · Inicial → Restados → Final · Ubicación": "托盘号 · 批次 · 原有 → 转出 → 结存 · 库位", "Pallet Destino (Receptor)": "目标托盘（接收）", "ID · Lotes · Inicial → Sumados → Final (Estado) · Ubicación": "托盘号 · 批次 · 原有 → 转入 → 结存（状态）· 库位", "Saldo": "结存", "Ubic": "库位", "Ubicación": "库位", "Total Pallets Destino": "总托盘数", "Ver historial": "查看历史记录", "Contenedores que ya salieron": "已出厂货柜", "CONTAINERS DISPATCHED": "已出厂货柜", "Cutoff": "截关时间", "Ingresó": "进厂时间", "Salió": "出厂时间", "Días planta": "在厂天数", "Días vacío": "空柜天数", "Días lleno": "重柜天数", "Estado final": "最终状态", "Sello": "封条", "VACÍO": "空柜", "LLENO": "重柜", "LLENADO": "已装满", "DESPACHADO": "已出厂", "CERRADO": "已封柜", "EN CARGA": "装柜中", "EXPORTACIÓN": "出口", "TURNO DÍA": "日班", "TURNO NOCHE": "夜班", "Jornada": "全班次", "Informe para chinos": "中文报告", "Elige el período y toca el informe": "选择日期范围，然后点击报告", "Desde": "开始日期", "Hasta": "结束日期", "Embarques y bodegas": "装运与仓库", "Movimientos de cámara": "库房进出", "Embarques": "装运", "Resumen semanal": "周汇总", "Embarques de domingo a sábado": "周日至周六的装运", "Ingresos": "入库", "Egresos": "出库", "Consolidaciones": "拼托", "Volver": "返回", "Abrir": "打开", "Ver": "查看", "Cambiar": "更改", "Todos": "全选", "Ninguno": "全不选", "Buscando los datos…": "正在读取数据…", "Cargando…": "正在读取数据…", "Buscando…": "正在读取数据…", "No hay registros en este período.": "本期间没有记录。", "Intentar de nuevo": "重试", "Esta semana": "本周", "Período elegido": "所选期间", "Con producto": "有货", "Sin producto": "无货", "Sin sello": "无封条", "Informe de esta bodega": "本仓报告", "Todas las bodegas juntas": "全部出口仓", "No hay bodegas con producto.": "没有有货的出口仓。", "No hay otras bodegas registradas.": "没有其他出口仓记录。", "Bodegas descargadas, con el detalle de sus pallets": "已卸空出口仓及其托盘明细", "Sin pallets ahora": "目前没有托盘", "CONTENEDOR, CONTRATO, CLIENTE O PALLET": "货柜、合同、客户或托盘号", "Buscar embarque": "查找装运", "Buscar": "搜索", "Buscar en el archivo": "在归档记录中查找", "No hay embarques en este período.": "本期间没有装运。", "No hay embarques cerrados en este período.": "本期间没有装运。", "No hay embarques que coincidan.": "没有找到相符的装运。", "Ningún embarque coincide.": "没有找到相符的装运。", "de carga": "装柜用时", "tiempo de carga": "装柜用时", "con observación": "超时", "sin tiempo registrado": "无用时记录", "sin documento": "无单号", "Embarque": "装运", "Este embarque ya no está en la base.": "该装运已不在数据库中。", "Documentos": "单据", "Estiba detallada": "积载明细", "Por fila, producto y lote": "按排、品名和批次", "Hoja de egreso": "出库汇总单", "Consolidado por lote y talla": "按批次和规格汇总", "Pallet por pallet": "逐个托盘", "Aún no se ha emitido": "尚未开具", "Trazabilidad por pallet": "托盘追溯", "De dónde salió y quién lo ingresó": "来源库位和入库人", "Fotos de la carga": "装柜照片", "Filas y etiquetas de lote": "各排和批次标签", "Todos los documentos juntos": "全部单据合并", "Trazabilidad": "追溯记录", "Ingreso a planta": "货柜进厂", "Llegó a planta": "货柜进厂", "Ingresó a planta": "货柜进厂", "Contenedor lleno": "货柜装满", "Embarque cerrado": "装运完成", "Guía de transporte emitida": "开具运输单", "Salió de planta": "离开工厂", "Salida de planta": "出厂确认", "La confirma Seguridad": "由保安确认", "Pendiente": "待处理", "Motivo de la demora": "延误原因", "sin observación": "无备注", "El tiempo de carga no sale en los documentos.": "装柜用时不会打印在单据上。", "Este embarque no tiene fotos guardadas.": "这批装运没有保存照片。", "Sin conexión": "无网络连接", "Buscando los movimientos archivados de esas fechas…": "正在读取这些日期的归档记录…", "No se pudieron leer los movimientos archivados de esas fechas. Revisa la conexión y vuelve a abrir el informe.": "无法读取这些日期的归档记录，请检查网络后重新打开。", "COMPLETO": "整托", "Fecha/Hora · Date/Time": "日期时间", "Al buscar se revisan todas las fechas.": "搜索时会查找所有日期。", "Resumen de estos embarques": "这些装运的汇总", "Imprimir este egreso": "打印此出库单", "Ver detalle": "查看详情", "Contenedor cerrado": "货柜封柜", "Sellado completo": "封柜完成", "SELLADO": "已上封", "ROTO": "已拆封", "sin ubicación": "无库位", "N° SPC": "领料单号", "Inicial → Restados → Final": "原有 → 转出 → 结存", "Inicial → Sumados → Final (Estado)": "原有 → 转入 → 结存（状态）", "Ingresó a cámara": "入库时间", "SOBRANTE": "尾货"})).map(([k, v]) => [k.toLowerCase(), v]));
+const HAY_CHINO = /[\u3400-\u9fff]/;
+const zhPatron = (tabla) => new RegExp("(?<![\\p{L}\\d])(" + Object.keys(tabla).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.+?^${}()|[\]\\\/]/g, "\\$&")).join("|") + ")(?![\\p{L}\\d])", "giu");
+const ZH_SUELTAS = Object.assign({ "SIN LOTE": "无批次" }, ZH_PRODUCTO, ZH_TRATAMIENTO);
+const RE_SUELTAS = zhPatron(ZH_SUELTAS);
+// Lo que lleva números o datos dentro
+const ZH_REGLAS = [
+  [/^Fecha\/Hora · Date\/Time:/i, "日期时间："],
+  [/^Abrir (.*)$/i, (m, x) => "打开 " + zhFrase(x)],
+  [/^(Con|Sin) producto \((\d+)\)$/i, (m, c, n) => (/^con/i.test(c) ? "有货" : "无货") + "（" + n + "）"],
+  [/^de (\d+) elegidos$/i, "条已选（共$1条）"],
+  [/^Ver más \((.*)\)$/i, "查看更多（$1）"],
+  [/^Los (.*), uno por uno$/i, (m, x) => "逐个列出" + zhFrase(x)],
+  [/^Salió de (.*)$/i, (m, x) => "来自 " + zhFrase(x)],
+  [/^ingresó (.*?) por (.*)$/i, "入库 $1 · 经办 $2"],
+  [/^Primer pallet cargado$/i, "首个托盘装柜"],
+  [/CONTENEDOR-BODEGA:/g, "货柜仓："],
+  [/^ID$/, "编号"],
+  [/^Ingresó a cámara$/i, "入库时间"],
+  [/^SUBTOTAL FILA (\d+) \/ ROW SUBTOTAL$/i, "第$1排小计"],
+  [/^Subtotal talla \/ Size subtotal (.*)$/i, "规格 $1 小计"],
+  [/^Subtotal (?!talla)(.*)$/, "$1 小计"],
+  [/(\d+) grupo\(s\) \/ group\(s\)/gi, "$1组"],
+  [/(\d[\d.,]*) pallet\(s\)/gi, "$1个托盘"],
+  [/^TOTAL EMBARCADO \/ TOTAL SHIPPED:/i, "装运总计："],
+  [/^DETALLE POR PALLET \/ DETAIL BY PALLET/i, "托盘明细"],
+  [/^TOTAL (?:GENERAL )?· /i, "合计 · "],
+  [/^TOTAL (\S+ (?:kg|lb))$/i, "合计 $1"],
+  [/^Doc\. N° /i, "单号 "],
+  [/^BODEGA (?!EXP)(\S+)$/i, "出口仓 $1"],
+  [/^SELLO /i, "封条 "],
+  [/^Guía (de transporte )?(?=\S*\d)/i, "运输单 "],
+  [/^Guía de transporte (?=\S)/i, "运输单 "],
+  [/^PDF 1: Acta de Estiba/i, "装柜记录与积载图"],
+  [/^PDF 2: Resumen Consolidado/i, "装运汇总单"],
+  [/^PDF 3: Packing List/i, "装箱单"],
+  [/^Trazabilidad de /i, "装运追溯 "],
+  [/^TRAZABILIDAD DEL EMBARQUE /i, "装运追溯 "],
+  [/^Documentos de /i, "装运单据 "],
+  [/^Fotos de /i, "装柜照片 "],
+  [/^Talla: /i, "规格："],
+  [/(?<![\p{L}\d])(\d+)\s*X\s*(\d+(?:[.,]\d+)?)\s*(KGS?|LBS?)(?![\p{L}\d])/giu, (m, a, b, u) => a + "×" + b.replace(",", ".") + (/^k/i.test(u) ? "公斤" : "磅")],
+  [/(\d\d\/\d\d\/\d{4}) al (\d\d\/\d\d\/\d{4})/g, "$1 至 $2"],
+  [/(\d\d:\d\d) a (\d\d:\d\d)/g, "$1–$2"],
+  [/(?<![\p{L}])Jornada(?![\p{L}])/gu, "全班次"],
+  [/(?<![\p{L}])Turno día(?![\p{L}])/giu, "日班"],
+  [/(?<![\p{L}])Turno noche(?![\p{L}])/giu, "夜班"],
+  [/(\d[\d.,]*) kg(?![\p{L}])/giu, "$1公斤"],
+  [/(\d[\d.,]*) lb(?![\p{L}])/giu, "$1磅"],
+  [/^Acta de Ingreso(?![\p{L}])/iu, "入库单"],
+  [/^Acta de Egreso de Cámara Fría/i, "出库单"],
+  [/^Acta Consolidaciones/i, "拼托记录"],
+  [/\((COMPLETO|SOBRANTE|BLOQUEADO)\)$/i, (m, c) => "（" + ZH_CONDICION[c.toUpperCase()] + "）"],
+  [/^SPC (?=\d)/i, "领料单 "],
+  [/(\d[\d.,]*) bodegas? con producto/gi, "$1个有货出口仓"],
+  [/(\d[\d.,]*) (?:cajas?|cj)(?![\p{L}])/giu, "$1箱"],
+  [/(\d[\d.,]*) pallets?(?![\p{L}])/giu, "$1个托盘"],
+  [/(\d[\d.,]*) contenedor(?:es)?(?![\p{L}])/giu, "$1个货柜"],
+  [/(\d[\d.,]*) registros?(?![\p{L}])/giu, "$1条记录"],
+  [/(\d[\d.,]*) consolidaci(?:ón|ones)(?![\p{L}])/giu, "$1次拼托"],
+  [/(\d[\d.,]*) salidas?(?![\p{L}])/giu, "$1个货柜出厂"],
+  [/(\d[\d.,]*) fotos?(?![\p{L}])/giu, "$1张照片"],
+  [/(\d[\d.,]*) días en planta/gi, "在厂$1天"],
+  [/(?<![\p{L}])FILA (\d+)/giu, "第$1排"],
+  [/^queda en (\d[\d.,]*)箱 [(（](.*?)[)）]$/i, "剩$1箱（$2）"],
+  [/^y (\d+) productos más en el informe$/i, "报告中还有$1种产品"],
+  [/^ubic\. /i, "库位 "],
+  [/^ingresó (.*?) en (.*)$/i, "入库 $1 · 库位 $2"],
+  [/^ingresó /i, "入库 "],
+  [/^cerrado /i, "封柜 "],
+  [/^booking /i, "订舱号 "],
+  [/^sello /i, "封条 "],
+  [/^Lote (?=[A-Z0-9-]*\d)/, "批次 "],
+  [/^SUBTOTAL (.*)$/i, "$1 小计"],
+  [/^DESPACHADO (?=\d)/i, "已出厂 "],
+  [/^CERRADO (?=\d)/i, "已封柜 "],
+  [/(?<![\p{L}])BODEGA EXP /giu, "出口仓 "],
+  [/(?<![\p{L}])PASILLO /giu, "通道 "],
+];
+function zhFrase(s) {
+  if (HAY_CHINO.test(s) || !/\p{L}/u.test(s)) return s;
+  const d = (x) => ZH_TXT.get(x.trim().toLowerCase());
+  if (d(s) !== undefined) return d(s);
+  if (/ [·|] /.test(s)) {
+    const o = s.split(/ [·|] /), z = o.map(zhFrase);
+    return z.filter((x, i) => !i || x !== z[i - 1] || o[i] === o[i - 1]).join(" · ");
   }
-  INFORMES_CHINOS[i][3]();
+  // separadores sueltos al principio o al final: "| Lote:", "Jornada |"
+  const orilla = s.match(/^([|·] )(.+)$/) || s.match(/^(.+?)( [|·])$/);
+  if (orilla) return /^[|·]/.test(s) ? orilla[1] + zhFrase(orilla[2]) : zhFrase(orilla[1]) + orilla[2];
+  // "Español / English"
+  const doble = (x) => {
+    if (d(x) !== undefined) return d(x);
+    const l = x.split(" / ");
+    return l.length > 1 && l.every((y) => d(y) !== undefined) ? [...new Set(l.map(d))].join(" / ") : undefined;
+  };
+  if (doble(s) !== undefined) return doble(s);
+  const p = s.match(/^([^:]{1,70}?):(?!\d)\s*(.*)$/);
+  if (p && doble(p[1]) !== undefined) return doble(p[1]) + "：" + (p[2] ? zhFrase(p[2]) : "");
+  const r = ZH_REGLAS.reduce((a, [re, por]) => a.replace(re, por), s);
+  return r.replace(RE_SUELTAS, (m) => ZH_SUELTAS[m.toUpperCase()] || m);
+}
+function zhTexto(texto) {
+  const [, ini, medio, fin] = String(texto).match(/^(\s*)([\s\S]*?)(\s*)$/);
+  const s = medio.replace(/\s+/g, " "), z = s && zhFrase(s);
+  return z === s ? String(texto) : ini + z + fin;
+}
+const textosDe = (raiz) => {
+  const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT), l = [];
+  while (w.nextNode()) if (!w.currentNode.parentElement.closest("style,script,.zh-es")) l.push(w.currentNode);
+  return l;
+};
+// Documento ya armado (con sus cifras): solo se cambian las palabras
+function zhDocumento(raiz) {
+  textosDe(raiz).forEach((n) => { const z = zhTexto(n.nodeValue); if (z !== n.nodeValue) n.nodeValue = z; });
+  // "Producto<br>Product" queda repetido en chino: sobra el segundo renglón
+  raiz.querySelectorAll("br").forEach((br) => {
+    const a = br.previousSibling, b = br.nextSibling;
+    if (a && b && HAY_CHINO.test(a.textContent) && a.textContent.trim() === b.textContent.trim()) { b.remove(); br.remove(); }
+  });
+}
+// Pantalla: chino y, en los rótulos, el español pequeño al lado para el personal
+function zhPantalla(raiz) {
+  textosDe(raiz).forEach((n) => {
+    const s = n.nodeValue.replace(/\s+/g, " ").trim();
+    if (!s || HAY_CHINO.test(s)) return;
+    const exacta = ZH_TXT.get(s.toLowerCase()), z = exacta !== undefined ? exacta : zhTexto(n.nodeValue);
+    if (z === n.nodeValue) return;
+    n.nodeValue = z;
+    if (exacta && n.parentElement.matches("h2,h3,h4,b,button,label")) {
+      const es = document.createElement("small");
+      es.className = "zh-es no-traducir"; es.lang = "es"; es.textContent = s;
+      n.after(es);
+    }
+  });
+  raiz.querySelectorAll("[placeholder],[title],[aria-label]").forEach((e) =>
+    ["placeholder", "title", "aria-label"].forEach((a) => {
+      const v = e.getAttribute(a), z = v && zhTexto(v);
+      if (z && z !== v) e.setAttribute(a, z);
+    }));
+}
+new MutationObserver(() => { if (infEnChino) zhPantalla($v("infCuerpo")); }).observe($v("infCuerpo"), { childList: true, subtree: true });
+const ZH_VISTA = { "Imprimir": "打印", "📏 Márgenes de impresión:": "📏 页边距：", "Normal": "标准", "Amplio": "较宽", "Máximo": "最大", "Si la impresora corta el borde, sube el margen.": "若打印时边缘被裁掉，请调大页边距。" };
+function zhBotonesVista(zh) {
+  const m = document.getElementById("modalVistaPdf");
+  textosDe(m).filter((n) => !n.parentElement.closest("#areaImpresionPDF,#tituloModalPdf")).forEach((n) => {
+    if (n.zhEs === undefined) n.zhEs = n.nodeValue;
+    const t = n.zhEs.trim();
+    n.nodeValue = zh && ZH_VISTA[t] ? n.zhEs.replace(t, ZH_VISTA[t]) : n.zhEs;
+  });
 }
 
 const spcDe = r => ((String(r.observaciones || "").match(/(?:^|\|)\s*SPC:\s*([^|]+)/) || [])[1] || "").trim();
@@ -27919,7 +27932,7 @@ const INFORMES = [
   { k: "bodegas", ic: "box", t: "Bodegas de exportación", mods: ["movimiento", "mapa", "busqueda", "embarques", "seguridad"], abrir: true, res: () => { const b = bodegasConProducto(); return plural(b.length, "bodega", "bodegas") + " con producto · " + nf(b.reduce((a, x) => a + x.cajas, 0)) + " cajas"; } },
   { k: "guias", ic: "truck", t: "Guías de transporte", mods: ["embarques", "seguridad"], uno: "Imprimir guía", datos: () => Object.values(leerGuiasLocal()).filter(g => enPeriodo(g.fecha)).map(g => ({ obj: g, f: g.fecha, titulo: g.numero + " · " + g.contenedor, det: [g.chofer, g.placa, g.puerto].filter(Boolean).join(" · ") })), imprimirUno: g => imprimirGuia(g),
     imprimir: l => tablaPdf({ titulo: "GUÍAS DE TRANSPORTE EMITIDAS", ingles: "TRANSPORT GUIDES ISSUED", nombre: "GUIAS", cols: ["Guía", "Fecha", "Contenedor", "Doc. embarque", "Puerto", "Chofer", "Empresa", "Placa", ">Cajas"], filas: l.map(({ obj: g }) => [g.numero, g.fecha, g.contenedor, g.doc, g.puerto, g.chofer, g.empresa, g.placa, nf(g.cajas)]), total: ["", "", "", "", "", "", "", "TOTAL", nf(l.reduce((a, x) => a + Number(x.obj.cajas || 0), 0))] }), res: l => plural(l.length, "guía emitida", "guías emitidas") },
-  { k: "salidos", ic: "truck", t: "Contenedores que ya salieron", mods: ["seguridad", "embarques"], ver: c => abrirModalContenedor(c.id), datos: () => contenedores.filter(c => c.fechaSalida && enPeriodo(c.fechaSalida)).sort((a, b) => String(b.fechaSalida).localeCompare(String(a.fechaSalida))).map(c => ({ obj: c, f: c.fechaSalida, titulo: c.contenedor + (c.naviera ? " · " + c.naviera : ""), det: "Booking " + (c.booking || "-") + " · " + msADias(tiemposContenedor(c).total).toFixed(1) + " días en planta" })), res: l => plural(l.length, "salida", "salidas"),
+  { k: "salidos", ic: "truck", t: "Contenedores que ya salieron", mods: ["seguridad", "embarques"], ver: c => (zhModo() ? infDe("salidos").imprimir([{ obj: c }]) : abrirModalContenedor(c.id)), datos: () => contenedores.filter(c => c.fechaSalida && enPeriodo(c.fechaSalida)).sort((a, b) => String(b.fechaSalida).localeCompare(String(a.fechaSalida))).map(c => ({ obj: c, f: c.fechaSalida, titulo: c.contenedor + (c.naviera ? " · " + c.naviera : ""), det: "Booking " + (c.booking || "-") + " · " + msADias(tiemposContenedor(c).total).toFixed(1) + " días en planta" })), res: l => plural(l.length, "salida", "salidas"),
     imprimir: l => tablaPdf({ titulo: "CONTENEDORES QUE YA SALIERON", ingles: "CONTAINERS DISPATCHED", nombre: "CONTENEDORES_SALIDOS", cols: ["Contenedor", "Booking", "Naviera", "Contrato", "Cliente", "Cutoff", "Ingresó", "Salió", ">Días planta", ">Días vacío", ">Días lleno", "Estado final", ">Pallets", ">Cajas", "Sello"], filas: l.map(({ obj: c }) => { const t = tiemposContenedor(c), f = s => String(s || "").slice(0, 16); return [c.contenedor, c.booking, c.naviera, c.contrato, c.cliente, f(c.cutoff), f(c.fechaIngreso), f(c.fechaSalida), msADias(t.total).toFixed(1), msADias(t.vacio).toFixed(1), msADias(t.lleno).toFixed(1), estiloCont(c).txt, c.pallets || "", nf(c.cajas), c.selloDefinitivo]; }), total: ["", "", "", "", "", "", "", "", "", "", "", "TOTAL", nf(l.reduce((a, x) => a + Number(x.obj.pallets || 0), 0)), nf(l.reduce((a, x) => a + Number(x.obj.cajas || 0), 0)), ""] }) },
   { k: "semanal", ic: "doc", t: "Resumen semanal", mods: ["embarques"], abrir: true, res: () => "Embarques de domingo a sábado" },
   { k: "ingresos", g: "Movimientos de cámara", ic: "in", t: "Ingresos", mods: ["ingreso"], datos: () => { const d = datosIngreso(); return deRegs(esIngresoModulo, "fechaIngreso", r => "+" + nf(r.cantidadIngreso) + " cj · " + normalizarCondicion(r.condicion) + " · ubic. " + (d(r).ubicacion || "-")); }, imprimir: l => generarPdfReporteIngresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadIngreso")) + " cajas" },
@@ -27953,11 +27966,14 @@ function tieneInformes() { return (superAdminValidado || !scriptUrl || modulosUs
 const infDe = k => INFORMES.find(x => x.k === k);
 
 function irAInformes(k, extra) {
-  if (!tieneInformes() || (k && !verInforme(infDe(k)))) return showToast("🚫 No tienes acceso a este informe. Pídelo al SuperAdministrador.");
+  // Sin informe elegido (botón "Informes") siempre se va a Informes, aunque se esté en el módulo chino
+  const enZh = zhModo() && !!k;
+  if (enZh ? !INF_ZH.includes(k) : !tieneInformes() || (k && !verInforme(infDe(k)))) return showToast("🚫 No tienes acceso a este informe. Pídelo al SuperAdministrador.");
+  if (!enZh) infCambiarModo(false);
   infF = infF || filtroInicial();
   infV = k ? Object.assign({ t: infDe(k).abrir ? k : "lista", k: k }, extra) : { t: "inicio" };
   infMarca = null; infDatos = null;
-  if (tabActual === "informes") renderInformes(true); else switchTab("informes");
+  if (enZh || tabActual === "informes") renderInformes(true); else switchTab("informes");
 }
 function infVolver() { if (infV.t === "embarque") return irAInformes("embarques"); infV = { t: "inicio" }; infDatos = null; renderInformes(true); }
 const infCab = (t, s, volver) => `<div class="inf-tit">${volver ? `<button type="button" aria-label="Volver" onclick="infVolver()">${svgI("back", 22)}</button>` : ""}<div><h2>${t}</h2><p>${s}</p></div></div>`;
@@ -27982,19 +27998,19 @@ function renderInformes(arriba) {
   const f = faltaHistorico();
   if (f && !histoPide) {
     const box = $v("infCuerpo"), av = document.createElement("p"); av.className = "inf-nota inf-hist"; av.textContent = "Buscando los movimientos archivados de esas fechas…"; box.children[0] && box.children[0].after(av);
-    traerHistorico(f).then(n => { if (n === undefined) return void (av.textContent = "No se pudieron leer los movimientos archivados de esas fechas. Revisa la conexión y vuelve a abrir el informe."); infDatos = infV.t === "lista" ? null : infDatos; tabActual === "informes" && renderInformes(); });
+    traerHistorico(f).then(n => { if (n === undefined) return void (av.textContent = "No se pudieron leer los movimientos archivados de esas fechas. Revisa la conexión y vuelve a abrir el informe."); infDatos = infV.t === "lista" ? null : infDatos; enInformes() && renderInformes(); });
   }
 }
 function htmlInfInicio() {
   const F = infF;
-  let h = infCab("Informes", "Elige el período y toca el informe") + `<div class="inf-card inf-filtro">
+  let h = infCab(zhModo() ? "Informe para chinos" : "Informes", "Elige el período y toca el informe") + `<div class="inf-card inf-filtro">
     <div class="inf-dos"><label>Desde<input type="date" value="${F.desde}" onchange="ponerFiltro({desde:this.value})"></label><label>Hasta<input type="date" value="${F.hasta}" onchange="ponerFiltro({hasta:this.value})"></label></div>
     <div class="inf-seg c3">${Object.entries(TURNOS_INF).map(([k, t]) => `<button type="button" aria-pressed="${k === F.turno}" class="${k === F.turno ? "on" : ""}" onclick="ponerFiltro({turno:'${k}'})">${t[0]}<small>${t[1]}</small></button>`).join("")}</div>
   </div>`, abierto = false;
   let grupo = "";
   INFORMES.forEach(i => {
     if (i.g) grupo = i.g;
-    if (!verInforme(i)) return;
+    if (zhModo() ? !INF_ZH.includes(i.k) : !verInforme(i)) return;
     if (grupo) { h += (abierto ? "</div>" : "") + `<h3 class="inf-grupo">${grupo}</h3><div class="inf-card inf-lista">`; abierto = true; grupo = ""; }
     let res = "";
     try { res = i.res(i.datos && !i.servidor ? i.datos() : null); } catch (e) { console.error(e); }
@@ -28025,7 +28041,7 @@ function infUno(n, s) { infMarca[s ? "add" : "delete"](n); $v("infCuenta").textC
 function infMarcar(s) { infMarca = new Set(s ? infDatos.map((x, n) => n) : []); renderInformes(); }
 function imprimirInforme(k, modo) {
   const i = infDe(k), l = infV.t === "lista" && infV.k === k && infDatos ? infDatos.filter((x, n) => infMarca.has(n)) : i.datos();
-  if (!l.length) return showToast(infV.t === "lista" ? "⚠️ Elige al menos un registro." : "No hay " + i.t.toLowerCase() + " en " + textoPeriodo() + ".");
+  if (!l.length) return showToast(zhModo() ? "⚠️ 请选择记录 · No hay registros elegidos en este período." : infV.t === "lista" ? "⚠️ Elige al menos un registro." : "No hay " + i.t.toLowerCase() + " en " + textoPeriodo() + ".");
   modo ? conFormato(modo, () => i.imprimir(l)) : i.imprimir(l);
 }
 async function pedirInforme(tipo, forma) {
@@ -28037,14 +28053,14 @@ async function pedirInforme(tipo, forma) {
   return todo ? l.sort((a, b) => String(b.f).localeCompare(String(a.f))) : l.filter(x => enPeriodo(x.f));
 }
 function tokenInforme(o) {
-  const enInf = tabActual === "informes" && infF, tipo = /^TRAZABILIDAD/i.test(o.nombre) ? "TRZ" : (enInf && TIPO_INF[infV.k]) || "REG";
+  const enInf = enInformes() && infF, tipo = /^TRAZABILIDAD/i.test(o.nombre) ? "TRZ" : (enInf && TIPO_INF[infV.k]) || "REG";
   const todo = infTodo && enInf && (infV.k === "correcciones" || infV.k === "inventarios");
   return enInf && !o.sinPeriodo && !todo ? tokenDoc(tipo, infF.desde, infF.hasta) : tokenDoc(tipo, jornadaHoy());
 }
 function tablaPdf(o) {
   const td = (v, a, x) => `<td style="border:1px solid #cbd5e1; padding:3px 4px; font-size:8.5px;${a ? " text-align:right;" : ""}${/^(\d{4}-\d\d-\d\d( \d\d:\d\d(:\d\d)?)?|[A-Z]{2,5}\d{4,6}-\d\d)$/.test(v) ? " white-space:nowrap;" : ""}${x || ""}">${esc(v === undefined || v === null || v === "" ? "-" : v)}</td>`, der = o.cols.map(c => c[0] === ">");
   const html = `<div style="font-family: Arial, sans-serif; color:#0f172a;">${construirEncabezadoIsoPdf(o.titulo + "<br/><span style='font-size:10.5px; color:#0077B6;'>" + o.ingles + "</span>", "Informe interno de cámara fría / Internal cold storage report", "INTERNO", obtenerFechaHoyISO()).replace(/(<strong>Código \/ Code:<\/strong>[^<]*<\/div>)/, `$1<div><strong>N°:</strong> <b>${tokenInforme(o)}</b></div>`)}
-    <div style="display:flex; justify-content:space-between; font-size:10px; margin:0 0 8px;"><span>${o.sinPeriodo || (infTodo && tabActual === "informes" && (infV.k === "correcciones" || infV.k === "inventarios")) ? "" : "Periodo / Period: <b>" + esc(textoPeriodo()) + "</b> · "}Registros: <b>${nf(o.filas.length)}</b></span><span>Emitido: <b>${obtenerFechaHoraActual()}</b> · ${esc(yoUsuario())}</span></div>
+    <div style="display:flex; justify-content:space-between; font-size:10px; margin:0 0 8px;"><span>${o.sinPeriodo || (infTodo && enInformes() && (infV.k === "correcciones" || infV.k === "inventarios")) ? "" : "Periodo / Period: <b>" + esc(textoPeriodo()) + "</b> · "}Registros: <b>${nf(o.filas.length)}</b></span><span>Emitido: <b>${obtenerFechaHoraActual()}</b> · ${esc(yoUsuario())}</span></div>
     <table style="width:100%; border-collapse:collapse;"><thead><tr>${["#"].concat(o.cols).map(c => `<th style="border:1px solid #03045E; padding:4px; background:#03045E; color:#fff; font-size:8.5px;">${esc(c.replace(/^>/, ""))}</th>`).join("")}</tr></thead>
     <tbody>${o.filas.map((f, i) => `<tr>${td(i + 1)}${f.map((v, j) => td(v, der[j])).join("")}</tr>`).join("")}${o.total ? `<tr>${[""].concat(o.total).map((v, j) => `<td style="border:1px solid #94a3b8; padding:4px; font-size:9px; font-weight:bold; background:#e2e8f0;${der[j - 1] ? " text-align:right;" : ""}">${esc(v)}</td>`).join("")}</tr>` : ""}</tbody></table></div>`;
   abrirModalVistaPdf(o.ventana || o.titulo.charAt(0) + o.titulo.slice(1).toLowerCase(), html, o.nombre + (o.sinFechas ? "" : "_" + (infF.desde === infF.hasta ? infF.desde : infF.desde + "_A_" + infF.hasta)) + ".pdf", "landscape");
@@ -28089,7 +28105,7 @@ function htmlInfSemanal() {
   return infCab("Resumen semanal", "Embarques de domingo a sábado", true) + infResumen() +
     `<div class="inf-seg c2">${[[true, "Esta semana"], [false, "Período elegido"]].map(([v, t]) => `<button type="button" aria-pressed="${infSemana === v}" class="${infSemana === v ? "on" : ""}" onclick="infSemana=${v}; renderInformes()">${t}</button>`).join("")}</div>
     <div class="inf-pie">${trioDoc(infSemana ? "conFormato('%',()=>generarPdfResumenSemanal())" : "conFormato('%',resumenDelPeriodo)")}</div>
-    <div class="inf-card inf-pila"><button type="button" class="v668-btn" onclick="enviarResumenSemanalAhora(this)">Enviar el semanal al grupo de WhatsApp</button><p class="inf-nota">El semanal también se envía solo todos los días a las 07:00.</p></div>`;
+    ${zhModo() ? "" : `<div class="inf-card inf-pila"><button type="button" class="v668-btn" onclick="enviarResumenSemanalAhora(this)">Enviar el semanal al grupo de WhatsApp</button><p class="inf-nota">El semanal también se envía solo todos los días a las 07:00.</p></div>`}`;
 }
 function htmlInfSugeridas() {
   const { plan, umbral } = calcularPlanConsolidacion();
@@ -28167,7 +28183,7 @@ function htmlInfEmbarque() {
   return infCab(esc(e.contenedor), esc([e.cliente, e.contrato, e.destino].filter(x => x && x !== "-").join(" · ")), true) +
     `<div class="inf-card"><div class="inf-kpi"><div><b>${nf(e.totalCajas)}</b><small>cajas</small></div><div><b>${e.pallets}</b><small>pallets</small></div><div class="${tarde ? "tarde" : ""}"><b>${t ? textoMin(t.min) : "—"}</b><small>${t ? "de carga" : "sin tiempo registrado"}</small></div></div>
       ${tarde ? `<p class="inf-obs"><b>Motivo de la demora:</b> ${esc(t.obs || "sin observación")}</p>` : ""}${t ? `<p class="inf-nota">${svgI("lock", 16)} El tiempo de carga no sale en los documentos.</p>` : ""}</div>
-    <button type="button" class="v668-btn azul" id="btnPL_${esc(normCont(e.contenedor))}" onclick="enviarPLInforme()">🚀 Iniciar / enviar PL</button>
+    ${zhModo() ? "" : `<button type="button" class="v668-btn azul" id="btnPL_${esc(normCont(e.contenedor))}" onclick="enviarPLInforme()">🚀 Iniciar / enviar PL</button>`}
     <div class="inf-card"><h3>Documentos</h3><div class="inf-lista">${doc("Estiba detallada", "Por fila, producto y lote", "imprimirDocEmb('detalle')")}${doc("Hoja de egreso", "Consolidado por lote y talla", "imprimirDocEmb('resumen')")}${doc("Packing list", "Pallet por pallet", "imprimirDocEmb('packing')")}
       ${doc("Guía de transporte", g ? g.numero + " · " + esc(g.chofer) : "Aún no se ha emitido", "imprimirDocEmb('guia')")}${doc("Trazabilidad por pallet", "De dónde salió y quién lo ingresó", "imprimirDocEmb('traza')")}${doc("Fotos de la carga", "Filas y etiquetas de lote", "verFotosEmb()", "cam")}</div>
       <h4 class="mt-3">Todos los documentos juntos</h4>${trioDoc("conFormato('%',()=>imprimirDocEmb('todos'))")}</div>
@@ -28203,6 +28219,7 @@ function imprimirDocEmb(tipo) {
   const e = embInf(), g = e && guiaDe(e.contenedor, e.doc); if (!e) return;
   if (tipo === "guia") {
     if (g) return imprimirGuia(g);
+    if (zhModo()) return showToast("尚未开具运输单 · Aún no se ha emitido la guía.");
     (window._embarquesDelDiaCache = window._embarquesDelDiaCache || {})[e.contenedor] = e;
     return abrirGuiaTransporte(e.contenedor);
   }
@@ -28216,12 +28233,13 @@ function imprimirDocEmb(tipo) {
 }
 async function verFotosEmb() {
   const e = embInf(); if (!e) return;
-  const m = ventanaV668("modalFotosEmb", 60), cab = s => cabV668("Fotos de " + esc(e.contenedor), s, "cerrarV668('modalFotosEmb')");
-  m.cuerpo.innerHTML = cab("Buscando…"); m.abrir();
+  const m = ventanaV668("modalFotosEmb", 60), zh = zhModo(), pinta = () => zh && zhPantalla(m.cuerpo), cab = s => cabV668("Fotos de " + esc(e.contenedor), s, "cerrarV668('modalFotosEmb')");
+  m.cuerpo.innerHTML = cab("Buscando…"); pinta(); m.abrir();
   let r = await enviarAccionContenedor({ action: "informe_datos", tipo: "fotos", contenedor: e.contenedor, doc: e.doc });
-  if (!r || r.status !== "ok") return void (m.cuerpo.innerHTML = cab(esc((r && r.message) || "Sin conexión")));
+  if (!r || r.status !== "ok") return void (m.cuerpo.innerHTML = cab(esc((r && r.message) || "Sin conexión")), pinta());
   const url = f => /^https:\/\/(drive|lh3)\./.test(f.url) ? f.url : "";
   m.cuerpo.innerHTML = cab(r.lista.length ? plural(r.lista.length, "foto", "fotos") : "Este embarque no tiene fotos guardadas.") + `<div class="inf-fotos">${r.lista.filter(url).map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener"><img loading="lazy" alt="" src="${esc(miniaturaDrive(f.url))}"><small>${esc(f.fila || (f.lote ? "Lote " + f.lote : f.tipo))}</small></a>`).join("")}</div>`;
+  pinta();
 }
 
 // =====================================================================================
@@ -28420,7 +28438,7 @@ async function crearPdf(html, orient) {
       let s = "", dh = 0;
       if (g.ch) { dh = g.ch.h; s += pinta(porY.filter(q => q.y >= g.ch.y - 0.6 && q.y2 <= g.ch.y + g.ch.h + 1.5), -g.ch.y, g.ch.y - 1, g.ch.y + g.ch.h + 1, i + 1); }
       s += pinta(dentro, dh - g.ini, g.ini, g.fin, i + 1);
-      const pie = "Página / Page " + (i + 1) + "/" + pag.length; s += `BT 0.39 0.45 0.55 rg /F1 7 Tf 100 Tz ${N(A - m.der * mm - anchoTxt(pie) * 7)} ${N(Math.max(14, m.inf * mm * 0.45))} Td (${pie}) Tj ET\n`;
+      const pie = (zhModo() ? "" : "Página / Page ") + (i + 1) + "/" + pag.length; s += `BT 0.39 0.45 0.55 rg /F1 7 Tf 100 Tz ${N(A - m.der * mm - anchoTxt(pie) * 7)} ${N(Math.max(14, m.inf * mm * 0.45))} Td (${pie}) Tj ET\n`;
       const c = nuevo(await flujo("", latin(s)));
       hojas.push(nuevo(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${A} ${H}]/Contents ${c} 0 R/Resources<</Font<</F1 3 0 R/F2 4 0 R>>${xo.some(Boolean) ? "/XObject<<" + xo.map((x, j) => (x ? `/I${j} ${x} 0 R` : "")).join("") + ">>" : ""}>>>>`));
       if (i % 4 === 3) await respirar();
@@ -28553,7 +28571,7 @@ const generarPdfLimpio = (html, nombre, orient, op) => entregarDoc(op && op.impr
 // Arma un documento sin abrir la ventana y lo entrega en el formato pedido
 function capturarDoc(fn) {
   const _a = abrirModalVistaPdf; let d = null;
-  abrirModalVistaPdf = (titulo, html, nombre, orient) => { const t = document.createElement("div"); t.innerHTML = html; try { completarEncabezadosBilingues(t); } catch (e) {} d = { titulo, html: t.innerHTML, nombre, orient: orient || "portrait" }; };
+  abrirModalVistaPdf = (titulo, html, nombre, orient) => { const t = document.createElement("div"); t.innerHTML = html; try { completarEncabezadosBilingues(t); } catch (e) {} if (zhModo()) { zhDocumento(t); titulo = zhTexto(titulo); } d = { titulo, html: t.innerHTML, nombre, orient: orient || "portrait" }; };
   try { fn(); } finally { abrirModalVistaPdf = _a; }
   return d;
 }
@@ -28618,7 +28636,7 @@ async function traerHistorico(tramo, q) {
 // Funciones de la app que leen "registros" directamente: durante el informe leen también el histórico
 function conHistorico(fn) { const l = regsInf(); if (l === registros) return fn(); const r = registros; registros = l; try { return fn(); } finally { registros = r; } }
 (function () {
-  ["obtenerLogsConsolidaciones", "generarPdfResumenSemanal"].forEach(n => { const _f = window[n]; window[n] = function () { return tabActual === "informes" ? conHistorico(() => _f.apply(this, arguments)) : _f.apply(this, arguments); }; });
+  ["obtenerLogsConsolidaciones", "generarPdfResumenSemanal"].forEach(n => { const _f = window[n]; window[n] = function () { return enInformes() ? conHistorico(() => _f.apply(this, arguments)) : _f.apply(this, arguments); }; });
 })();
 async function buscarEnArchivo(b) {
   b.disabled = true; b.textContent = "Buscando…";
@@ -29084,7 +29102,7 @@ function claveDeDocumento(nombre, titulo) {
   const t = [[/^BODEGAS/i, "BOD"], [/^PROPUESTA/i, "PLAN"], [/^ORDENES/i, "ORD"], [/^RESUMEN_EMBARQUES/i, "SEM"], [/^TRAZABILIDAD/i, "TRZ"], [/^CONSOLIDACION_INTELIGENTE/i, "CSUG"]].find(x => x[0].test(nombre));
   const tipo = t ? t[1] : /orden|pedido|\bPI\b/i.test(titulo || "") ? "ORD" : "";
   if (!tipo) return "";
-  const hoy = jornadaHoy(), enInf = tabActual === "informes" && infF;
+  const hoy = jornadaHoy(), enInf = enInformes() && infF;
   return tipo + "|" + (enInf ? infF.desde : hoy) + "|" + (enInf ? infF.hasta : hoy);
 }
 const jornadaHoy = () => iso(new Date(Date.now() - 450 * 60000));
@@ -29093,6 +29111,7 @@ let docListo = Promise.resolve();
   const _abrir = abrirModalVistaPdf;
   abrirModalVistaPdf = function (titulo, html, nombre, orient) {
     titulo = String(titulo); html = String(html); nombre = String(nombre);
+    if (zhModo()) titulo = zhTexto(titulo);
     if (!RE_TOKEN.test(html + titulo + nombre)) {
       const k = claveDeDocumento(nombre, titulo);
       if (k) html = html.replace(/(<strong>Código \/ Code:<\/strong>[^<]*<\/div>)/, `$1<div><strong>N°:</strong> <b>§${k}§</b></div>`);
@@ -29118,7 +29137,7 @@ async function codigoDiaEgreso() {
 }
 function codigoPrevio(tipo) { const h = obtenerFechaHoyISO(); return docsDia[`${tipo}|${h}|${h}`] || "se asigna al guardar"; }
 function tokenDeInforme(tipo, fecha) {
-  return tabActual === "informes" && infF ? tokenDoc(tipo, infF.desde, infF.hasta) : tokenDoc(tipo, fecha);
+  return enInformes() && infF ? tokenDoc(tipo, infF.desde, infF.hasta) : tokenDoc(tipo, fecha);
 }
 const TIPO_INF = { embarques: "SAL", bodegas: "BOD", guias: "GUIA", salidos: "CNT", semanal: "SEM", ingresos: "ING", egresos: "EGR", movimientos: "MOV", consolidaciones: "CONS", sugeridas: "CSUG", ajustes: "AJU", correcciones: "COR", kardex: "REG", stock: "STK", inventarios: "RINV", picking: "PIK", ordenes: "ORD", pallet: "TRZ", contenedores: "CNT", rondas: "RON" };
 
