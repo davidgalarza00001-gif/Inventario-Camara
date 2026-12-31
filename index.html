@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <!--
-  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.80.29
+  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.81.29
 
   MAPA DEL ARCHIVO
     1. Estilos
@@ -836,7 +836,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.80.29</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.81.29</span> · ROSASUD S.A.S.</p>
   </div>
 
   <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-fondo">
@@ -865,7 +865,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.80.29</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.81.29</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -914,7 +914,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.80.29</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.81.29</span></button>
         <button type="button" id="btnTema" onclick="cambiarTema()" title="Modo claro / oscuro" aria-label="Modo claro u oscuro" class="no-traducir px-1.5 py-1 rounded-lg text-[11px] bg-slate-800 border border-slate-600">🌙</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / 中文" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 中文</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -1135,6 +1135,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
               <input type="number" id="pesoKg" step="0.001" min="0" required placeholder="Se calcula o digita manual"
                 oninput="actualizarPreviewPesosIngreso()"
                 class="w-full bg-slate-50 border border-slate-300 focus:border-teal-600 rounded-xl px-3 py-2 text-sm font-bold text-slate-900 outline-none" />
+              <p id="avisoPesoSobrante" class="hidden text-[11px] font-extrabold text-amber-700 mt-1">✍️ SOBRANTE: escribe en KG el peso real de la caja (menor al de su presentación)</p>
               <p id="previewConversionPesos" class="text-[11px] font-extrabold text-teal-700 mt-1">
                 Total: 0.00 kg · 0.00 lbs · 0.0000 ton
               </p>
@@ -1204,6 +1205,30 @@ html.oscuro #overlayLogin{background:#0b1222!important}
 
           <div class="pt-2 border-t border-slate-100">
             <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+              Ingresa a cámara por / 入库类型 *
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="grupoTipoIngreso">
+              <button type="button" onclick="selectTipoIngreso('Producción fresca', this)" data-tipo="Producción fresca" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                🦐 Producción fresca
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Reetiqueteo/Reempaque', this)" data-tipo="Reetiqueteo/Reempaque" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                🏷️ Reetiqueteo / Reempaque
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Reproceso', this)" data-tipo="Reproceso" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                ♻️ Reproceso
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Devolución', this)" data-tipo="Devolución" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                ↩️ Devolución
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Muestras', this)" data-tipo="Muestras" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                🔬 Muestras
+              </button>
+            </div>
+            <input type="hidden" id="tipoIngreso" value="" />
+          </div>
+
+          <div class="pt-2 border-t border-slate-100" id="cajaCondicion">
+            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
               Condición del Producto / 产品状态 *
             </label>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="grupoCondicion">
@@ -1213,8 +1238,8 @@ html.oscuro #overlayLogin{background:#0b1222!important}
               <button type="button" onclick="selectCondicion('SEMIELABORADO', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
                 🧊 SEMIELABORADO
               </button>
-              <button type="button" onclick="selectCondicion('BLOQUEADO', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
-                🚫 BLOQUEADO
+              <button type="button" onclick="selectCondicion('SOBRANTE', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                📦 SOBRANTE
               </button>
               <button type="button" onclick="selectCondicion('MUESTRAS', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
                 🔬 MUESTRAS
@@ -1877,6 +1902,12 @@ html.oscuro #overlayLogin{background:#0b1222!important}
             <button type="button" onclick="iniciarAuditoria()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-lg shadow-teal-600/30">
               ▶ INICIAR INVENTARIO
             </button>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-indigo-600/30 space-y-2">
+            <h3 class="text-sm font-extrabold text-indigo-700">🎲 Inventario aleatorio</h3>
+            <p class="text-[11px] text-slate-500">Escribe cuántos pallets quieres validar: la app los escoge al azar dentro del alcance elegido arriba y te da su ubicación y cajas. Usa las mismas personas de arriba.</p>
+            <input type="number" id="invAzarN" min="1" step="1" inputmode="numeric" placeholder="CANTIDAD DE PALLETS" class="v668-inp" />
+            <button type="button" onclick="iniciarAuditoriaAleatoria()" class="w-full bg-indigo-600 text-white font-extrabold text-sm py-3 rounded-2xl">🎲 GENERAR PALLETS A VALIDAR</button>
           </div>
         </div>
 
@@ -2784,6 +2815,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div id="busqCuadreLote" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-teal-500/40 space-y-2"></div>
+      <div id="busqDetalle" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2"></div>
 
       <details class="busq-seccion bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-500/40">
         <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
@@ -5109,11 +5141,12 @@ window.addEventListener("DOMContentLoaded", () => {
     iniciarSincronizacion(() => baseLista);
   }
 });
-// V6.74 · Ritmo de consulta: cada ~6 s mientras se usa, ~30 s si está quieta, al instante al volver; si falla, se espacia
-let ultimoToque = Date.now(), ultimaSync = 0, fallosSync = 0, relojSync = null, ultimaCompleta = Date.now() - Math.random() * 600000;
+// V6.81 · Ritmo de consulta: cada ~9 s mientras se usa, ~40 s si está quieta, al instante al volver; si falla, se espacia.
+// Con muchos equipos a la vez la base tarda más en contestar: entonces cada uno pregunta menos seguido.
+let ultimoToque = Date.now(), ultimaSync = 0, duracionSync = 0, fallosSync = 0, relojSync = null, ultimaCompleta = Date.now() - Math.random() * 600000;
 function iniciarSincronizacion(lista) {
-  const quieta = () => Date.now() - ultimoToque > 120000;
-  const espera = () => fallosSync ? Math.min(60000, 8000 * 2 ** (fallosSync - 1)) + 4000 * Math.random() : quieta() ? 27000 + 6000 * Math.random() : 5500 + 1000 * Math.random();
+  const quieta = () => Date.now() - ultimoToque > 90000;
+  const espera = () => fallosSync ? Math.min(60000, 8000 * 2 ** (fallosSync - 1)) + 4000 * Math.random() : quieta() ? 36000 + 9000 * Math.random() : Math.min(30000, Math.max(8000, duracionSync * 5)) + 2500 * Math.random();
   const programar = () => {
     clearTimeout(relojSync);
     relojSync = setTimeout(async () => { try { if (lista()) await syncFromSheets(); } finally { programar(); } }, espera());
@@ -5378,6 +5411,7 @@ function esEgresoModulo(C) {
     U.includes("CONSOLIDACION") ||
     U.includes("EMBARQUE") ||
     U.includes("AJUSTE") ||
+    /REUBIC|MOVIM|TRASLADO/.test(U) ||
     /^\s*AJUSTE INVENTARIO/i.test(String(C.observaciones || ""))
   );
 }
@@ -6797,6 +6831,7 @@ function calcularMapaPalletsSinCache(C) {
   });
   return U;
 }
+const mezclaNoPermitida = (a, b) => ["SEMIELABORADO", "SOBRANTE"].some((c) => (normalizarCondicion(a) === c) !== (normalizarCondicion(b) === c));
 function verificarPalletDuplicado() {
   const C = document.getElementById("pallet").value.trim().toUpperCase(),
     U = document.getElementById("alertaPalletExistente"),
@@ -6807,9 +6842,9 @@ function verificarPalletDuplicado() {
   }
   const M = calcularMapaPallets()[C],
     T = document.getElementById("tituloPalletExistente"),
-    g = M && M.stockActual > 0 && esSemi(M.condicion) !== esSemi(document.getElementById("condicion").value);
+    g = M && M.stockActual > 0 && mezclaNoPermitida(M.condicion, document.getElementById("condicion").value);
   if (g) {
-    T.textContent = `🚫 El pallet ${C} está ${M.condicion} (${M.stockActual} cj): el semielaborado no se mezcla con otra condición. Usa otro número.`;
+    T.textContent = `🚫 El pallet ${C} está ${M.condicion} (${M.stockActual} cj): semielaborado y sobrante no se mezclan con otra condición. Usa otro número.`;
     U.className = "bg-rose-50 border-l-4 border-rose-600 text-rose-950 p-2.5 rounded-r-xl text-xs font-semibold";
     d.textContent = `Lotes actuales: ${M.lotesTexto || M.loteExportacion || "-"} · ${M.descripcion || "-"} · ${M.presentacion || "-"} · Talla ${M.talla || "-"}`;
   } else {
@@ -7652,6 +7687,22 @@ function prepararPreviewIngreso(C) {
     O = document.getElementById("fechaFabricacion").value,
     X = document.getElementById("observaciones").value.trim();
   if (esSemi(P)) Y = loteSemi(Q);
+  const tipo = document.getElementById("tipoIngreso").value;
+  if (!tipo) {
+    marcarPendientes([document.getElementById("grupoTipoIngreso")], "Elige por qué ingresa el producto: producción fresca, reetiqueteo, reproceso, devolución o muestras");
+    return;
+  }
+  if ("SOBRANTE" === P) {
+    const nom = listaPresentaciones().find((g) => g.label.toUpperCase() === I);
+    if (!(k > 0)) {
+      marcarPendientes([document.getElementById("pesoKg")], "SOBRANTE: escribe el peso real de la caja en KG");
+      return;
+    }
+    if (nom && nom.kg > 0 && !(k < nom.kg - 0.0005)) {
+      marcarPendientes([document.getElementById("pesoKg")], `SOBRANTE es solo para cajas que pesan menos que su presentación (${I} = ${nom.kg} kg). Si pesa eso, usa COMPLETO.`);
+      return;
+    }
+  }
   if (!T || !I || !B || !V || !L || M <= 0 || !R || !N || k <= 0) {
     showToast("⚠️ Completa Pallet, Cantidad, Ubicación, Tipo de Congelación, Producto, Presentación, Peso, Talla y Clase.");
     return;
@@ -7694,8 +7745,8 @@ function prepararPreviewIngreso(C) {
     return;
   }
   const enUso = calcularMapaPallets()[R];
-  if (enUso && enUso.stockActual > 0 && esSemi(enUso.condicion) !== esSemi(P)) {
-    showToast(`🚫 El pallet ${R} está ${enUso.condicion}: el semielaborado no se mezcla en un mismo pallet con otra condición. Usa otro número.`);
+  if (enUso && enUso.stockActual > 0 && mezclaNoPermitida(enUso.condicion, P)) {
+    showToast(`🚫 El pallet ${R} está ${enUso.condicion}: semielaborado y sobrante no se mezclan en un pallet con otra condición (pesan distinto). Usa otro número.`);
     document.getElementById("pallet").focus();
     return;
   }
@@ -7720,7 +7771,7 @@ function prepararPreviewIngreso(C) {
       fechaEgreso: "",
       stockReal: M,
       motivo: "Ingreso",
-      observaciones: X,
+      observaciones: [X, "TIPO INGRESO: " + tipo].filter(Boolean).join(" | "),
       sinMeta: z,
       loteReal: Q,
       loteExportacion: Y,
@@ -7747,7 +7798,10 @@ function prepararPreviewIngreso(C) {
           (J.descripcion || "").toUpperCase() === T.toUpperCase() &&
           (J.presentacion || "").toUpperCase() === I &&
           normTalla(J.talla) === normTalla(B) &&
-          (J.loteExportacion || "").toUpperCase() === Y,
+          (J.loteExportacion || "").toUpperCase() === Y &&
+          tipoIngresoDe(J) === tipo &&
+          normalizarCondicion(J.condicion) === P &&
+          Math.abs(Number(J.pesoKg || 0) - Number(k)) < 0.0005,
       );
   if (!F) {
     W.noSumar = true;
@@ -7777,6 +7831,7 @@ function prepararPreviewIngreso(C) {
             <div><span class="text-slate-400 block">Presentación:</span><strong>${I}</strong></div>
             <div><span class="text-slate-400 block">Talla:</span><strong>${B}</strong></div>
             <div><span class="text-slate-400 block">Clase / Color:</span><strong>${V} / ${Z}</strong></div>
+            <div><span class="text-slate-400 block">Ingresa por:</span><strong>${tipo}</strong></div>
             <div><span class="text-slate-400 block">Condición:</span><strong>${P}</strong></div>
             <div><span class="text-slate-400 block">Congelación:</span><strong>${L}</strong></div>
             <div><span class="text-slate-400 block">Metabisulfito:</span><strong>${z}</strong></div>
@@ -7837,13 +7892,15 @@ function limpiarFormularioIngreso() {
     "talla",
     "clase",
     "color",
+    "tipoIngreso",
   ].forEach((g) => {
     const v = document.getElementById(g);
     if (v) {
       v.value = "";
     }
   });
-  ["grupoCongelacion", "grupoProducto", "grupoTalla", "grupoClase", "grupoColor"].forEach((g) => {
+  document.getElementById("cajaCondicion").classList.remove("hidden");
+  ["grupoCongelacion", "grupoProducto", "grupoTalla", "grupoClase", "grupoColor", "grupoTipoIngreso"].forEach((g) => {
     document.querySelectorAll(`#${g} .chip-btn`).forEach((v) => v.classList.remove("chip-active", "chip-active-blue"));
   });
   renderChipsPresentacion("");
@@ -8232,7 +8289,7 @@ function prepararPreviewEgreso(C) {
     N = extraerBloqueYPercha(palletSeleccionadoObj.ubicacion || ""),
     k = calcularConversionesPeso(palletSeleccionadoObj.pesoKg, R),
     Y = palletSeleccionadoObj.stockActual - U,
-    A = codigoPrevio("EGR"),
+    A = docsDia[claveSolicitud({ fechaEgreso: M, observaciones: `SPC: ${v}${I ? " | SOL: " + I : ""}` })] || "se asigna al guardar",
     P = {
       id: "MOV-" + Date.now() + "-" + Math.floor(1000 * Math.random()),
       sku: "",
@@ -8284,7 +8341,6 @@ function prepararPreviewEgreso(C) {
       });
     });
   }
-  codigoDiaEgreso(); // se pide ya, para que al confirmar no haya espera
   abrirModalConfirmacion(
     "Vista Previa — Confirmar Egreso",
     `
@@ -8318,7 +8374,7 @@ function prepararPreviewEgreso(C) {
     async () => {
       // El formulario se vacía antes de esperar el número: así no se puede guardar dos veces lo mismo
       ["cantidadEgresoInput", "numeroSpc", "solicitanteEgresoSpc", "observacionesEgreso", "egrFaltaLoteReal", "egrFaltaLoteExp"].forEach((i) => (document.getElementById(i).value = ""));
-      const Q = await codigoDiaEgreso(),
+      const Q = await codigoSolicitud({ fechaEgreso: M, observaciones: `SPC: ${v}${I ? " | SOL: " + I : ""}` }),
         O = [`SPC: ${v}${Q ? " | DOC: " + Q : ""}${I ? " | SOL: " + I : ""}`, B].filter(Boolean).join(" | ");
       y.forEach((X) => (X.observaciones = O));
       await persistirRegistros(y);
@@ -8410,6 +8466,7 @@ const COLUMNAS_MOV_PDF = {
     "Clase<br/>Grade",
     "Color",
     "Condición<br/>Status",
+    "Tipo de ingreso<br/>Entry type",
     "Metabisulfito<br/>Metabisulfite",
     "Lote real<br/>Real lot",
     "Lote exportación<br/>Export lot",
@@ -8425,8 +8482,8 @@ const COLUMNAS_MOV_PDF = {
     "#",
     "N° SPC<br/>SPC No.",
     "Pallet",
-    "Fecha y hora ingreso<br/>Received",
-    "Ubicación de ingreso<br/>Receiving location",
+    "Fecha y hora egreso<br/>Dispatched at",
+    "Ubicación de salida<br/>Picked from",
     "Producto<br/>Product",
     "Presentación<br/>Packing",
     "Talla<br/>Size",
@@ -8465,7 +8522,25 @@ function datosIngreso() {
     }
     return "";
   };
-  return (reg) => {
+  // De dónde salió: la línea del egreso guarda la ubicación; si un movimiento posterior la borró, se recupera de él
+  const salida = (reg) => {
+    const l = porPallet[clavePallet(reg.pallet)] || [];
+    let i = l.indexOf(reg);
+    if (i < 0) i = l.findIndex((x) => x.id === reg.id);
+    if (reg.ubicacionAnterior || reg.nuevaUbicacion) return reg.ubicacionAnterior || reg.nuevaUbicacion;
+    if (i < 0) return "";
+    const ruta = (x) => { const m = String(x.observaciones || "").match(/RECORRIDO: ([^|]+)/); return m ? m[1].split(">").map((t) => t.trim()) : []; };
+    for (let j = i - 1; j >= 0; j--) {
+      const t = ruta(l[j]), u = t.length ? t[t.length - 1] : l[j].nuevaUbicacion;
+      if (u) return u;
+    }
+    for (let j = i + 1; j < l.length; j++) {
+      const t = ruta(l[j]), u = t.length > 1 ? t[t.length - 2] : l[j].ubicacionAnterior;
+      if (u && !u.startsWith("…")) return u;
+    }
+    return ubicDe(l, i);
+  };
+  const ingreso = (reg) => {
     const l = porPallet[clavePallet(reg.pallet)] || [];
     let i = l.indexOf(reg);
     if (i < 0) i = l.findIndex((x) => x.id === reg.id);
@@ -8484,6 +8559,8 @@ function datosIngreso() {
     }
     return i < 0 || !l[i] ? { fecha: "", ubicacion: "" } : { fecha: String(l[i].fechaIngreso || ""), ubicacion: ubicDe(l, i) };
   };
+  ingreso.salida = salida;
+  return ingreso;
 }
 const fechaHoraCorta = (f) => {
   const s = String(f || "");
@@ -8539,7 +8616,7 @@ function generarPdfReporteIngresos(C) {
           ),
         td = (v) => '<td style="border:1px solid #cbd5e1; padding:4px; text-align:right;">' + v + "</td>";
       return (
-        '<tr style="background:#e0f2fe; font-weight:bold;"><td colspan="16" style="border:1px solid #cbd5e1; padding:4px; text-align:right;">Subtotal ' +
+        '<tr style="background:#e0f2fe; font-weight:bold;"><td colspan="17" style="border:1px solid #cbd5e1; padding:4px; text-align:right;">Subtotal ' +
         esc(tipo) +
         ":</td>" +
         td(x.c.toLocaleString()) +
@@ -8572,6 +8649,7 @@ function generarPdfReporteIngresos(C) {
             <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(k.clase || "-")}</td>
             <td style="border:1px solid #cbd5e1; padding:4px; text-align:center;">${esc(k.color || "-")}</td>
             <td ${y}>${esc(k.condicion || "-")}</td>
+            <td ${Z}>${esc(tipoIngresoDe(k) || "-")}</td>
             <td ${Z}>${esc(textoMeta(k.sinMeta))}</td>
             <td style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;">${esc(k.loteReal || "-")}</td>
             <td style="border:1px solid #cbd5e1; padding:4px; vertical-align:top; white-space:nowrap;">${esc(k.loteExportacion || "-")}</td>
@@ -8580,12 +8658,12 @@ function generarPdfReporteIngresos(C) {
               P
                 ? "🚫 " +
                   esc(
-                    String(k.observaciones || "SIN OBSERVACIÓN")
+                    String(obsSinTipo(k.observaciones) || "SIN OBSERVACIÓN")
                       .split("|")[0]
                       .trim(),
                   )
                 : esc(
-                    String(k.observaciones || "")
+                    String(obsSinTipo(k.observaciones))
                       .split("|")[0]
                       .trim(),
                   ) || "-"
@@ -8620,7 +8698,7 @@ function generarPdfReporteIngresos(C) {
             </thead>
             <tbody>${R}
               <tr style="background:#e2e8f0; font-weight:bold;">
-                <td colspan="16" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
+                <td colspan="17" style="border:1px solid #94a3b8; padding:5px; text-align:right;">TOTAL INGRESADO / TOTAL RECEIVED:</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${v.toLocaleString()}</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${formatearKilosStr(I)}</td>
                 <td style="border:1px solid #94a3b8; padding:5px; text-align:right;">${B.toFixed(2)}</td>
@@ -8660,6 +8738,11 @@ function generarReporteEgresos(C) {
     Z = 'style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top;"',
     L = 'style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right; vertical-align:top;"';
   const ingresoDe = datosIngreso();
+  const grupos = [...T.reduce((m, X) => { const c = claveSolicitud(X); (m.get(c) || m.set(c, []).get(c)).push(X); return m; }, new Map())]
+    .map(([clave, l]) => ({ clave: clave, l: l, previo: l.map((x) => tagObs(x, "DOC")).find(Boolean) || "", desde: l.reduce((a, x) => (!a || String(x.fechaEgreso) < a ? String(x.fechaEgreso) : a), "") }))
+    .sort((a, b) => a.desde.localeCompare(b.desde));
+  const acta = (grupo, n) => {
+  const T = grupo.l, turno = turnoSolicitud(grupo.desde), spc = tagObs(T[0], "SPC"), sol = tagObs(T[0], "SOL");
   let R = 0,
     N = 0,
     k = 0,
@@ -8688,8 +8771,8 @@ function generarReporteEgresos(C) {
           <td ${Z}>${H + 1}</td>
           <td ${Z}>${esc(I(X.observaciones, "SPC") || "-")}</td>
           <td ${Z}><strong>${esc(X.pallet || "-")}</strong></td>
-          <td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top; white-space:nowrap;">${esc(fechaHoraCorta(ingresoDe(X).fecha))}</td>
-          <td ${Z}>${esc(ingresoDe(X).ubicacion || "-")}</td>
+          <td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top; white-space:nowrap;">${esc(fechaHoraCorta(X.fechaEgreso))}</td>
+          <td ${Z}>${esc(ingresoDe.salida(X) || "-")}</td>
           <td ${Z}>${esc(X.descripcion || "-")}</td>
           <td ${Z}>${esc(X.presentacion || "-")}</td>
           <td style="border:1px solid #cbd5e1; padding:3px 4px; vertical-align:top; white-space:nowrap;">${esc(X.talla || "-")}</td>
@@ -8707,7 +8790,7 @@ function generarReporteEgresos(C) {
           <td ${Z}>${esc(J || "-")}</td>
         </tr>`;
     }).join(""),
-    y = tokenDeInforme("EGR", U),
+    y = `<span data-egr="${n}">${esc(docsDia[grupo.clave] || "…")}</span>`,
     z = construirEncabezadoIsoPdf(
       "ACTA DE EGRESO DE CÁMARA FRÍA<br/><span style='font-size:11px; color:#be123c;'>COLD STORAGE DISPATCH RECORD</span>",
       "Control Interno de Retiro de Producto / Internal Product Withdrawal Control",
@@ -8730,7 +8813,7 @@ function generarReporteEgresos(C) {
         ${z}
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:4px 2px; border-bottom:1px solid #cbd5e1;">
           <div style="font-size:12px; font-weight:bold; color:#be123c;">N° ${y}</div>
-          <div style="font-size:10.5px;">Periodo / Period: <strong>${esc(M)}</strong> &nbsp;|&nbsp; Emisión / Issued: <strong>${obtenerFechaHoraActual()}</strong></div>
+          <div style="font-size:10.5px;">Periodo / Period: <strong>${esc(turno.dia)} · ${"D" === turno.t ? "TURNO DÍA" : "TURNO NOCHE"}</strong>${spc ? ` &nbsp;|&nbsp; SPC: <strong>${esc(spc)}</strong>` : ""}${sol ? ` &nbsp;|&nbsp; Solicitado por / Requested by: <strong>${esc(sol)}</strong>` : ""} &nbsp;|&nbsp; Emisión / Issued: <strong>${obtenerFechaHoraActual()}</strong></div>
         </div>
         <table style="width:100%; border-collapse:collapse; font-size:7.6px;">
           <thead><tr>${S}</tr></thead>
@@ -8748,7 +8831,20 @@ function generarReporteEgresos(C) {
           "Supervisor de Cámara y Embarque<br/>Cold Storage & Shipping Supervisor",
         ])}
       </div>`;
-  abrirModalVistaPdf(`Acta de Egreso de Cámara Fría (${y})`, O, `${y}_EGRESO_${U}${C ? "_" + C.sufijo : ""}.pdf`, "landscape");
+  return O;
+  };
+  const html = grupos.map((g, n) => (n ? '<div style="page-break-before:always;"></div>' : "") + acta(g, n)).join("");
+  const titulo = () => (1 === grupos.length ? `Acta de Egreso de Cámara Fría (${docsDia[grupos[0].clave] || "…"})` : `Actas de Egreso de Cámara Fría (${grupos.length} documentos)`);
+  const archivo = () => `${1 === grupos.length && docsDia[grupos[0].clave] ? docsDia[grupos[0].clave] + "_" : ""}EGRESO_${U}${C ? "_" + C.sufijo : ""}.pdf`;
+  abrirModalVistaPdf(titulo(), html, archivo(), "landscape");
+  if (grupos.every((g) => docsDia[g.clave])) return;
+  docListo = pedirCodigosEgreso(grupos.map((g) => ({ clave: g.clave, previo: g.previo }))).then(() => {
+    document.querySelectorAll("#areaImpresionPDF [data-egr]").forEach((e) => { e.textContent = docsDia[grupos[e.dataset.egr].clave] || SIN_NUMERO; });
+    tituloPdfActual = zhModo() ? zhTexto(titulo()) : titulo();
+    nombreArchivoPdfActual = archivo();
+    document.getElementById("tituloModalPdf").textContent = tituloPdfActual;
+    if (grupos.some((g) => !docsDia[g.clave])) showToast("📶 Sin conexión: el número saldrá al volver a abrir el documento con señal.");
+  });
 }
 let embLoteSel = "",
   embLotePallet = "";
@@ -9562,6 +9658,72 @@ let cerrandoEmbarque = false,
     }
   })();
 
+const RESPALDO_EMB = "emb_respaldo_v1";
+function leerRespaldosEmbarque() {
+  try { return JSON.parse(localStorage.getItem(RESPALDO_EMB) || "{}"); } catch (e) { return {}; }
+}
+function guardarRespaldoEmbarque(doc, datos) {
+  const r = leerRespaldosEmbarque();
+  r[doc] = { ...datos, t: Date.now() };
+  Object.keys(r).sort((a, b) => r[b].t - r[a].t).slice(4).forEach((k) => delete r[k]);
+  try { localStorage.setItem(RESPALDO_EMB, JSON.stringify(r)); } catch (e) { console.error(e); }
+}
+// Deshace en este equipo un embarque que no se guardó y devuelve la planilla a los temporales
+let cierreEnCurso = null; // embarque que se está cerrando en este momento
+function restaurarEmbarque(doc, motivos) {
+  if (cierreEnCurso && cierreEnCurso.doc === doc && Date.now() < cierreEnCurso.hasta) {
+    setTimeout(() => restaurarEmbarque(doc, motivos), 300);
+    return;
+  }
+  const r = leerRespaldosEmbarque()[doc];
+  if (!r) {
+    if (motivos) alert("❌ El embarque " + doc + " NO se guardó en la base:\n" + motivos.join("\n") + "\n\nNo envíes sus documentos.");
+    return;
+  }
+  const cont = r.planilla.contenedor, k = normCont(cont), ids = new Set(r.ids);
+  for (let i = registros.length - 1; i >= 0; i--) if (ids.has(registros[i].id)) registros.splice(i, 1);
+  r.ids.forEach((id) => delete idsLocalesRecientes[id]);
+  Object.keys(firmasRecientes).forEach((f) => delete firmasRecientes[f]);
+  versionDatos++;
+  recalcularStockRealLocal(r.pallets);
+  guardarRegistrosLocal(true);
+  delete embCerrados[k];
+  try { localStorage.setItem("emb_cerrados_v1", JSON.stringify(embCerrados)); } catch (e) {}
+  borradoresEmbarque = borradoresEmbarque.filter((d) => normCont(d.contenedor) !== k);
+  const u = { id: "DRAFT-" + Date.now(), ...r.planilla, guardadoEn: obtenerFechaHoraActual() };
+  borradoresEmbarque.unshift(u);
+  guardarBorradoresEmbarqueLocal();
+  renderBorradoresEmbarque();
+  try { publicarEmbarqueEnVivo(u); tomarPalletsApp(r.pallets, cont); } catch (e) { console.error(e); }
+  (r.pickings || []).forEach((p) => {
+    const a = pickingPorId(p.id);
+    if (a && a.docEmbarque === doc)
+      accionPicking(p.id, (x) => { x.estado = p.estado; x.docEmbarque = ""; x.fechaEmbarque = ""; }, "El embarque " + doc + " no se guardó: vuelve a " + p.estado);
+  });
+  if (ultimoEmbarqueCerrado && ultimoEmbarqueCerrado.secuencialDetalle === doc) ultimoEmbarqueCerrado = null;
+  renderRecientes();
+  if (motivos)
+    alert("❌ El embarque " + doc + " del contenedor " + cont + " NO se guardó en la base (no se descontó nada):\n\n" + motivos.join("\n") +
+      "\n\nNo envíes sus documentos. Quedó en «Embarques guardados temporalmente»: corrígelo y ciérralo otra vez.");
+}
+
+// Lo que el contenedor dice que cargó contra lo que hay en la base: si no coincide, falta (o sobra) una línea
+function descuadreEmbarque(c) {
+  if (!c || !Number(c.cajas)) return null;
+  const docs = String(c.docEmbarque || "").toUpperCase().split("|").map((x) => x.trim()).filter(Boolean);
+  if (!docs.length) return null;
+  const s = {};
+  regsInf().forEach((r) => {
+    if (!Number(r.cantidadEgreso || 0) || !normMotivo(r.motivo).includes("EMBARQUE")) return;
+    const d = ((String(r.observaciones || "").match(/DOC:\s*([^|]+)/i) || [])[1] || "").trim().toUpperCase();
+    if (docs.includes(d)) s[d] = (s[d] || 0) + Math.abs(Number(r.cantidadEgreso));
+  });
+  if (docs.some((d) => !s[d])) return null; // falta descargar ese periodo: no se puede comparar
+  const base = docs.reduce((a, d) => a + s[d], 0);
+  return Math.abs(base - Number(c.cajas)) > 0.001 ? { contenedor: Number(c.cajas), base: base } : null;
+}
+const textoDescuadre = (d) => `Al cerrar se cargaron ${nf(d.contenedor)} cajas y la base tiene ${nf(d.base)} (diferencia ${nf(d.contenedor - d.base)}). Revisa la estiba antes de enviar los documentos.`;
+
 // Al cerrar: se quita de los temporales de este equipo y se avisa a la base (en la cola, para que llegue aunque falle la señal)
 function quitarBorradorCerrado(cont, fecha) {
   const k = normCont(cont);
@@ -10155,9 +10317,8 @@ function prepararPreviewEmbarque() {
       }
       const tiempoCierre = datosTiempoCierre(C, W, w);
       embCerrandoHasta = Date.now() + 20000;
-      quitarBorradorCerrado(C, w);
-      await persistirRegistros(m0);
-      await registrarCargaContenedor(C, {
+      const carga = {
+        contenedor: normCont(C),
         estado: P,
         cajas: J.reduce((a, x) => a + x.cajasCargar, 0),
         libras: Number(J.reduce((a, x) => a + x.libras, 0).toFixed(2)),
@@ -10167,7 +10328,25 @@ function prepararPreviewEmbarque() {
         contrato: Z,
         sellos: T,
         ...tiempoCierre,
+      };
+      // Copia de la planilla: si la base rechaza el embarque, vuelve a "guardados temporalmente"
+      guardarRespaldoEmbarque(W, {
+        planilla: datosPlanillaEmbarque(C),
+        ids: m0.map((x) => x.id),
+        pallets: m0.map((x) => x.pallet),
+        pickings: pickingsActivos().map((p) => ({ id: p.id, estado: p.estado })),
       });
+      quitarBorradorCerrado(C, w);
+      cierreEnCurso = { doc: W, hasta: Date.now() + 120000 };
+      if (!(await persistirRegistros(m0, carga)) && !esModoPrueba()) {
+        cierreEnCurso = null;
+        embCerrandoHasta = 0;
+        cerrandoEmbarque = false;
+        restaurarEmbarque(W);
+        limpiarFormularioEmbarque();
+        return;
+      }
+      registrarCargaContenedor(C, carga);
       asignarDocAFotosEmbarque(C, W, Z);
       try {
         marcarPickingsEmbarcados(itemsEmbarqueActual, W, C);
@@ -10204,6 +10383,7 @@ function prepararPreviewEmbarque() {
       actualizarPreviewSecuencialEmbarque();
       renderEmbarquesDelDia();
       mostrarExito(`Embarque ${C} cerrado (${W})`);
+      cierreEnCurso = null;
       verDocumentosEmbarque(C, W);
       enviarPL(ultimoEmbarqueCerrado, true);
     },
@@ -13010,11 +13190,7 @@ function renderDetallePicking() {
                     ? `<button type="button" onclick="desvalidarPalletPicking('${esc(v.k)}')" class="flex-1 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-600 text-[11px] font-extrabold">↩ Quitar validación</button>`
                     : `<button type="button" onclick="validarPalletPicking('${esc(v.k)}')" class="flex-1 py-1.5 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold">✓ Validar</button>`
                 }
-                ${
-                  v.validado
-                    ? ""
-                    : `<button type="button" onclick="quitarPalletPicking('${esc(v.k)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-extrabold" title="Quitar este pallet del picking (libera la reserva)">✕</button>`
-                }
+                <button type="button" onclick="soltarPalletPicking('${esc(v.k)}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-700 text-[11px] font-extrabold" title="Soltar este pallet: sus cajas quedan libres">🔓 Soltar</button>
               </div>`
                   : ""
               }
@@ -13034,6 +13210,7 @@ function renderDetallePicking() {
                 ? '<p class="col-span-2 text-center text-[11px] font-bold text-slate-500">Valida todos los pallets para poder embarcar.</p>'
                 : ""
           }
+          ${d && M.length ? `<button type="button" onclick="soltarTodoPicking()" class="col-span-2 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">🔓 Soltar todo el picking (un clic)</button>` : ""}
           ${
             d
               ? `<button type="button" onclick="anularPicking('${esc(C.id)}')" class="col-span-2 py-2 rounded-xl bg-white border border-rose-300 text-rose-700 text-[11px] font-extrabold">Anular picking (libera las cajas reservadas)</button>`
@@ -13274,22 +13451,60 @@ async function validarTodoPicking() {
     `Validados ${U.length} pallets`,
   );
 }
-async function quitarPalletPicking(C) {
-  if (confirm(`¿Quitar el pallet ${C} del picking? Sus cajas quedan libres.`)) {
-    await accionPicking(
-      pickVerId,
-      (U) => {
-        U.items = U.items.filter((d) => clavePallet(d.pallet) !== C);
-        if (U.items.length) {
-          recalcEstadoPicking(U);
-        } else {
-          U.estado = "ANULADO";
-        }
-      },
-      `Pallet ${C} quitado del picking`,
-    );
+// Soltar = liberar la reserva con un solo clic, sin preguntas. Se puede deshacer unos segundos.
+function avisoDeshacer(texto, deshacer) {
+  let b = document.getElementById("avisoDeshacer");
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "avisoDeshacer";
+    b.setAttribute("role", "status");
+    b.style.cssText = "position:fixed;left:12px;right:12px;bottom:76px;z-index:120;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:#0f172a;color:#fff;font-size:12.5px;font-weight:800;box-shadow:0 10px 28px rgba(15,23,42,.35);max-width:520px;margin:0 auto";
+    document.body.appendChild(b);
   }
+  b.innerHTML = `<span></span><button type="button" style="background:#fff;color:#0f172a;border-radius:9999px;padding:6px 14px;font-weight:800;flex:none">↩ Deshacer</button>`;
+  b.firstChild.textContent = texto;
+  b.style.display = "flex";
+  clearTimeout(b._t);
+  b._t = setTimeout(() => (b.style.display = "none"), 9000);
+  b.lastChild.onclick = () => {
+    b.style.display = "none";
+    deshacer();
+  };
 }
+async function soltarDePicking(id, claves, texto) {
+  const antes = pickingPorId(id);
+  if (!antes || !ESTADOS_PICK_ACTIVOS.includes(antes.estado)) return;
+  const esDeEstos = (d) => !claves || claves.includes(clavePallet(d.pallet)),
+    previos = JSON.parse(JSON.stringify((antes.items || []).filter(esDeEstos))),
+    estado = antes.estado;
+  if (!previos.length) return;
+  const ok = await accionPicking(
+    id,
+    (U) => {
+      U.items = U.items.filter((d) => !esDeEstos(d));
+      if (U.items.length) recalcEstadoPicking(U);
+      else U.estado = "ANULADO";
+    },
+    texto,
+  );
+  if (!ok) return;
+  const enCarga = itemsEmbarqueActual.filter((x) => previos.some((p) => clavePallet(p.pallet) === clavePallet(x.pallet)));
+  avisoDeshacer(
+    "🔓 " + texto + (enCarga.length ? " · OJO: sigue en la planilla del embarque (" + [...new Set(enCarga.map((x) => x.estiba))].join(", ") + ")" : ""),
+    () =>
+      accionPicking(
+        id,
+        (U) => {
+          U.items = (U.items || []).filter((d) => !esDeEstos(d)).concat(previos);
+          if (U.estado === "ANULADO") U.reabrir = true;
+          U.estado = estado;
+        },
+        "Deshecho: " + texto,
+      ),
+  );
+}
+const soltarPalletPicking = (k) => soltarDePicking(pickVerId, [k], `Pallet ${k} soltado del picking`);
+const soltarTodoPicking = () => soltarDePicking(pickVerId, null, `Picking ${pickVerId} soltado completo`);
 async function anularPicking(C) {
   const U = prompt("Motivo para anular el picking (se liberan las cajas reservadas):", "");
   if (null !== U) {
@@ -17026,9 +17241,11 @@ async function procesarColaEnvio() {
       const U = colaEnvio[0];
       let d = 1,
         M = U.payload;
-      if (esEnvioRegistro(U) && esEnvioRegistro(colaEnvio[1])) {
+      // Un embarque (con su carga) viaja solo: la base lo guarda completo o nada
+      const fusionable = (x) => esEnvioRegistro(x) && !x.payload.carga;
+      if (fusionable(U) && fusionable(colaEnvio[1])) {
         const T = [];
-        for (; d <= colaEnvio.length && esEnvioRegistro(colaEnvio[d - 1]) && T.length < 60;) {
+        for (; d <= colaEnvio.length && fusionable(colaEnvio[d - 1]) && T.length < 60;) {
           const g = colaEnvio[d - 1].payload;
           if ("batch" === g.action) {
             T.push(...(g.records || []));
@@ -17066,7 +17283,12 @@ async function procesarColaEnvio() {
         // Falla pasajera del servidor de Google: no se descarta, se vuelve a intentar
         if (I.reintentar && (U.intentos = (U.intentos || 0) + 1) < 12) throw new Error("ocupado");
         const malo = I.sinPermiso || (("error" === I.status || "desactualizado" === I.status) && !I.duplicado);
-        if (Array.isArray(I.rechazados) && I.rechazados.length) {
+        if (M.carga && !I.duplicado && (I.sinPermiso || "error" === I.status || (I.rechazados && I.rechazados.length))) {
+          const porQue = I.rechazados && I.rechazados.length ? I.rechazados : [I.message || "La base no lo aceptó"];
+          guardarRechazado(M, porQue.join(" "));
+          restaurarEmbarque(M.carga.docEmbarque, porQue);
+          versionServidor = "";
+        } else if (Array.isArray(I.rechazados) && I.rechazados.length) {
           I.rechazados.forEach((x) => guardarRechazado({ action: "registro", texto: x }, x));
           versionServidor = "";
           alert("⚠️ No se guardó en la base:\n" + I.rechazados.join("\n"));
@@ -17144,7 +17366,8 @@ let colaTimer = null,
   barraOkN = 0;
 function programarReintentoCola() {
   clearTimeout(colaTimer);
-  const ms = "ocupado" === colaError ? 2000 : [2000, 4000, 7000, 10000, 15000][Math.min(reintentosCola, 4)];
+  // Si la base está ocupada, cada equipo espera un tiempo distinto y cada vez un poco más (no vuelven todos a la vez)
+  const ms = ("ocupado" === colaError ? Math.min(15000, 1500 * 1.7 ** reintentosCola) : [2000, 4000, 7000, 10000, 15000][Math.min(reintentosCola, 4)]) + 2500 * Math.random();
   reintentosCola++;
   colaTimer = setTimeout(procesarColaEnvio, ms);
 }
@@ -17271,7 +17494,7 @@ function firmaOperacion(x) {
     normCont((String(x.observaciones || "").match(/CONTENEDOR:\s*([^|]+)/i) || [])[1] || ""),
   ].join("|");
 }
-async function persistirRegistros(C) {
+async function persistirRegistros(C, carga) {
   if (esModoPrueba()) {
     showToast("🧪 Modo prueba: los cambios no se guardan.");
     return false;
@@ -17308,14 +17531,7 @@ async function persistirRegistros(C) {
   versionDatos++;
   const sinRed = false === navigator.onLine || "red" === colaError;
   exitoParticulas(sinRed ? "Guardado en este equipo" : "Operación exitosa", sinRed ? "offline" : scriptUrl ? "enviando" : "listo");
-  enviarEnSegundoPlano(
-    1 === C.length
-      ? C[0]
-      : {
-          action: "batch",
-          records: C,
-        },
-  );
+  enviarEnSegundoPlano(carga ? { action: "batch", records: C, carga: carga } : 1 === C.length ? C[0] : { action: "batch", records: C });
   await new Promise((U) => requestAnimationFrame(() => setTimeout(U, 0)));
   recalcularStockRealLocal(C.map((U) => U.pallet));
   guardarRegistrosLocal();
@@ -17649,6 +17865,8 @@ function selectCondicion(C, U) {
     U.classList.add("chip-active-blue");
   } else if ("MUESTRAS" === C) {
     U.classList.add("chip-active-purple");
+  } else if ("SOBRANTE" === C) {
+    U.classList.add("chip-active-amber");
   } else {
     U.classList.add("chip-active-red");
   }
@@ -17681,16 +17899,34 @@ function selectMeta(C, U) {
 }
 function selectPresentacion(C, U, d) {
   selectSingle("presentacion", C, d);
-  document.getElementById("pesoKg").value = U;
+  document.getElementById("pesoKg").value = "SOBRANTE" === document.getElementById("condicion").value ? "" : U;
   actualizarPreviewPesosIngreso();
 }
-function ajustarPesoPorCondicion() {
-  const U = document.getElementById("pesoKg");
-  if (!U) return;
+function ajustarPesoPorCondicion(cond) {
+  const U = document.getElementById("pesoKg"), aviso = document.getElementById("avisoPesoSobrante");
+  if (!U || !aviso) return;
+  const sobra = "SOBRANTE" === cond, antes = !aviso.classList.contains("hidden");
+  aviso.classList.toggle("hidden", !sobra);
+  U.placeholder = sobra ? "PESO REAL DE LA CAJA (KG)" : "Se calcula o digita manual";
   const T = listaPresentaciones().find((g) => g.label === document.getElementById("presentacion").value);
-  if (T && T.kg > 0 && !U.value) {
-    U.value = T.kg;
-    actualizarPreviewPesosIngreso();
+  // Sobrante: el peso se digita siempre. Al volver a otra condición regresa el peso de la presentación.
+  if (sobra) { if (!antes) U.value = ""; }
+  else if (T && T.kg > 0 && (antes || !U.value)) U.value = T.kg;
+  actualizarPreviewPesosIngreso();
+}
+// Por qué entra el producto a cámara. Se guarda en la observación ("TIPO INGRESO: …") y sale como columna en el informe
+const tipoIngresoDe = (r) => ((String((r && r.observaciones) || "").match(/TIPO INGRESO:\s*([^|\[\]]+)/i) || [])[1] || "").trim();
+const obsSinTipo = (t) => String(t || "").split("|").map((x) => x.trim()).filter((x) => x && !/^TIPO INGRESO:/i.test(x)).join(" | ");
+function selectTipoIngreso(tipo, btn) {
+  const antes = document.getElementById("tipoIngreso").value;
+  document.getElementById("tipoIngreso").value = tipo;
+  document.querySelectorAll("#grupoTipoIngreso .chip-btn").forEach((x) => x.classList.toggle("chip-active", x === btn));
+  const muestra = "Muestras" === tipo;
+  // Si entra como muestra no hace falta elegir la condición: queda en MUESTRAS
+  document.getElementById("cajaCondicion").classList.toggle("hidden", muestra);
+  if (muestra || "Muestras" === antes) {
+    const c = muestra ? "MUESTRAS" : "COMPLETO", b = document.querySelector(`#grupoCondicion button[onclick*="'${c}'"]`);
+    if (b) selectCondicion(c, b);
   }
 }
 function sincronizarFechaGlobal(C) {
@@ -17839,7 +18075,7 @@ function renderRecientes() {
                 Color: <strong class="text-slate-800">${I.color || "-"}</strong> ·
                 Lote real: <strong class="text-slate-800">${I.loteReal || "-"}</strong> ·
                 Lote Exp.: <strong class="text-rose-800">${I.loteExportacion || "-"}</strong>${r}
-                <span class="text-slate-400 ml-1">| ${I.fechaEgreso || ""}</span>
+                <span class="text-slate-400 ml-1">| Salió ${I.fechaEgreso || ""}${I.ubicacionAnterior || I.nuevaUbicacion ? " de " + esc(I.ubicacionAnterior || I.nuevaUbicacion) : ""}</span>
               </p>
             </div>
             <button type="button" onclick="eliminarRegistro('${I.id}')" class="text-slate-400 hover:text-rose-600 px-1.5 font-bold shrink-0">✕</button>
@@ -17889,7 +18125,7 @@ function renderRecientes() {
               <p class="text-[11px] text-slate-600 font-semibold mt-1">
                 Clase: <strong class="text-slate-800">${I.clase || "-"}</strong> ·
                 Color: <strong class="text-slate-800">${I.color || "-"}</strong> ·
-                Lote Exp.: <strong class="text-teal-800">${I.loteExportacion || "-"}</strong>
+                Lote Exp.: <strong class="text-teal-800">${I.loteExportacion || "-"}</strong>${tipoIngresoDe(I) ? ` · Ingresó por: <strong class="text-teal-800">${esc(tipoIngresoDe(I))}</strong>` : ""}
                 <span class="text-slate-400 ml-1">| ${I.fechaIngreso || ""}</span>
               </p>
             </div>
@@ -19425,6 +19661,7 @@ function repetirUltimoIngreso() {
   tocarChip(`#grupoClase button[onclick*="'clase', '${U(C.clase)}'"]`);
   tocarChip(`#grupoColor button[onclick*="'color', '${U(C.color)}'"]`);
   tocarChip(`#grupoCondicion button[onclick*="'${U(normalizarCondicion(C.condicion))}'"]`);
+  if (tipoIngresoDe(C)) tocarChip(`#grupoTipoIngreso button[data-tipo="${U(tipoIngresoDe(C))}"]`);
   const M = ["Con meta", "Sin meta", "Crustaseal", "Pesca Viva"].find((v) => normMotivo(v) === normMotivo(C.sinMeta));
   if (M) {
     tocarChip(`#grupoSinMeta button[onclick*="'${M}'"]`);
@@ -19435,7 +19672,7 @@ function repetirUltimoIngreso() {
   document.getElementById("cliente").value = C.cliente || "";
   document.getElementById("loteReal").value = C.loteReal || "";
   document.getElementById("loteExportacion").value = C.loteExportacion || "";
-  if (normalizarCondicion(C.condicion) === "SOBRANTE") document.getElementById("pesoKg").value = d ? d.kg : "";
+  if (normalizarCondicion(C.condicion) === "SOBRANTE") document.getElementById("pesoKg").value = "";
   refrescarPrefijoLote();
   const T = document.getElementById("ubicacionIngresoSelect"),
     g = String(C.nuevaUbicacion || C.ubicacionAnterior || "").toUpperCase();
@@ -22684,6 +22921,41 @@ function renderBusqueda() {
     maximumFractionDigits: 2,
   });
   document.getElementById("busqKpiAptas").textContent = M.aptas.toLocaleString();
+  renderDetalleBusq(U);
+}
+const bloqueCorto = (u) => extraerBloqueYPercha(u || "").bloque || (u && "S/U" !== u ? "OTRAS" : "S/U");
+// Orden pedido: bloque, ubicación, pallet, producto, presentación, talla, clase, color, tratamiento, condición, lote de exportación, cajas
+function lineasDetalleBusq(filas) {
+  const g = new Map();
+  filas.forEach((f) => {
+    const x = { bloque: bloqueCorto(f.ubicacion), ubicacion: f.ubicacion || "S/U", pallet: f.pallet, producto: f.producto, presentacion: f.presentacion, talla: f.talla,
+      clase: f.clase, color: f.color, meta: f.meta, condicion: f.condicion, lote: f.loteExportacion };
+    const k = Object.values(x).join("|");
+    if (!g.has(k)) g.set(k, { ...x, cajas: 0, filas: [] });
+    const l = g.get(k);
+    l.cajas += f.cajas;
+    l.filas.push(f);
+  });
+  // Los bloques de rack (A, B, C…) van primero; luego pasillos, cabecera y otras ubicaciones
+  const ordenBloque = (b) => (/^[A-NS]$/.test(b) ? "0" : "1") + b;
+  const claves = ["ubicacion", "pallet", "producto", "presentacion", "talla", "clase", "color", "meta", "condicion", "lote"];
+  return [...g.values()].sort((a, b) => ORDEN_NUM.compare(ordenBloque(a.bloque), ordenBloque(b.bloque)) || claves.reduce((r, c) => r || ORDEN_NUM.compare(String(a[c] || ""), String(b[c] || "")), 0));
+}
+const vacioBusq = (v) => esc(["S/C", "S/T", "S/P", "SIN LOTE", "SIN REGISTRAR", ""].includes(String(v || "")) ? "-" : v);
+let busqDetLim = 150, busqDetFilas = [];
+function renderDetalleBusq(filas) {
+  const C = document.getElementById("busqDetalle");
+  if (!C) return;
+  busqDetFilas = filas;
+  const l = lineasDetalleBusq(filas);
+  C.classList.toggle("hidden", !l.length);
+  const th = (t, der) => `<th class="p-1.5${der ? " text-right" : ""}">${t}</th>`,
+    td = (v, x) => `<td class="p-1.5 border${x || ""}">${v}</td>`;
+  C.innerHTML = `<p class="text-xs font-extrabold text-sky-950">📋 Detalle por pallet · ordenado por bloque y ubicación (${l.length.toLocaleString()} líneas)</p>
+    <div class="overflow-x-auto border rounded-lg"><table class="w-full text-left border-collapse text-[11px]"><thead><tr class="bg-slate-800 text-white">
+    ${["Bloque", "Ubicación actual", "Pallet", "Tipo de producto", "Presentación", "Talla", "Clase", "Color", "Tratamiento", "Condición", "Lote exportación"].map((t) => th(t)).join("")}${th("Cajas", true)}</tr></thead>
+    <tbody>${l.slice(0, busqDetLim).map((x) => `<tr>${td(esc(x.bloque), " font-bold")}${td(esc(x.ubicacion))}${td(`<button type="button" onclick="abrirFichaPallet('${esc(x.pallet)}')" class="underline font-extrabold">${esc(x.pallet)}</button>`)}${td(esc(x.producto))}${td(vacioBusq(x.presentacion))}${td(vacioBusq(x.talla), " font-bold")}${td(vacioBusq(x.clase))}${td(vacioBusq(x.color))}${td(vacioBusq(x.meta))}${td(esc(x.condicion))}${td(vacioBusq(x.lote))}${td(x.cajas.toLocaleString(), " text-right font-extrabold")}</tr>`).join("")}</tbody></table></div>
+    ${l.length > busqDetLim ? `<button type="button" onclick="busqDetLim += 300; renderDetalleBusq(busqDetFilas)" class="w-full py-2 bg-slate-100 text-slate-700 rounded-xl text-xs font-extrabold">Ver más (quedan ${(l.length - busqDetLim).toLocaleString()})</button>` : ""}`;
 }
 function renderCuadreLoteBusq(C) {
   const U = document.getElementById("busqCuadreLote");
@@ -22750,66 +23022,21 @@ function loteRealPrincipal(filas) {
 
 // Detalle de pallets de la consulta, en el orden pedido. Un pallet con varios lotes reales sale en una sola línea.
 function tablaPalletsPdf(filas, titulo) {
-  const grupos = new Map();
-  filas.forEach((f) => {
-    const k = [clavePallet(f.pallet), f.producto, f.presentacion, f.talla, f.clase, f.color, f.meta, f.condicion, f.loteExportacion].join("|");
-    if (grupos.has(k)) {
-      grupos.get(k).push(f);
-    } else {
-      grupos.set(k, [f]);
-    }
-  });
-  const td = (v, x) => '<td style="border:1px solid #cbd5e1; padding:4px 5px;' + (x || "") + '">' + v + "</td>",
-    nd = (v) => esc(["S/C", "S/T", "S/P", "SIN LOTE", "SIN REGISTRAR", ""].includes(String(v || "")) ? "-" : v),
-    cab = [
-      "Pallet<br/>Pallet No.",
-      "Ubicación<br/>Location",
-      "Tipo de producto<br/>Product type",
-      "Talla<br/>Size",
-      "Clase / Color<br/>Grade / Color",
-      "Condición<br/>Status",
-      "Metabisulfito<br/>Metabisulfite",
-      "Lote exportación<br/>Export lot",
-      "Lote real<br/>Real lot",
-      "Cliente<br/>Customer",
-      "Cantidad<br/>Boxes",
-    ],
-    cuerpo = [...grupos.values()]
-      .map((g) => {
-        const f = g[0];
-        return (
-          "<tr>" +
-          td("<strong>" + esc(f.pallet) + "</strong>") +
-          td(esc(f.ubicacion || "S/U")) +
-          td(esc(f.producto)) +
-          td("<strong>" + nd(f.talla) + "</strong>") +
-          td(nd(f.clase) + " / " + nd(f.color)) +
-          td(esc(f.condicion), "BLOQUEADO" === f.condicion ? " color:#be123c; font-weight:bold;" : "") +
-          td(nd(f.meta)) +
-          td(nd(f.loteExportacion), " white-space:nowrap;") +
-          td(nd(loteRealPrincipal(g)), " white-space:nowrap;") +
-          td(nd(f.cliente)) +
-          td("<strong>" + g.reduce((a, x) => a + x.cajas, 0).toLocaleString() + "</strong>", " text-align:right;") +
-          "</tr>"
-        );
-      })
+  const td = (v, x) => '<td style="border:1px solid #cbd5e1; padding:3px 4px;' + (x || "") + '">' + v + "</td>",
+    nd = vacioBusq,
+    cab = ["Bloque<br/>Block", "Ubicación actual<br/>Location", "Pallet<br/>Pallet No.", "Tipo de producto<br/>Product type", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color",
+      "Tratamiento<br/>Treatment", "Condición<br/>Status", "Lote exportación<br/>Export lot", "Cajas<br/>Boxes", "Lote real<br/>Real lot", "Cliente<br/>Customer"],
+    cuerpo = lineasDetalleBusq(filas)
+      .map((x) => "<tr>" + td(esc(x.bloque), " font-weight:bold;") + td(esc(x.ubicacion)) + td("<strong>" + esc(x.pallet) + "</strong>") + td(esc(x.producto)) + td(nd(x.presentacion)) +
+        td("<strong>" + nd(x.talla) + "</strong>") + td(nd(x.clase)) + td(nd(x.color)) + td(nd(x.meta)) + td(esc(x.condicion), "BLOQUEADO" === x.condicion ? " color:#be123c; font-weight:bold;" : "") +
+        td(nd(x.lote), " white-space:nowrap;") + td("<strong>" + x.cajas.toLocaleString() + "</strong>", " text-align:right;") + td(nd(loteRealPrincipal(x.filas)), " white-space:nowrap;") + td(nd(x.filas[0].cliente)) + "</tr>")
       .join("");
   return (
-    '<table style="width:100%; border-collapse:collapse; font-size:9.5px; margin-bottom:14px;">' +
-    (titulo
-      ? '<caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">' +
-        titulo +
-        "</caption>"
-      : "") +
-    "<thead><tr>" +
-    cab.map((c) => '<th style="border:1px solid #0f172a; padding:5px; background:#0f172a; color:#fff;">' + c + "</th>").join("") +
-    "</tr></thead><tbody>" +
-    cuerpo +
-    '<tr style="background:#e2e8f0; font-weight:bold;"><td colspan="10" style="border:1px solid #cbd5e1; padding:4px 5px; text-align:right;">TOTAL · ' +
-    new Set(filas.map((f) => clavePallet(f.pallet))).size +
-    " pallets</td>" +
-    td(filas.reduce((a, f) => a + f.cajas, 0).toLocaleString(), " text-align:right;") +
-    "</tr></tbody></table>"
+    '<table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:14px;">' +
+    (titulo ? '<caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">' + titulo + "</caption>" : "") +
+    "<thead><tr>" + cab.map((c) => '<th style="border:1px solid #0f172a; padding:4px; background:#0f172a; color:#fff;">' + c + "</th>").join("") + "</tr></thead><tbody>" + cuerpo +
+    '<tr style="background:#e2e8f0; font-weight:bold;"><td colspan="11" style="border:1px solid #cbd5e1; padding:4px 5px; text-align:right;">TOTAL · ' + new Set(filas.map((f) => clavePallet(f.pallet))).size + " pallets</td>" +
+    td(filas.reduce((a, f) => a + f.cajas, 0).toLocaleString(), " text-align:right;") + '<td colspan="2" style="border:1px solid #cbd5e1;"></td></tr></tbody></table>'
   );
 }
 function generarPdfBusqueda() {
@@ -23060,8 +23287,38 @@ function toggleAlcanceInventario(C) {
   }
   renderAlcanceInventario();
 }
-function iniciarAuditoria() {
-  const C = palletsEnAlcance(invAlcanceSel);
+// Muestra al azar (sin repetir) de n pallets
+function muestraAlAzar(lista, n) {
+  const l = lista.slice();
+  for (let i = 0; i < n && i < l.length; i++) {
+    const j = i + Math.floor(Math.random() * (l.length - i));
+    [l[i], l[j]] = [l[j], l[i]];
+  }
+  return l.slice(0, n);
+}
+function iniciarAuditoriaAleatoria() {
+  const e = document.getElementById("invAzarN"), n = Math.floor(Number(e.value));
+  if (!(n > 0)) {
+    marcarPendientes([e], "Escribe cuántos pallets quieres validar");
+    e.focus();
+    return;
+  }
+  iniciarAuditoria(n);
+}
+function imprimirListaAleatoria() {
+  const a = auditoriaActual;
+  if (!a) return;
+  const l = Object.values(a.esperados).sort((x, y) => ORDEN_NUM.compare(x.ubicacion, y.ubicacion) || ORDEN_NUM.compare(x.pallet, y.pallet));
+  tablaPdf({
+    titulo: "INVENTARIO ALEATORIO " + a.id, ingles: "RANDOM STOCK COUNT · " + a.alcanceTexto + " · " + a.equipo, nombre: "INVENTARIO_ALEATORIO_" + a.id, ventana: "Lista a validar " + a.id, sinPeriodo: a.alcanceTexto, sinFechas: true,
+    cols: ["Ubicación", "Pallet", "Producto", "Presentación", "Talla", "Lote", "Condición", ">Cajas sistema", "Cajas contadas", "Ubicación real", "Observación"],
+    filas: l.map((x) => [x.ubicacion, x.pallet, x.descripcion, x.presentacion, x.talla, x.lote, x.condicion, nf(x.cajas), "", "", ""]),
+    total: ["", "", "", "", "", "", "TOTAL", nf(l.reduce((s, x) => s + x.cajas, 0)), "", "", ""],
+  });
+}
+function iniciarAuditoria(azar) {
+  let C = palletsEnAlcance(invAlcanceSel);
+  const disponibles = C.length;
   if (!C.length) {
     showToast("⚠️ No hay pallets con stock en ese alcance.");
     return;
@@ -23078,6 +23335,7 @@ function iniciarAuditoria() {
     U.focus();
     return;
   }
+  if (azar > 0) C = muestraAlAzar(C, azar);
   const M = {};
   C.forEach((T) => {
     M[clavePallet(T.pallet)] = {
@@ -23097,11 +23355,12 @@ function iniciarAuditoria() {
     responsable: usuarioActual ? usuarioActual.usuario : "AUDITOR",
     equipo: d.join(", "),
     alcance: [...invAlcanceSel],
-    alcanceTexto: textoAlcance(invAlcanceSel),
+    alcanceTexto: (azar > 0 ? `Aleatorio ${C.length} de ${disponibles} pallets · ` : "") + textoAlcance(invAlcanceSel),
+    azar: azar > 0 ? C.length : 0,
     esperados: M,
     conteos: {},
   };
-  invTab = "pos";
+  invTab = azar > 0 ? "pend" : "pos";
   invBloquePos = "";
   invResultadoVisible = null;
   guardarAuditoriaLocal();
@@ -23149,7 +23408,12 @@ function renderAuditoriaEnCurso() {
     ["dif", "⚠️ Diferencias", g],
     ["extra", "❓ No registrados", M],
   ];
-  document.getElementById("invTabs").innerHTML = I.map(
+  if (C.azar) {
+    I.shift();
+    I[0][1] = "⏳ Por validar";
+    if ("pos" === invTab) invTab = "pend";
+  }
+  document.getElementById("invTabs").innerHTML = (C.azar ? '<button type="button" onclick="imprimirListaAleatoria()" class="w-full px-2.5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">🖨️ Ver e imprimir la lista a validar</button>' : "") + I.map(
     ([u, B, V]) =>
       `<button type="button" onclick="invTab='${u}'; renderListaInventario(); renderAuditoriaEnCurso()"
           class="px-2.5 py-1.5 rounded-lg border-2 text-[11px] font-extrabold ${invTab === u ? "bg-teal-600 border-teal-600 text-white" : "bg-white border-slate-300 text-slate-700"}">${B} <span class="opacity-80">${V}</span></button>`,
@@ -23174,7 +23438,7 @@ function renderListaInventario() {
                 `
             <button type="button" onclick="seleccionarPalletInventario('${esc(T)}')" class="w-full text-left flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-teal-50">
               <span class="min-w-0"><span class="font-extrabold text-slate-900">${esc(g.pallet)}</span>
-                <span class="block text-[11px] text-slate-500 truncate">${esc(g.descripcion)} · ${esc(g.presentacion)} · ${esc(g.talla)}</span></span>
+                <span class="block text-[11px] text-slate-500 truncate">${esc(g.descripcion)} · ${esc(g.presentacion)} · ${esc(g.talla)}${C.azar ? " · " + esc(g.lote || "-") + " · " + esc(g.condicion) : ""}</span></span>
               <span class="text-right shrink-0"><span class="block text-xs font-extrabold text-teal-800">📍 ${esc(g.ubicacion)}</span>
                 <span class="block text-[11px] text-slate-500">${g.cajas} cj</span></span>
             </button>`,
@@ -24819,16 +25083,10 @@ async function anularSalidaContenedor(C, U) {
     showToast(`⚠️ Ya hay otro ${d.contenedor} dentro de planta.`);
   }
 }
-async function registrarCargaContenedor(C, U) {
-  const d = buscarContenedorEnPlanta(C),
-    M = await enviarAccionContenedor({
-      action: "container_load",
-      contenedor: normCont(C),
-      ...U,
-    });
-  if (M.contenedor) {
-    aplicarContenedorServidor(M.contenedor);
-  } else if (
+// La carga viaja dentro del envío del embarque; aquí solo se refleja en la pantalla de este equipo
+function registrarCargaContenedor(C, U) {
+  const d = buscarContenedorEnPlanta(C);
+  if (
     d &&
     !String(d.docEmbarque || "")
       .toUpperCase()
@@ -26001,7 +26259,7 @@ function accesoRetirado() {
   setTimeout(syncFromSheets, 500);
 }
 // V6.74 · La base publicada dice su versión: si es anterior a la que necesita la app, se avisa
-const SERVIDOR_REQUERIDO = "6.80.29";
+const SERVIDOR_REQUERIDO = "6.81.29";
 let servidorVersion = "";
 const servidorAntiguo = () => !!servidorVersion && (servidorVersion === "antiguo" || verNum(servidorVersion) < verNum(SERVIDOR_REQUERIDO));
 function revisarServidor(g) {
@@ -26037,8 +26295,10 @@ async function syncFromSheets(C) {
         }
         const d = U.length ? scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + U.join("&") : scriptUrl,
           completa = !U.some(q => q.startsWith("v=")),
+          t0 = Date.now(),
           M = await fetchConTiempo(d, {}, completa ? 60000 : 30000),
           T = await M.text();
+        if (!completa) duracionSync = Date.now() - t0;
         let g = JSON.parse(T);
         revisarServidor(g);
         fallosSync = "ok" === g.status || g.sinPermiso ? 0 : fallosSync + 1;
@@ -26410,16 +26670,16 @@ function construirHtmlGuiaTransporte(C, U) {
 // =====================================================================================
 // VERSIÓN DE LA APP
 // =====================================================================================
-const APP_VERSION = "6.80.29",
+const APP_VERSION = "6.81.29",
   APP_FECHA_VERSION = "30/12/2026",
   // Solo las 6 últimas actualizaciones
   NOVEDADES_VERSION = [
+    "V6.81.29 · Tipo de ingreso, código EGR por solicitud, inventario aleatorio, detalle en Búsqueda y embarques que se guardan completos",
     "V6.80.29 · Semielaborado con lote SM automático e informe de producto sin rotación",
     "V6.79.29 · Cada contenedor guarda su propio embarque, y consolidar ya no cambia la condición a SOBRANTE",
     "V6.78.29 · Informe para chinos igual que Informes, con los mismos turnos y documentos en chino",
     "V6.76.29 · Embarque por fila, informe para chinos, lotes obligatorios, imprimir un egreso y más seguridad",
     "V6.74.28 · Sincronización en segundos, aviso de cada módulo asignado y huella más fácil de activar",
-    "V6.73.27 · Pantalla principal a color, fechas especiales animadas y un solo botón de ver en cada informe",
   ];
 function abrirInfoApp() {
   const C = calcularMapaPallets(),
@@ -28017,13 +28277,17 @@ const ZH_CONGELACION = { IQF: "单冻(IQF)", SALMUERA: "盐水冻结", TUNEL: "�
 const ZH_CONDICION = { COMPLETO: "整托", SEMIELABORADO: "半成品", SOBRANTE: "尾货", BLOQUEADO: "扣留", IMPORTACION: "进口", MUESTRAS: "样品" };
 const ZH_MOTIVO = { EMBARQUE: "装柜出运", "REETIQUETEO/REEMPAQUE": "换标换包装", REETIQUETEO: "换标", "POR REEMPACAR": "待换包装", REPROCESO: "返工",
   MUESTRAS: "取样", "OTRO EGRESO": "其他出库", "AJUSTE INVENTARIO": "库存调整", PRODUCCION: "生产领用" };
+const ZH_V681 = { "Tipo de ingreso": "入库类型", "Entry type": "入库类型", "Producción fresca": "新鲜生产", "Reetiqueteo/Reempaque": "换标换包装", "Reproceso": "返工", "Devolución": "退货", "Muestras": "样品",
+  "Fecha y hora egreso": "出库时间", "Dispatched at": "出库时间", "Ubicación de salida": "出库库位", "Picked from": "出库库位", "SEMIELABORADO": "半成品", "| SPC:": "| 领料单：" };
 const ZH_TXT = new Map(Object.entries(Object.assign({}, ZH_CONGELACION, ZH_CONDICION, ZH_MOTIVO, /*@DICCIONARIO@*/{"Producto": "品名", "Product": "品名", "Descripción": "品名", "Tipo de producto": "品名", "Product type": "品名", "Presentación": "包装", "Packing": "包装", "Talla": "规格", "Size": "规格", "Clase": "等级", "Grade": "等级", "Color": "颜色", "Tratamiento": "添加剂处理", "Treatment": "添加剂处理", "Lote Exportación": "出口批次", "Export Lot": "出口批次", "Lote exp.": "出口批次", "Lotes exp.": "出口批次", "Export lots": "出口批次", "Lote real": "实际批次", "Real lot": "实际批次", "Prod. lot": "生产批次", "Production lot": "生产批次", "Lote": "批次", "Lot": "批次", "Lotes": "批次", "Cajas": "箱数", "Boxes": "箱数", "Cantidad": "箱数", "Cartons": "箱数", "Total Cajas": "箱数", "Total Boxes": "箱数", "Cantidad (cajas)": "箱数", "Quantity (boxes)": "箱数", "Kilos": "公斤", "Kg": "公斤", "Libras": "磅", "Lbs": "磅", "Kg neto": "净重(公斤)", "Net kg": "净重(公斤)", "Lb neto": "净重(磅)", "Net lb": "净重(磅)", "Toneladas": "吨", "Tons": "吨", "Pallet": "托盘号", "Número": "托盘号", "Pallets": "托盘数", "Fila": "排", "Row": "排", "Congelación": "速冻方式", "Freezing": "速冻方式", "Tipo de congelación": "速冻方式", "Freezing type": "速冻方式", "Metabisulfito": "焦亚硫酸钠", "Metabisulfite": "焦亚硫酸钠", "Condición": "状态", "Status": "状态", "Estado": "状态", "Estatus": "状态", "Observación": "备注", "Remarks": "备注", "Observaciones": "备注", "Observaciones / Remarks": "备注", "Usuario": "用户", "User": "用户", "F. fabricación": "生产日期", "Motivo": "原因", "Reason": "原因", "Líneas": "明细行数", "Lines": "明细行数", "Fecha y hora ingreso": "入库时间", "Received": "入库时间", "Ubicación de ingreso": "入库库位", "Receiving location": "入库库位", "Ubicación actual": "当前库位", "Current location": "当前库位", "Descargado": "卸柜时间", "Unloaded": "卸柜时间", "Fecha": "日期", "Date": "日期", "Fecha/Hora": "日期时间", "Date/Time": "日期时间", "Fecha y hora": "日期时间", "Emisión": "发货日期", "Issued": "发货日期", "Emitido": "打印时间", "Emitido / Issued": "打印时间", "Periodo": "统计期间", "Period": "统计期间", "Periodo / Period": "统计期间", "Turno": "班次", "Registros": "记录数", "Contrato": "合同号", "Contract": "合同号", "Contrato / Contract": "合同号", "Booking": "订舱号", "Contenedor": "货柜号", "Container": "货柜号", "Contenedor / Container": "货柜号", "Contenedores": "货柜数", "Cliente": "客户", "Customer": "客户", "Buyer": "客户", "Cliente / Customer": "客户", "Cliente / Buyer": "客户", "Destino": "目的港", "Destino / Destination port": "目的港", "Puerto": "目的港", "Port": "目的港", "Naviera": "船公司", "Shipping line": "船公司", "Naviera / Shipping line": "船公司", "Sello naviera": "船公司封条", "Shipping line seal": "船公司封条", "Sello naviera / Shipping line seal": "船公司封条", "Otros sellos": "其他封条", "Other seals": "其他封条", "Otros sellos / Other seals": "其他封条", "Termógrafo / Data Logger": "温度记录仪", "Equipo de trabajo / Work team": "装柜团队", "Controlador de Embarque": "装柜控制员", "Shipping Controller": "装柜控制员", "Inspector de Calidad": "质检员", "Quality Inspector": "质检员", "Supervisor de Almacén": "仓库主管", "Warehouse Supervisor": "仓库主管", "Supervisor de Cámara y Embarque": "冷库与装运主管", "Cold Storage & Shipping Supervisor": "冷库与装运主管", "Jefe de Cámara Fría / Almacenamiento": "冷库经理", "Cold Storage Manager": "冷库经理", "Recibe Cámara Fría": "冷库收货", "Received by Cold Storage": "冷库收货", "Entrega Producción": "生产部交货", "Delivered by Production": "生产部交货", "Entrega Cámara Fría": "冷库发货", "Cold Storage Delivery": "冷库发货", "Recibe Producción / Calidad": "生产/质检签收", "Received by Production / Quality": "生产/质检签收", "Control de Calidad / Liquidador": "质检/清点人", "Quality Control / Settler": "质检/清点人", "Firma y Sello": "签名盖章", "Signature & Stamp": "签名盖章", "Aprobado por": "批准人", "Approved by": "批准人", "Solicitado por": "申请人", "Requested by": "申请人", "Despachado por": "发货人", "Dispatched by": "发货人", "Responsable / Liquidador": "负责人", "Nombre": "姓名", "TOTAL": "合计", "TOTAL / TOTAL": "合计", "TOTAL GENERAL": "总合计", "Código": "编号", "Code": "编号", "Código / Code": "编号", "Versión": "版本", "Version": "版本", "Versión / Version": "版本", "Fecha / Date": "日期", "Página": "页码", "Page": "页码", "Página / Page": "页码", "N°": "单号", "No.": "单号", "SPC No.": "领料单号", "ACTA DE EMBARQUE Y PLANO DE ESTIBA": "装柜记录与积载图", "SHIPPING RECORD & CONTAINER STOWAGE PLAN": "装柜记录与积载图", "Control de Carga en Contenedor Refrigerado / Refrigerated Container Loading Control": "冷藏集装箱装货控制", "RESUMEN CONSOLIDADO DE EMBARQUE": "装运汇总单", "SHIPPING CONSOLIDATED PACKING SUMMARY": "装运汇总单", "Consolidado por Lote y Talla + Detalle por Pallet / Summary by Lot & Size + Pallet Detail": "按批次和规格汇总 + 托盘明细", "CONSOLIDADO POR LOTE Y TALLA / SUMMARY BY LOT & SIZE": "按批次和规格汇总", "PACKING LIST": "装箱单", "LISTA DE EMPAQUE DEL CONTENEDOR": "装箱单", "Detalle de carga por pallet, lote y talla / Detailed packing by pallet, lot and size": "按托盘、批次和规格的装货明细", "RESUMEN / SUMMARY": "汇总", "GUÍA DE TRANSPORTE": "运输单", "TRANSPORT GUIDE · CONTAINER DISPATCH NOTE": "运输单", "TRANSPORT GUIDE": "运输单", "CONTAINER DISPATCH NOTE": "运输单", "Despacho de contenedor refrigerado desde planta hacia puerto / Refrigerated container dispatch from plant to port": "冷藏货柜由工厂发往港口", "EXPORTACIONES": "出口部", "BODEGA / CÁMARA FRÍA": "冷库", "SEGURIDAD FÍSICA": "保安部", "TRANSPORTISTA": "承运人", "TRANSPORTISTA / CARRIER": "承运人", "1. DATOS DEL CONTENEDOR / CONTAINER DATA": "1. 货柜资料", "2. PUERTO DE ENTREGA / DELIVERY PORT": "2. 交货港口", "3. DATOS DEL TRANSPORTISTA / CARRIER DATA": "3. 承运人资料", "4. DETALLE GENERAL DE LA CARGA / CARGO SUMMARY": "4. 货物汇总", "Doc. embarque / Shipping doc.": "装运单号", "Carga · Sellado / Loaded · Sealed": "装货 · 封柜时间", "Nombre del chofer / Driver name": "司机姓名", "Cédula o RUC / ID": "身份证/税号", "C.I. / RUC": "身份证/税号", "Placa / Plate": "车牌号", "Placa": "车牌号", "Empresa de transporte / Carrier company": "运输公司", "Hora de salida de planta / Departure time": "出厂时间", "TOTAL DESPACHADO / TOTAL DISPATCHED": "发货总计", "DESPACHADO POR / DISPATCHED BY": "发货人", "Recibí conforme el contenedor sellado.": "本人确认收到已封签的货柜。", "SHIPMENT TRACEABILITY": "装运追溯", "Informe interno de cámara fría / Internal cold storage report": "冷库内部报告", "入库 a cámara": "入库时间", "Lo ingresó": "入库人", "Salió de": "来自库位", "DETALLE DE BODEGAS DE EXPORTACIÓN": "出口仓库存明细", "EXPORT WAREHOUSE CONTENTS BY CONTAINER": "出口仓库存明细", "Bodegas de exportación": "出口仓", "BODEGA": "出口仓", "Pallets asignados a cada contenedor-bodega / Pallets assigned to each container warehouse": "各出口仓内的托盘", "CONTENEDOR-BODEGA": "货柜仓", "SIN SELLO VIGENTE": "当前无封条", "Lote exp. (cajas)": "出口批次（箱数）", "Movido a bodega": "移入出口仓时间", "Bodegas descargadas": "已卸空出口仓", "BODEGAS DE EXPORTACIÓN DESCARGADAS": "已卸空出口仓", "UNLOADED EXPORT CONTAINERS": "已卸空出口仓", "Sello, descarga y destino de cada pallet / Seal, unloading and destination of each pallet": "每个托盘的封条、卸货和去向", "DESCARGA PARCIAL": "部分卸货", "DESCARGADA": "已卸完", "Sello puesto": "上封时间", "Sello roto": "拆封时间", "Descarga": "卸货", "Clase / Color": "等级/颜色", "Resumen semanal de embarques": "装运周汇总", "WEEKLY SHIPMENT SUMMARY": "装运周汇总", "Resumen de embarques": "装运汇总", "SHIPMENT SUMMARY": "装运汇总", "Semana de corte domingo 00:01 a sábado 23:59 / Weekly cut-off Sunday 00:01 to Saturday 23:59": "结算周期：周日 00:01 至周六 23:59", "Semana": "周次", "Week": "周次", "Semana / Week": "周次", "TOTAL SEMANA / WEEK TOTAL": "本周合计", "Sin embarques en esta semana / No shipments this week": "本周没有装运", "Acta de Ingreso": "入库单", "ACTA DE INGRESO A CÁMARA FRÍA": "入库单", "COLD STORAGE ENTRY RECORD": "入库单", "Control de Recepción y Almacenamiento / Cold Storage Reception Control": "冷库收货与存储控制", "TOTAL INGRESADO / TOTAL RECEIVED": "入库总计", "Acta de Egreso de Cámara Fría": "出库单", "COLD STORAGE DISPATCH RECORD": "出库单", "Control Interno de Retiro de Producto / Internal Product Withdrawal Control": "产品出库内部控制", "TOTAL EGRESADO / TOTAL DISPATCHED": "出库总计", "Acta Consolidaciones": "拼托记录", "ACTA DE CONSOLIDACIÓN DE PALLETS EN CÁMARA FRÍA": "拼托记录", "COLD STORAGE PALLET CONSOLIDATION RECORD": "拼托记录", "Control de Re-estiba, Trazabilidad de Lotes y Saldos / Re-stacking & Lot Traceability Control": "拼托、批次追溯与结存控制", "# / Hora": "序号 / 时间", "# / Time": "序号 / 时间", "Producto / Presentación / Talla": "品名 / 包装 / 规格", "Product / Packing / Size": "品名 / 包装 / 规格", "Pallet Origen (Donante)": "来源托盘（转出）", "ID · Lote · Inicial → Restados → Final · Ubicación": "托盘号 · 批次 · 原有 → 转出 → 结存 · 库位", "Pallet Destino (Receptor)": "目标托盘（接收）", "ID · Lotes · Inicial → Sumados → Final (Estado) · Ubicación": "托盘号 · 批次 · 原有 → 转入 → 结存（状态）· 库位", "Saldo": "结存", "Ubic": "库位", "Ubicación": "库位", "Total Pallets Destino": "总托盘数", "Ver historial": "查看历史记录", "Contenedores que ya salieron": "已出厂货柜", "CONTAINERS DISPATCHED": "已出厂货柜", "Cutoff": "截关时间", "Ingresó": "进厂时间", "Salió": "出厂时间", "Días planta": "在厂天数", "Días vacío": "空柜天数", "Días lleno": "重柜天数", "Estado final": "最终状态", "Sello": "封条", "VACÍO": "空柜", "LLENO": "重柜", "LLENADO": "已装满", "DESPACHADO": "已出厂", "CERRADO": "已封柜", "EN CARGA": "装柜中", "EXPORTACIÓN": "出口", "TURNO DÍA": "日班", "TURNO NOCHE": "夜班", "Jornada": "全班次", "Informe para chinos": "中文报告", "Elige el período y toca el informe": "选择日期范围，然后点击报告", "Desde": "开始日期", "Hasta": "结束日期", "Embarques y bodegas": "装运与仓库", "Movimientos de cámara": "库房进出", "Embarques": "装运", "Resumen semanal": "周汇总", "Embarques de domingo a sábado": "周日至周六的装运", "Ingresos": "入库", "Egresos": "出库", "Consolidaciones": "拼托", "Volver": "返回", "Abrir": "打开", "Ver": "查看", "Cambiar": "更改", "Todos": "全选", "Ninguno": "全不选", "Buscando los datos…": "正在读取数据…", "Cargando…": "正在读取数据…", "Buscando…": "正在读取数据…", "No hay registros en este período.": "本期间没有记录。", "Intentar de nuevo": "重试", "Esta semana": "本周", "Período elegido": "所选期间", "Con producto": "有货", "Sin producto": "无货", "Sin sello": "无封条", "Informe de esta bodega": "本仓报告", "Todas las bodegas juntas": "全部出口仓", "No hay bodegas con producto.": "没有有货的出口仓。", "No hay otras bodegas registradas.": "没有其他出口仓记录。", "Bodegas descargadas, con el detalle de sus pallets": "已卸空出口仓及其托盘明细", "Sin pallets ahora": "目前没有托盘", "CONTENEDOR, CONTRATO, CLIENTE O PALLET": "货柜、合同、客户或托盘号", "Buscar embarque": "查找装运", "Buscar": "搜索", "Buscar en el archivo": "在归档记录中查找", "No hay embarques en este período.": "本期间没有装运。", "No hay embarques cerrados en este período.": "本期间没有装运。", "No hay embarques que coincidan.": "没有找到相符的装运。", "Ningún embarque coincide.": "没有找到相符的装运。", "de carga": "装柜用时", "tiempo de carga": "装柜用时", "con observación": "超时", "sin tiempo registrado": "无用时记录", "sin documento": "无单号", "Embarque": "装运", "Este embarque ya no está en la base.": "该装运已不在数据库中。", "Documentos": "单据", "Estiba detallada": "积载明细", "Por fila, producto y lote": "按排、品名和批次", "Hoja de egreso": "出库汇总单", "Consolidado por lote y talla": "按批次和规格汇总", "Pallet por pallet": "逐个托盘", "Aún no se ha emitido": "尚未开具", "Trazabilidad por pallet": "托盘追溯", "De dónde salió y quién lo ingresó": "来源库位和入库人", "Fotos de la carga": "装柜照片", "Filas y etiquetas de lote": "各排和批次标签", "Todos los documentos juntos": "全部单据合并", "Trazabilidad": "追溯记录", "Ingreso a planta": "货柜进厂", "Llegó a planta": "货柜进厂", "Ingresó a planta": "货柜进厂", "Contenedor lleno": "货柜装满", "Embarque cerrado": "装运完成", "Guía de transporte emitida": "开具运输单", "Salió de planta": "离开工厂", "Salida de planta": "出厂确认", "La confirma Seguridad": "由保安确认", "Pendiente": "待处理", "Motivo de la demora": "延误原因", "sin observación": "无备注", "El tiempo de carga no sale en los documentos.": "装柜用时不会打印在单据上。", "Este embarque no tiene fotos guardadas.": "这批装运没有保存照片。", "Sin conexión": "无网络连接", "Buscando los movimientos archivados de esas fechas…": "正在读取这些日期的归档记录…", "No se pudieron leer los movimientos archivados de esas fechas. Revisa la conexión y vuelve a abrir el informe.": "无法读取这些日期的归档记录，请检查网络后重新打开。", "COMPLETO": "整托", "Fecha/Hora · Date/Time": "日期时间", "Al buscar se revisan todas las fechas.": "搜索时会查找所有日期。", "Resumen de estos embarques": "这些装运的汇总", "Imprimir este egreso": "打印此出库单", "Ver detalle": "查看详情", "Contenedor cerrado": "货柜封柜", "Sellado completo": "封柜完成", "SELLADO": "已上封", "ROTO": "已拆封", "sin ubicación": "无库位", "N° SPC": "领料单号", "Inicial → Restados → Final": "原有 → 转出 → 结存", "Inicial → Sumados → Final (Estado)": "原有 → 转入 → 结存（状态）", "Ingresó a cámara": "入库时间", "SOBRANTE": "尾货"})).map(([k, v]) => [k.toLowerCase(), v]));
+Object.entries(ZH_V681).forEach(([k, v]) => ZH_TXT.set(k.toLowerCase(), v));
 const HAY_CHINO = /[\u3400-\u9fff]/;
 const zhPatron = (tabla) => new RegExp("(?<![\\p{L}\\d])(" + Object.keys(tabla).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.+?^${}()|[\]\\\/]/g, "\\$&")).join("|") + ")(?![\\p{L}\\d])", "giu");
 const ZH_SUELTAS = Object.assign({ "SIN LOTE": "无批次" }, ZH_PRODUCTO, ZH_TRATAMIENTO);
 const RE_SUELTAS = zhPatron(ZH_SUELTAS);
 // Lo que lleva números o datos dentro
 const ZH_REGLAS = [
+  [/^salió (\d{1,2}\/\d{1,2}\/\d{2,4}(?: \d{1,2}:\d{2})?)(?: de (.*))?$/i, (m, f, u) => "出库 " + f + (u ? "，库位 " + zhFrase(u) : "")],
   [/^Fecha\/Hora · Date\/Time:/i, "日期时间："],
   [/^Abrir (.*)$/i, (m, x) => "打开 " + zhFrase(x)],
   [/^(Con|Sin) producto \((\d+)\)$/i, (m, c, n) => (/^con/i.test(c) ? "有货" : "无货") + "（" + n + "）"],
@@ -28170,11 +28434,11 @@ function zhBotonesVista(zh) {
 }
 
 const spcDe = r => ((String(r.observaciones || "").match(/(?:^|\|)\s*SPC:\s*([^|]+)/) || [])[1] || "").trim();
-// Un egreso puntual = las líneas del mismo día con el mismo SPC y documento (un egreso puede tener varios lotes o pallets)
+// Un egreso puntual = todas las líneas de esa misma solicitud (su documento)
 function imprimirEgresoPuntual(r) {
-  const dia = String(r.fechaEgreso || "").slice(0, 10), spc = spcDe(r), doc = x => ((String(x.observaciones || "").match(/DOC:\s*([^|]+)/) || [])[1] || "").trim();
-  const lista = spc ? regsInf().filter(x => esEgresoModulo(x) && String(x.fechaEgreso || "").slice(0, 10) === dia && spcDe(x) === spc && doc(x) === doc(r)) : [r];
-  generarReporteEgresos({ lista: lista, fechaRef: dia, periodoTxt: dia + (spc ? " · SPC " + spc : " · Pallet " + r.pallet), sufijo: (spc || String(r.pallet)).replace(/[^A-Za-z0-9-]+/g, "_") });
+  const c = claveSolicitud(r), t = turnoSolicitud(r.fechaEgreso), spc = spcDe(r);
+  const lista = regsInf().filter((x) => esEgresoModulo(x) && claveSolicitud(x) === c);
+  generarReporteEgresos({ lista: lista.length ? lista : [r], fechaRef: t.dia, periodoTxt: t.dia, sufijo: (spc || String(r.pallet)).replace(/[^A-Za-z0-9-]+/g, "_") });
 }
 const INFORMES = [
   { k: "embarques", g: "Embarques y bodegas", ic: "ship", t: "Embarques", mods: ["embarques"], abrir: true, res: () => { const l = agruparEmbarques().filter(e => enPeriodo(e.fechaHora)); return plural(l.length, "contenedor", "contenedores") + " · " + nf(l.reduce((a, e) => a + e.totalCajas, 0)) + " cajas"; } },
@@ -28184,8 +28448,8 @@ const INFORMES = [
   { k: "salidos", ic: "truck", t: "Contenedores que ya salieron", mods: ["seguridad", "embarques"], ver: c => (zhModo() ? infDe("salidos").imprimir([{ obj: c }]) : abrirModalContenedor(c.id)), datos: () => contenedores.filter(c => c.fechaSalida && enPeriodo(c.fechaSalida)).sort((a, b) => String(b.fechaSalida).localeCompare(String(a.fechaSalida))).map(c => ({ obj: c, f: c.fechaSalida, titulo: c.contenedor + (c.naviera ? " · " + c.naviera : ""), det: "Booking " + (c.booking || "-") + " · " + msADias(tiemposContenedor(c).total).toFixed(1) + " días en planta" })), res: l => plural(l.length, "salida", "salidas"),
     imprimir: l => tablaPdf({ titulo: "CONTENEDORES QUE YA SALIERON", ingles: "CONTAINERS DISPATCHED", nombre: "CONTENEDORES_SALIDOS", cols: ["Contenedor", "Booking", "Naviera", "Contrato", "Cliente", "Cutoff", "Ingresó", "Salió", ">Días planta", ">Días vacío", ">Días lleno", "Estado final", ">Pallets", ">Cajas", "Sello"], filas: l.map(({ obj: c }) => { const t = tiemposContenedor(c), f = s => String(s || "").slice(0, 16); return [c.contenedor, c.booking, c.naviera, c.contrato, c.cliente, f(c.cutoff), f(c.fechaIngreso), f(c.fechaSalida), msADias(t.total).toFixed(1), msADias(t.vacio).toFixed(1), msADias(t.lleno).toFixed(1), estiloCont(c).txt, c.pallets || "", nf(c.cajas), c.selloDefinitivo]; }), total: ["", "", "", "", "", "", "", "", "", "", "", "TOTAL", nf(l.reduce((a, x) => a + Number(x.obj.pallets || 0), 0)), nf(l.reduce((a, x) => a + Number(x.obj.cajas || 0), 0)), ""] }) },
   { k: "semanal", ic: "doc", t: "Resumen semanal", mods: ["embarques"], abrir: true, res: () => "Embarques de domingo a sábado" },
-  { k: "ingresos", g: "Movimientos de cámara", ic: "in", t: "Ingresos", mods: ["ingreso"], datos: () => { const d = datosIngreso(); return deRegs(esIngresoModulo, "fechaIngreso", r => "+" + nf(r.cantidadIngreso) + " cj · " + normalizarCondicion(r.condicion) + " · ubic. " + (d(r).ubicacion || "-")); }, imprimir: l => generarPdfReporteIngresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadIngreso")) + " cajas" },
-  { k: "egresos", ic: "out", t: "Egresos", mods: ["egreso"], uno: "Imprimir este egreso", imprimirUno: r => imprimirEgresoPuntual(r), datos: () => { const d = datosIngreso(); return deRegs(esEgresoModulo, "fechaEgreso", r => { const x = d(r); return "−" + nf(Math.abs(r.cantidadEgreso)) + " cj · " + String(r.motivo || "").replace(/^Egreso - /i, "") + (spcDe(r) ? " · SPC " + spcDe(r) : "") + (x.fecha ? " · ingresó " + fechaHoraCorta(x.fecha) : "") + (x.ubicacion ? " en " + x.ubicacion : ""); }); }, imprimir: l => generarReporteEgresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadEgreso")) + " cajas" },
+  { k: "ingresos", g: "Movimientos de cámara", ic: "in", t: "Ingresos", mods: ["ingreso"], datos: () => { const d = datosIngreso(); return deRegs(esIngresoModulo, "fechaIngreso", r => "+" + nf(r.cantidadIngreso) + " cj · " + normalizarCondicion(r.condicion) + (tipoIngresoDe(r) ? " · " + tipoIngresoDe(r) : "") + " · ubic. " + (d(r).ubicacion || "-")); }, imprimir: l => generarPdfReporteIngresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadIngreso")) + " cajas" },
+  { k: "egresos", ic: "out", t: "Egresos", mods: ["egreso"], uno: "Imprimir este egreso", imprimirUno: r => imprimirEgresoPuntual(r), datos: () => { const d = datosIngreso(); return deRegs(esEgresoModulo, "fechaEgreso", r => { const sale = d.salida(r), cod = docsDia[claveSolicitud(r)]; return (cod ? cod + " · " : "") + "−" + nf(Math.abs(r.cantidadEgreso)) + " cj · " + String(r.motivo || "").replace(/^Egreso - /i, "") + (spcDe(r) ? " · SPC " + spcDe(r) : "") + " · salió " + fechaHoraCorta(r.fechaEgreso) + (sale ? " de " + sale : ""); }); }, imprimir: l => generarReporteEgresos(datosActa(l)), res: l => plural(l.length, "registro", "registros") + " · " + nf(cajasDe(l, "cantidadEgreso")) + " cajas" },
   { k: "movimientos", ic: "mov", t: "Movimientos", mods: ["movimiento", "mapa"], datos: () => deRegs(esReub, "fechaIngreso", r => (r.ubicacionAnterior || "sin ubicación") + " → " + (r.nuevaUbicacion || "-")), res: l => plural(l.length, "cambio", "cambios") + " de ubicación",
     imprimir: l => tablaPdf({ titulo: "MOVIMIENTOS DE UBICACIÓN EN CÁMARA", ingles: "COLD STORAGE LOCATION MOVES", nombre: "MOVIMIENTOS", cols: ["Fecha", "Pallet", "Producto", "Presentación", "Talla", "Lote exp.", ">Cajas", "Ubicación anterior", "Ubicación nueva", "Usuario"], filas: l.map(({ obj: r }) => [String(r.fechaIngreso || r.fechaEgreso).slice(0, 16), r.pallet, r.descripcion, r.presentacion, r.talla, r.loteExportacion, r.stockReal === "" ? "" : nf(r.stockReal), r.ubicacionAnterior || "-", r.nuevaUbicacion || "-", r.usuario]) }) },
   { k: "consolidaciones", ic: "link", t: "Consolidaciones", mods: ["consolidacion"], datos: () => obtenerLogsConsolidaciones().filter(x => enPeriodo(x.fechaHora)).map(x => ({ obj: x, f: x.fechaHora, titulo: x.origen.pallet + " → " + x.destino.pallet + " · " + (x.producto || "") + " " + (x.talla || ""), det: x.destino.sumados + " cj · queda en " + x.destino.saldoFinal + " cj (" + x.destino.estadoNuevo + ")" })), imprimir: l => generarPdfReporteConsolidaciones(datosActa(l)), res: l => plural(l.length, "consolidación", "consolidaciones") },
@@ -28539,7 +28803,7 @@ function htmlInfEmbarque() {
   const doc = (tt, s, a, ic) => `<div class="inf-fila"><button type="button" onclick="${a}"><span class="inf-tx"><b>${tt}</b><small>${s}</small></span></button><button type="button" class="inf-ir" aria-label="${tt}" title="${tt}" onclick="${a}">${svgI(ic || "next")}</button></div>`;
   return infCab(esc(e.contenedor), esc([e.cliente, e.contrato, e.destino].filter(x => x && x !== "-").join(" · ")), true) +
     `<div class="inf-card"><div class="inf-kpi"><div><b>${nf(e.totalCajas)}</b><small>cajas</small></div><div><b>${e.pallets}</b><small>pallets</small></div><div class="${tarde ? "tarde" : ""}"><b>${t ? textoMin(t.min) : "—"}</b><small>${t ? "de carga" : "sin tiempo registrado"}</small></div></div>
-      ${tarde ? `<p class="inf-obs"><b>Motivo de la demora:</b> ${esc(t.obs || "sin observación")}</p>` : ""}${t ? `<p class="inf-nota">${svgI("lock", 16)} El tiempo de carga no sale en los documentos.</p>` : ""}</div>
+      ${descuadreEmbarque(contenedorDeEmbarque(e)) ? `<p class="inf-obs" id="avisoDescuadre"><b>⚠️ No cuadra:</b> ${esc(textoDescuadre(descuadreEmbarque(contenedorDeEmbarque(e))))}</p>` : ""}${tarde ? `<p class="inf-obs"><b>Motivo de la demora:</b> ${esc(t.obs || "sin observación")}</p>` : ""}${t ? `<p class="inf-nota">${svgI("lock", 16)} El tiempo de carga no sale en los documentos.</p>` : ""}</div>
     ${zhModo() ? "" : `<button type="button" class="v668-btn azul" id="btnPL_${esc(normCont(e.contenedor))}" onclick="enviarPLInforme()">🚀 Iniciar / enviar PL</button>`}
     <div class="inf-card"><h3>Documentos</h3><div class="inf-lista">${doc("Estiba detallada", "Por fila, producto y lote", "imprimirDocEmb('detalle')")}${doc("Hoja de egreso", "Consolidado por lote y talla", "imprimirDocEmb('resumen')")}${doc("Packing list", "Pallet por pallet", "imprimirDocEmb('packing')")}
       ${doc("Guía de transporte", g ? g.numero + " · " + esc(g.chofer) : "Aún no se ha emitido", "imprimirDocEmb('guia')")}${doc("Trazabilidad por pallet", "De dónde salió y quién lo ingresó", "imprimirDocEmb('traza')")}${doc("Fotos de la carga", "Filas y etiquetas de lote", "verFotosEmb()", "cam")}</div>
@@ -28580,6 +28844,8 @@ function imprimirDocEmb(tipo) {
     (window._embarquesDelDiaCache = window._embarquesDelDiaCache || {})[e.contenedor] = e;
     return abrirGuiaTransporte(e.contenedor);
   }
+  const dq = descuadreEmbarque(contenedorDeEmbarque(e));
+  if (dq && !confirm("⚠️ " + textoDescuadre(dq) + "\n\n¿Abrir el documento de todos modos?")) return;
   if (tipo === "traza") return trazaPdf(e);
   if (tipo !== "todos") return conEmbarque(e, () => (tipo === "detalle" ? generarPdfEmbarqueDetallado : tipo === "packing" ? generarPdfPackingList : generarPdfEmbarqueResumen)());
   if (esModoPrueba()) return showToast("🧪 No disponible en modo prueba");
@@ -29487,16 +29753,37 @@ let docListo = Promise.resolve();
     });
   };
 })();
-// El número que irá en la observación de un egreso es el del día (el mismo de su acta)
-async function codigoDiaEgreso() {
-  const h = obtenerFechaHoyISO();
-  return (await Promise.race([pedirCodigo(`EGR|${h}|${h}`), new Promise(ok => setTimeout(() => ok(""), 5000))])) || "";
+// Cada SOLICITUD de egreso tiene su propio número: mismo turno (07:30–19:30 o 19:30–07:30), mismo SPC y mismo solicitante.
+// El número lo da la base una sola vez, así todos los usuarios ven el mismo hoy y después.
+const tagObs = (r, t) => ((String((r && r.observaciones) || "").match(new RegExp("(?:^|\\|)\\s*" + t + ":\\s*([^|]+)", "i")) || [])[1] || "").trim();
+function turnoSolicitud(fecha) {
+  const d = parseFechaRegistro(fecha);
+  if (!d) return { dia: String(fecha || "").slice(0, 10), t: "D" };
+  const x = new Date(d.getTime() - 450 * 60000);
+  return { dia: iso(x), t: x.getHours() < 12 ? "D" : "N" };
 }
-function codigoPrevio(tipo) { const h = obtenerFechaHoyISO(); return docsDia[`${tipo}|${h}|${h}`] || "se asigna al guardar"; }
+const limpiaClave = (t) => String(t || "").toUpperCase().replace(/[|§<>"'\s]+/g, " ").trim().slice(0, 60);
+function claveSolicitud(r) {
+  const x = turnoSolicitud(r.fechaEgreso);
+  return `EGRS|${x.dia}|${x.t}|${limpiaClave(tagObs(r, "SPC"))}|${limpiaClave(tagObs(r, "SOL"))}`;
+}
+async function pedirCodigosEgreso(lista) {
+  const faltan = lista.filter((x) => !docsDia[x.clave]);
+  for (let i = 0; i < faltan.length; i += 100) {
+    const r = await Promise.race([enviarAccionContenedor({ action: "egr_codigos", lista: faltan.slice(i, i + 100) }), new Promise((ok) => setTimeout(() => ok(null), 12000))]);
+    if (!r || r.status !== "ok") break;
+    guardarDocs(r.codigos);
+  }
+}
+async function codigoSolicitud(reg) {
+  const clave = claveSolicitud(reg);
+  await Promise.race([pedirCodigosEgreso([{ clave: clave }]), new Promise((ok) => setTimeout(ok, 4000))]);
+  return docsDia[clave] || "";
+}
 function tokenDeInforme(tipo, fecha) {
   return enInformes() && infF ? tokenDoc(tipo, infF.desde, infF.hasta) : tokenDoc(tipo, fecha);
 }
-const TIPO_INF = { embarques: "SAL", bodegas: "BOD", guias: "GUIA", salidos: "CNT", semanal: "SEM", ingresos: "ING", egresos: "EGR", movimientos: "MOV", consolidaciones: "CONS", sugeridas: "CSUG", sinrotacion: "ANT", ajustes: "AJU", correcciones: "COR", kardex: "REG", stock: "STK", inventarios: "RINV", picking: "PIK", ordenes: "ORD", pallet: "TRZ", contenedores: "CNT", rondas: "RON" };
+const TIPO_INF = { embarques: "SAL", bodegas: "BOD", guias: "GUIA", salidos: "CNT", semanal: "SEM", ingresos: "ING", egresos: "IEG", movimientos: "MOV", consolidaciones: "CONS", sugeridas: "CSUG", sinrotacion: "ANT", ajustes: "AJU", correcciones: "COR", kardex: "REG", stock: "STK", inventarios: "RINV", picking: "PIK", ordenes: "ORD", pallet: "TRZ", contenedores: "CNT", rondas: "RON" };
 
 // =====================================================================================
 // V6.72 · INFORMES: primero se ven en la app; desde ahí PDF, Excel o imprimir
