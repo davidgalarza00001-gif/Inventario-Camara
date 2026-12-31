@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <!--
-  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.81.29
+  noah · Inventario de cámara fría · ROSASUD S.A.S. · V6.82.29
 
   MAPA DEL ARCHIVO
     1. Estilos
@@ -441,6 +441,16 @@
 <style>
 /* V6.68.26 */
 :root{--alto-cab:54px}
+/* V6.82 · computadora: cada pestaña mide lo que mide su texto y, si no caben, bajan a otra fila (antes se montaban) */
+@media (min-width:640px){
+  #navSuperior{display:flex;flex-wrap:wrap}
+  #navSuperior>.tab-btn{flex:1 1 auto;white-space:nowrap;padding-left:.6rem;padding-right:.6rem}
+}
+@media (min-width:1200px){#navSuperior{max-width:74rem}}
+/* Una palabra o código muy largo se parte dentro de su recuadro en vez de salirse */
+button,label,p,h2,h3,td,.rounded-xl,.rounded-lg,.rounded-2xl{overflow-wrap:break-word}
+.grid>*{min-width:0}
+.grid input,.grid select,.flex select{max-width:100%}
 html{scroll-padding-top:calc(var(--alto-cab) + 8px)}
 header.sticky{padding-top:env(safe-area-inset-top,0px)}
 /* Ventanas: se miden con la parte visible de la pantalla (100dvh), no con la que tapa la barra del navegador */
@@ -836,7 +846,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
     <div class="splash-noah noah-logo-entrada" data-logo-noah="splash" aria-label="noah"></div>
     <p class="splash-sub">INVENTARIO · CÁMARA FRÍA</p>
     <div class="splash-barra"><div></div></div>
-    <p class="splash-version no-traducir"><span class="app-version-txt">V6.81.29</span> · ROSASUD S.A.S.</p>
+    <p class="splash-version no-traducir"><span class="app-version-txt">V6.82.29</span> · ROSASUD S.A.S.</p>
   </div>
 
   <div id="overlayLogin" class="fixed inset-0 z-50 flex items-center justify-center p-4 login-fondo">
@@ -865,7 +875,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         </button>
       </form>
       <button type="button" onclick="abrirInfoApp()" class="no-traducir w-full text-center text-[11px] font-bold text-slate-400 hover:text-sky-700">
-        noah <span class="app-version-txt">V6.81.29</span> · ℹ️ Información
+        noah <span class="app-version-txt">V6.82.29</span> · ℹ️ Información
       </button>
     </div>
   </div>
@@ -914,7 +924,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div class="flex items-center gap-1 shrink-0">
-        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.81.29</span></button>
+        <button type="button" onclick="abrirInfoApp()" title="Información de la app" class="no-traducir app-version-pill">ℹ️ <span class="app-version-txt">V6.82.29</span></button>
         <button type="button" id="btnTema" onclick="cambiarTema()" title="Modo claro / oscuro" aria-label="Modo claro u oscuro" class="no-traducir px-1.5 py-1 rounded-lg text-[11px] bg-slate-800 border border-slate-600">🌙</button>
         <button type="button" id="btnIdioma" onclick="cambiarIdioma()" title="Español / 中文" class="no-traducir px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-slate-800 border border-slate-600 text-sky-100 hover:bg-slate-700">🌐 中文</button>
         <button onclick="openSuperAdminModal()" class="flex items-center gap-1 px-1.5 py-1 rounded-lg text-[10px] font-extrabold bg-indigo-600/30 text-indigo-200 border border-indigo-400/40 hover:bg-indigo-600/50">
@@ -1063,6 +1073,30 @@ html.oscuro #overlayLogin{background:#0b1222!important}
           </div>
         </div>
 
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200" id="cajaTipoIngreso">
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
+            Ingresa a cámara por / 入库类型 *
+          </label>
+          <div class="grid grid-cols-2 gap-2" id="grupoTipoIngreso">
+              <button type="button" onclick="selectTipoIngreso('Producción fresca', this)" data-tipo="Producción fresca" class="chip-btn col-span-2 border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                🦐 Producción fresca
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Muestras', this)" data-tipo="Muestras" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                🔬 Muestras
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Reetiqueteo/Reempaque', this)" data-tipo="Reetiqueteo/Reempaque" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                🏷️ Reetiqueteo / Reempaque
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Devolución', this)" data-tipo="Devolución" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                ↩️ Devolución
+              </button>
+              <button type="button" onclick="selectTipoIngreso('Reproceso', this)" data-tipo="Reproceso" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                ♻️ Reproceso
+              </button>
+          </div>
+          <input type="hidden" id="tipoIngreso" value="" />
+        </div>
+
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-3">
 
           <div>
@@ -1203,30 +1237,6 @@ html.oscuro #overlayLogin{background:#0b1222!important}
             </div>
           </div>
 
-          <div class="pt-2 border-t border-slate-100">
-            <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
-              Ingresa a cámara por / 入库类型 *
-            </label>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="grupoTipoIngreso">
-              <button type="button" onclick="selectTipoIngreso('Producción fresca', this)" data-tipo="Producción fresca" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
-                🦐 Producción fresca
-              </button>
-              <button type="button" onclick="selectTipoIngreso('Reetiqueteo/Reempaque', this)" data-tipo="Reetiqueteo/Reempaque" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
-                🏷️ Reetiqueteo / Reempaque
-              </button>
-              <button type="button" onclick="selectTipoIngreso('Reproceso', this)" data-tipo="Reproceso" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
-                ♻️ Reproceso
-              </button>
-              <button type="button" onclick="selectTipoIngreso('Devolución', this)" data-tipo="Devolución" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
-                ↩️ Devolución
-              </button>
-              <button type="button" onclick="selectTipoIngreso('Muestras', this)" data-tipo="Muestras" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
-                🔬 Muestras
-              </button>
-            </div>
-            <input type="hidden" id="tipoIngreso" value="" />
-          </div>
-
           <div class="pt-2 border-t border-slate-100" id="cajaCondicion">
             <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1.5">
               Condición del Producto / 产品状态 *
@@ -1238,11 +1248,11 @@ html.oscuro #overlayLogin{background:#0b1222!important}
               <button type="button" onclick="selectCondicion('SEMIELABORADO', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
                 🧊 SEMIELABORADO
               </button>
+              <button type="button" onclick="selectCondicion('BLOQUEADO', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
+                🚫 BLOQUEADO
+              </button>
               <button type="button" onclick="selectCondicion('SOBRANTE', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
                 📦 SOBRANTE
-              </button>
-              <button type="button" onclick="selectCondicion('MUESTRAS', this)" class="chip-btn border border-slate-300 bg-slate-50 rounded-xl py-2.5 px-2 text-xs sm:text-sm font-extrabold text-slate-700 uppercase">
-                🔬 MUESTRAS
               </button>
             </div>
             <input type="hidden" id="condicion" value="COMPLETO" required />
@@ -1852,7 +1862,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
                 <label class="block text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-1.5">
                   📄 Número de SPC / Orden de Retiro *
                 </label>
-                <input type="text" id="numeroSpc" oninput="forzarMayusculasAlfanumerico(this)" placeholder="EJ. SPC-2026-0045"
+                <input type="text" id="numeroSpc" inputmode="numeric" pattern="[0-9]*" autocomplete="off" oninput="this.value=this.value.replace(/\D/g,'')" placeholder="SOLO NÚMEROS, EJ. 45"
                   class="w-full bg-amber-50/50 border-2 border-amber-500/40 focus:border-amber-600 rounded-xl px-3.5 py-2.5 text-sm font-extrabold uppercase text-slate-900 outline-none" />
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1883,31 +1893,37 @@ html.oscuro #overlayLogin{background:#0b1222!important}
 
 
         <div id="invInicio" class="space-y-3">
-          <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-teal-600/30 space-y-3">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-teal-600/30 space-y-3" data-plg-fijo>
             <div>
               <h3 class="text-sm font-extrabold text-teal-900">📋 Nuevo inventario de auditoría</h3>
-              <p class="text-[11px] text-slate-500">1) Elige qué vas a contar · 2) Cuenta pallet por pallet · 3) Finaliza y obtén el reporte de exactitud.</p>
+              <p class="text-[11px] text-slate-500">1) Elige el tipo · 2) Elige qué vas a contar · 3) Cuenta pallet por pallet · 4) Finaliza y obtén el informe de exactitud.</p>
             </div>
             <div>
-              <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">¿Qué vas a auditar?</p>
+              <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">¿Qué inventario vas a hacer? *</p>
+              <div id="invTipoBtns" class="grid grid-cols-2 gap-2">
+                <button type="button" data-tipo="completo" aria-pressed="false" onclick="elegirTipoInventario('completo')" class="py-3 px-2 rounded-xl border-2 text-xs font-extrabold">📋 INVENTARIO COMPLETO<span class="block text-[10px] font-semibold opacity-80">Todos los pallets de lo que elijas</span></button>
+                <button type="button" data-tipo="aleatorio" aria-pressed="false" onclick="elegirTipoInventario('aleatorio')" class="py-3 px-2 rounded-xl border-2 text-xs font-extrabold">🎲 INVENTARIO ALEATORIO<span class="block text-[10px] font-semibold opacity-80">Tú pones cuántos pallets</span></button>
+              </div>
+            </div>
+            <div>
+              <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1.5">¿Qué bloque o sección vas a auditar?</p>
               <div id="invAlcanceChips" class="grid grid-cols-4 sm:grid-cols-9 gap-1.5"></div>
             </div>
             <div id="invResumenAlcance" class="bg-teal-50 border border-teal-200 rounded-xl p-3 text-xs font-bold text-teal-950"></div>
+            <div id="invAzarBox" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-xl p-3 space-y-1">
+              <label for="invAzarN" class="block text-[11px] font-extrabold uppercase text-indigo-900">🎲 ¿Cuántos pallets quieres validar? *</label>
+              <input type="number" id="invAzarN" min="1" step="1" inputmode="numeric" placeholder="CANTIDAD DE PALLETS" class="v668-inp" />
+              <p class="text-[10px] text-slate-500">La app los escoge al azar dentro de lo que elegiste arriba y te da su ubicación y cajas.</p>
+            </div>
             <div>
               <label for="invEquipo" class="block text-[11px] font-extrabold uppercase text-teal-900 mb-1">👥 Personas que realizan el inventario *</label>
               <input type="text" id="invEquipo" autocomplete="off" oninput="this.value=this.value.toUpperCase()" placeholder="NOMBRES Y APELLIDOS, SEPARADOS POR COMA"
                 class="w-full bg-teal-50/40 border-2 border-teal-500/50 focus:border-teal-700 rounded-xl px-3 py-2.5 text-sm font-extrabold uppercase outline-none" />
               <p class="text-[10px] text-slate-500 mt-1">Obligatorio. Escribe el nombre completo de cada persona que cuenta (ej. JUAN PÉREZ, MARÍA LÓPEZ).</p>
             </div>
-            <button type="button" onclick="iniciarAuditoria()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-lg shadow-teal-600/30">
+            <button type="button" id="invBtnIniciar" onclick="iniciarInventario()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-extrabold text-base py-3.5 rounded-2xl shadow-lg shadow-teal-600/30">
               ▶ INICIAR INVENTARIO
             </button>
-          </div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-indigo-600/30 space-y-2">
-            <h3 class="text-sm font-extrabold text-indigo-700">🎲 Inventario aleatorio</h3>
-            <p class="text-[11px] text-slate-500">Escribe cuántos pallets quieres validar: la app los escoge al azar dentro del alcance elegido arriba y te da su ubicación y cajas. Usa las mismas personas de arriba.</p>
-            <input type="number" id="invAzarN" min="1" step="1" inputmode="numeric" placeholder="CANTIDAD DE PALLETS" class="v668-inp" />
-            <button type="button" onclick="iniciarAuditoriaAleatoria()" class="w-full bg-indigo-600 text-white font-extrabold text-sm py-3 rounded-2xl">🎲 GENERAR PALLETS A VALIDAR</button>
           </div>
         </div>
 
@@ -1915,7 +1931,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
           <div class="bg-teal-900 text-white rounded-2xl p-4 shadow-sm space-y-3">
             <div class="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p class="text-[10px] font-bold uppercase text-teal-200">Inventario en curso</p>
+                <p id="invTipoTxt" class="text-[10px] font-bold uppercase text-teal-200">Inventario en curso</p>
                 <p id="invTitulo" class="text-lg font-extrabold leading-tight"></p>
                 <p id="invSubtitulo" class="text-[11px] text-teal-100"></p>
               </div>
@@ -2090,49 +2106,83 @@ html.oscuro #overlayLogin{background:#0b1222!important}
 
     <section id="view-graficos" class="hidden space-y-3">
       <div id="grafUsuarios" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200"></div>
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="font-extrabold text-sm text-slate-800">Resumen Operativo / 统计图表</h2>
-          <p id="subtituloFechaGraficos" class="text-xs text-slate-500">Mostrando: Todo el historial</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <input type="date" id="filtroFechaGrafico" onchange="sincronizarFechaGlobal(this.value)"
-            class="bg-slate-100 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 outline-none" />
-          <button type="button" onclick="aplicarFiltroHoyGlobal()" class="px-2.5 py-1.5 bg-teal-600 text-white rounded-xl text-xs font-bold">
-            Hoy
-          </button>
-          <button type="button" onclick="limpiarFiltroFechaGlobal()" class="px-2.5 py-1.5 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold">
-            Todo el Historial
-          </button>
-        </div>
-      </div>
-
       <div id="panelContMes" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-indigo-600/30 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 class="font-extrabold text-sm text-indigo-950">🚢 Contenedores realizados · mes vs mes anterior</h2>
-            <p class="text-[11px] text-slate-500">Cada carga cerrada (contenedor + documento de embarque). La línea muestra el acumulado día a día.</p>
-          </div>
+        <div>
+          <h2 class="font-extrabold text-sm text-indigo-950">🚢 Gráficos de embarques / 装运图表</h2>
+          <p id="gcmSubtitulo" class="text-[11px] text-slate-500">Todo lo de esta sección se mueve con el mes o las fechas que elijas</p>
+        </div>
+        <div class="inf-seg c2" id="gcmModos">
+          <button type="button" data-modo="mes" onclick="elegirPeriodoGraf('mes')">Por mes</button>
+          <button type="button" data-modo="rango" onclick="elegirPeriodoGraf('rango')">Rango de fechas</button>
+        </div>
+        <div id="gcmCajaMes" class="flex flex-wrap items-center gap-1.5">
+          <label class="text-[11px] font-extrabold uppercase text-slate-600" for="gcmMes">Mes</label>
           <input type="month" id="gcmMes" onchange="renderContenedoresMes()" class="bg-indigo-50 border border-indigo-300 rounded-xl px-2 py-1.5 text-xs font-bold outline-none" />
+        </div>
+        <div id="gcmCajaRango" class="hidden grid grid-cols-2 gap-2">
+          <label class="text-[11px] font-extrabold uppercase text-slate-600">Desde<input type="date" id="gcmDesde" onchange="cambiarRangoGraf('desde')" class="w-full bg-indigo-50 border border-indigo-300 rounded-xl px-2 py-1.5 text-xs font-bold outline-none" /></label>
+          <label class="text-[11px] font-extrabold uppercase text-slate-600">Hasta<input type="date" id="gcmHasta" onchange="cambiarRangoGraf('hasta')" class="w-full bg-indigo-50 border border-indigo-300 rounded-xl px-2 py-1.5 text-xs font-bold outline-none" /></label>
         </div>
         <div id="gcmKpis" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
-            <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1">Acumulado de contenedores por día</p>
+            <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1">Cajas embarcadas en el tiempo</p>
+            <div class="h-64"><canvas id="chartEmbTiempo"></canvas></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+            <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1">Contenedores acumulados vs periodo anterior</p>
             <div class="h-64"><canvas id="chartContMes"></canvas></div>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+            <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1">Cajas embarcadas por producto y presentación</p>
+            <div class="h-64"><canvas id="chartEmbProducto"></canvas></div>
           </div>
           <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
             <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1">Contenedores por cliente</p>
             <div id="gcmClienteWrap" style="height:240px"><canvas id="chartContMesCliente"></canvas></div>
           </div>
         </div>
-        <div id="gcmListaA" class="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 rounded-xl p-2"></div>
-        <details open class="border border-slate-200 rounded-xl p-2">
-          <summary id="gcmTituloB" class="cursor-pointer text-[11px] font-extrabold uppercase text-slate-600">Mes anterior</summary>
-          <div id="gcmListaB" class="overflow-x-auto max-h-80 overflow-y-auto pt-1"></div>
-        </details>
+        <div class="bg-slate-50 rounded-xl p-2 border border-slate-200">
+          <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1">Cajas por contenedor y cliente</p>
+          <div id="gcmEgresadosWrap" style="height:288px"><canvas id="chartContenedoresEgresados"></canvas></div>
+        </div>
+        <button type="button" class="v668-btn" onclick="mostrarDetalleEmbarquesDespachados(filasEmbarqueGraf())">Ver detalle pallet por pallet</button>
+      <div id="panelDetalleEmbarques" class="hidden bg-blue-50/80 rounded-2xl p-3.5 shadow-sm border-2 border-blue-600/30 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 id="tituloDetalleEmbarques" class="text-xs sm:text-sm font-extrabold uppercase text-blue-900">
+              Detalle de Embarques Despachados
+            </h4>
+            <p id="subtituloDetalleEmbarques" class="text-[11px] text-blue-700"></p>
+          </div>
+          <button type="button" onclick="cerrarDetalleEmbarques()" class="px-2.5 py-1 bg-white border border-blue-300 text-blue-800 rounded-lg text-xs font-bold">
+            ✕ Cerrar
+          </button>
+        </div>
+        <div class="bg-white rounded-xl border border-blue-200 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-blue-900 text-white">
+                <th class="p-2">Contenedor</th>
+                <th class="p-2">Cliente</th>
+                <th class="p-2">Pallet</th>
+                <th class="p-2">Producto</th>
+                <th class="p-2">Talla</th>
+                <th class="p-2">Lote Exp.</th>
+                <th class="p-2">Fecha</th>
+                <th class="p-2 text-right">Cajas</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoDetalleEmbarques" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
       </div>
 
+        <div id="gcmListaA" class="overflow-x-auto max-h-80 overflow-y-auto border border-slate-200 rounded-xl p-2"></div>
+        <details class="border border-slate-200 rounded-xl p-2">
+          <summary id="gcmTituloB" class="cursor-pointer text-[11px] font-extrabold uppercase text-slate-600">Periodo anterior</summary>
+          <div id="gcmListaB" class="overflow-x-auto max-h-80 overflow-y-auto pt-1"></div>
+        </details>
       <div id="panelGerencial" class="bg-white rounded-2xl p-4 shadow-sm border-2 border-indigo-600/30 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -2155,6 +2205,25 @@ html.oscuro #overlayLogin{background:#0b1222!important}
             <p class="text-[11px] font-extrabold uppercase text-slate-600 mb-1">Contenedores despachados y ocupación de cámara</p>
             <div class="h-64"><canvas id="chartGerCont"></canvas></div>
           </div>
+        </div>
+      </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-extrabold text-sm text-slate-800">Resumen Operativo / 统计图表</h2>
+          <p id="subtituloFechaGraficos" class="text-xs text-slate-500">Mostrando: Todo el historial</p>
+          <p class="text-[11px] text-slate-500">Inventario, capacidad y movimientos (los embarques tienen su propia fecha arriba)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <input type="date" id="filtroFechaGrafico" onchange="sincronizarFechaGlobal(this.value)"
+            class="bg-slate-100 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-bold text-slate-700 outline-none" />
+          <button type="button" onclick="aplicarFiltroHoyGlobal()" class="px-2.5 py-1.5 bg-teal-600 text-white rounded-xl text-xs font-bold">
+            Hoy
+          </button>
+          <button type="button" onclick="limpiarFiltroFechaGlobal()" class="px-2.5 py-1.5 bg-slate-200 text-slate-700 rounded-xl text-xs font-bold">
+            Todo el Historial
+          </button>
         </div>
       </div>
 
@@ -2308,45 +2377,6 @@ html.oscuro #overlayLogin{background:#0b1222!important}
           <p class="text-[11px] text-slate-400 mb-2">EMBARQUE · REETIQUETEO/REEMPAQUE · REPROCESOS · MUESTRAS · OTROS</p>
           <div class="h-60"><canvas id="chartEgresosMotivo"></canvas></div>
         </div>
-      </div>
-
-      <div id="panelDetalleEmbarques" class="hidden bg-blue-50/80 rounded-2xl p-3.5 shadow-sm border-2 border-blue-600/30 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div>
-            <h4 id="tituloDetalleEmbarques" class="text-xs sm:text-sm font-extrabold uppercase text-blue-900">
-              Detalle de Embarques Despachados
-            </h4>
-            <p id="subtituloDetalleEmbarques" class="text-[11px] text-blue-700"></p>
-          </div>
-          <button type="button" onclick="cerrarDetalleEmbarques()" class="px-2.5 py-1 bg-white border border-blue-300 text-blue-800 rounded-lg text-xs font-bold">
-            ✕ Cerrar
-          </button>
-        </div>
-        <div class="bg-white rounded-xl border border-blue-200 overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-blue-900 text-white">
-                <th class="p-2">Contenedor</th>
-                <th class="p-2">Cliente</th>
-                <th class="p-2">Pallet</th>
-                <th class="p-2">Producto</th>
-                <th class="p-2">Talla</th>
-                <th class="p-2">Lote Exp.</th>
-                <th class="p-2">Fecha</th>
-                <th class="p-2 text-right">Cajas</th>
-              </tr>
-            </thead>
-            <tbody id="cuerpoDetalleEmbarques" class="divide-y divide-slate-200"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
-        <div class="flex items-center justify-between mb-1">
-          <h3 class="text-xs font-extrabold uppercase text-blue-900">Contenedores Egresados y Cliente (Cajas)</h3>
-          <span class="text-[10px] font-bold bg-blue-50 text-blue-800 px-2 py-0.5 rounded">Contenedor + Cliente</span>
-        </div>
-        <div class="h-72"><canvas id="chartContenedoresEgresados"></canvas></div>
       </div>
 
       <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200">
@@ -2815,7 +2845,6 @@ html.oscuro #overlayLogin{background:#0b1222!important}
       </div>
 
       <div id="busqCuadreLote" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-teal-500/40 space-y-2"></div>
-      <div id="busqDetalle" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2"></div>
 
       <details class="busq-seccion bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-500/40">
         <summary class="cursor-pointer list-none flex items-center justify-between gap-2">
@@ -3031,6 +3060,7 @@ html.oscuro #overlayLogin{background:#0b1222!important}
         <button type="button" data-m="maximo" onclick="cambiarMargenImpresion('maximo')" class="btn-margen-pdf">Máximo</button>
         <span class="text-slate-400 font-semibold">Si la impresora corta el borde, sube el margen.</span>
       </div>
+      <div id="opcionesDoc" class="hidden bg-sky-50 border-b border-sky-200 px-4 py-2 text-[11px] font-bold text-slate-800"></div>
       <div class="p-4 overflow-y-auto bg-slate-100 flex-1">
         <div id="areaImpresionPDF" class="bg-white p-6 rounded-xl shadow border border-slate-200 text-slate-900 text-xs"></div>
       </div>
@@ -6206,7 +6236,6 @@ function aplicarPermisos() {
   const C = modulosUsuarioActual();
   const M = TABS_APP.filter(tabPermitida);
   TABS_APP.forEach((y) => document.getElementById("tab-" + y).classList.toggle("hidden", !M.includes(y)));
-  document.getElementById("navSuperior").style.gridTemplateColumns = `repeat(${Math.max(1, M.length)}, minmax(0, 1fr))`;
   OPERACIONES_APP.forEach((y) => {
     const z = C.has(y.key);
     document.getElementById(y.btn).classList.toggle("hidden", !z);
@@ -8255,8 +8284,8 @@ function prepararPreviewEgreso(C) {
     : V[0] && "SIN LOTE" !== V[0].lote
       ? V[0].lote
       : palletSeleccionadoObj.loteExportacion || "";
-  if (!v) {
-    marcarPendientes([document.getElementById("numeroSpc")], "Ingresa el Número de SPC / Orden de Retiro");
+  if (!/^\d+$/.test(v)) {
+    marcarPendientes([document.getElementById("numeroSpc")], v ? "El SPC es un número: escribe solo dígitos" : "Ingresa el Número de SPC / Orden de Retiro");
     return;
   }
   if (!dosNombres(I)) {
@@ -15358,12 +15387,13 @@ function ventanaSemanaEmbarquesCliente(C = new Date()) {
 function generarPdfResumenSemanal(per) {
   const C = per || ventanaSemanaEmbarquesCliente(),
     U = new Set(),
+    det = new Map(),
     M = {},
     T = {};
   contenedores.forEach((b) => {
     T[normCont(b.contenedor)] = b;
   });
-  registros.forEach((b) => {
+  regsInf().forEach((b) => {
     if (!normMotivo(b.motivo).includes("EMBARQUE") || !Number(b.cantidadEgreso)) return;
     const P = parseFechaRegistro(b.fechaEgreso);
     if (!P || P < C.inicio || P > C.fin || (C.filtro && !C.filtro(P))) return;
@@ -15372,13 +15402,15 @@ function generarPdfResumenSemanal(per) {
         const W = y.match(new RegExp(w + ":\\s*([^|]+)", "i"));
         return W ? W[1].trim() : "";
       },
-      S = Math.abs(Number(b.cantidadEgreso)),
-      Q = [clavePallet(b.pallet), z("DOC"), String(b.loteExportacion || "").toUpperCase(), S, z("ESTIBA").toUpperCase()].join("|");
-    if (U.has(Q)) return;
-    U.add(Q);
+      S = Math.abs(Number(b.cantidadEgreso));
+    // Solo se descarta la MISMA línea repetida (mismo registro). Dos líneas iguales de un pallet son dos salidas reales
+    if (b.id) {
+      if (U.has(b.id)) return;
+      U.add(b.id);
+    }
     const f = normCont(z("CONTENEDOR") || extraerContenedorDeRegistro(b) || ""),
       O = T[f] || {},
-      X = [f, b.descripcion, b.presentacion, b.talla, textoMeta(b.sinMeta), b.clase, b.color].map((w) => String(w || "").toUpperCase()).join("|"),
+      X = [f, z("DOC"), b.descripcion, b.presentacion, b.talla, textoMeta(b.sinMeta), b.clase, b.color].map((w) => String(w || "").toUpperCase()).join("|"),
       H = calcularConversionesPeso(b.pesoKg, S),
       x = (M[X] = M[X] || {
         contrato: z("CONTRATO") || O.contrato || "-",
@@ -15402,6 +15434,13 @@ function generarPdfResumenSemanal(per) {
     x.cajas += S;
     x.kilos += H.kilos;
     x.libras += H.libras;
+    // Detalle por embarque (contenedor + documento) para que Contabilidad revise pallet por pallet
+    const doc = z("DOC"),
+      ke = f + "|" + (doc || String(b.fechaEgreso || "").slice(0, 10)),
+      e = det.get(ke) || det.set(ke, { contenedor: f || "-", doc: doc, contrato: z("CONTRATO") || O.contrato || "-", cliente: b.cliente || O.cliente || "-", puerto: z("DESTINO") || "-", fecha: P, filas: [] }).get(ke);
+    if (P > e.fecha) e.fecha = P;
+    e.filas.push({ fila: z("ESTIBA") || "-", pallet: b.pallet, producto: b.descripcion, presentacion: b.presentacion, talla: b.talla, clase: b.clase, color: b.color, meta: textoMeta(b.sinMeta),
+      loteReal: b.loteReal, loteExp: b.loteExportacion, cajas: S, kilos: H.kilos, libras: H.libras });
   });
   const v = Object.values(M).sort(
       (b, P) => b.fecha - P.fecha || b.contenedor.localeCompare(P.contenedor) || String(b.producto).localeCompare(String(P.producto)),
@@ -15444,6 +15483,27 @@ function generarPdfResumenSemanal(per) {
           <td ${I}>${esc(b.meta)}</td><td ${I}>${esc(b.clase)}</td><td ${I}>${esc(b.color)}</td><td ${I}>${esc(b.observacion || "-")}</td></tr>`;
   });
   Z += k();
+  const td = (t, x) => `<td style="border:1px solid #cbd5e1; padding:3px 4px;${x || ""}">${t}</td>`,
+    dv = (t) => esc(t || "-"),
+    der = " text-align:right;",
+    detalle = [...det.values()]
+      .sort((x, y) => x.fecha - y.fecha || x.contenedor.localeCompare(y.contenedor))
+      .map((e) => {
+        const l = e.filas.sort((x, y) => obtenerNumeroFila(x.fila) - obtenerNumeroFila(y.fila) || ORDEN_NUM.compare(x.pallet, y.pallet)),
+          tot = l.reduce((t, x) => ({ cajas: t.cajas + x.cajas, kilos: t.kilos + x.kilos, libras: t.libras + x.libras }), { cajas: 0, kilos: 0, libras: 0 }),
+          np = new Set(l.map((x) => clavePallet(x.pallet))).size;
+        return `<table data-embarque="${esc(e.contenedor)}" style="width:100%; border-collapse:collapse; font-size:7.8px; margin-bottom:10px;"><caption style="caption-side:top; text-align:left; font-size:10px; font-weight:bold; color:#1e3a8a; padding:6px 0 3px;">Contenedor / Container ${esc(e.contenedor)} · Documento ${esc(e.doc || "sin documento")} · Contrato ${esc(e.contrato)} · ${esc(e.cliente)} · ${esc(e.puerto)} · ${iso(e.fecha).split("-").reverse().join("/")}</caption>
+          <thead><tr style="background:#334155; color:#fff;">${["Numero", "Fila", "Pallet", "Producto", "Presentación", "Talla", "Clase", "Color", "Tratamiento", "Lote real", "Lote Exportación", "Cajas", "Kilos", "Libras"].map((c) => `<th style="border:1px solid #1e293b; padding:3px;">${c}</th>`).join("")}</tr></thead>
+          <tbody>${l
+            .map((x, i) => `<tr>${td(i + 1)}${td(dv(x.fila), " white-space:nowrap;")}${td("<strong>" + dv(x.pallet) + "</strong>")}${td(dv(x.producto))}${td(dv(x.presentacion))}${td(dv(x.talla), " white-space:nowrap;")}${td(dv(x.clase))}${td(dv(x.color))}${td(dv(x.meta))}${td(dv(x.loteReal), " white-space:nowrap;")}${td(dv(x.loteExp), " white-space:nowrap;")}${td(x.cajas.toLocaleString(), der)}${td(formatearKilosStr(x.kilos), der)}${td(x.libras.toFixed(2), der)}</tr>`)
+            .join("")}
+          <tr style="background:#e2e8f0; font-weight:bold;">${`<td colspan="11" style="border:1px solid #94a3b8; padding:3px 4px; text-align:right;">SUBTOTAL ${esc(e.contenedor)} · ${np} pallets</td>`}${td(tot.cajas.toLocaleString(), der)}${td(formatearKilosStr(tot.kilos), der)}${td(tot.libras.toFixed(2), der)}</tr></tbody></table>`;
+      })
+      .join(""),
+    todas = [...det.values()].flatMap((e) => e.filas),
+    totalDet = todas.length
+      ? `<table data-total-detalle="1" style="width:100%; border-collapse:collapse; font-size:9px; margin-top:4px;"><tbody><tr style="background:#cbd5e1; font-weight:bold;">${td("TOTAL DEL DETALLE · " + det.size + " embarques · " + new Set(todas.map((x) => clavePallet(x.pallet))).size + " pallets")}${td(todas.reduce((a, x) => a + x.cajas, 0).toLocaleString() + " cajas", der)}${td(formatearKilosStr(todas.reduce((a, x) => a + x.kilos, 0)) + " kg", der)}${td(todas.reduce((a, x) => a + x.libras, 0).toFixed(2) + " lb", der)}</tr></tbody></table>`
+      : "";
   const Y = (b) =>
       `${String(b.getDate()).padStart(2, "0")}/${String(b.getMonth() + 1).padStart(2, "0")}/${b.getFullYear()} ${String(b.getHours()).padStart(2, "0")}:${String(b.getMinutes()).padStart(2, "0")}`,
     A = (b) => `<th style="border:1px solid #1e3a8a; padding:4px; background:#1e3a8a; color:#fff;">${b}</th>`;
@@ -15482,6 +15542,7 @@ function generarPdfResumenSemanal(per) {
             <tr style="background:#cbd5e1;"><td colspan="7" ${V}${C.titulo ? ">TOTAL / TOTAL</td><td " : ">TOTAL SEMANA / WEEK TOTAL</td><td "}${V}>${N.cajas.toLocaleString()}</td><td ${V}>${formatearKilosStr(N.kilos)}</td><td ${V}>${N.libras.toFixed(2)}</td><td colspan="4" ${I}></td></tr>
           </tbody>
         </table>
+        ${todas.length ? '<div style="font-size:12px; font-weight:bold; color:#0f172a; margin:14px 0 2px;">DETALLE POR EMBARQUE Y PALLET / DETAIL BY SHIPMENT AND PALLET</div>' + detalle + totalDet : ""}
       </div>`,
     `RESUMEN_EMBARQUES_${obtenerFechaHoyISO()}.pdf`,
     "landscape",
@@ -16707,6 +16768,11 @@ function abrirModalVistaPdf(C, U, d, M = "portrait") {
   }
   T.style.minWidth = "landscape" === M ? "1000px" : "";
   nombreArchivoPdfActual = d;
+  const op = document.getElementById("opcionesDoc");
+  if (op) {
+    op.classList.add("hidden");
+    op.innerHTML = "";
+  }
   const v = Object.keys(MARGENES_IMPRESION).find((I) => MARGENES_IMPRESION[I] === margenImpresion());
   document.querySelectorAll(".btn-margen-pdf").forEach((I) => I.classList.toggle("activo", I.dataset.m === v));
   document.getElementById("modalVistaPdf").classList.remove("hidden");
@@ -17856,10 +17922,12 @@ function selectCongelacion(C, U) {
 }
 function selectCondicion(C, U) {
   document.getElementById("condicion").value = C;
-  U.parentElement.querySelectorAll(".chip-btn").forEach((d) => {
+  document.querySelectorAll("#grupoCondicion .chip-btn").forEach((d) => {
     d.classList.remove("chip-active", "chip-active-amber", "chip-active-red", "chip-active-purple", "chip-active-blue");
   });
-  if ("COMPLETO" === C) {
+  // MUESTRAS ya no tiene botón: la pone sola el tipo de ingreso "Muestras"
+  if (!U) {
+  } else if ("COMPLETO" === C) {
     U.classList.add("chip-active");
   } else if ("SEMIELABORADO" === C) {
     U.classList.add("chip-active-blue");
@@ -17926,7 +17994,7 @@ function selectTipoIngreso(tipo, btn) {
   document.getElementById("cajaCondicion").classList.toggle("hidden", muestra);
   if (muestra || "Muestras" === antes) {
     const c = muestra ? "MUESTRAS" : "COMPLETO", b = document.querySelector(`#grupoCondicion button[onclick*="'${c}'"]`);
-    if (b) selectCondicion(c, b);
+    selectCondicion(c, b);
   }
 }
 function sincronizarFechaGlobal(C) {
@@ -19227,49 +19295,6 @@ function renderGraficosAhora() {
       },
     },
   });
-  const Q = Object.entries(R).sort((F, G) => G[1] - F[1]);
-  if (chartContenedoresInstance) {
-    chartContenedoresInstance.destroy();
-  }
-  chartContenedoresInstance = new Chart(document.getElementById("chartContenedoresEgresados"), {
-    type: "bar",
-    data: {
-      labels: Q.length ? Q.map((F) => F[0]) : ["Sin contenedores"],
-      datasets: [
-        {
-          label: "Cajas Egresadas",
-          data: Q.length ? Q.map((F) => F[1]) : [0],
-          backgroundColor: "#1e40af",
-          borderRadius: 6,
-        },
-      ],
-    },
-    options: {
-      indexAxis: "y",
-      responsive: true,
-      maintainAspectRatio: false,
-      layout: {
-        padding: {
-          right: 48,
-        },
-      },
-      plugins: {
-        legend: {
-          display: false,
-        },
-        datalabels: {
-          anchor: "end",
-          align: "right",
-          color: "#0f172a",
-          font: {
-            weight: "bold",
-            size: 10,
-          },
-          formatter: (F) => (F > 0 ? `${F.toLocaleString()} cj` : ""),
-        },
-      },
-    },
-  });
   if (chartBloquesInstance) {
     chartBloquesInstance.destroy();
   }
@@ -19466,11 +19491,11 @@ function renderGraficosAhora() {
     },
   });
 }
-function mostrarDetalleEmbarquesDespachados() {
+function mostrarDetalleEmbarquesDespachados(filas, sinMover) {
   const C = document.getElementById("panelDetalleEmbarques"),
     U = document.getElementById("subtituloDetalleEmbarques"),
     d = document.getElementById("cuerpoDetalleEmbarques"),
-    M = obtenerRegistrosFiltradosPorFecha().filter((g) => {
+    M = filas || obtenerRegistrosFiltradosPorFecha().filter((g) => {
       const v = normMotivo(g.motivo);
       return 0 !== Number(g.cantidadEgreso || 0) && v.includes("EMBARQUE");
     });
@@ -19497,7 +19522,7 @@ function mostrarDetalleEmbarquesDespachados() {
   }
   U.textContent = `Total: ${T.toLocaleString()} cajas despachadas en ${M.length} registros`;
   C.classList.remove("hidden");
-  C.scrollIntoView({
+  if (!sinMover) C.scrollIntoView({
     behavior: "smooth",
     block: "nearest",
   });
@@ -22921,9 +22946,17 @@ function renderBusqueda() {
     maximumFractionDigits: 2,
   });
   document.getElementById("busqKpiAptas").textContent = M.aptas.toLocaleString();
-  renderDetalleBusq(U);
 }
-const bloqueCorto = (u) => extraerBloqueYPercha(u || "").bloque || (u && "S/U" !== u ? "OTRAS" : "S/U");
+const bloqueCorto = (u) => (esUbicTemporal(String(u || "").toUpperCase()) ? "VIRTUAL" : extraerBloqueYPercha(u || "").bloque || (u && "S/U" !== u ? "OTRAS" : "S/U"));
+// Sección de la cámara de una ubicación: es la que se imprime por separado en la hoja de inventario manual
+function seccionBusq(u) {
+  const t = String(u || "").trim().toUpperCase();
+  if (!t || "S/U" === t) return { k: "9", n: "SIN UBICACIÓN" };
+  if (esUbicTemporal(t)) return { k: "8", n: "BODEGA VIRTUAL", virtual: true };
+  if (esUbicBodegaExp(t)) return { k: "7" + t, n: t };
+  const r = t.match(/^([A-NS])\d{1,2}-/);
+  return r ? { k: "0" + r[1], n: "BLOQUE " + r[1] } : { k: (t.startsWith("PASILLO") ? "1" : "2") + t, n: t };
+}
 // Orden pedido: bloque, ubicación, pallet, producto, presentación, talla, clase, color, tratamiento, condición, lote de exportación, cajas
 function lineasDetalleBusq(filas) {
   const g = new Map();
@@ -22942,21 +22975,34 @@ function lineasDetalleBusq(filas) {
   return [...g.values()].sort((a, b) => ORDEN_NUM.compare(ordenBloque(a.bloque), ordenBloque(b.bloque)) || claves.reduce((r, c) => r || ORDEN_NUM.compare(String(a[c] || ""), String(b[c] || "")), 0));
 }
 const vacioBusq = (v) => esc(["S/C", "S/T", "S/P", "SIN LOTE", "SIN REGISTRAR", ""].includes(String(v || "")) ? "-" : v);
-let busqDetLim = 150, busqDetFilas = [];
-function renderDetalleBusq(filas) {
-  const C = document.getElementById("busqDetalle");
-  if (!C) return;
-  busqDetFilas = filas;
-  const l = lineasDetalleBusq(filas);
-  C.classList.toggle("hidden", !l.length);
-  const th = (t, der) => `<th class="p-1.5${der ? " text-right" : ""}">${t}</th>`,
-    td = (v, x) => `<td class="p-1.5 border${x || ""}">${v}</td>`;
-  C.innerHTML = `<p class="text-xs font-extrabold text-sky-950">📋 Detalle por pallet · ordenado por bloque y ubicación (${l.length.toLocaleString()} líneas)</p>
-    <div class="overflow-x-auto border rounded-lg"><table class="w-full text-left border-collapse text-[11px]"><thead><tr class="bg-slate-800 text-white">
-    ${["Bloque", "Ubicación actual", "Pallet", "Tipo de producto", "Presentación", "Talla", "Clase", "Color", "Tratamiento", "Condición", "Lote exportación"].map((t) => th(t)).join("")}${th("Cajas", true)}</tr></thead>
-    <tbody>${l.slice(0, busqDetLim).map((x) => `<tr>${td(esc(x.bloque), " font-bold")}${td(esc(x.ubicacion))}${td(`<button type="button" onclick="abrirFichaPallet('${esc(x.pallet)}')" class="underline font-extrabold">${esc(x.pallet)}</button>`)}${td(esc(x.producto))}${td(vacioBusq(x.presentacion))}${td(vacioBusq(x.talla), " font-bold")}${td(vacioBusq(x.clase))}${td(vacioBusq(x.color))}${td(vacioBusq(x.meta))}${td(esc(x.condicion))}${td(vacioBusq(x.lote))}${td(x.cajas.toLocaleString(), " text-right font-extrabold")}</tr>`).join("")}</tbody></table></div>
-    ${l.length > busqDetLim ? `<button type="button" onclick="busqDetLim += 300; renderDetalleBusq(busqDetFilas)" class="w-full py-2 bg-slate-100 text-slate-700 rounded-xl text-xs font-extrabold">Ver más (quedan ${(l.length - busqDetLim).toLocaleString()})</button>` : ""}`;
+const busqImp = { porBloque: true, virtual: true, resumen: false, fuera: new Set() };
+function cambiarOpcionBusq(k, v) {
+  if ("todos" === k) busqImp.fuera.clear();
+  else if ("seccion" === k) busqImp.fuera.has(v) ? busqImp.fuera.delete(v) : busqImp.fuera.add(v);
+  else busqImp[k] = v;
+  generarPdfBusqueda();
 }
+function seccionesDeFilas(filas) {
+  const m = new Map();
+  filas.forEach((f) => {
+    const s = seccionBusq(f.ubicacion);
+    m.has(s.k) || m.set(s.k, { ...s, filas: [] });
+    m.get(s.k).filas.push(f);
+  });
+  return [...m.values()].sort((a, b) => ORDEN_NUM.compare(a.k, b.k));
+}
+function pintarOpcionesBusq(secciones) {
+  const C = document.getElementById("opcionesDoc");
+  if (!C) return;
+  const chk = (k, t) => `<label class="flex items-center gap-1.5 bg-white border border-sky-200 rounded-lg px-2.5 py-1.5 cursor-pointer"><input type="checkbox" ${busqImp[k] ? "checked" : ""} onchange="cambiarOpcionBusq('${k}', this.checked)" /> <span>${t}</span></label>`,
+    chips = secciones.filter((s) => !s.virtual);
+  C.classList.remove("hidden");
+  C.innerHTML = `<div class="flex flex-wrap gap-1.5">${chk("porBloque", "Cada bloque en hoja aparte")}${chk("virtual", "Incluir bodega virtual")}${chk("resumen", "Añadir resumen agrupado")}</div>
+    ${chips.length > 1 ? `<div class="flex flex-wrap items-center gap-1.5 mt-1.5 max-h-24 overflow-y-auto"><span class="text-slate-500">Bloques a imprimir:</span>
+    <button type="button" onclick="cambiarOpcionBusq('todos')" class="chip-btn px-2 py-1 rounded-lg border border-slate-300">Todos</button>
+    ${chips.map((s) => `<button type="button" data-seccion="${esc(s.k)}" aria-pressed="${!busqImp.fuera.has(s.k)}" onclick="cambiarOpcionBusq('seccion', '${esc(s.k)}')" class="chip-btn px-2 py-1 rounded-lg border border-slate-300${busqImp.fuera.has(s.k) ? "" : " chip-active"}">${esc(s.n)}</button>`).join("")}</div>` : ""}`;
+}
+
 function renderCuadreLoteBusq(C) {
   const U = document.getElementById("busqCuadreLote");
   if (!U) return;
@@ -23020,31 +23066,46 @@ function loteRealPrincipal(filas) {
   return (Object.entries(n).sort((a, b) => b[1] - a[1])[0] || [""])[0];
 }
 
-// Detalle de pallets de la consulta, en el orden pedido. Un pallet con varios lotes reales sale en una sola línea.
-function tablaPalletsPdf(filas, titulo) {
-  const td = (v, x) => '<td style="border:1px solid #cbd5e1; padding:3px 4px;' + (x || "") + '">' + v + "</td>",
+// Hoja de conteo de una sección: columnas pedidas (bloque … cajas) y dos en blanco para anotar a mano
+function tablaConteoPdf(filas, titulo) {
+  const td = (v, x) => '<td style="border:1px solid #94a3b8; padding:4px 3px;' + (x || "") + '">' + v + "</td>",
     nd = vacioBusq,
     cab = ["Bloque<br/>Block", "Ubicación actual<br/>Location", "Pallet<br/>Pallet No.", "Tipo de producto<br/>Product type", "Presentación<br/>Packing", "Talla<br/>Size", "Clase<br/>Grade", "Color",
-      "Tratamiento<br/>Treatment", "Condición<br/>Status", "Lote exportación<br/>Export lot", "Cajas<br/>Boxes", "Lote real<br/>Real lot", "Cliente<br/>Customer"],
+      "Tratamiento<br/>Treatment", "Condición<br/>Status", "Lote exportación<br/>Export lot", "Cajas<br/>Boxes", "Conteo físico<br/>Count", "Observación<br/>Remarks"],
     cuerpo = lineasDetalleBusq(filas)
-      .map((x) => "<tr>" + td(esc(x.bloque), " font-weight:bold;") + td(esc(x.ubicacion)) + td("<strong>" + esc(x.pallet) + "</strong>") + td(esc(x.producto)) + td(nd(x.presentacion)) +
+      .map((x) => "<tr>" + td(esc(x.bloque), " font-weight:bold;") + td(esc(x.ubicacion), " white-space:nowrap;") + td("<strong>" + esc(x.pallet) + "</strong>") + td(esc(x.producto)) + td(nd(x.presentacion)) +
         td("<strong>" + nd(x.talla) + "</strong>") + td(nd(x.clase)) + td(nd(x.color)) + td(nd(x.meta)) + td(esc(x.condicion), "BLOQUEADO" === x.condicion ? " color:#be123c; font-weight:bold;" : "") +
-        td(nd(x.lote), " white-space:nowrap;") + td("<strong>" + x.cajas.toLocaleString() + "</strong>", " text-align:right;") + td(nd(loteRealPrincipal(x.filas)), " white-space:nowrap;") + td(nd(x.filas[0].cliente)) + "</tr>")
+        td(nd(x.lote), " white-space:nowrap;") + td("<strong>" + x.cajas.toLocaleString() + "</strong>", " text-align:right;") + td("", " min-width:58px;") + td("", " min-width:110px;") + "</tr>")
       .join("");
   return (
-    '<table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:14px;">' +
-    (titulo ? '<caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">' + titulo + "</caption>" : "") +
+    '<table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:8px;">' +
+    '<caption style="caption-side:top; text-align:left; font-size:11.5px; font-weight:bold; color:#0f172a; padding:4px 0;">' + titulo + "</caption>" +
     "<thead><tr>" + cab.map((c) => '<th style="border:1px solid #0f172a; padding:4px; background:#0f172a; color:#fff;">' + c + "</th>").join("") + "</tr></thead><tbody>" + cuerpo +
-    '<tr style="background:#e2e8f0; font-weight:bold;"><td colspan="11" style="border:1px solid #cbd5e1; padding:4px 5px; text-align:right;">TOTAL · ' + new Set(filas.map((f) => clavePallet(f.pallet))).size + " pallets</td>" +
-    td(filas.reduce((a, f) => a + f.cajas, 0).toLocaleString(), " text-align:right;") + '<td colspan="2" style="border:1px solid #cbd5e1;"></td></tr></tbody></table>'
+    '<tr style="background:#e2e8f0; font-weight:bold;"><td colspan="11" style="border:1px solid #94a3b8; padding:4px 5px; text-align:right;">SUBTOTAL · ' + new Set(filas.map((f) => clavePallet(f.pallet))).size + " pallets</td>" +
+    td(filas.reduce((a, f) => a + f.cajas, 0).toLocaleString(), " text-align:right;") + '<td colspan="2" style="border:1px solid #94a3b8;"></td></tr></tbody></table>'
   );
 }
 function generarPdfBusqueda() {
-  const { res: C, grupos: U, totales: d } = obtenerResultadosBusqueda();
-  if (!C.length) {
+  const { res: todas } = obtenerResultadosBusqueda();
+  if (!todas.length) {
     showToast("⚠️ No hay stock disponible con estos filtros para generar el PDF.");
     return;
   }
+  const secciones = seccionesDeFilas(todas),
+    elegidas = secciones.filter((x) => (x.virtual ? busqImp.virtual : !busqImp.fuera.has(x.k))),
+    C = elegidas.flatMap((x) => x.filas),
+    U = agruparResultadosBusqueda(C),
+    d = C.reduce((a, f) => ({ cajas: a.cajas + f.cajas, kilos: a.kilos + f.kilos, libras: a.libras + f.libras, aptas: a.aptas + (f.apto ? f.cajas : 0), libres: a.libres + f.libres }), { cajas: 0, kilos: 0, libras: 0, aptas: 0, libres: 0 });
+  d.pallets = new Set(C.map((f) => clavePallet(f.pallet))).size;
+  const firmas = `<div class="no-cortar" style="display:flex; justify-content:space-between; margin-top:30px; font-size:9.5px; text-align:center; gap:10px; page-break-inside:avoid;">
+      <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Contado por</strong><br/>Counted by</div>
+      <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por / Checked by</div>
+      <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Auditor</strong><br/>Verificado por / Verified by</div></div>`,
+    hojas = !C.length
+      ? '<p style="font-size:12px; font-weight:bold; text-align:center; padding:18px;">Elige al menos un bloque para imprimir.</p>'
+      : busqImp.porBloque
+        ? elegidas.map((x, i) => `<div data-hoja="${esc(x.n)}" style="${i ? "page-break-before:always; margin-top:6px;" : ""}">${tablaConteoPdf(x.filas, esc(x.n))}${firmas}</div>`).join("")
+        : elegidas.map((x) => `<div data-hoja="${esc(x.n)}">${tablaConteoPdf(x.filas, esc(x.n))}</div>`).join("") + firmas;
   const M = tokenDeInforme("INV", obtenerFechaHoyISO()),
     T = 'style="border:1px solid #cbd5e1; padding:4px 5px;"',
     g = 'style="border:1px solid #cbd5e1; padding:4px 5px; text-align:right;"',
@@ -23071,12 +23132,12 @@ function generarPdfBusqueda() {
         <td ${g}>${formatearKilosStr(V.kilos)}</td><td ${g}>${V.libras.toFixed(2)}</td></tr>`,
   ).join("");
   abrirModalVistaPdf(
-    `Consulta de Inventario (${M})`,
+    `Hoja de inventario (${M})`,
     `
         <div style="font-family: Arial, sans-serif; color:#0f172a;">
           ${construirEncabezadoIsoPdf(
-            "CONSULTA DE INVENTARIO DISPONIBLE EN CÁMARA FRÍA<br/><span style='font-size:10.5px; color:#075985;'>COLD STORAGE AVAILABLE STOCK REPORT</span>",
-            "Producto disponible para embarques, entregas y toma de decisiones / Available product for shipments & decisions",
+            "INVENTARIO DE CÁMARA FRÍA · HOJA DE CONTEO<br/><span style='font-size:10.5px; color:#075985;'>COLD STORAGE STOCK COUNT SHEET</span>",
+            "Detalle por bloque, ubicación y pallet para inventario manual / Detail by block, location and pallet",
             CODIGO_FORMATO_CONSULTA,
             obtenerFechaHoyISO(),
           )}
@@ -23098,7 +23159,7 @@ function generarPdfBusqueda() {
             </tr>
           </table>
 
-          <table style="width:100%; border-collapse:collapse; font-size:9px; margin-bottom:14px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">1. Resumen agrupado / Grouped summary</caption>
+          ${busqImp.resumen && C.length ? `<table style="width:100%; border-collapse:collapse; font-size:9px; margin-bottom:14px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">Resumen agrupado / Grouped summary</caption>
             <thead><tr style="background:#075985; color:#fff;">
               <th ${v}>#</th><th ${v}>Producto</th><th ${v}>Presentación</th><th ${v}>Talla</th><th ${v}>Clase</th>
               <th ${v}>Color</th><th ${v}>Meta</th><th ${v}>Condición</th><th ${v}>Lote Exp.</th><th ${v}>Pallets</th>
@@ -23107,23 +23168,18 @@ function generarPdfBusqueda() {
             <tfoot><tr style="background:#e2e8f0; font-weight:bold;">
               <td colspan="10" ${g}>TOTAL / GRAND TOTAL:</td><td ${g}>${d.cajas.toLocaleString()}</td><td ${g}>${d.libres.toLocaleString()}</td>
               <td ${g}>${formatearKilosStr(d.kilos)}</td><td ${g}>${d.libras.toFixed(2)}</td></tr></tfoot>
-          </table>
-
-          ${tablaPalletsPdf(C, "2. Detalle por pallet / Detail by pallet")}
-
-          <div style="display:flex; justify-content:space-between; margin-top:36px; font-size:9.5px; text-align:center; gap:10px;">
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(usuarioActual ? usuarioActual.usuario : "Liquidador Cámara")}</strong><br/>Elaborado por<br/>Prepared by</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por<br/>Checked by</div>
-            <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Recibido por (Embarques / Producción)</strong><br/>Received by (Shipping / Production)</div>
-          </div>
+          </table>` : ""}
+          ${hojas}
         </div>`,
-    `${M}_INVENTARIO_DISPONIBLE.pdf`,
+    `${M}_INVENTARIO_CONTEO.pdf`,
     "landscape",
   );
+  pintarOpcionesBusq(secciones);
 }
 let auditoriaActual = JSON.parse(localStorage.getItem("inv_auditoria_actual_v1") || "null"),
   historialAuditorias = JSON.parse(localStorage.getItem("inv_auditorias_hist_v1") || "[]"),
   invAlcanceSel = new Set(["TODO"]),
+  invTipoSel = "",
   invTab = "pos",
   invBloquePos = "",
   invPosDestino = "",
@@ -23258,7 +23314,35 @@ function renderInventario() {
     }
   }
 }
+// Antes de iniciar se elige el tipo: así no se confunde un inventario completo con uno aleatorio
+function pintarTipoInventario() {
+  const n = "aleatorio" === invTipoSel;
+  document.querySelectorAll("#invTipoBtns button").forEach((b) => {
+    const on = b.dataset.tipo === invTipoSel;
+    b.setAttribute("aria-pressed", String(on));
+    b.className = "py-3 px-2 rounded-xl border-2 text-xs font-extrabold " + (on ? ("aleatorio" === b.dataset.tipo ? "bg-indigo-600 border-indigo-600 text-white" : "bg-teal-600 border-teal-600 text-white") : "bg-white border-slate-300 text-slate-700");
+  });
+  const C = document.getElementById("invAzarBox");
+  C && C.classList.toggle("hidden", !n);
+  const U = document.getElementById("invBtnIniciar");
+  U && (U.textContent = invTipoSel ? "▶ INICIAR INVENTARIO " + invTipoSel.toUpperCase() : "▶ INICIAR INVENTARIO");
+}
+function elegirTipoInventario(t) {
+  invTipoSel = t;
+  document.querySelectorAll("#invInicio .campo-pendiente").forEach((e) => e.classList.remove("campo-pendiente"));
+  pintarTipoInventario();
+}
+function iniciarInventario() {
+  if (!invTipoSel) {
+    marcarPendientes([document.getElementById("invTipoBtns")], "Elige inventario completo o aleatorio");
+    showToast("⚠️ Primero elige: inventario COMPLETO o ALEATORIO.");
+    sonidoFeedback("error");
+    return;
+  }
+  "aleatorio" === invTipoSel ? iniciarAuditoriaAleatoria() : iniciarAuditoria();
+}
 function renderAlcanceInventario() {
+  pintarTipoInventario();
   const C = ["TODO"].concat(BLOQUES_RACK).concat(ZONAS_PISO.map((z) => z.id));
   document.getElementById("invAlcanceChips").innerHTML = C.map(
     (M) =>
@@ -23361,6 +23445,7 @@ function iniciarAuditoria(azar) {
     conteos: {},
   };
   invTab = azar > 0 ? "pend" : "pos";
+  invTipoSel = "";
   invBloquePos = "";
   invResultadoVisible = null;
   guardarAuditoriaLocal();
@@ -23393,6 +23478,7 @@ function renderAuditoriaEnCurso() {
   });
   const v = U ? (d / U) * 100 : 0;
   document.getElementById("invTitulo").textContent = `${C.id} · ${C.alcanceTexto}`;
+  document.getElementById("invTipoTxt").textContent = `Inventario ${C.azar ? "ALEATORIO" : "COMPLETO"} en curso`;
   document.getElementById("invSubtitulo").textContent =
     `Inició ${C.inicio} · ${C.responsable}${C.equipo ? " · 👥 " + C.equipo : ""} · ${d} de ${U} pallets contados`;
   document.getElementById("invPctProgreso").textContent = `${v.toFixed(0)}%`;
@@ -23408,11 +23494,7 @@ function renderAuditoriaEnCurso() {
     ["dif", "⚠️ Diferencias", g],
     ["extra", "❓ No registrados", M],
   ];
-  if (C.azar) {
-    I.shift();
-    I[0][1] = "⏳ Por validar";
-    if ("pos" === invTab) invTab = "pend";
-  }
+  if (C.azar) I[1][1] = "⏳ Por validar";
   document.getElementById("invTabs").innerHTML = (C.azar ? '<button type="button" onclick="imprimirListaAleatoria()" class="w-full px-2.5 py-2 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">🖨️ Ver e imprimir la lista a validar</button>' : "") + I.map(
     ([u, B, V]) =>
       `<button type="button" onclick="invTab='${u}'; renderListaInventario(); renderAuditoriaEnCurso()"
@@ -23501,7 +23583,7 @@ function renderPosicionesInventario(C) {
   const M = {},
     T = {};
   Object.values(calcularMapaPallets()).forEach((B) => {
-    if (!(B.stockActual > 0)) return;
+    if (!(B.stockActual > 0) || (U.azar && !U.esperados[clavePallet(B.pallet)])) return;
     const V = normUbic(B.ubicacion);
     (M[V] = M[V] || []).push(clavePallet(B.pallet));
   });
@@ -23521,6 +23603,7 @@ function renderPosicionesInventario(C) {
   let v = 0,
     I = 0;
   const u = posicionesDeBloque(invBloquePos)
+    .filter((B) => !U.azar || (M[B] || []).length || (T[B] || []).length)
     .filter((B) => !C || normCont(B).includes(C) || (M[B] || []).concat(T[B] || []).some((V) => normCont(V).includes(C)))
     .map((B) => {
       const V = [...new Set((M[B] || []).concat(T[B] || []))];
@@ -23550,7 +23633,7 @@ function renderPosicionesInventario(C) {
     });
   document.getElementById("invLista").innerHTML = `
         <div class="flex flex-wrap gap-1 pb-1">${g}</div>
-        <p class="text-[11px] font-bold text-slate-500">${I} ocupadas · ${v} vacías · toca una posición vacía para registrar el pallet que está ahí</p>
+        <p class="text-[11px] font-bold text-slate-500">${U.azar ? `${I} posiciones de este bloque con pallets a validar` : `${I} ocupadas · ${v} vacías · toca una posición vacía para registrar el pallet que está ahí`}</p>
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1.5">${u.join("")}</div>`;
 }
 function registrarEnPosicionInventario(C) {
@@ -24351,6 +24434,7 @@ function renderResultadoAuditoria(C) {
               <p class="text-[11px] text-slate-500">${esc(C.inicio)} → ${esc(C.fin)} · ${esc(C.responsable)}${C.equipo ? " · 👥 " + esc(C.equipo) : ""}</p>
             </div>
             <div class="flex gap-1.5">
+              <button type="button" onclick="generarPdfAuditoria('${esc(C.id)}')" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-extrabold">📄 Ver informe</button>
               <button type="button" onclick="invResultadoVisible=null; renderInventario()" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 text-xs font-extrabold">Nuevo inventario</button>
             </div>
           </div>
@@ -24414,6 +24498,21 @@ function renderResultadoAuditoria(C) {
           </div>
         </div>`;
 }
+// Lo que pasó con cada pallet, en una frase
+function novedadPallet(k) {
+  const n = Math.abs(k.diferencia),
+    cj = n + (1 === n ? " CAJA" : " CAJAS"),
+    otra = k.ubicContada && "-" !== k.ubicContada && "-" !== k.ubicSistema && normUbic(k.ubicContada) !== normUbic(k.ubicSistema) ? " · ENCONTRADO EN " + k.ubicContada : "",
+    t = {
+      CORRECTO: "TODO BIEN",
+      FALTANTE: (1 === n ? "FALTA " : "FALTAN ") + cj + otra,
+      SOBRANTE: (1 === n ? "SOBRA " : "SOBRAN ") + cj + otra,
+      UBICACION: "ESTÁ EN " + k.ubicContada + ", NO EN " + k.ubicSistema,
+      NO_ENCONTRADO: "NO SE ENCONTRÓ EL PALLET",
+      NO_REGISTRADO: "NO ESTABA REGISTRADO EN EL SISTEMA (" + k.cajasContadas + " cj)",
+    }[k.resultado] || k.resultado;
+  return { t, nota: k.nota || "" };
+}
 function generarPdfAuditoria(C) {
   const U = invResultadoVisible && invResultadoVisible.id === C ? invResultadoVisible : historialAuditorias.find((k) => k.id === C);
   if (!U) {
@@ -24421,73 +24520,72 @@ function generarPdfAuditoria(C) {
     return;
   }
   const M = U.resumen,
+    azar = /^Aleatorio/i.test(U.alcanceTexto || ""),
+    tipo = azar ? "ALEATORIO" : "COMPLETO",
     T = colorExactitud(M.exactitudGeneral),
-    g = 'style="border:1px solid #cbd5e1; padding:4px 5px;"',
-    v = 'style="border:1px solid #cbd5e1; padding:4px 5px; text-align:right;"',
-    I = 'style="border:1px solid #023E8A; padding:5px;"',
-    B = (k, Y, A) =>
-      `<td style="border:1px solid #cbd5e1; padding:6px; text-align:center;"><div style="font-size:8.5px; color:#64748b;">${k}</div><strong style="font-size:14px; color:${A || "#0f172a"};">${Y}</strong></td>`,
-    V = U.lineas.filter((k) => "CORRECTO" !== k.resultado),
-    Z = V.map(
-      (k, Y) =>
-        `<tr><td ${g}>${Y + 1}</td><td ${g}><strong>${esc(k.pallet)}</strong></td><td ${g}>${esc(k.descripcion)} ${esc(k.presentacion)} · ${esc(k.talla)}</td>
-        <td ${g}>${esc(k.ubicSistema)}</td><td ${g}>${esc(k.ubicContada || "-")}</td><td ${v}>${k.cajasSistema}</td><td ${v}>${k.cajasContadas}</td>
-        <td ${v}><strong style="color:${0 === k.diferencia ? "#0f172a" : "#dc2626"}">${k.diferencia > 0 ? "+" : ""}${k.diferencia}</strong></td>
-        <td ${g}><strong style="color:${RESULTADOS_INV[k.resultado].hex}">${RESULTADOS_INV[k.resultado].txt}</strong></td><td ${g}>${esc(k.nota || "")}</td></tr>`,
-    ).join(""),
-    L = U.porBloque
-      .map((k) => {
-        const Y = k.total ? (k.correctos / k.total) * 100 : 100;
-        return `<tr><td ${g}><strong>${esc(nombreZonaInv(k.bloque))}</strong></td><td ${v}>${k.total}</td><td ${v}>${k.correctos}</td>
-          <td ${v}>${k.sis.toLocaleString()}</td><td ${v}>${k.cont.toLocaleString()}</td><td ${v}>${k.cont - k.sis > 0 ? "+" : ""}${(k.cont - k.sis).toLocaleString()}</td>
-          <td ${v}><strong style="color:${colorExactitud(Y)}">${Y.toFixed(1)}%</strong></td></tr>`;
+    g = 'style="border:1px solid #cbd5e1; padding:3px 4px;"',
+    v = 'style="border:1px solid #cbd5e1; padding:3px 4px; text-align:right;"',
+    I = 'style="border:1px solid #023E8A; padding:4px;"',
+    n = (x) => Number(x || 0).toLocaleString("en-US"),
+    dif = (x) => (x > 0 ? "+" : "") + n(x),
+    zonas = [...new Set(U.lineas.map((k) => k.bloque))].sort(ORDEN_NUM.compare),
+    deZona = (z) => U.lineas.filter((k) => k.bloque === z).sort((a, b) => ORDEN_NUM.compare(a.ubicSistema, b.ubicSistema) || ORDEN_NUM.compare(a.pallet, b.pallet)),
+    resZona = (l) => {
+      const ok = l.filter((k) => "CORRECTO" === k.resultado).length,
+        sis = l.reduce((a, k) => a + k.cajasSistema, 0),
+        cont = l.reduce((a, k) => a + k.cajasContadas, 0);
+      return { total: l.length, ok, sis, cont, pct: l.length ? (ok / l.length) * 100 : 100 };
+    },
+    detalle = zonas
+      .map((z) => {
+        const l = deZona(z),
+          r = resZona(l),
+          nombre = nombreZonaInv(z).toUpperCase();
+        return `<table data-zona="${esc(z)}" style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:10px;"><caption style="caption-side:top; text-align:left; font-size:11px; font-weight:bold; color:#0f172a; padding:4px 0;">${esc(nombre)} · ${r.total} pallets</caption>
+          <thead><tr style="background:#023E8A; color:#fff;">${["#", "Ubicación", "Pallet", "Producto", "Presentación", "Talla", "Lote", "Cajas sistema", "Cajas contadas", "Dif.", "Novedad por pallet"].map((c) => `<th ${I}>${c}</th>`).join("")}</tr></thead>
+          <tbody>${l
+            .map((k, i) => {
+              const x = novedadPallet(k),
+                bien = "CORRECTO" === k.resultado;
+              return `<tr><td ${g}>${i + 1}</td><td ${g}><span style="white-space:nowrap;">${esc("-" === k.ubicSistema ? k.ubicContada : k.ubicSistema)}</span></td><td ${g}><strong>${esc(k.pallet)}</strong></td><td ${g}>${esc(k.descripcion)}</td><td ${g}>${esc(k.presentacion)}</td><td ${g}>${esc(k.talla)}</td><td ${g}>${esc(k.lote || "-")}</td>
+                <td ${v}>${n(k.cajasSistema)}</td><td ${v}>${n(k.cajasContadas)}</td><td ${v}>${dif(k.diferencia)}</td>
+                <td ${g}><strong style="color:${bien ? "#059669" : RESULTADOS_INV[k.resultado].hex}">${esc(x.t)}</strong>${x.nota ? "<br/>" + esc(x.nota) : ""}</td></tr>`;
+            })
+            .join("")}
+          <tr style="background:#e2e8f0; font-weight:bold;"><td colspan="7" ${v}>SUBTOTAL ${esc(nombre)}</td><td ${v}>${n(r.sis)}</td><td ${v}>${n(r.cont)}</td><td ${v}>${dif(r.cont - r.sis)}</td>
+            <td ${g}>Exactitud: <strong style="color:${colorExactitud(r.pct)}">${r.pct.toFixed(1)}%</strong> (${r.ok} de ${r.total} pallets sin novedad)</td></tr></tbody></table>`;
       })
       .join(""),
-    R = U.lineas
-      .map(
-        (k, Y) =>
-          `<tr><td ${g}>${Y + 1}</td><td ${g}>${esc(k.pallet)}</td><td ${g}>${esc(k.descripcion)} ${esc(k.presentacion)}</td><td ${g}>${esc(k.talla)}</td>
-        <td ${g}>${esc(k.ubicSistema)}</td><td ${g}>${esc(k.ubicContada || "-")}</td><td ${v}>${k.cajasSistema}</td><td ${v}>${k.cajasContadas}</td>
-        <td ${v}>${k.diferencia > 0 ? "+" : ""}${k.diferencia}</td><td ${g}>${RESULTADOS_INV[k.resultado].txt}</td></tr>`,
-      )
+    porZona = zonas
+      .map((z) => {
+        const r = resZona(deZona(z));
+        return `<tr><td ${g}><strong>${esc(nombreZonaInv(z))}</strong></td><td ${v}>${r.total}</td><td ${v}>${r.ok}</td><td ${v}>${r.total - r.ok}</td><td ${v}>${n(r.sis)}</td><td ${v}>${n(r.cont)}</td><td ${v}>${dif(r.cont - r.sis)}</td>
+          <td ${v}><strong style="color:${colorExactitud(r.pct)}">${r.pct.toFixed(1)}%</strong></td></tr>`;
+      })
       .join(""),
     N = `
         <div style="font-family: Arial, sans-serif; color:#0f172a;">
           ${construirEncabezadoIsoPdf(
-            "REPORTE DE INVENTARIO Y AUDITORÍA DE CÁMARA FRÍA<br/><span style='font-size:10.5px; color:#0077B6;'>COLD STORAGE INVENTORY AUDIT REPORT</span>",
-            "Exactitud de registros de inventario y diferencias / Inventory record accuracy & variances",
+            "INFORME DE INVENTARIO " + tipo + " DE CÁMARA FRÍA<br/><span style='font-size:10.5px; color:#0077B6;'>" + (azar ? "RANDOM" : "FULL") + " COLD STORAGE INVENTORY REPORT</span>",
+            "Detalle por bloque, novedad por pallet y exactitud / Detail by block, pallet findings and accuracy",
             "FOR-BD-011",
             fechaISOde(U.fin) || obtenerFechaHoyISO(),
           )}
           <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:10px;">
-            <tr><td ${g}><strong>N° Inventario:</strong> ${esc(U.id)}</td><td ${g}><strong>Alcance / Scope:</strong> ${esc(U.alcanceTexto)}</td><td ${g}><strong>Auditor:</strong> ${esc(U.responsable)}</td></tr>
+            <tr><td ${g}><strong>N° Inventario:</strong> ${esc(U.id)}</td><td ${g}><strong>Tipo:</strong> ${tipo}</td><td ${g}><strong>Auditor:</strong> ${esc(U.responsable)}</td></tr>
+            <tr><td ${g} colspan="3"><strong>Bloque o sección / Scope:</strong> ${esc(U.alcanceTexto)}</td></tr>
             <tr><td ${g} colspan="3"><strong>Personas que realizaron el inventario / Counted by:</strong> ${esc(U.equipo || "-")}</td></tr>
-            <tr><td ${g}><strong>Inicio / Start:</strong> ${esc(U.inicio)}</td><td ${g}><strong>Fin / End:</strong> ${esc(U.fin)}</td><td ${g}><strong>Pallets auditados:</strong> ${M.totalLineas}</td></tr>
+            <tr><td ${g}><strong>Inicio / Start:</strong> ${esc(U.inicio)}</td><td ${g}><strong>Fin / End:</strong> ${esc(U.fin)}</td><td ${g}><strong>Pallets revisados:</strong> ${M.totalLineas}</td></tr>
           </table>
 
-          <table style="width:100%; border-collapse:collapse; margin-bottom:8px;">
-            <tr>
-              <td style="border:2px solid ${T}; padding:10px; text-align:center; width:30%;">
-                <div style="font-size:9px; color:#64748b; font-weight:bold;">EXACTITUD GENERAL / OVERALL ACCURACY</div>
-                <div style="font-size:30px; font-weight:900; color:${T};">${M.exactitudGeneral.toFixed(1)}%</div>
-                <div style="font-size:9px; font-weight:bold; color:${T};">${textoExactitud(M.exactitudGeneral).toUpperCase()} · ${M.correctos} de ${M.totalLineas} pallets correctos</div>
-                <div style="margin-top:5px; height:8px; background:#e2e8f0; border-radius:4px; overflow:hidden;"><div style="height:8px; width:${M.exactitudGeneral}%; background:${T};"></div></div>
-              </td>
-              <td style="padding:0 0 0 8px; vertical-align:top;">
-                <table style="width:100%; border-collapse:collapse;"><tr>
-                  ${B("EXACTITUD CAJAS", M.exactitudCajas.toFixed(1) + "%", colorExactitud(M.exactitudCajas))}
-                  ${B("EXACTITUD UBICACIÓN", M.exactitudUbicacion.toFixed(1) + "%", colorExactitud(M.exactitudUbicacion))}
-                  ${B("CAJAS SISTEMA", M.cajasSistema.toLocaleString())}
-                </tr><tr>
-                  ${B("CAJAS CONTADAS", M.cajasContadas.toLocaleString())}
-                  ${B("DIFERENCIA NETA", (M.diferenciaNeta > 0 ? "+" : "") + M.diferenciaNeta.toLocaleString(), 0 === M.diferenciaNeta ? "#059669" : "#dc2626")}
-                  ${B("PALLETS CON DIFERENCIA", String(M.totalLineas - M.correctos), M.totalLineas - M.correctos ? "#dc2626" : "#059669")}
-                </tr></table>
-              </td>
-            </tr>
-          </table>
+          ${detalle}
 
-          <table style="width:100%; border-collapse:collapse; font-size:9.5px; margin-bottom:10px; text-align:center;">
+          <div style="page-break-inside:avoid;">
+          <table data-resumen="1" style="width:100%; border-collapse:collapse; font-size:9px; margin-bottom:10px;"><caption style="caption-side:top; text-align:left; font-size:11px; font-weight:bold; color:#0f172a; padding:4px 0;">Exactitud por bloque o sección / Accuracy by block</caption>
+            <thead><tr style="background:#03045E; color:#fff;">${["Bloque / sección", "Pallets", "Sin novedad", "Con novedad", "Cajas sistema", "Cajas contadas", "Diferencia", "Exactitud"].map((c) => `<th ${I}>${c}</th>`).join("")}</tr></thead>
+            <tbody>${porZona}</tbody>
+          </table>
+          <table style="width:100%; border-collapse:collapse; font-size:9.5px; margin-bottom:8px; text-align:center;">
             <tr>${[
               ["CORRECTO", M.correctos],
               ["FALTANTE", M.faltantes],
@@ -24496,37 +24594,23 @@ function generarPdfAuditoria(C) {
               ["NO_ENCONTRADO", M.noEncontrados],
               ["NO_REGISTRADO", M.noRegistrados],
             ]
-              .map(
-                ([k, Y]) =>
-                  `<td style="border:1px solid #cbd5e1; padding:5px;"><div style="font-size:8px; color:${RESULTADOS_INV[k].hex}; font-weight:bold;">${RESULTADOS_INV[k].txt}</div><strong style="font-size:13px;">${Y}</strong></td>`,
-              )
+              .map(([k, Y]) => `<td style="border:1px solid #cbd5e1; padding:5px;"><div style="font-size:8px; color:${RESULTADOS_INV[k].hex}; font-weight:bold;">${RESULTADOS_INV[k].txt}</div><strong style="font-size:13px;">${Y}</strong></td>`)
               .join("")}</tr>
           </table>
-
-          <table style="width:100%; border-collapse:collapse; font-size:9px; margin-bottom:12px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">1. Exactitud por zona / Accuracy by zone</caption>
-            <thead><tr style="background:#023E8A; color:#fff;"><th ${I}>Zona</th><th ${I}>Pallets</th><th ${I}>Correctos</th><th ${I}>Cajas sistema</th><th ${I}>Cajas contadas</th><th ${I}>Diferencia</th><th ${I}>Exactitud</th></tr></thead>
-            <tbody>${L}</tbody>
-          </table>
-
-          <table style="width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:12px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">2. Diferencias encontradas / Variances (${V.length})</caption>
-            <thead><tr style="background:#03045E; color:#fff;"><th ${I}>#</th><th ${I}>Pallet</th><th ${I}>Producto · Talla</th><th ${I}>Ubic. sistema</th><th ${I}>Ubic. contada</th><th ${I}>Sistema</th><th ${I}>Contado</th><th ${I}>Dif.</th><th ${I}>Resultado</th><th ${I}>Nota</th></tr></thead>
-            <tbody>${Z || `<tr><td colspan="10" ${g} style="text-align:center;">Sin diferencias / No variances</td></tr>`}</tbody>
-          </table>
-
-
-
+          <div data-exactitud="1" style="border:2px solid ${T}; border-radius:6px; padding:10px; text-align:center;">
+            <div style="font-size:10px; color:#475569; font-weight:bold;">PORCENTAJE DE EXACTITUD DE LO INVENTARIADO / INVENTORY ACCURACY</div>
+            <div style="font-size:30px; font-weight:900; color:${T};">${M.exactitudGeneral.toFixed(1)}%</div>
+            <div style="font-size:10px; font-weight:bold; color:${T};">${textoExactitud(M.exactitudGeneral).toUpperCase()} · ${M.correctos} de ${M.totalLineas} pallets sin novedad</div>
+            <div style="font-size:9px; margin-top:4px;">Exactitud en cajas: <strong>${M.exactitudCajas.toFixed(1)}%</strong> · Exactitud de ubicación: <strong>${M.exactitudUbicacion.toFixed(1)}%</strong> · Diferencia neta: <strong>${dif(M.diferenciaNeta)} cj</strong></div>
+          </div>
           <div style="display:flex; justify-content:space-between; margin-top:30px; font-size:9.5px; text-align:center; gap:10px;">
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>${esc(U.equipo || U.responsable)}</strong><br/>Auditor / Inventariador<br/>Auditor / Stock counter</div>
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Jefe de Cámara Fría</strong><br/>Revisado por<br/>Checked by</div>
             <div style="width:31%; border-top:1px solid #334155; padding-top:5px;"><strong>Control Interno / Calidad</strong><br/>Aprobado por<br/>Approved by</div>
           </div>
-
-          <table style="page-break-before:always; width:100%; border-collapse:collapse; font-size:8px;"><caption style="caption-side:top; text-align:left; font-size:10.5px; font-weight:bold; color:#0f172a; padding:4px 0;">3. Detalle completo del conteo / Full count detail (${U.lineas.length})</caption>
-            <thead><tr style="background:#0f172a; color:#fff;"><th ${I}>#</th><th ${I}>Pallet</th><th ${I}>Producto</th><th ${I}>Talla</th><th ${I}>Ubic. sistema</th><th ${I}>Ubic. contada</th><th ${I}>Sistema</th><th ${I}>Contado</th><th ${I}>Dif.</th><th ${I}>Resultado</th></tr></thead>
-            <tbody>${R}</tbody>
-          </table>
+          </div>
         </div>`;
-  abrirModalVistaPdf(`Reporte de Inventario (${U.id})`, N, `${U.id}_INVENTARIO_AUDITORIA.pdf`);
+  abrirModalVistaPdf(`Informe de inventario ${tipo.toLowerCase()} (${U.id})`, N, `${U.id}_INVENTARIO_${tipo}.pdf`, "landscape");
 }
 let contenedores = JSON.parse(localStorage.getItem("inv_contenedores_v1") || "[]"),
   chartContEstadoInstance = null,
@@ -24718,12 +24802,10 @@ function corregirCargaContenedoresDesdeBase() {
       I = g.match(/DOC:\s*([^|]+)/i);
     if (!v || !I) return;
     const u = I[1].trim().toUpperCase(),
-      B = Math.abs(Number(T.cantidadEgreso)),
-      V = [clavePallet(T.pallet), u, String(T.loteExportacion || "").toUpperCase(), B, ((g.match(/ESTIBA:\s*([^|]+)/i) || [])[1] || "").trim().toUpperCase()].join("|");
-    if (d.has(V) || (T.id && d.has("ID:" + T.id))) return;
-    d.add(V);
+      B = Math.abs(Number(T.cantidadEgreso));
     if (T.id) {
-      d.add("ID:" + T.id);
+      if (d.has(T.id)) return;
+      d.add(T.id);
     }
     const Z = (U[normCont(v[1])] = U[normCont(v[1])] || {}),
       L = (Z[u] = Z[u] || {
@@ -26259,7 +26341,7 @@ function accesoRetirado() {
   setTimeout(syncFromSheets, 500);
 }
 // V6.74 · La base publicada dice su versión: si es anterior a la que necesita la app, se avisa
-const SERVIDOR_REQUERIDO = "6.81.29";
+const SERVIDOR_REQUERIDO = "6.82.29";
 let servidorVersion = "";
 const servidorAntiguo = () => !!servidorVersion && (servidorVersion === "antiguo" || verNum(servidorVersion) < verNum(SERVIDOR_REQUERIDO));
 function revisarServidor(g) {
@@ -26670,16 +26752,16 @@ function construirHtmlGuiaTransporte(C, U) {
 // =====================================================================================
 // VERSIÓN DE LA APP
 // =====================================================================================
-const APP_VERSION = "6.81.29",
-  APP_FECHA_VERSION = "30/12/2026",
+const APP_VERSION = "6.82.29",
+  APP_FECHA_VERSION = "31/12/2026",
   // Solo las 6 últimas actualizaciones
   NOVEDADES_VERSION = [
+    "V6.82.29 · Hoja de conteo por bloque, informe de inventario con exactitud, resúmenes de embarque con pallet y lote, y gráficos de embarques por mes o rango",
     "V6.81.29 · Tipo de ingreso, código EGR por solicitud, inventario aleatorio, detalle en Búsqueda y embarques que se guardan completos",
     "V6.80.29 · Semielaborado con lote SM automático e informe de producto sin rotación",
     "V6.79.29 · Cada contenedor guarda su propio embarque, y consolidar ya no cambia la condición a SOBRANTE",
     "V6.78.29 · Informe para chinos igual que Informes, con los mismos turnos y documentos en chino",
     "V6.76.29 · Embarque por fila, informe para chinos, lotes obligatorios, imprimir un egreso y más seguridad",
-    "V6.74.28 · Sincronización en segundos, aviso de cada módulo asignado y huella más fácil de activar",
   ];
 function abrirInfoApp() {
   const C = calcularMapaPallets(),
@@ -27117,12 +27199,12 @@ let chartContMesInstance = null, chartContMesClienteInstance = null;
 // Un contenedor "realizado" = una carga (contenedor + documento de embarque). Su fecha = último egreso de esa carga.
 function contenedoresRealizados() {
   const cargas = {};
-  (registros || []).forEach(r => {
+  regsInf().forEach(r => {
     const sal = Math.abs(Number(r.cantidadEgreso || 0));
     if (!sal || String(r.motivo || "").toUpperCase().indexOf("EMBARQUE") === -1) return;
     const obs = String(r.observaciones || "");
-    const mc = obs.match(/CONTENEDOR:\s*([^|]+)/i);
-    const cont = mc ? normCont(mc[1]) : "";
+    const num = extraerContenedorDeRegistro(r);     // misma lectura que los informes (también cargas antiguas)
+    const cont = num ? normCont(num) : "";
     const f = v666Fecha(r.fechaEgreso);
     if (!cont || !f) return;
     const doc = ((obs.match(/DOC:\s*([^|]+)/i) || [])[1] || "").trim().toUpperCase();
@@ -27150,51 +27232,132 @@ function v666NombreMes(clave) {
   const [y, m] = clave.split("-").map(Number);
   return ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"][m - 1] + " " + y;
 }
+const grafEmb = { modo: "mes", desde: "", hasta: "", mesGer: "" };
+// En pantalla angosta los nombres largos se abrevian (el nombre completo sale al tocar la barra)
+function etiquetaCorta(v) { const t = String(this.getLabelForValue(v)), n = window.innerWidth < 640 ? 18 : 48; return t.length > n ? t.slice(0, n - 1) + "…" : t; }
+let chartEmbTiempoInstance = null, chartEmbProductoInstance = null;
+const fechaCortaDia = d => v666Dos(d.getDate()) + "/" + v666Dos(d.getMonth() + 1);
+const fechaLargaDia = d => fechaCortaDia(d) + "/" + d.getFullYear();
+// Periodo elegido y el periodo anterior de igual duración (días calendario)
+function periodoGraf() {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const inp = document.getElementById("gcmMes");
+  if (!inp.value) inp.value = v666ClaveMes(hoy);
+  const dia = t => new Date(t + "T00:00:00"), mas = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), dias = (a, b) => Math.round((b - a) / 86400000) + 1;
+  let ini, fin, iniB, finB, nombre, nombreB, corte = null;
+  if (grafEmb.modo === "mes") {
+    const [y, m] = inp.value.split("-").map(Number);
+    ini = new Date(y, m - 1, 1); fin = new Date(y, m, 0); iniB = new Date(y, m - 2, 1); finB = new Date(y, m - 1, 0);
+    nombre = v666NombreMes(inp.value); nombreB = v666NombreMes(v666MesAnterior(inp.value));
+    if (inp.value === v666ClaveMes(hoy)) corte = hoy.getDate();
+  } else {
+    if (!grafEmb.hasta) grafEmb.hasta = obtenerFechaHoyISO();
+    if (!grafEmb.desde) grafEmb.desde = grafEmb.hasta.slice(0, 8) + "01";
+    ini = dia(grafEmb.desde); fin = dia(grafEmb.hasta);
+    finB = mas(ini, -1); iniB = mas(finB, 1 - dias(ini, fin));
+    nombre = fechaCortaDia(ini) + " al " + fechaCortaDia(fin); nombreB = fechaCortaDia(iniB) + " al " + fechaCortaDia(finB);
+  }
+  return { ini, fin, iniB, finB, nombre, nombreB, corte, mes: grafEmb.modo === "mes", nDias: dias(ini, fin), nDiasB: dias(iniB, finB), mas };
+}
+const enDias = (f, a, b) => f && f >= a && f < new Date(b.getFullYear(), b.getMonth(), b.getDate() + 1);
+// Líneas de egreso por embarque del periodo elegido (las mismas que suman los informes)
+function filasEmbarqueGraf(ini, fin) {
+  if (!ini) ({ ini, fin } = periodoGraf());
+  return regsInf().filter(r => Number(r.cantidadEgreso || 0) && normMotivo(r.motivo).includes("EMBARQUE") && enDias(v666Fecha(r.fechaEgreso), ini, fin));
+}
+function elegirPeriodoGraf(modo) {
+  grafEmb.modo = modo;
+  if (modo === "rango") {
+    const m = document.getElementById("gcmMes").value || v666ClaveMes(new Date()), [y, n] = m.split("-").map(Number), h = obtenerFechaHoyISO();
+    grafEmb.desde = m + "-01"; grafEmb.hasta = m === h.slice(0, 7) ? h : m + "-" + v666Dos(new Date(y, n, 0).getDate());
+  }
+  renderContenedoresMes();
+}
+function cambiarRangoGraf(cual) {
+  const d = document.getElementById("gcmDesde").value, h = document.getElementById("gcmHasta").value;
+  if (d) grafEmb.desde = d;
+  if (h) grafEmb.hasta = h;
+  if (grafEmb.hasta < grafEmb.desde) grafEmb[cual === "desde" ? "hasta" : "desde"] = grafEmb[cual];
+  renderContenedoresMes();
+}
 function renderContenedoresMes() {
   const wrap = document.getElementById("panelContMes");
   if (!wrap || document.getElementById("view-graficos").classList.contains("hidden") || typeof Chart === "undefined") return;
-  const inp = document.getElementById("gcmMes");
-  const hoy = new Date();
-  if (!inp.value) inp.value = v666ClaveMes(hoy);
-  const mesA = inp.value, mesB = v666MesAnterior(mesA);
+  const p = periodoGraf();
+  wrap.querySelectorAll("#gcmModos button").forEach(b => { const on = b.dataset.modo === grafEmb.modo; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+  document.getElementById("gcmCajaMes").classList.toggle("hidden", !p.mes);
+  document.getElementById("gcmCajaRango").classList.toggle("hidden", p.mes);
+  document.getElementById("gcmDesde").value = grafEmb.desde;
+  document.getElementById("gcmHasta").value = grafEmb.hasta;
+  document.getElementById("gcmSubtitulo").textContent = "Del " + fechaLargaDia(p.ini) + " al " + fechaLargaDia(p.fin) + " · comparado con " + p.nombreB + " · todo en esta sección se mueve con la fecha";
   const todas = contenedoresRealizados();
-  const delMes = k => todas.filter(x => v666ClaveMes(x.fecha) === k).sort((a, b) => a.fecha - b.fecha);
-  const A = delMes(mesA), B = delMes(mesB);
-  const esActual = mesA === v666ClaveMes(hoy), diaHoy = hoy.getDate();
-  const [ya, ma] = mesA.split("-").map(Number), [yb, mb] = mesB.split("-").map(Number);
-  const diasA = new Date(ya, ma, 0).getDate(), diasB = new Date(yb, mb, 0).getDate(), dias = Math.max(diasA, diasB);
-  const acumulado = (lista, nDias, hasta) => {
-    const porDia = new Array(nDias).fill(0);
-    lista.forEach(x => { porDia[x.fecha.getDate() - 1]++; });
-    let s = 0;
-    return Array.from({ length: dias }, (_, i) => i < nDias && (!hasta || i < hasta) ? (s += porDia[i]) : null);
+  const delPeriodo = (a, b) => todas.filter(x => enDias(x.fecha, a, b)).sort((x, y) => x.fecha - y.fecha);
+  const A = delPeriodo(p.ini, p.fin), B = delPeriodo(p.iniB, p.finB);
+  const fA = filasEmbarqueGraf(p.ini, p.fin), fB = filasEmbarqueGraf(p.iniB, p.finB);
+  // Mes en curso: se compara contra los mismos días del mes anterior
+  const corteB = d => !p.corte || d.getDate() <= p.corte;
+  const Bc = B.filter(x => corteB(x.fecha)), fBc = fB.filter(r => corteB(v666Fecha(r.fechaEgreso)));
+  const suma = l => l.reduce((a, r) => { const n = Math.abs(Number(r.cantidadEgreso)), c = calcularConversionesPeso(r.pesoKg, n); a.cajas += n; a.kilos += c.kilos; a.pallets.add(clavePallet(r.pallet)); return a; }, { cajas: 0, kilos: 0, pallets: new Set() });
+  const sA = suma(fA), sB = suma(fBc);
+  const antes = p.corte && p.corte < p.finB.getDate() ? "al día " + p.corte + " de " + p.nombreB : p.nombreB;
+  const kpi = (t, v, vb, fmt, color) => {
+    const pct = vb ? Math.round((v - vb) / vb * 100) : null;
+    return `<div class="bg-white rounded-xl p-2.5 border border-slate-200"><p class="text-[10px] font-bold text-slate-400 uppercase">${t}</p>
+    <p class="text-xl font-extrabold" style="color:${color}">${fmt(v)}</p><p class="text-[10px] font-bold ${pct === null ? "text-slate-500" : pct >= 0 ? "text-emerald-700" : "text-rose-700"}">${pct === null ? "—" : (pct > 0 ? "▲ +" : pct < 0 ? "▼ " : "") + pct + "%"}</p><p class="text-[10px] text-slate-500">${antes}: ${fmt(vb)}</p></div>`;
   };
-  const cajas = l => l.reduce((a, x) => a + x.cajas, 0);
-  const bMismoDia = esActual ? B.filter(x => x.fecha.getDate() <= diaHoy).length : B.length;
-  const varPct = bMismoDia ? Math.round((A.length - bMismoDia) / bMismoDia * 100) : null;
-  const kpi = (t, v, s, color) => `<div class="bg-white rounded-xl p-2.5 border border-slate-200"><p class="text-[10px] font-bold text-slate-400 uppercase">${t}</p>
-    <p class="text-xl font-extrabold" style="color:${color || "#0f172a"}">${v}</p><p class="text-[10px] font-bold text-slate-500">${s || ""}</p></div>`;
+  const num = v => Math.round(v).toLocaleString("en-US");
   document.getElementById("gcmKpis").innerHTML =
-    kpi(v666NombreMes(mesA) + (esActual ? " (al día " + diaHoy + ")" : ""), A.length, cajas(A).toLocaleString("en-US") + " cajas", "#4338ca") +
-    kpi(v666NombreMes(mesB) + " completo", B.length, cajas(B).toLocaleString("en-US") + " cajas", "#64748b") +
-    kpi(esActual ? "Mes anterior al mismo día" : "Diferencia", esActual ? bMismoDia : (A.length - B.length > 0 ? "+" : "") + (A.length - B.length),
-      esActual ? "hasta el día " + diaHoy + " de " + v666NombreMes(mesB) : "contenedores", "#0f766e") +
-    kpi("Variación", varPct === null ? "—" : (varPct > 0 ? "+" : "") + varPct + "%", esActual ? "vs mismo día del mes anterior" : "vs mes anterior",
-      varPct === null ? "#64748b" : varPct >= 0 ? "#047857" : "#be123c");
-  chartContMesInstance && chartContMesInstance.destroy();
-  chartContMesInstance = new Chart(document.getElementById("chartContMes"), {
-    type: "line",
-    data: {
-      labels: Array.from({ length: dias }, (_, i) => String(i + 1)),
-      datasets: [
-        { label: v666NombreMes(mesA), data: acumulado(A, diasA, esActual ? diaHoy : 0), borderColor: "#4338ca", backgroundColor: "rgba(67,56,202,.12)", fill: true, tension: .25, pointRadius: 2, borderWidth: 2.5 },
-        { label: v666NombreMes(mesB), data: acumulado(B, diasB, 0), borderColor: "#94a3b8", borderDash: [5, 4], fill: false, tension: .25, pointRadius: 0, borderWidth: 2 }
-      ]
-    },
-    options: { responsive: true, maintainAspectRatio: false, plugins: { datalabels: { display: false }, legend: { position: "bottom" },
-      tooltip: { mode: "index", intersect: false, callbacks: { title: it => "Día " + it[0].label } } },
-      scales: { y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: "Contenedores acumulados" } }, x: { title: { display: true, text: "Día del mes" } } } }
-  });
+    kpi("Contenedores", A.length, Bc.length, num, "#4338ca") + kpi("Cajas embarcadas", sA.cajas, sB.cajas, num, "#1e40af") +
+    kpi("Toneladas", sA.kilos / 1000, sB.kilos / 1000, v => v.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " t", "#0f766e") +
+    kpi("Pallets", sA.pallets.size, sB.pallets.size, num, "#b45309");
+  const nueva = (inst, id, cfg) => { inst && inst.destroy(); return new Chart(document.getElementById(id), cfg); };
+  const letra = { font: { weight: "bold", size: 10 } };
+  // Cajas en el tiempo: por día; en rangos largos, por mes
+  const porMes = p.nDias > 62, claves = [], etiquetas = [];
+  for (let d = p.ini; d <= p.fin; d = p.mas(d, 1)) {
+    const k = porMes ? v666ClaveMes(d) : d.toDateString();
+    if (claves[claves.length - 1] !== k) { claves.push(k); etiquetas.push(porMes ? v666NombreMes(k) : fechaCortaDia(d)); }
+  }
+  const porFecha = {};
+  fA.forEach(r => { const d = v666Fecha(r.fechaEgreso), k = porMes ? v666ClaveMes(d) : d.toDateString(); porFecha[k] = (porFecha[k] || 0) + Math.abs(Number(r.cantidadEgreso)); });
+  chartEmbTiempoInstance = nueva(chartEmbTiempoInstance, "chartEmbTiempo", { type: "bar",
+    data: { labels: etiquetas, datasets: [{ label: "Cajas embarcadas", data: claves.map(k => porFecha[k] || 0), backgroundColor: "#1e40af", borderRadius: 4 }] },
+    options: { responsive: true, maintainAspectRatio: false, layout: { padding: { top: 16 } }, plugins: { legend: { display: false }, datalabels: { display: porMes, anchor: "end", align: "end", color: "#1e3a8a", ...letra, formatter: v => v ? num(v) : "" } }, scales: { y: { beginAtZero: true }, x: { ticks: { font: { size: 9 }, autoSkip: true, maxRotation: 60 } } } } });
+  // Contenedores acumulados contra el periodo anterior
+  const nx = Math.max(p.nDias, p.nDiasB);
+  const acumulado = (lista, ini, nDias, hasta) => {
+    const porDia = new Array(nDias).fill(0);
+    lista.forEach(x => { porDia[Math.floor((new Date(x.fecha).setHours(0, 0, 0, 0) - ini) / 86400000 + 0.5)]++; });
+    let t = 0;
+    return Array.from({ length: nx }, (_, i) => i < nDias && (!hasta || i < hasta) ? (t += porDia[i]) : null);
+  };
+  chartContMesInstance = nueva(chartContMesInstance, "chartContMes", { type: "line",
+    data: { labels: Array.from({ length: nx }, (_, i) => p.mes ? String(i + 1) : i < p.nDias ? fechaCortaDia(p.mas(p.ini, i)) : "+" + (i + 1)), datasets: [
+      { label: p.nombre, data: acumulado(A, p.ini, p.nDias, p.corte), borderColor: "#4338ca", backgroundColor: "rgba(67,56,202,.12)", fill: true, tension: .25, pointRadius: nx > 62 ? 0 : 2, borderWidth: 2.5 },
+      { label: p.nombreB, data: acumulado(B, p.iniB, p.nDiasB, 0), borderColor: "#94a3b8", borderDash: [5, 4], fill: false, tension: .25, pointRadius: 0, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { datalabels: { display: false }, legend: { position: "bottom" }, tooltip: { mode: "index", intersect: false } },
+      scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, x: { ticks: { font: { size: 9 }, autoSkip: true } } } } });
+  // Producto y presentación
+  const agrupar = (l, f) => l.reduce((o, r) => { const k = f(r); o[k] = (o[k] || 0) + Math.abs(Number(r.cantidadEgreso)); return o; }, {});
+  const barrasH = (inst, id, pares, color) => nueva(inst, id, { type: "bar",
+    data: { labels: pares.length ? pares.map(x => x[0]) : ["Sin embarques en estas fechas"], datasets: [{ label: "Cajas", data: pares.length ? pares.map(x => x[1]) : [0], backgroundColor: color, borderRadius: 4 }] },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, layout: { padding: { right: 44 } }, plugins: { legend: { display: false }, datalabels: { anchor: "end", align: "end", color: "#334155", ...letra, formatter: v => v ? num(v) : "" } }, scales: { x: { beginAtZero: true }, y: { ticks: { font: { size: 9 }, autoSkip: false, callback: etiquetaCorta } } } } });
+  const orden = o => Object.entries(o).sort((a, b) => b[1] - a[1]);
+  const prod = orden(agrupar(fA, r => (String(r.descripcion || "-") + " " + String(r.presentacion || "")).toUpperCase().trim()));
+  if (prod.length > 10) prod.splice(9, prod.length, ["OTROS", prod.slice(9).reduce((a, x) => a + x[1], 0)]);
+  chartEmbProductoInstance = barrasH(chartEmbProductoInstance, "chartEmbProducto", prod, "#0891b2");
+  const porCont = orden(agrupar(fA, r => (extraerContenedorDeRegistro(r) || "SIN CONTENEDOR") + " · " + String(r.cliente || "SIN CLIENTE").toUpperCase()));
+  document.getElementById("gcmEgresadosWrap").style.height = Math.max(200, porCont.length * 22 + 50) + "px";
+  chartContenedoresInstance = barrasH(chartContenedoresInstance, "chartContenedoresEgresados", porCont, "#1e40af");
+  // El comparativo gerencial sigue al mes elegido (se puede cambiar a mano)
+  const mesGer = v666ClaveMes(p.fin);
+  if (grafEmb.mesGer !== mesGer) {
+    grafEmb.mesGer = mesGer;
+    document.getElementById("gerMesB").value = mesGer;
+    document.getElementById("gerMesA").value = v666MesAnterior(mesGer);
+    try { renderGerencial(); } catch (e) { console.error(e); }
+  }
+  if (!document.getElementById("panelDetalleEmbarques").classList.contains("hidden")) mostrarDetalleEmbarquesDespachados(fA, true);
   const porCliente = (l) => l.reduce((o, x) => { const k = x.cliente || "SIN CLIENTE"; o[k] = (o[k] || 0) + 1; return o; }, {});
   const ca = porCliente(A), cb = porCliente(B);
   const clientes = [...new Set(Object.keys(ca).concat(Object.keys(cb)))].sort((x, y) => ((ca[y] || 0) + (cb[y] || 0)) - ((ca[x] || 0) + (cb[x] || 0))).slice(0, 12);
@@ -27203,20 +27366,20 @@ function renderContenedoresMes() {
   chartContMesClienteInstance = new Chart(document.getElementById("chartContMesCliente"), {
     type: "bar",
     data: { labels: clientes, datasets: [
-      { label: v666NombreMes(mesA), data: clientes.map(k => ca[k] || 0), backgroundColor: "#4338ca", borderRadius: 4 },
-      { label: v666NombreMes(mesB), data: clientes.map(k => cb[k] || 0), backgroundColor: "#cbd5e1", borderRadius: 4 }] },
+      { label: p.nombre, data: clientes.map(k => ca[k] || 0), backgroundColor: "#4338ca", borderRadius: 4 },
+      { label: p.nombreB, data: clientes.map(k => cb[k] || 0), backgroundColor: "#cbd5e1", borderRadius: 4 }] },
     options: { indexAxis: "y", responsive: true, maintainAspectRatio: false,
       plugins: { legend: { position: "bottom" }, datalabels: { anchor: "end", align: "end", color: "#334155", font: { weight: "bold", size: 10 }, formatter: v => v || "" } },
-      scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } }
+      scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { callback: etiquetaCorta } } } }
   });
   const tabla = (l) => l.length ? `<table class="w-full text-[11px]"><thead><tr class="text-left text-slate-500 border-b">
       <th class="py-1 pr-2">#</th><th class="pr-2">Fecha</th><th class="pr-2">Contenedor</th><th class="pr-2">Documento</th><th class="pr-2">Cliente</th><th class="text-right">Cajas</th></tr></thead><tbody>` +
     l.map((x, i) => `<tr class="border-b border-slate-100"><td class="py-1 pr-2 text-slate-400">${i + 1}</td><td class="pr-2">${v666Dos(x.fecha.getDate())}/${v666Dos(x.fecha.getMonth() + 1)} ${v666Dos(x.fecha.getHours())}:${v666Dos(x.fecha.getMinutes())}</td>
       <td class="pr-2 font-extrabold">${esc(x.contenedor)}${x.soloSeguridad ? ' <span title="Registrado solo en Seguridad">🛡️</span>' : ""}</td><td class="pr-2">${esc(x.doc || "-")}</td><td class="pr-2">${esc(x.cliente || "-")}</td>
       <td class="text-right font-bold">${x.cajas.toLocaleString("en-US")}</td></tr>`).join("") + `</tbody></table>` : `<p class="text-xs text-slate-400 py-2">Sin contenedores.</p>`;
-  document.getElementById("gcmListaA").innerHTML = `<p class="text-[11px] font-extrabold uppercase text-indigo-900 mb-1">${v666NombreMes(mesA)} · ${A.length} contenedores</p>` + tabla(A);
+  document.getElementById("gcmListaA").innerHTML = `<p class="text-[11px] font-extrabold uppercase text-indigo-900 mb-1">${p.nombre} · ${A.length} contenedores</p>` + tabla(A);
   document.getElementById("gcmListaB").innerHTML = tabla(B);
-  document.getElementById("gcmTituloB").textContent = v666NombreMes(mesB) + " · " + B.length + " contenedores";
+  document.getElementById("gcmTituloB").textContent = p.nombreB + " · " + B.length + " contenedores";
 }
 
 // =====================================================================================
@@ -28220,7 +28383,8 @@ function datosTiempoCierre(cont, doc, cierre) {
 // =====================================================================================
 const iso = d => d.getFullYear() + "-" + v666Dos(d.getMonth() + 1) + "-" + v666Dos(d.getDate());
 const diaMas = (f, n) => { const [a, m, d] = f.split("-").map(Number); return iso(new Date(a, m - 1, d + n)); };
-const fechaCorta = f => { const s = String(f || ""); return s.length >= 10 ? s.slice(8, 10) + "/" + s.slice(5, 7) + (s.length >= 16 ? " " + s.slice(11, 16) : "") : s || "-"; };
+const fechaCorta = f => { const s = String(f || ""), d = parseFechaRegistro(s); return d ? v666Dos(d.getDate()) + "/" + v666Dos(d.getMonth() + 1) + (/\d{1,2}:\d{2}/.test(s) ? " " + v666Dos(d.getHours()) + ":" + v666Dos(d.getMinutes()) : "") : s || "-"; };
+const tiempoFecha = f => { const d = parseFechaRegistro(f); return d ? d.getTime() : 0; };
 const TURNOS_INF = { DIA: ["Turno día", "07:30 a 19:30", 450, 720], NOCHE: ["Turno noche", "19:30 a 07:30", 1170, 720], JORNADA: ["Jornada", "07:30 a 07:30", 450, 1440] };
 let infF = null, infV = { t: "inicio" }, infMarca = null, infDatos = null, infQ = "";
 // La jornada empieza a las 07:30: antes de esa hora todavía es la del día anterior
@@ -28280,6 +28444,9 @@ const ZH_MOTIVO = { EMBARQUE: "装柜出运", "REETIQUETEO/REEMPAQUE": "换标�
 const ZH_V681 = { "Tipo de ingreso": "入库类型", "Entry type": "入库类型", "Producción fresca": "新鲜生产", "Reetiqueteo/Reempaque": "换标换包装", "Reproceso": "返工", "Devolución": "退货", "Muestras": "样品",
   "Fecha y hora egreso": "出库时间", "Dispatched at": "出库时间", "Ubicación de salida": "出库库位", "Picked from": "出库库位", "SEMIELABORADO": "半成品", "| SPC:": "| 领料单：" };
 const ZH_TXT = new Map(Object.entries(Object.assign({}, ZH_CONGELACION, ZH_CONDICION, ZH_MOTIVO, /*@DICCIONARIO@*/{"Producto": "品名", "Product": "品名", "Descripción": "品名", "Tipo de producto": "品名", "Product type": "品名", "Presentación": "包装", "Packing": "包装", "Talla": "规格", "Size": "规格", "Clase": "等级", "Grade": "等级", "Color": "颜色", "Tratamiento": "添加剂处理", "Treatment": "添加剂处理", "Lote Exportación": "出口批次", "Export Lot": "出口批次", "Lote exp.": "出口批次", "Lotes exp.": "出口批次", "Export lots": "出口批次", "Lote real": "实际批次", "Real lot": "实际批次", "Prod. lot": "生产批次", "Production lot": "生产批次", "Lote": "批次", "Lot": "批次", "Lotes": "批次", "Cajas": "箱数", "Boxes": "箱数", "Cantidad": "箱数", "Cartons": "箱数", "Total Cajas": "箱数", "Total Boxes": "箱数", "Cantidad (cajas)": "箱数", "Quantity (boxes)": "箱数", "Kilos": "公斤", "Kg": "公斤", "Libras": "磅", "Lbs": "磅", "Kg neto": "净重(公斤)", "Net kg": "净重(公斤)", "Lb neto": "净重(磅)", "Net lb": "净重(磅)", "Toneladas": "吨", "Tons": "吨", "Pallet": "托盘号", "Número": "托盘号", "Pallets": "托盘数", "Fila": "排", "Row": "排", "Congelación": "速冻方式", "Freezing": "速冻方式", "Tipo de congelación": "速冻方式", "Freezing type": "速冻方式", "Metabisulfito": "焦亚硫酸钠", "Metabisulfite": "焦亚硫酸钠", "Condición": "状态", "Status": "状态", "Estado": "状态", "Estatus": "状态", "Observación": "备注", "Remarks": "备注", "Observaciones": "备注", "Observaciones / Remarks": "备注", "Usuario": "用户", "User": "用户", "F. fabricación": "生产日期", "Motivo": "原因", "Reason": "原因", "Líneas": "明细行数", "Lines": "明细行数", "Fecha y hora ingreso": "入库时间", "Received": "入库时间", "Ubicación de ingreso": "入库库位", "Receiving location": "入库库位", "Ubicación actual": "当前库位", "Current location": "当前库位", "Descargado": "卸柜时间", "Unloaded": "卸柜时间", "Fecha": "日期", "Date": "日期", "Fecha/Hora": "日期时间", "Date/Time": "日期时间", "Fecha y hora": "日期时间", "Emisión": "发货日期", "Issued": "发货日期", "Emitido": "打印时间", "Emitido / Issued": "打印时间", "Periodo": "统计期间", "Period": "统计期间", "Periodo / Period": "统计期间", "Turno": "班次", "Registros": "记录数", "Contrato": "合同号", "Contract": "合同号", "Contrato / Contract": "合同号", "Booking": "订舱号", "Contenedor": "货柜号", "Container": "货柜号", "Contenedor / Container": "货柜号", "Contenedores": "货柜数", "Cliente": "客户", "Customer": "客户", "Buyer": "客户", "Cliente / Customer": "客户", "Cliente / Buyer": "客户", "Destino": "目的港", "Destino / Destination port": "目的港", "Puerto": "目的港", "Port": "目的港", "Naviera": "船公司", "Shipping line": "船公司", "Naviera / Shipping line": "船公司", "Sello naviera": "船公司封条", "Shipping line seal": "船公司封条", "Sello naviera / Shipping line seal": "船公司封条", "Otros sellos": "其他封条", "Other seals": "其他封条", "Otros sellos / Other seals": "其他封条", "Termógrafo / Data Logger": "温度记录仪", "Equipo de trabajo / Work team": "装柜团队", "Controlador de Embarque": "装柜控制员", "Shipping Controller": "装柜控制员", "Inspector de Calidad": "质检员", "Quality Inspector": "质检员", "Supervisor de Almacén": "仓库主管", "Warehouse Supervisor": "仓库主管", "Supervisor de Cámara y Embarque": "冷库与装运主管", "Cold Storage & Shipping Supervisor": "冷库与装运主管", "Jefe de Cámara Fría / Almacenamiento": "冷库经理", "Cold Storage Manager": "冷库经理", "Recibe Cámara Fría": "冷库收货", "Received by Cold Storage": "冷库收货", "Entrega Producción": "生产部交货", "Delivered by Production": "生产部交货", "Entrega Cámara Fría": "冷库发货", "Cold Storage Delivery": "冷库发货", "Recibe Producción / Calidad": "生产/质检签收", "Received by Production / Quality": "生产/质检签收", "Control de Calidad / Liquidador": "质检/清点人", "Quality Control / Settler": "质检/清点人", "Firma y Sello": "签名盖章", "Signature & Stamp": "签名盖章", "Aprobado por": "批准人", "Approved by": "批准人", "Solicitado por": "申请人", "Requested by": "申请人", "Despachado por": "发货人", "Dispatched by": "发货人", "Responsable / Liquidador": "负责人", "Nombre": "姓名", "TOTAL": "合计", "TOTAL / TOTAL": "合计", "TOTAL GENERAL": "总合计", "Código": "编号", "Code": "编号", "Código / Code": "编号", "Versión": "版本", "Version": "版本", "Versión / Version": "版本", "Fecha / Date": "日期", "Página": "页码", "Page": "页码", "Página / Page": "页码", "N°": "单号", "No.": "单号", "SPC No.": "领料单号", "ACTA DE EMBARQUE Y PLANO DE ESTIBA": "装柜记录与积载图", "SHIPPING RECORD & CONTAINER STOWAGE PLAN": "装柜记录与积载图", "Control de Carga en Contenedor Refrigerado / Refrigerated Container Loading Control": "冷藏集装箱装货控制", "RESUMEN CONSOLIDADO DE EMBARQUE": "装运汇总单", "SHIPPING CONSOLIDATED PACKING SUMMARY": "装运汇总单", "Consolidado por Lote y Talla + Detalle por Pallet / Summary by Lot & Size + Pallet Detail": "按批次和规格汇总 + 托盘明细", "CONSOLIDADO POR LOTE Y TALLA / SUMMARY BY LOT & SIZE": "按批次和规格汇总", "PACKING LIST": "装箱单", "LISTA DE EMPAQUE DEL CONTENEDOR": "装箱单", "Detalle de carga por pallet, lote y talla / Detailed packing by pallet, lot and size": "按托盘、批次和规格的装货明细", "RESUMEN / SUMMARY": "汇总", "GUÍA DE TRANSPORTE": "运输单", "TRANSPORT GUIDE · CONTAINER DISPATCH NOTE": "运输单", "TRANSPORT GUIDE": "运输单", "CONTAINER DISPATCH NOTE": "运输单", "Despacho de contenedor refrigerado desde planta hacia puerto / Refrigerated container dispatch from plant to port": "冷藏货柜由工厂发往港口", "EXPORTACIONES": "出口部", "BODEGA / CÁMARA FRÍA": "冷库", "SEGURIDAD FÍSICA": "保安部", "TRANSPORTISTA": "承运人", "TRANSPORTISTA / CARRIER": "承运人", "1. DATOS DEL CONTENEDOR / CONTAINER DATA": "1. 货柜资料", "2. PUERTO DE ENTREGA / DELIVERY PORT": "2. 交货港口", "3. DATOS DEL TRANSPORTISTA / CARRIER DATA": "3. 承运人资料", "4. DETALLE GENERAL DE LA CARGA / CARGO SUMMARY": "4. 货物汇总", "Doc. embarque / Shipping doc.": "装运单号", "Carga · Sellado / Loaded · Sealed": "装货 · 封柜时间", "Nombre del chofer / Driver name": "司机姓名", "Cédula o RUC / ID": "身份证/税号", "C.I. / RUC": "身份证/税号", "Placa / Plate": "车牌号", "Placa": "车牌号", "Empresa de transporte / Carrier company": "运输公司", "Hora de salida de planta / Departure time": "出厂时间", "TOTAL DESPACHADO / TOTAL DISPATCHED": "发货总计", "DESPACHADO POR / DISPATCHED BY": "发货人", "Recibí conforme el contenedor sellado.": "本人确认收到已封签的货柜。", "SHIPMENT TRACEABILITY": "装运追溯", "Informe interno de cámara fría / Internal cold storage report": "冷库内部报告", "入库 a cámara": "入库时间", "Lo ingresó": "入库人", "Salió de": "来自库位", "DETALLE DE BODEGAS DE EXPORTACIÓN": "出口仓库存明细", "EXPORT WAREHOUSE CONTENTS BY CONTAINER": "出口仓库存明细", "Bodegas de exportación": "出口仓", "BODEGA": "出口仓", "Pallets asignados a cada contenedor-bodega / Pallets assigned to each container warehouse": "各出口仓内的托盘", "CONTENEDOR-BODEGA": "货柜仓", "SIN SELLO VIGENTE": "当前无封条", "Lote exp. (cajas)": "出口批次（箱数）", "Movido a bodega": "移入出口仓时间", "Bodegas descargadas": "已卸空出口仓", "BODEGAS DE EXPORTACIÓN DESCARGADAS": "已卸空出口仓", "UNLOADED EXPORT CONTAINERS": "已卸空出口仓", "Sello, descarga y destino de cada pallet / Seal, unloading and destination of each pallet": "每个托盘的封条、卸货和去向", "DESCARGA PARCIAL": "部分卸货", "DESCARGADA": "已卸完", "Sello puesto": "上封时间", "Sello roto": "拆封时间", "Descarga": "卸货", "Clase / Color": "等级/颜色", "Resumen semanal de embarques": "装运周汇总", "WEEKLY SHIPMENT SUMMARY": "装运周汇总", "Resumen de embarques": "装运汇总", "SHIPMENT SUMMARY": "装运汇总", "Semana de corte domingo 00:01 a sábado 23:59 / Weekly cut-off Sunday 00:01 to Saturday 23:59": "结算周期：周日 00:01 至周六 23:59", "Semana": "周次", "Week": "周次", "Semana / Week": "周次", "TOTAL SEMANA / WEEK TOTAL": "本周合计", "Sin embarques en esta semana / No shipments this week": "本周没有装运", "Acta de Ingreso": "入库单", "ACTA DE INGRESO A CÁMARA FRÍA": "入库单", "COLD STORAGE ENTRY RECORD": "入库单", "Control de Recepción y Almacenamiento / Cold Storage Reception Control": "冷库收货与存储控制", "TOTAL INGRESADO / TOTAL RECEIVED": "入库总计", "Acta de Egreso de Cámara Fría": "出库单", "COLD STORAGE DISPATCH RECORD": "出库单", "Control Interno de Retiro de Producto / Internal Product Withdrawal Control": "产品出库内部控制", "TOTAL EGRESADO / TOTAL DISPATCHED": "出库总计", "Acta Consolidaciones": "拼托记录", "ACTA DE CONSOLIDACIÓN DE PALLETS EN CÁMARA FRÍA": "拼托记录", "COLD STORAGE PALLET CONSOLIDATION RECORD": "拼托记录", "Control de Re-estiba, Trazabilidad de Lotes y Saldos / Re-stacking & Lot Traceability Control": "拼托、批次追溯与结存控制", "# / Hora": "序号 / 时间", "# / Time": "序号 / 时间", "Producto / Presentación / Talla": "品名 / 包装 / 规格", "Product / Packing / Size": "品名 / 包装 / 规格", "Pallet Origen (Donante)": "来源托盘（转出）", "ID · Lote · Inicial → Restados → Final · Ubicación": "托盘号 · 批次 · 原有 → 转出 → 结存 · 库位", "Pallet Destino (Receptor)": "目标托盘（接收）", "ID · Lotes · Inicial → Sumados → Final (Estado) · Ubicación": "托盘号 · 批次 · 原有 → 转入 → 结存（状态）· 库位", "Saldo": "结存", "Ubic": "库位", "Ubicación": "库位", "Total Pallets Destino": "总托盘数", "Ver historial": "查看历史记录", "Contenedores que ya salieron": "已出厂货柜", "CONTAINERS DISPATCHED": "已出厂货柜", "Cutoff": "截关时间", "Ingresó": "进厂时间", "Salió": "出厂时间", "Días planta": "在厂天数", "Días vacío": "空柜天数", "Días lleno": "重柜天数", "Estado final": "最终状态", "Sello": "封条", "VACÍO": "空柜", "LLENO": "重柜", "LLENADO": "已装满", "DESPACHADO": "已出厂", "CERRADO": "已封柜", "EN CARGA": "装柜中", "EXPORTACIÓN": "出口", "TURNO DÍA": "日班", "TURNO NOCHE": "夜班", "Jornada": "全班次", "Informe para chinos": "中文报告", "Elige el período y toca el informe": "选择日期范围，然后点击报告", "Desde": "开始日期", "Hasta": "结束日期", "Embarques y bodegas": "装运与仓库", "Movimientos de cámara": "库房进出", "Embarques": "装运", "Resumen semanal": "周汇总", "Embarques de domingo a sábado": "周日至周六的装运", "Ingresos": "入库", "Egresos": "出库", "Consolidaciones": "拼托", "Volver": "返回", "Abrir": "打开", "Ver": "查看", "Cambiar": "更改", "Todos": "全选", "Ninguno": "全不选", "Buscando los datos…": "正在读取数据…", "Cargando…": "正在读取数据…", "Buscando…": "正在读取数据…", "No hay registros en este período.": "本期间没有记录。", "Intentar de nuevo": "重试", "Esta semana": "本周", "Período elegido": "所选期间", "Con producto": "有货", "Sin producto": "无货", "Sin sello": "无封条", "Informe de esta bodega": "本仓报告", "Todas las bodegas juntas": "全部出口仓", "No hay bodegas con producto.": "没有有货的出口仓。", "No hay otras bodegas registradas.": "没有其他出口仓记录。", "Bodegas descargadas, con el detalle de sus pallets": "已卸空出口仓及其托盘明细", "Sin pallets ahora": "目前没有托盘", "CONTENEDOR, CONTRATO, CLIENTE O PALLET": "货柜、合同、客户或托盘号", "Buscar embarque": "查找装运", "Buscar": "搜索", "Buscar en el archivo": "在归档记录中查找", "No hay embarques en este período.": "本期间没有装运。", "No hay embarques cerrados en este período.": "本期间没有装运。", "No hay embarques que coincidan.": "没有找到相符的装运。", "Ningún embarque coincide.": "没有找到相符的装运。", "de carga": "装柜用时", "tiempo de carga": "装柜用时", "con observación": "超时", "sin tiempo registrado": "无用时记录", "sin documento": "无单号", "Embarque": "装运", "Este embarque ya no está en la base.": "该装运已不在数据库中。", "Documentos": "单据", "Estiba detallada": "积载明细", "Por fila, producto y lote": "按排、品名和批次", "Hoja de egreso": "出库汇总单", "Consolidado por lote y talla": "按批次和规格汇总", "Pallet por pallet": "逐个托盘", "Aún no se ha emitido": "尚未开具", "Trazabilidad por pallet": "托盘追溯", "De dónde salió y quién lo ingresó": "来源库位和入库人", "Fotos de la carga": "装柜照片", "Filas y etiquetas de lote": "各排和批次标签", "Todos los documentos juntos": "全部单据合并", "Trazabilidad": "追溯记录", "Ingreso a planta": "货柜进厂", "Llegó a planta": "货柜进厂", "Ingresó a planta": "货柜进厂", "Contenedor lleno": "货柜装满", "Embarque cerrado": "装运完成", "Guía de transporte emitida": "开具运输单", "Salió de planta": "离开工厂", "Salida de planta": "出厂确认", "La confirma Seguridad": "由保安确认", "Pendiente": "待处理", "Motivo de la demora": "延误原因", "sin observación": "无备注", "El tiempo de carga no sale en los documentos.": "装柜用时不会打印在单据上。", "Este embarque no tiene fotos guardadas.": "这批装运没有保存照片。", "Sin conexión": "无网络连接", "Buscando los movimientos archivados de esas fechas…": "正在读取这些日期的归档记录…", "No se pudieron leer los movimientos archivados de esas fechas. Revisa la conexión y vuelve a abrir el informe.": "无法读取这些日期的归档记录，请检查网络后重新打开。", "COMPLETO": "整托", "Fecha/Hora · Date/Time": "日期时间", "Al buscar se revisan todas las fechas.": "搜索时会查找所有日期。", "Resumen de estos embarques": "这些装运的汇总", "Imprimir este egreso": "打印此出库单", "Ver detalle": "查看详情", "Contenedor cerrado": "货柜封柜", "Sellado completo": "封柜完成", "SELLADO": "已上封", "ROTO": "已拆封", "sin ubicación": "无库位", "N° SPC": "领料单号", "Inicial → Restados → Final": "原有 → 转出 → 结存", "Inicial → Sumados → Final (Estado)": "原有 → 转入 → 结存（状态）", "Ingresó a cámara": "入库时间", "SOBRANTE": "尾货"})).map(([k, v]) => [k.toLowerCase(), v]));
+Object.assign(ZH_V681, { "Rango de fechas": "日期范围", "Contenedor, pallet y lote de cada embarque": "每次装运的货柜、托盘和批次",
+  "Del rango de fechas de arriba, con pallet, lote, cajas, kilos y libras de cada contenedor.": "按上方日期范围，列出每个货柜的托盘、批次、箱数、公斤和磅。",
+  "DETALLE POR EMBARQUE Y PALLET / DETAIL BY SHIPMENT AND PALLET": "按装运和托盘的明细", "Numero": "序号" });
 Object.entries(ZH_V681).forEach(([k, v]) => ZH_TXT.set(k.toLowerCase(), v));
 const HAY_CHINO = /[\u3400-\u9fff]/;
 const zhPatron = (tabla) => new RegExp("(?<![\\p{L}\\d])(" + Object.keys(tabla).sort((a, b) => b.length - a.length).map((k) => k.replace(/[.+?^${}()|[\]\\\/]/g, "\\$&")).join("|") + ")(?![\\p{L}\\d])", "giu");
@@ -28297,6 +28464,12 @@ const ZH_REGLAS = [
   [/^Salió de (.*)$/i, (m, x) => "来自 " + zhFrase(x)],
   [/^ingresó (.*?) por (.*)$/i, "入库 $1 · 经办 $2"],
   [/^Primer pallet cargado$/i, "首个托盘装柜"],
+  [/^Contenedor \/ Container (.+)$/i, "货柜 $1"],
+  [/^Documento sin documento$/i, "无单号"],
+  [/^Documento (?=\S*\d)/i, "单号 "],
+  [/^Contrato (?=\S*\d|-$)/i, "合同号 "],
+  [/^TOTAL DEL DETALLE$/i, "明细合计"],
+  [/^(\d+) embarques?$/i, "$1个装运"],
   [/CONTENEDOR-BODEGA:/g, "货柜仓："],
   [/^ID$/, "编号"],
   [/^Ingresó a cámara$/i, "入库时间"],
@@ -28723,8 +28896,9 @@ function htmlInfBodegas() {
 }
 let infSemana = true, infPorPallet = false;
 function htmlInfSemanal() {
-  return infCab("Resumen semanal", "Embarques de domingo a sábado", true) + infResumen() +
-    `<div class="inf-seg c2">${[[true, "Esta semana"], [false, "Período elegido"]].map(([v, t]) => `<button type="button" aria-pressed="${infSemana === v}" class="${infSemana === v ? "on" : ""}" onclick="infSemana=${v}; renderInformes()">${t}</button>`).join("")}</div>
+  return infCab("Resumen semanal", "Contenedor, pallet y lote de cada embarque", true) +
+    `<div class="inf-seg c2">${[[true, "Esta semana"], [false, "Rango de fechas"]].map(([v, t]) => `<button type="button" aria-pressed="${infSemana === v}" class="${infSemana === v ? "on" : ""}" onclick="infSemana=${v}; renderInformes()">${t}</button>`).join("")}</div>
+    ${infSemana ? "" : htmlRangoInf()}
     <div class="inf-pie">${trioDoc(infSemana ? "conFormato('%',()=>generarPdfResumenSemanal())" : "conFormato('%',resumenDelPeriodo)")}</div>
     ${zhModo() ? "" : `<div class="inf-card inf-pila"><button type="button" class="v668-btn" onclick="enviarResumenSemanalAhora(this)">Enviar el semanal al grupo de WhatsApp</button><p class="inf-nota">El semanal también se envía solo todos los días a las 07:00.</p></div>`}`;
 }
@@ -28739,6 +28913,11 @@ function htmlInfPallet() {
   const k = clavePallet(infPal), p = k && calcularMapaPallets()[k];
   return infCab("Historial de un pallet", "Todo lo que pasó con ese número", true) + `<div class="inf-card inf-pila"><div class="flex gap-1.5"><input type="text" id="infPalNum" class="v668-inp flex-1 uppercase" autocomplete="off" enterkeyhint="search" placeholder="NÚMERO DE PALLET" aria-label="Número de pallet" value="${esc(infPal)}" onchange="infPal=this.value.trim().toUpperCase(); renderInformes()"><button type="button" class="v668-mini fuerte" onclick="infPal=$v('infPalNum').value.trim().toUpperCase(); renderInformes()">Buscar</button></div>
     ${!k ? "" : p ? `<p class="inf-num">${esc([p.descripcion, p.presentacion, p.talla].filter(Boolean).join(" · "))}</p><p class="inf-nota">${p.stockActual > 0 ? nf(p.stockActual) + " cajas en " + esc(p.ubicacion || "sin ubicación") : "Sin stock"}</p>${trioDoc(`conFormato('%',()=>imprimirTrazabilidadPallet('${esc(k)}'))`)}` : `<p class="inf-nota">No hay un pallet con el número ${esc(k)}.</p>`}</div>`;
+}
+// Rango de fechas y turno en la misma pantalla del resumen
+function htmlRangoInf() {
+  return `<div class="inf-card inf-filtro" id="infRango"><div class="inf-dos"><label>Desde<input type="date" value="${infF.desde}" onchange="ponerFiltro({desde:this.value})"></label><label>Hasta<input type="date" value="${infF.hasta}" onchange="ponerFiltro({hasta:this.value})"></label></div>
+    <div class="inf-seg c3">${Object.entries(TURNOS_INF).map(([k, t]) => `<button type="button" aria-pressed="${k === infF.turno}" class="${k === infF.turno ? "on" : ""}" onclick="ponerFiltro({turno:'${k}'})">${t[0]}<small>${t[1]}</small></button>`).join("")}</div></div>`;
 }
 function resumenDelPeriodo() { const l = limitesPeriodo(); generarPdfResumenSemanal({ inicio: l.desde, fin: new Date(l.hasta - 1), titulo: "RESUMEN DE EMBARQUES", sub: "Periodo / Period: " + textoPeriodo(), filtro: enPeriodo }); }
 function htmlInfStock() {
@@ -28760,12 +28939,12 @@ function agruparEmbarques() {
     const s = String(r.observaciones || ""), cont = extraerContenedorDeRegistro(r) || "SIN CONTENEDOR", doc = dato(s, "DOC"), dia = String(r.fechaEgreso || "").slice(0, 10), k = normCont(cont) + "|" + (doc || dia);
     const e = (o[k] = o[k] || { id: k, contenedor: cont, cliente: r.cliente || "EXPORTACIÓN", fechaHora: r.fechaEgreso || "", dia: dia, sellos: dato(s, "SELLOS") || "-", termografo: dato(s, "TERM") || "-", controlador: dato(s, "CTRL") || r.usuario || "-", supervisor: dato(s, "SUP") || "-", inspectorCalidad: dato(s, "INSP\\. CALIDAD") || "-",
       contrato: dato(s, "CONTRATO"), doc: doc, destino: dato(s, "DESTINO") || "-", equipo: dato(s, "EQUIPO") || "-", booking: "", totalCajas: 0, totalLibras: 0, items: [] });
-    if (String(r.fechaEgreso) > e.fechaHora) e.fechaHora = r.fechaEgreso;
+    if (tiempoFecha(r.fechaEgreso) > tiempoFecha(e.fechaHora)) e.fechaHora = r.fechaEgreso;
     const n = Math.abs(Number(r.cantidadEgreso));
     e.totalCajas += n; e.totalLibras += calcularConversionesPeso(r.pesoKg, n).libras;
     e.items.push({ pallet: r.pallet, descripcion: r.descripcion, presentacion: r.presentacion, talla: r.talla, clase: r.clase || "", color: r.color || "", loteReal: r.loteReal || "", tipoCongelacion: r.tipoCongelacion || "", loteExportacion: r.loteExportacion || "SIN LOTE", sinMeta: r.sinMeta || "", fechaFabricacion: r.fechaFabricacion || "", pesoKg: Number(r.pesoKg || 0), cajasCargar: n, estiba: dato(s, "ESTIBA") || "Fila 1", _de: r.ubicacionAnterior || "" });
   });
-  const l = Object.values(o).sort((a, b) => String(b.fechaHora).localeCompare(String(a.fechaHora)));
+  const l = Object.values(o).sort((a, b) => tiempoFecha(b.fechaHora) - tiempoFecha(a.fechaHora));
   l.forEach(e => { const c = contenedorDeEmbarque(e); if (c) { e.booking = c.booking || ""; e.contrato = e.contrato || c.contrato || ""; } e.pallets = new Set(e.items.map(i => clavePallet(i.pallet))).size; });
   cacheEmb = { v: cv, l: l };
   return l;
@@ -28788,9 +28967,9 @@ function tarjetasEmbarques() {
 }
 function htmlInfEmbarques() {
   const l = buscarEmbarquesInf();
-  return infCab("Embarques", plural(l.length, "contenedor", "contenedores") + " · " + nf(l.reduce((a, e) => a + e.totalCajas, 0)) + " cajas", true) + infResumen() +
+  return infCab("Embarques", plural(l.length, "contenedor", "contenedores") + " · " + nf(l.reduce((a, e) => a + e.totalCajas, 0)) + " cajas", true) + htmlRangoInf() +
     `<input type="search" class="v668-inp uppercase" id="infBuscarEmb" placeholder="CONTENEDOR, CONTRATO, CLIENTE O PALLET" aria-label="Buscar embarque" value="${esc(infQ)}" oninput="infQ=this.value; clearTimeout(window._tq); window._tq=setTimeout(()=>{ $v('infTarjetas').innerHTML=tarjetasEmbarques() },180)" onchange="renderInformes()"><p class="inf-nota">Al buscar se revisan todas las fechas.</p>
-    <div id="infTarjetas">${tarjetasEmbarques()}</div>${archivoHasta && infQ.trim().length > 2 ? `<button type="button" class="v668-btn" onclick="buscarEnArchivo(this)">Buscar también en lo archivado</button>` : ""}${l.length ? `<div class="inf-card"><h4>Resumen de estos embarques</h4>${trioDoc("conFormato('%',resumenDelPeriodo)")}</div>` : ""}`;
+    <div id="infTarjetas">${tarjetasEmbarques()}</div>${archivoHasta && infQ.trim().length > 2 ? `<button type="button" class="v668-btn" onclick="buscarEnArchivo(this)">Buscar también en lo archivado</button>` : ""}${l.length ? `<div class="inf-card"><h4>Resumen de estos embarques</h4><p class="inf-nota">Del rango de fechas de arriba, con pallet, lote, cajas, kilos y libras de cada contenedor.</p>${trioDoc("conFormato('%',resumenDelPeriodo)")}</div>` : ""}`;
 }
 const embInf = () => agruparEmbarques().find(e => e.id === infV.id);
 function verDocumentosEmbarque(cont, doc) { const e = agruparEmbarques().find(x => normCont(x.contenedor) === normCont(cont) && (!doc || x.doc === doc)); e ? irAInformes("embarques", { t: "embarque", id: e.id }) : irAInformes("embarques"); }
